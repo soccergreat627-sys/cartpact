@@ -19,10 +19,13 @@ button,input,select{font:inherit;border:1px solid #c9d2cc;color:inherit;backgrou
 #grid button.on{box-shadow:0 0 0 2px #102d27;position:relative}#detail{padding:16px 18px;background:#f5f7f3;border-radius:10px;margin-top:18px}
 #detail .stat{border-color:#dfe6e0}.kicker{font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase}.end{margin:8px 0 40px;font-size:13px;color:#51645f}#scope{margin-top:14px}#scope button{font-size:14px}b{font-weight:650}
 @media(max-width:820px){.pair{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.panel,.dark{padding:17px}header small{max-width:47%;text-align:right}.keys{gap:9px}.stat{grid-template-columns:1.35fr 1fr 1fr}.row{gap:12px}input,button,select{padding:6px 9px}}
-.flows{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 0}.flows>div{background:white;border-radius:12px;padding:14px}.flows ol{margin:9px 0 0;padding:0}.flows li{display:grid;grid-template-columns:28px 1fr auto;padding:7px 0;border-top:1px solid #e9ede8}.idx{font-weight:600;color:#658078}.flows li small{padding:0 5px} @media(max-width:660px){.flows{grid-template-columns:1fr}}</style></head><body>
-<header><div class="brand"><i>∥</i> OrderWeave</div><small>τ² Retail　/　GLM-4-FlashX-250414</small></header>
-<main><h1>多轮对话里，订单办对了吗？</h1>
+.flows{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 0}.flows>div{background:white;border-radius:12px;padding:14px}.flows ol{margin:9px 0 0;padding:0}.flows li{display:grid;grid-template-columns:28px 1fr auto;padding:7px 0;border-top:1px solid #e9ede8}.idx{font-weight:600;color:#658078}.flows li small{padding:0 5px} @media(max-width:660px){.flows{grid-template-columns:1fr}}a{color:#00674e;text-underline-offset:3px}header a{font-size:14px;font-weight:650}#detail{scroll-margin-top:18px}
+.callout{border-left:3px solid #118467;margin:12px 0 20px;padding:8px 0 8px 14px;font-size:14px}.callout a{font-weight:650}.case-link{font-size:13px}.linkrow{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+</style></head><body>
+<header><div class="brand"><i>∥</i> OrderWeave Lab</div><a href="https://github.com/soccergreat627-sys/orderweave-lab" rel="noopener">GitHub 源码 ↗</a></header>
+<main><p class="kicker" style="margin:24px 0 -14px">τ² Retail　/　GLM-4-FlashX-250414</p><h1>多轮对话里，订单办对了吗？</h1>
 <p>同一批 114 道零售任务，每个批次每题运行一次。每道题都由顾客模型重新对话。原始通过按正常结束、数据库终态匹配和适用的语言断言判定。部分参考操作报错后，终态仍可能匹配。下表另列保守结果，把参考异常题统一按失败处理。</p>
+<div class="callout"><a id="start" href="#case-cents-30">看第 30 题的逐轮回放 ↓</a>　顾客同时要取消订单、退鞋、换平板。第三项遇到冲突，前两项怎么办？</div>
 <nav id="pair" aria-label="评测批次"><button data-v="cents">最终版 · 按分记账</button><button data-v="native">最终版 · 原生浮点</button><button data-v="iteration">V10.1 · 原生浮点</button><button data-v="first">V10.0 · 按分记账</button></nav>
 <div class="row"><nav id="scope" aria-label="任务类型"><button data-v="multi">多任务 44</button><button data-v="all">全量 114</button><button data-v="one">单次写入</button><button data-v="zero">无参考写入</button></nav></div>
 <section class="panel dark" aria-live="polite"><div class="row"><h2 id="label"></h2><small id="method"></small></div><div id="hero" class="metrics"></div><div class="strip" id="bar"></div><small id="diff"></small></section>
@@ -72,7 +75,7 @@ function show(r){
  let html='<div class="row"><b>题目 '+r.id+'　·　'+STR[cls(r)]+'</b><small>参考写入 '+r.refs+' 笔'+(r.error?'　参考异常':'')+'</small></div>';
  html+=tag('指标',...DATA[pair].arms.map(a=>label[a]))+tag('整题结果',outcome(a),outcome(b));
  for(let [name,k] of [['对话轮数','turns'],['匹配写入','matched'],['额外提交','unmatched'],['客服模型调用','service_requests'],['客服 token','service_tokens']])html+=tag(name,fmt(a[k]),fmt(b[k]));
- $('detail').innerHTML=html+timeline(r,DATA[pair].arms)
+ $('detail').innerHTML=html+timeline(r,DATA[pair].arms)+'<div class="linkrow" style="margin-top:16px"><a class="case-link" href="#case-'+pair+'-'+r.id+'">本题固定链接</a><a class="case-link" href="#pair">返回对照选项 ↑</a></div>'
 }
 function render(){
  for(let id of ['scope','pair'])for(let b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.v===(id==='scope'?scope:pair)));
@@ -103,5 +106,18 @@ function render(){
  $('grid').replaceChildren();for(let r of found){let el=document.createElement('button');el.dataset.id=r.id;el.style.setProperty('--col',COL[cls(r)]);el.textContent=r.id;el.title='题目 '+r.id+' · '+STR[cls(r)];el.onclick=()=>show(r);$('grid').append(el)}
  if(found.length)show(found.find(r=>r.id===selected)||found.find(r=>cls(r)===1)||found[0]);else $('detail').textContent='当前筛选下没有对应题目。'
 }
-render();
+function openCase(){
+ const m=/^#case-(cents|native|iteration|first)-(\d{1,3})$/.exec(location.hash);
+ if(!m)return false;
+ const r=DATA[m[1]].rows.find(row=>row.id===Number(m[2]));
+ if(!r)return false;
+ pair=m[1];selected=r.id;scope=r.group;
+ $('stage').value='all';$('kind').value='all';$('query').value='';
+ render();
+ requestAnimationFrame(()=>$('detail').scrollIntoView({block:'start'}));
+ return true
+}
+window.addEventListener('hashchange',openCase);
+$('start').onclick=()=>{if(location.hash==='#case-cents-30')openCase()};
+if(!openCase())render();
 </script></body></html>

@@ -10,7 +10,7 @@
 
 项目基于 [OrderWeave](https://github.com/zaughterCoding/OrderWeave/tree/f8437c73f624a3968f2ccb049db22f708edec397)，重构了跨轮任务规划、参数收集和交易调度。模型提出用户意图，程序将它绑定到订单和商品，检查业务限制，逐笔展示预览，再根据用户授权提交。每笔提交都能追溯到本地 SQLite 账本。
 
-[![第 30 题的两次实际运行。左侧反复澄清后转交，右侧分别在第 5、9、12 轮提交](assets/task-30.png)](https://soccergreat627-sys.github.io/orderweave-lab/)
+[![第 30 题的两次实际运行。左侧反复澄清后转交，右侧分别在第 5、9、12 轮提交](assets/task-30.png)](https://soccergreat627-sys.github.io/orderweave-lab/#case-cents-30)
 
 ## 先跑一个例子
 
