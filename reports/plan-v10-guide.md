@@ -43,7 +43,7 @@ python -B -m evaluation.harness.v10_report
 
 ## 配置兼容性
 
-启动当前零售服务时，功能开关使用 `CARTPACT_` 前缀，例如 `CARTPACT_V10=1`。完整开关列表见下文。新名称优先，缺失时兼容旧名称。历史评测驱动和冻结清单仍使用下文列出的原环境变量，复核时使用单独环境，避免与当前服务配置混用。见 [配置读取](../core/cartpact_config.py)。
+当前版本设置 `CARTPACT_PROFILE=v10` 即可选择历史控制器。[新控制器](semantic.md)使用 `CARTPACT_PROFILE=semantic`。以下开关列表用于核对历史实验。新名称优先，缺失时兼容旧名称。历史评测驱动和冻结清单仍使用下文列出的原环境变量，复核时使用单独环境，避免与当前服务配置混用。见 [配置读取](../core/cartpact_config.py)。
 
 ## 复跑历史 GLM 评测的条件
 

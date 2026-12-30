@@ -2,7 +2,7 @@
 
 [在线控制台](https://soccergreat627-sys.github.io/cartpact/console/) · [本地实时对话与智谱配置](README.md#local-console) · [项目首页](README.md) · [直接回放第 30 题](https://soccergreat627-sys.github.io/cartpact/#case-cents-30) · [V10 开关](reports/plan-v10-guide.md) · [服务来源](PROVENANCE.md)
 
-这份指南介绍基础运行时、工具、可选记忆服务和控制台。基础控制台与 V10 评测使用不同的运行配置。快速了解多任务调度可先执行 `python demo.py`，无需启动下文的在线服务。
+这份指南介绍基础运行时、工具、可选记忆服务和控制台。实时 Web 可选 [semantic 交易控制器](reports/semantic.md)，指定的智谱模型默认使用 V10。如需复现下文基础角色图，设置 `CARTPACT_PROFILE=classic`。历史 V10 使用 `CARTPACT_PROFILE=v10`。快速了解多任务调度可先执行 `python demo.py`，无需启动下文的在线服务。
 
 [![CartPact 订单处理流程](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
 

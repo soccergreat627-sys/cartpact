@@ -4,7 +4,7 @@
 
 CartPact tracks several customer requests across a conversation. Model proposals are checked against account ownership, inventory, transaction constraints and per-action approval before a sandbox write. Run `python demo.py --task 30` with Python 3.12 to compare two recorded conversations. The replay requires no API key or external dependencies.
 
-On 44 multi-action tasks from a local τ² Retail evaluation, the number of matched reference writes rose from 33/116 to 60/116. Whole-task passes rose from 3 to 7 in the same cents-based configuration. These are single trials on a development set, recorded before the public rename. The service guide below covers the base runtime. The experimental V10 controller requires separate opt-in settings.
+On 44 multi-action tasks from a local τ² Retail evaluation, the number of matched reference writes rose from 33/116 to 60/116. Whole-task passes rose from 3 to 7 in the same cents-based configuration. These are single trials on a development set, recorded before the public rename. The Web sandbox now offers an experimental `CARTPACT_PROFILE=semantic` mode. V10 stays the default for the pinned GLM because it matched more operations in free dialogue. The model proposes typed requests. A separate controller validates fields and resolves dependencies before showing one preview at a time. See [architecture and evaluation](reports/semantic.md). Both paths passed 10/24 scripted cases in the last comparison. On 20 previously used free-dialogue tasks, V10.2 passed 2/20 and semantic planning passed 0/20. Select `v10` for the historical baseline or `classic` for the base runtime documented below.
 
 [![CartPact multi-order case comparison](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
 
@@ -158,7 +158,7 @@ Keep `user_id` and `conv_id` unchanged across turns. Take sandbox identities fro
 - **Replay** includes one V10 session and five upstream recordings. Select a turn to inspect transaction changes, snapshots, model calls and tool events.
 - **Live sandbox** runs locally with a separate SQLite database per session. Edit a suggested English request and send it. Recordings default to `data/web-sessions/<id>/events.jsonl`. Keep personal sessions private.
 
-See [local configuration](README.md#local-console) for the optional GLM adapter and V10 flags. Live sessions have a default CNY 0.5 budget. GLM sessions also share a usage cap.
+See [local configuration](README.md#local-console) for the optional GLM adapter and profile selection. Live sessions have a default CNY 0.5 budget. GLM sessions also share a usage cap.
 
 ```powershell
 # Requires Node.js 18+ once, to build the frontend

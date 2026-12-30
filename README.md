@@ -2,7 +2,7 @@
 
 一次对话可以涉及多个订单。CartPact 分开记录每笔请求、退款方式和确认结果。顾客改变其中一项，其他订单仍可继续处理。
 
-[**在线查看订单流程**](https://soccergreat627-sys.github.io/cartpact/console/)　·　[确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent)　·　[本地实时沙箱](#local-console)　·　[评测报告](https://soccergreat627-sys.github.io/cartpact/)　·　[架构与源码](reports/plan-v10-guide.md)　·　[English](README.en.md)
+[**在线查看订单流程**](https://soccergreat627-sys.github.io/cartpact/console/)　·　[确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent)　·　[本地实时沙箱](#local-console)　·　[评测报告](https://soccergreat627-sys.github.io/cartpact/)　·　[当前架构与对照实验](reports/semantic.md)　·　[English](README.en.md)
 
 [![三笔订单的处理步骤与第 6 轮状态](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
 
@@ -32,21 +32,35 @@ python demo.py --task 30
 
 把题号换成 0–113 的任意整数。加 `--pair native` 可查看原生浮点计价下的对照。也可在浏览器直接打开 [reports/plan-v10.html](reports/plan-v10.html) 的本地副本。
 
-## 哪里发生了变化
+## 实时请求怎样变成交易
+
+实时沙箱的「处理方式」可选 **语义规划（实验）**、V10 对照或基础服务。当前智谱模型默认选择 V10，原因是语义规划在自由对话中完成的目标操作更少。在线演示和 CLI 仍回放历史实验。[架构说明和评测明细](reports/semantic.md)列出了两者各自能复现的内容。
+
+```text
+用户原话 → 身份核验 → 模型提出结构化任务 → 程序校验订单、商品和参数
+                                           ↓
+                   逐笔提交 ← 用户确认 ← 展示一笔预览 ← 任务排序
+                       ↓
+                    回执对账 → 重新读取库存和订单 → 处理下一笔
+```
 
 | 设计问题 | 实现与代码 |
 | --- | --- |
-| 用户隔几轮才说完，还会中途改口 | [增量规划](agents/v10_plan.py) 保存原话出处、未完成主题和追问焦点。[范围修正](agents/v10_revision.py) 区分补充一件商品的规格和撤回其他商品。 |
-| 一句话涉及多个订单，退款方式容易串单 | [分句绑定](agents/v10_intake.py) 和 [竞争意图校验](agents/v10_constraints.py) 按订单、商品和动作归属约束模型候选。 |
-| 改商品后会锁单，地址修改可能被堵住 | [交易调度](agents/v10_controller.py) 在可能锁单前处理同单地址修正。互斥动作交还用户选择，独立任务可先推进。 |
-| 用户确认时复述了地址，或顺便换了地址 | [授权检查](agents/v10_consent.py) 核对当前账户、待办、订单和完整地址，旧批准不能代替新交易的确认。 |
-| 模型回复成功，数据库里到底改了什么 | [审计器](evaluation/harness/v10_audit.py) 核对提案、审批、事件、操作账本和提交参数。[终态复核](evaluation/harness/retail_outcomes.py) 独立重建参考数据库。 |
+| 一句话里有多笔订单，后面还会改口 | [模型输出契约](agents/semantic_plan.py)限定任务和字段。[会话清单](agents/semantic_queue.py)按动作和订单合并补充信息，保留独立任务与已完成记录。 |
+| 用户只说“之前那个”，可能指多笔订单 | [控制器](agents/semantic_controller.py)在缺少明确目标时另行解析订单指代，隐藏第一次猜测。两次不一致时询问订单号。 |
+| 改商品后可能锁单，用户又想先改地址 | [交易调度](agents/transaction_queue.py)优先处理同单地址、支付方式。取消与同单修改互斥，独立订单可先处理。 |
+| 模型可能给出错误商品、地址或支付方式 | [参数编译](agents/semantic_compile.py)只从已核验账户、订单、目录及用户提供的信息生成预览。缺少必要信息时集中追问一项。 |
+| 怎么防止一次确认改两笔订单 | [授权判断](agents/semantic_consent.py)核对当前账户、完整预览和当前消息。[提交边界](agents/transaction_boundary.py)检查待办与操作号，业务库再核验版本及参数。 |
 
-系统使用 Python、FastAPI、LangGraph、MCP 和 SQLite。实验控制器在同一会话里维护多个待办，逐笔调度交易。V10 路径需要[显式开启](reports/plan-v10-guide.md)，Web 控制台默认使用基础服务配置。
+实时交易在同一会话里串行执行，入口可接 LangGraph。基础服务仍提供角色图、MCP 和工具循环。下面的历史指标只衡量对应控制器，不用于推断多智能体并行的收益。
 
 ## 评测结果
 
-下面列出更名前记录的两次完整运行。τ² Retail 共 114 题，其中 44 题至少有两笔参考操作。客户、客服和适用的语言裁判均用 `glm-4-flashx-250414`，按分记账，每题最多 24 轮。
+[新架构的四轮实测](reports/semantic.md)使用同一款 GLM。第四轮固定脚本中两条路径都通过 10/24，复杂依赖场景从 V10 的 0/6 提升到 4/6。另取历史 20 道多任务题进行自由对话，V10.2 通过 2/20，语义路径通过 0/20，仅匹配 2/51 笔参考操作。语义路径仍处在实验阶段。
+
+### 历史全量基线
+
+τ² Retail 共 114 题，其中 44 题至少有两笔参考操作。客户、客服和适用的语言裁判均用 `glm-4-flashx-250414`，按分记账，每题最多 24 轮。
 
 | 指标 | V9.4 | V10.2 |
 | --- | ---: | ---: |
@@ -86,21 +100,15 @@ RETAIL_POLICY_PATH=./data/retail-assets/policy.md
 
 填好自己的智谱密钥后，重新运行 `uv run python -m api.web_console`。点「实时沙箱」→「一次取消两笔订单」。检查英文示例并发送。看到预览后，先「填入确认」并发送，等第二笔预览出现，再「填入撤回」并发送。模型回复可能因运行而异。控制台使用中文界面，实时场景使用英文。每次会话使用独立的 SQLite 沙箱，消息会发送给模型服务，调用会产生费用。GLM 在同一会话根目录共享 500 万 token 的用量上限，界面费用按实验费率估算。
 
-要复现多任务示例的 **V10** 路径，启动前还需在 `.env` 中加入以下开关。可在第二轮的 `response_guard.v7.path` 中核对 `v10`。
+试用新架构时，在首次发送前选择「语义规划（实验）」。已有会话请先处理待确认项，再点「新建会话」切换。要指定站点默认值，在本地 `.env` 中只需写一行 `CARTPACT_PROFILE=semantic`，也可用下表中的其他配置。
 
-```dotenv
-CARTPACT_GUIDED_TOOLS=1
-CARTPACT_SERVICE_V2=1
-CARTPACT_TASKS_V3=1
-CARTPACT_FLOW_V4=1
-CARTPACT_COMPOSE_V5=1
-CARTPACT_STATE_V6=1
-CARTPACT_SEQUENCE_V62=1
-CARTPACT_V7=1
-CARTPACT_V8=1
-CARTPACT_V9=1
-CARTPACT_V10=1
-```
+| `CARTPACT_PROFILE` | 用途 |
+| --- | --- |
+| `semantic` | 模型解析意图，程序生成预览和核对提交，无需开启旧实验开关。 |
+| `v10` | `glm-4-flashx-250414` 的 Web 默认值。复跑 V10 的英文规则控制器。 |
+| `classic` | 使用基础角色图或单 Agent 工具循环。 |
+
+显式配置优先。未指定配置时，已有的旧实验开关仍然生效。可在每轮日志的 `response_guard.v7.path` 检查交易控制器，`v7` 是沿用的日志字段名。
 
 [![确认与撤回的订单状态对照](assets/approval-trial.png)](https://soccergreat627-sys.github.io/cartpact/console/#consent)
 
@@ -116,7 +124,8 @@ python -m evaluation.harness.v10_report
 # 安装项目依赖后，在虚构订单上跑真实服务逻辑，使用固定模型回复
 uv sync --frozen
 uv run python -I -B evaluation/harness/v10_regress.py multi --root . --out replay-v10-multi.json
-uv run python -m pytest -q tests/test_v10_flows.py tests/test_v10_catalog.py
+uv run python -m pytest -q tests/test_semantic_controller.py tests/test_semantic_consent.py tests/test_runtime_profile.py
+uv run python -I -B evaluation/harness/semantic_bench.py offline --root . --panel full --out semantic-offline.json
 ```
 
 回归输出文件必须使用新名字。完整在线复评需要单独准备运行资产和模型凭据，会产生费用。详见 [运行条件与开关](reports/plan-v10-guide.md)、[服务与 Web 控制台](README.zh-CN.md)、[历史实验索引](README.lab.md) 和 [英文服务指南](README.en.md)。
