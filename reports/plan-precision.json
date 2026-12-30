@@ -1,0 +1,67 @@
+{
+  "scope": "posthoc_mismatch_diagnostics_only",
+  "rows": [
+    {
+      "arm": "plan-c1",
+      "task": 15,
+      "trial": 1,
+      "fields": {
+        "amount": 1
+      },
+      "aborted": false,
+      "nl": "na"
+    },
+    {
+      "arm": "plan-c1",
+      "task": 79,
+      "trial": 1,
+      "fields": {
+        "amount": 1
+      },
+      "aborted": true,
+      "nl": "na"
+    }
+  ],
+  "custom": [
+    {
+      "batch": "challenge-v3b",
+      "arm": "after",
+      "task": 2,
+      "fields": {
+        "amount": 1
+      }
+    },
+    {
+      "batch": "challenge-holdout",
+      "arm": "after",
+      "task": 2,
+      "fields": {
+        "amount": 1
+      }
+    },
+    {
+      "batch": "challenge-holdout",
+      "arm": "after",
+      "task": 12,
+      "fields": {
+        "amount": 1
+      }
+    },
+    {
+      "batch": "challenge-repeat",
+      "arm": "after",
+      "task": 2,
+      "fields": {
+        "amount": 1
+      }
+    },
+    {
+      "batch": "challenge-repeat",
+      "arm": "after",
+      "task": 12,
+      "fields": {
+        "amount": 1
+      }
+    }
+  ]
+}

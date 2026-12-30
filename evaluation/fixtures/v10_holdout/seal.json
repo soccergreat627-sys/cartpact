@@ -1,0 +1,23 @@
+{
+  "artifacts": {
+    "README.md": "05874b18abda25772ca704cce73b050b0bf818d0bdda32f109df9a8e9f88fd1c",
+    "deck.json": "d6f9d6f39b1864a3761963e995014caf393941d94018fa6fb944d2a20d2d8a94",
+    "frozen.py": "20590129761680fe55a323feb0123fafba80b5efe82769a833741981af198793"
+  },
+  "expected": {
+    "cases": 24,
+    "cold": 12,
+    "draft": 6,
+    "groups": {
+      "dependent": 6,
+      "mixed": 6,
+      "reference": 6,
+      "revision": 6
+    },
+    "multi": 21,
+    "operations": 45,
+    "staged": 12
+  },
+  "protocol": "sealed24_scripted_customer_live_service",
+  "schema": 1
+}

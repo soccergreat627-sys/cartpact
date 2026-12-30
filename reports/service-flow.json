@@ -1,0 +1,114 @@
+{
+  "lanes": [
+    [
+      {
+        "nodes": "prepare_state → route_agent → select_role → billing → handoff_role → compose_roles → update_result",
+        "tools": "无",
+        "waiting": 0,
+        "done": 0
+      },
+      {
+        "nodes": "prepare_state → route_agent → select_role → billing → handoff_role → compose_roles → update_result",
+        "tools": "find_user_id_by_name_zip",
+        "waiting": 0,
+        "done": 0
+      },
+      {
+        "nodes": "prepare_state → route_agent → select_role → billing → handoff_role → compose_roles → update_result",
+        "tools": "load_skill · get_user_details",
+        "waiting": 0,
+        "done": 0
+      },
+      {
+        "nodes": "prepare_state → route_agent → select_role → billing → handoff_role → compose_roles → update_result",
+        "tools": "cancel_pending_order",
+        "waiting": 1,
+        "done": 0
+      },
+      {
+        "nodes": "wait_user → resume_input → prepare_state → route_agent → select_role → billing → handoff_role → compose_roles → update_result",
+        "tools": "cancel_pending_order",
+        "waiting": 0,
+        "done": 1
+      },
+      {
+        "nodes": "prepare_state → route_agent → select_role → billing → handoff_role → general → handoff_role → compose_roles → update_result",
+        "tools": "无",
+        "waiting": 0,
+        "done": 1
+      }
+    ],
+    [
+      {
+        "nodes": "prepare_state → route_agent → select_role → update_result",
+        "tools": "无",
+        "waiting": 0,
+        "done": 0
+      },
+      {
+        "nodes": "prepare_state → route_agent → select_role → general → handoff_role → compose_roles → update_result",
+        "tools": "find_user_id_by_name_zip",
+        "waiting": 0,
+        "done": 0
+      },
+      {
+        "nodes": "prepare_state → route_agent → select_role → update_result",
+        "tools": "无",
+        "waiting": 0,
+        "done": 0
+      },
+      {
+        "nodes": "prepare_state → route_agent → select_role → billing → handoff_role → compose_roles → update_result",
+        "tools": "load_skill · cancel_pending_order · cancel_pending_order",
+        "waiting": 2,
+        "done": 0
+      },
+      {
+        "nodes": "wait_user → resume_input → prepare_state → route_agent → select_role → billing → handoff_role → compose_roles → update_result",
+        "tools": "cancel_pending_order · cancel_pending_order",
+        "waiting": 0,
+        "done": 2
+      },
+      {
+        "nodes": "prepare_state → route_agent → select_role → billing → handoff_role → general → handoff_role → compose_roles → update_result",
+        "tools": "无",
+        "waiting": 0,
+        "done": 2
+      }
+    ]
+  ],
+  "scoped": [
+    [
+      16,
+      "第三版",
+      10,
+      29,
+      "否",
+      "否"
+    ],
+    [
+      16,
+      "范围修正",
+      5,
+      5,
+      "否",
+      "否"
+    ],
+    [
+      113,
+      "第三版",
+      9,
+      24,
+      "是",
+      "是"
+    ],
+    [
+      113,
+      "范围修正",
+      6,
+      14,
+      "是",
+      "是"
+    ]
+  ]
+}

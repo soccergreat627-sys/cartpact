@@ -1,0 +1,880 @@
+{
+  "notes": [
+    "Groups are fixed using the historical V9.4 cents run only. Later runs use fresh customer conversations.",
+    "Failure priority: strict pass, invalid, reference error, DB pass but language/other issue, then no match, partial, extra, exact actions but database mismatch.",
+    "The descriptive exact sign test counts tasks with more or fewer matched actions and excludes ties. It does not estimate the probability of passing. Multiple exploratory tests are not adjusted."
+  ],
+  "pairs": {
+    "cents": {
+      "all": {
+        "n": 44,
+        "references": 116,
+        "full94": {
+          "passed": 3,
+          "db_pass": 5,
+          "matched": 33,
+          "unmatched": 16,
+          "matched_all": 5,
+          "failure_partition": {
+            "reference_error": 5,
+            "passed": 3,
+            "partial_match": 16,
+            "no_match": 13,
+            "language": 2,
+            "incomplete": 4,
+            "db_despite_exact": 1
+          }
+        },
+        "full102": {
+          "passed": 7,
+          "db_pass": 11,
+          "matched": 60,
+          "unmatched": 10,
+          "matched_all": 15,
+          "failure_partition": {
+            "reference_error": 5,
+            "passed": 7,
+            "partial_match": 15,
+            "language": 4,
+            "db_despite_exact": 4,
+            "no_match": 7,
+            "extra_write": 1,
+            "incomplete": 1
+          }
+        },
+        "gain_ids": [
+          29,
+          30,
+          87,
+          107
+        ],
+        "loss_ids": [],
+        "matched_change": {
+          "higher": 20,
+          "lower": 8,
+          "tied": 16,
+          "sign_p": 0.03569813817739487
+        }
+      },
+      "conflict": {
+        "n": 4,
+        "references": 9,
+        "full94": {
+          "passed": 0,
+          "db_pass": 0,
+          "matched": 2,
+          "unmatched": 1,
+          "matched_all": 0,
+          "failure_partition": {
+            "reference_error": 1,
+            "partial_match": 2,
+            "no_match": 1
+          }
+        },
+        "full102": {
+          "passed": 0,
+          "db_pass": 0,
+          "matched": 1,
+          "unmatched": 2,
+          "matched_all": 0,
+          "failure_partition": {
+            "reference_error": 1,
+            "no_match": 2,
+            "partial_match": 1
+          }
+        },
+        "gain_ids": [],
+        "loss_ids": [],
+        "matched_change": {
+          "higher": 0,
+          "lower": 1,
+          "tied": 3,
+          "sign_p": 1.0
+        }
+      },
+      "first": {
+        "n": 5,
+        "references": 10,
+        "full94": {
+          "passed": 0,
+          "db_pass": 1,
+          "matched": 2,
+          "unmatched": 2,
+          "matched_all": 1,
+          "failure_partition": {
+            "language": 1,
+            "reference_error": 1,
+            "incomplete": 2,
+            "no_match": 1
+          }
+        },
+        "full102": {
+          "passed": 1,
+          "db_pass": 2,
+          "matched": 5,
+          "unmatched": 1,
+          "matched_all": 2,
+          "failure_partition": {
+            "passed": 1,
+            "reference_error": 1,
+            "language": 1,
+            "partial_match": 1,
+            "no_match": 1
+          }
+        },
+        "gain_ids": [
+          29
+        ],
+        "loss_ids": [],
+        "matched_change": {
+          "higher": 2,
+          "lower": 0,
+          "tied": 3,
+          "sign_p": 0.5
+        }
+      },
+      "later": {
+        "n": 21,
+        "references": 52,
+        "full94": {
+          "passed": 2,
+          "db_pass": 3,
+          "matched": 20,
+          "unmatched": 10,
+          "matched_all": 4,
+          "failure_partition": {
+            "passed": 2,
+            "partial_match": 9,
+            "no_match": 6,
+            "db_despite_exact": 1,
+            "incomplete": 2,
+            "language": 1
+          }
+        },
+        "full102": {
+          "passed": 4,
+          "db_pass": 6,
+          "matched": 36,
+          "unmatched": 7,
+          "matched_all": 11,
+          "failure_partition": {
+            "passed": 4,
+            "db_despite_exact": 4,
+            "language": 2,
+            "no_match": 3,
+            "partial_match": 7,
+            "extra_write": 1
+          }
+        },
+        "gain_ids": [
+          87,
+          107
+        ],
+        "loss_ids": [],
+        "matched_change": {
+          "higher": 12,
+          "lower": 3,
+          "tied": 6,
+          "sign_p": 0.03515625
+        }
+      },
+      "partial": {
+        "n": 14,
+        "references": 45,
+        "full94": {
+          "passed": 1,
+          "db_pass": 1,
+          "matched": 9,
+          "unmatched": 3,
+          "matched_all": 0,
+          "failure_partition": {
+            "reference_error": 3,
+            "partial_match": 5,
+            "no_match": 5,
+            "passed": 1
+          }
+        },
+        "full102": {
+          "passed": 2,
+          "db_pass": 3,
+          "matched": 18,
+          "unmatched": 0,
+          "matched_all": 2,
+          "failure_partition": {
+            "reference_error": 3,
+            "partial_match": 6,
+            "language": 1,
+            "passed": 2,
+            "no_match": 1,
+            "incomplete": 1
+          }
+        },
+        "gain_ids": [
+          30
+        ],
+        "loss_ids": [],
+        "matched_change": {
+          "higher": 6,
+          "lower": 4,
+          "tied": 4,
+          "sign_p": 0.75390625
+        }
+      }
+    },
+    "native": {
+      "all": {
+        "n": 44,
+        "references": 116,
+        "full949": {
+          "passed": 4,
+          "db_pass": 5,
+          "matched": 41,
+          "unmatched": 15,
+          "matched_all": 5,
+          "failure_partition": {
+            "reference_error": 5,
+            "passed": 4,
+            "partial_match": 18,
+            "language": 1,
+            "incomplete": 3,
+            "no_match": 13
+          }
+        },
+        "full103": {
+          "passed": 10,
+          "db_pass": 13,
+          "matched": 54,
+          "unmatched": 16,
+          "matched_all": 12,
+          "failure_partition": {
+            "reference_error": 2,
+            "incomplete": 6,
+            "partial_match": 13,
+            "language": 3,
+            "no_match": 10,
+            "passed": 10
+          }
+        },
+        "gain_ids": [
+          29,
+          30,
+          31,
+          64,
+          87,
+          96,
+          97,
+          107,
+          112
+        ],
+        "loss_ids": [
+          11,
+          86,
+          95
+        ],
+        "matched_change": {
+          "higher": 19,
+          "lower": 8,
+          "tied": 17,
+          "sign_p": 0.052238985896110535
+        }
+      },
+      "conflict": {
+        "n": 4,
+        "references": 9,
+        "full949": {
+          "passed": 0,
+          "db_pass": 0,
+          "matched": 2,
+          "unmatched": 3,
+          "matched_all": 0,
+          "failure_partition": {
+            "reference_error": 1,
+            "no_match": 2,
+            "partial_match": 1
+          }
+        },
+        "full103": {
+          "passed": 1,
+          "db_pass": 1,
+          "matched": 2,
+          "unmatched": 5,
+          "matched_all": 0,
+          "failure_partition": {
+            "passed": 1,
+            "no_match": 2,
+            "partial_match": 1
+          }
+        },
+        "gain_ids": [
+          64
+        ],
+        "loss_ids": [],
+        "matched_change": {
+          "higher": 2,
+          "lower": 1,
+          "tied": 1,
+          "sign_p": 1.0
+        }
+      },
+      "first": {
+        "n": 5,
+        "references": 10,
+        "full949": {
+          "passed": 0,
+          "db_pass": 0,
+          "matched": 2,
+          "unmatched": 1,
+          "matched_all": 0,
+          "failure_partition": {
+            "incomplete": 2,
+            "reference_error": 1,
+            "partial_match": 1,
+            "no_match": 1
+          }
+        },
+        "full103": {
+          "passed": 1,
+          "db_pass": 2,
+          "matched": 4,
+          "unmatched": 2,
+          "matched_all": 2,
+          "failure_partition": {
+            "passed": 1,
+            "incomplete": 2,
+            "language": 1,
+            "no_match": 1
+          }
+        },
+        "gain_ids": [
+          29
+        ],
+        "loss_ids": [],
+        "matched_change": {
+          "higher": 2,
+          "lower": 1,
+          "tied": 2,
+          "sign_p": 1.0
+        }
+      },
+      "later": {
+        "n": 21,
+        "references": 52,
+        "full949": {
+          "passed": 4,
+          "db_pass": 4,
+          "matched": 21,
+          "unmatched": 6,
+          "matched_all": 4,
+          "failure_partition": {
+            "passed": 4,
+            "partial_match": 10,
+            "no_match": 6,
+            "incomplete": 1
+          }
+        },
+        "full103": {
+          "passed": 6,
+          "db_pass": 7,
+          "matched": 30,
+          "unmatched": 6,
+          "matched_all": 7,
+          "failure_partition": {
+            "incomplete": 3,
+            "partial_match": 7,
+            "passed": 6,
+            "no_match": 4,
+            "language": 1
+          }
+        },
+        "gain_ids": [
+          31,
+          87,
+          96,
+          97,
+          107
+        ],
+        "loss_ids": [
+          11,
+          86,
+          95
+        ],
+        "matched_change": {
+          "higher": 9,
+          "lower": 3,
+          "tied": 9,
+          "sign_p": 0.14599609375
+        }
+      },
+      "partial": {
+        "n": 14,
+        "references": 45,
+        "full949": {
+          "passed": 0,
+          "db_pass": 1,
+          "matched": 16,
+          "unmatched": 5,
+          "matched_all": 1,
+          "failure_partition": {
+            "reference_error": 3,
+            "partial_match": 6,
+            "language": 1,
+            "no_match": 4
+          }
+        },
+        "full103": {
+          "passed": 2,
+          "db_pass": 3,
+          "matched": 18,
+          "unmatched": 3,
+          "matched_all": 3,
+          "failure_partition": {
+            "reference_error": 2,
+            "partial_match": 5,
+            "language": 1,
+            "no_match": 3,
+            "passed": 2,
+            "incomplete": 1
+          }
+        },
+        "gain_ids": [
+          30,
+          112
+        ],
+        "loss_ids": [],
+        "matched_change": {
+          "higher": 6,
+          "lower": 3,
+          "tied": 5,
+          "sign_p": 0.5078125
+        }
+      }
+    },
+    "iteration": {
+      "all": {
+        "n": 44,
+        "references": 116,
+        "full949": {
+          "passed": 4,
+          "db_pass": 5,
+          "matched": 41,
+          "unmatched": 15,
+          "matched_all": 5,
+          "failure_partition": {
+            "reference_error": 5,
+            "passed": 4,
+            "partial_match": 18,
+            "language": 1,
+            "incomplete": 3,
+            "no_match": 13
+          }
+        },
+        "full101": {
+          "passed": 11,
+          "db_pass": 12,
+          "matched": 57,
+          "unmatched": 16,
+          "matched_all": 11,
+          "failure_partition": {
+            "reference_error": 5,
+            "passed": 11,
+            "partial_match": 19,
+            "no_match": 8,
+            "language": 1
+          }
+        },
+        "gain_ids": [
+          22,
+          30,
+          31,
+          59,
+          78,
+          87,
+          97,
+          101,
+          107
+        ],
+        "loss_ids": [
+          86,
+          95
+        ],
+        "matched_change": {
+          "higher": 17,
+          "lower": 7,
+          "tied": 20,
+          "sign_p": 0.06391465663909912
+        }
+      },
+      "conflict": {
+        "n": 4,
+        "references": 9,
+        "full949": {
+          "passed": 0,
+          "db_pass": 0,
+          "matched": 2,
+          "unmatched": 3,
+          "matched_all": 0,
+          "failure_partition": {
+            "reference_error": 1,
+            "no_match": 2,
+            "partial_match": 1
+          }
+        },
+        "full101": {
+          "passed": 0,
+          "db_pass": 0,
+          "matched": 0,
+          "unmatched": 1,
+          "matched_all": 0,
+          "failure_partition": {
+            "reference_error": 1,
+            "no_match": 3
+          }
+        },
+        "gain_ids": [],
+        "loss_ids": [],
+        "matched_change": {
+          "higher": 0,
+          "lower": 1,
+          "tied": 3,
+          "sign_p": 1.0
+        }
+      },
+      "first": {
+        "n": 5,
+        "references": 10,
+        "full949": {
+          "passed": 0,
+          "db_pass": 0,
+          "matched": 2,
+          "unmatched": 1,
+          "matched_all": 0,
+          "failure_partition": {
+            "incomplete": 2,
+            "reference_error": 1,
+            "partial_match": 1,
+            "no_match": 1
+          }
+        },
+        "full101": {
+          "passed": 1,
+          "db_pass": 1,
+          "matched": 4,
+          "unmatched": 2,
+          "matched_all": 1,
+          "failure_partition": {
+            "partial_match": 2,
+            "reference_error": 1,
+            "passed": 1,
+            "no_match": 1
+          }
+        },
+        "gain_ids": [
+          59
+        ],
+        "loss_ids": [],
+        "matched_change": {
+          "higher": 1,
+          "lower": 0,
+          "tied": 4,
+          "sign_p": 1.0
+        }
+      },
+      "later": {
+        "n": 21,
+        "references": 52,
+        "full949": {
+          "passed": 4,
+          "db_pass": 4,
+          "matched": 21,
+          "unmatched": 6,
+          "matched_all": 4,
+          "failure_partition": {
+            "passed": 4,
+            "partial_match": 10,
+            "no_match": 6,
+            "incomplete": 1
+          }
+        },
+        "full101": {
+          "passed": 8,
+          "db_pass": 9,
+          "matched": 36,
+          "unmatched": 6,
+          "matched_all": 9,
+          "failure_partition": {
+            "passed": 8,
+            "partial_match": 10,
+            "no_match": 2,
+            "language": 1
+          }
+        },
+        "gain_ids": [
+          31,
+          78,
+          87,
+          97,
+          101,
+          107
+        ],
+        "loss_ids": [
+          86,
+          95
+        ],
+        "matched_change": {
+          "higher": 12,
+          "lower": 3,
+          "tied": 6,
+          "sign_p": 0.03515625
+        }
+      },
+      "partial": {
+        "n": 14,
+        "references": 45,
+        "full949": {
+          "passed": 0,
+          "db_pass": 1,
+          "matched": 16,
+          "unmatched": 5,
+          "matched_all": 1,
+          "failure_partition": {
+            "reference_error": 3,
+            "partial_match": 6,
+            "language": 1,
+            "no_match": 4
+          }
+        },
+        "full101": {
+          "passed": 2,
+          "db_pass": 2,
+          "matched": 17,
+          "unmatched": 7,
+          "matched_all": 1,
+          "failure_partition": {
+            "reference_error": 3,
+            "partial_match": 7,
+            "passed": 2,
+            "no_match": 2
+          }
+        },
+        "gain_ids": [
+          22,
+          30
+        ],
+        "loss_ids": [],
+        "matched_change": {
+          "higher": 4,
+          "lower": 3,
+          "tied": 7,
+          "sign_p": 1.0
+        }
+      }
+    },
+    "first": {
+      "all": {
+        "n": 44,
+        "references": 116,
+        "full94": {
+          "passed": 3,
+          "db_pass": 5,
+          "matched": 33,
+          "unmatched": 16,
+          "matched_all": 5,
+          "failure_partition": {
+            "reference_error": 5,
+            "passed": 3,
+            "partial_match": 16,
+            "no_match": 13,
+            "language": 2,
+            "incomplete": 4,
+            "db_despite_exact": 1
+          }
+        },
+        "full100": {
+          "passed": 5,
+          "db_pass": 8,
+          "matched": 49,
+          "unmatched": 12,
+          "matched_all": 10,
+          "failure_partition": {
+            "reference_error": 5,
+            "passed": 5,
+            "partial_match": 17,
+            "language": 3,
+            "incomplete": 4,
+            "no_match": 8,
+            "db_despite_exact": 2
+          }
+        },
+        "gain_ids": [
+          81,
+          87
+        ],
+        "loss_ids": [],
+        "matched_change": {
+          "higher": 15,
+          "lower": 8,
+          "tied": 21,
+          "sign_p": 0.21003961563110352
+        }
+      },
+      "conflict": {
+        "n": 4,
+        "references": 9,
+        "full94": {
+          "passed": 0,
+          "db_pass": 0,
+          "matched": 2,
+          "unmatched": 1,
+          "matched_all": 0,
+          "failure_partition": {
+            "reference_error": 1,
+            "partial_match": 2,
+            "no_match": 1
+          }
+        },
+        "full100": {
+          "passed": 0,
+          "db_pass": 0,
+          "matched": 2,
+          "unmatched": 2,
+          "matched_all": 0,
+          "failure_partition": {
+            "reference_error": 1,
+            "no_match": 2,
+            "partial_match": 1
+          }
+        },
+        "gain_ids": [],
+        "loss_ids": [],
+        "matched_change": {
+          "higher": 2,
+          "lower": 2,
+          "tied": 0,
+          "sign_p": 1.0
+        }
+      },
+      "first": {
+        "n": 5,
+        "references": 10,
+        "full94": {
+          "passed": 0,
+          "db_pass": 1,
+          "matched": 2,
+          "unmatched": 2,
+          "matched_all": 1,
+          "failure_partition": {
+            "language": 1,
+            "reference_error": 1,
+            "incomplete": 2,
+            "no_match": 1
+          }
+        },
+        "full100": {
+          "passed": 0,
+          "db_pass": 2,
+          "matched": 5,
+          "unmatched": 2,
+          "matched_all": 2,
+          "failure_partition": {
+            "language": 2,
+            "reference_error": 1,
+            "partial_match": 1,
+            "no_match": 1
+          }
+        },
+        "gain_ids": [],
+        "loss_ids": [],
+        "matched_change": {
+          "higher": 2,
+          "lower": 0,
+          "tied": 3,
+          "sign_p": 0.5
+        }
+      },
+      "later": {
+        "n": 21,
+        "references": 52,
+        "full94": {
+          "passed": 2,
+          "db_pass": 3,
+          "matched": 20,
+          "unmatched": 10,
+          "matched_all": 4,
+          "failure_partition": {
+            "passed": 2,
+            "partial_match": 9,
+            "no_match": 6,
+            "db_despite_exact": 1,
+            "incomplete": 2,
+            "language": 1
+          }
+        },
+        "full100": {
+          "passed": 4,
+          "db_pass": 5,
+          "matched": 28,
+          "unmatched": 6,
+          "matched_all": 7,
+          "failure_partition": {
+            "passed": 4,
+            "partial_match": 9,
+            "no_match": 3,
+            "db_despite_exact": 2,
+            "incomplete": 2,
+            "language": 1
+          }
+        },
+        "gain_ids": [
+          81,
+          87
+        ],
+        "loss_ids": [],
+        "matched_change": {
+          "higher": 6,
+          "lower": 4,
+          "tied": 11,
+          "sign_p": 0.75390625
+        }
+      },
+      "partial": {
+        "n": 14,
+        "references": 45,
+        "full94": {
+          "passed": 1,
+          "db_pass": 1,
+          "matched": 9,
+          "unmatched": 3,
+          "matched_all": 0,
+          "failure_partition": {
+            "reference_error": 3,
+            "partial_match": 5,
+            "no_match": 5,
+            "passed": 1
+          }
+        },
+        "full100": {
+          "passed": 1,
+          "db_pass": 1,
+          "matched": 14,
+          "unmatched": 2,
+          "matched_all": 1,
+          "failure_partition": {
+            "reference_error": 3,
+            "partial_match": 6,
+            "passed": 1,
+            "incomplete": 2,
+            "no_match": 2
+          }
+        },
+        "gain_ids": [],
+        "loss_ids": [],
+        "matched_change": {
+          "higher": 5,
+          "lower": 2,
+          "tied": 7,
+          "sign_p": 0.453125
+        }
+      }
+    }
+  }
+}

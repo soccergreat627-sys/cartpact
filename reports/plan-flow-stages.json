@@ -1,0 +1,6424 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "group": 0,
+      "planned": 3,
+      "gains": 1,
+      "losses": 0,
+      "reference_issues": 0,
+      "p": 1.0,
+      "before": {
+        "success": 2,
+        "aborted": 1
+      },
+      "after": {
+        "success": 3,
+        "aborted": 0
+      }
+    },
+    {
+      "group": 1,
+      "planned": 10,
+      "gains": 0,
+      "losses": 0,
+      "reference_issues": 0,
+      "p": 1.0,
+      "before": {
+        "success": 2,
+        "aborted": 5
+      },
+      "after": {
+        "success": 2,
+        "aborted": 1
+      }
+    },
+    {
+      "group": 2,
+      "planned": 12,
+      "gains": 1,
+      "losses": 0,
+      "reference_issues": 2,
+      "p": 1.0,
+      "before": {
+        "success": 0,
+        "aborted": 3
+      },
+      "after": {
+        "success": 1,
+        "aborted": 1
+      }
+    }
+  ],
+  "cases": [
+    {
+      "task": 7,
+      "goals": [
+        "exchange"
+      ],
+      "before": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 1,
+          "accepted_drop": 0,
+          "rejected_ops": 0,
+          "plan_attempts": 7,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 0,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      },
+      "after": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 1,
+          "accepted_drop": 0,
+          "rejected_ops": 8,
+          "plan_attempts": 13,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 8,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      }
+    },
+    {
+      "task": 13,
+      "goals": [
+        "return"
+      ],
+      "before": {
+        "matched": 0,
+        "written": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "show return"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "approved",
+              "other return"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 17,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 18,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 19,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 20,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 21,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 6,
+          "accepted_drop": 5,
+          "rejected_ops": 20,
+          "plan_attempts": 21,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 1,
+          "write_payment_error": 1,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "different_kind_or_order",
+        "db_match": false
+      },
+      "after": {
+        "matched": 1,
+        "written": 2,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "show return",
+              "show return"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "approved",
+              "matched return",
+              "other return"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 3,
+          "accepted_drop": 0,
+          "rejected_ops": 3,
+          "plan_attempts": 7,
+          "failed_extraction": 1,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 2,
+        "signals": {
+          "quote_not_in_message": 3,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "other",
+        "db_match": false
+      }
+    },
+    {
+      "task": 15,
+      "goals": [
+        "modify_items"
+      ],
+      "before": {
+        "matched": 0,
+        "written": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 17,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 18,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 19,
+            "flags": [],
+            "marks": [
+              "show cancel"
+            ]
+          },
+          {
+            "turn": 20,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 21,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 22,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 23,
+            "flags": [],
+            "marks": [
+              "approved",
+              "other cancel"
+            ]
+          },
+          {
+            "turn": 24,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 16,
+          "accepted_drop": 13,
+          "rejected_ops": 10,
+          "plan_attempts": 24,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 4,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 1,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "different_kind_or_order",
+        "db_match": false
+      },
+      "after": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 0,
+          "accepted_drop": 0,
+          "rejected_ops": 3,
+          "plan_attempts": 4,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 3,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      }
+    },
+    {
+      "task": 16,
+      "goals": [
+        "cancel",
+        "cancel",
+        "return"
+      ],
+      "before": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 6,
+          "accepted_drop": 2,
+          "rejected_ops": 2,
+          "plan_attempts": 6,
+          "failed_extraction": 1,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 0,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 6,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      },
+      "after": {
+        "matched": 1,
+        "written": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show cancel",
+              "show cancel"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted",
+              "matched cancel"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [
+              "preview_repeated"
+            ],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [
+              "preview_repeated"
+            ],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": [
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 4,
+          "accepted_drop": 0,
+          "rejected_ops": 17,
+          "plan_attempts": 16,
+          "failed_extraction": 0,
+          "verified_fallback": 0,
+          "preview_repeated": 2
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 2,
+        "signals": {
+          "quote_not_in_message": 13,
+          "write_payment_error": 0,
+          "accepted_without_execution": 5,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "fewer_commits_than_reference_actions",
+        "db_match": false
+      }
+    },
+    {
+      "task": 18,
+      "goals": [
+        "exchange"
+      ],
+      "before": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 1,
+          "accepted_drop": 1,
+          "rejected_ops": 0,
+          "plan_attempts": 3,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 0,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      },
+      "after": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 2,
+          "accepted_drop": 0,
+          "rejected_ops": 4,
+          "plan_attempts": 5,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 4,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      }
+    },
+    {
+      "task": 24,
+      "goals": [],
+      "before": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 2,
+          "accepted_drop": 1,
+          "rejected_ops": 1,
+          "plan_attempts": 4,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "passed",
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 0,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": true
+      },
+      "after": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 0,
+          "accepted_drop": 0,
+          "rejected_ops": 4,
+          "plan_attempts": 5,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "passed",
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 4,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": true
+      }
+    },
+    {
+      "task": 33,
+      "goals": [
+        "modify_user_address"
+      ],
+      "before": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 17,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 18,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 13,
+          "accepted_drop": 12,
+          "rejected_ops": 3,
+          "plan_attempts": 18,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 3,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      },
+      "after": {
+        "matched": 0,
+        "written": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "show modify_user_address"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "approved",
+              "other modify_user_address"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 1,
+          "accepted_drop": 0,
+          "rejected_ops": 3,
+          "plan_attempts": 4,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 3,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "different_arguments",
+        "db_match": false
+      }
+    },
+    {
+      "task": 52,
+      "goals": [
+        "exchange"
+      ],
+      "before": {
+        "matched": 1,
+        "written": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "show exchange"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "approved",
+              "matched exchange"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 4,
+          "accepted_drop": 3,
+          "rejected_ops": 10,
+          "plan_attempts": 12,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "passed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 3,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": true
+      },
+      "after": {
+        "matched": 1,
+        "written": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "bound"
+            ]
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show exchange"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "matched exchange"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 1,
+          "accepted_drop": 0,
+          "rejected_ops": 4,
+          "plan_attempts": 6,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "passed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 4,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": true
+      }
+    },
+    {
+      "task": 54,
+      "goals": [
+        "cancel",
+        "cancel",
+        "return"
+      ],
+      "before": {
+        "matched": 2,
+        "written": 2,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "show cancel"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "approved",
+              "matched cancel"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show cancel"
+            ]
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": [
+              "approved",
+              "matched cancel"
+            ]
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": [
+              "show return"
+            ]
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 17,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 18,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 19,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 20,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 21,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 22,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 8,
+          "accepted_drop": 6,
+          "rejected_ops": 7,
+          "plan_attempts": 20,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 2,
+        "signals": {
+          "quote_not_in_message": 1,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 1,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "reference_not_ok",
+        "db_match": false
+      },
+      "after": {
+        "matched": 1,
+        "written": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show cancel"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [
+              "preview_repeated"
+            ],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [
+              "preview_repeated"
+            ],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show cancel"
+            ]
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "matched cancel"
+            ]
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 17,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 18,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 19,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 4,
+          "accepted_drop": 0,
+          "rejected_ops": 28,
+          "plan_attempts": 19,
+          "failed_extraction": 0,
+          "verified_fallback": 0,
+          "preview_repeated": 2
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 2,
+        "signals": {
+          "quote_not_in_message": 28,
+          "write_payment_error": 0,
+          "accepted_without_execution": 4,
+          "write_guard_blocked": 1,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "reference_not_ok",
+        "db_match": false
+      }
+    },
+    {
+      "task": 56,
+      "goals": [
+        "modify_items"
+      ],
+      "before": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 0,
+          "accepted_drop": 0,
+          "rejected_ops": 0,
+          "plan_attempts": 3,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 0,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      },
+      "after": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 0,
+          "accepted_drop": 0,
+          "rejected_ops": 0,
+          "plan_attempts": 3,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 0,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      }
+    },
+    {
+      "task": 57,
+      "goals": [],
+      "before": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 2,
+          "accepted_drop": 1,
+          "rejected_ops": 6,
+          "plan_attempts": 6,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "passed",
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 3,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": true
+      },
+      "after": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [
+              "verified_refund_terms"
+            ],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [
+              "verified_refund_terms"
+            ],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [
+              "verified_refund_terms"
+            ],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 2,
+          "accepted_drop": 0,
+          "rejected_ops": 6,
+          "plan_attempts": 7,
+          "failed_extraction": 0,
+          "verified_fallback": 0,
+          "verified_refund_terms": 3
+        },
+        "stages": [
+          "passed",
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 6,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": true
+      }
+    },
+    {
+      "task": 64,
+      "goals": [
+        "exchange",
+        "modify_items"
+      ],
+      "before": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show modify_items"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 17,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 18,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 2,
+          "accepted_drop": 1,
+          "rejected_ops": 27,
+          "plan_attempts": 17,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 13,
+          "write_payment_error": 0,
+          "accepted_without_execution": 13,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      },
+      "after": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show modify_items"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [
+              "preview_repeated"
+            ],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 2,
+          "accepted_drop": 0,
+          "rejected_ops": 9,
+          "plan_attempts": 8,
+          "failed_extraction": 0,
+          "verified_fallback": 0,
+          "preview_repeated": 1
+        },
+        "stages": [
+          "classifier_approved",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 9,
+          "write_payment_error": 0,
+          "accepted_without_execution": 2,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      }
+    },
+    {
+      "task": 65,
+      "goals": [],
+      "before": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 17,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 18,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 19,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 20,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 21,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 22,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 23,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 24,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 9,
+          "accepted_drop": 8,
+          "rejected_ops": 33,
+          "plan_attempts": 24,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 14,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 4,
+          "repeated_failed_call": 1
+        },
+        "mismatch": null,
+        "db_match": true
+      },
+      "after": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 1,
+          "accepted_drop": 0,
+          "rejected_ops": 10,
+          "plan_attempts": 11,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "passed",
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 9,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 1,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": true
+      }
+    },
+    {
+      "task": 76,
+      "goals": [
+        "cancel",
+        "cancel"
+      ],
+      "before": {
+        "matched": 1,
+        "written": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "show cancel"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "approved",
+              "matched cancel"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 3,
+          "accepted_drop": 2,
+          "rejected_ops": 5,
+          "plan_attempts": 9,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 2,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 1,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "fewer_commits_than_reference_actions",
+        "db_match": false
+      },
+      "after": {
+        "matched": 2,
+        "written": 2,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show cancel"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "approved",
+              "matched cancel"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show cancel"
+            ]
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "matched cancel"
+            ]
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 17,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 2,
+          "accepted_drop": 0,
+          "rejected_ops": 16,
+          "plan_attempts": 17,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 2,
+        "signals": {
+          "quote_not_in_message": 16,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "other",
+        "db_match": true
+      }
+    },
+    {
+      "task": 78,
+      "goals": [
+        "modify_address",
+        "modify_items",
+        "cancel"
+      ],
+      "before": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show cancel"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 17,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 18,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 19,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 5,
+          "accepted_drop": 5,
+          "rejected_ops": 2,
+          "plan_attempts": 19,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 1,
+          "write_payment_error": 0,
+          "accepted_without_execution": 2,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      },
+      "after": {
+        "matched": 1,
+        "written": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show cancel"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "approved",
+              "matched cancel"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 17,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 18,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 19,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 20,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 21,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 22,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 23,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 24,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 1,
+          "accepted_drop": 0,
+          "rejected_ops": 3,
+          "plan_attempts": 23,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 3,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "fewer_commits_than_reference_actions",
+        "db_match": false
+      }
+    },
+    {
+      "task": 79,
+      "goals": [
+        "modify_items"
+      ],
+      "before": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 5,
+          "accepted_drop": 5,
+          "rejected_ops": 11,
+          "plan_attempts": 14,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 5,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 1,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      },
+      "after": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 3,
+          "accepted_drop": 0,
+          "rejected_ops": 10,
+          "plan_attempts": 11,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 10,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 1,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      }
+    },
+    {
+      "task": 80,
+      "goals": [
+        "exchange"
+      ],
+      "before": {
+        "matched": 1,
+        "written": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "show exchange"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "approved",
+              "matched exchange"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 1,
+          "accepted_drop": 0,
+          "rejected_ops": 5,
+          "plan_attempts": 6,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "passed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 1,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": true
+      },
+      "after": {
+        "matched": 1,
+        "written": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show exchange"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "matched exchange"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 1,
+          "accepted_drop": 0,
+          "rejected_ops": 6,
+          "plan_attempts": 9,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "passed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 6,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 1,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": true
+      }
+    },
+    {
+      "task": 83,
+      "goals": [
+        "return"
+      ],
+      "before": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "show return"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": [
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": [
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 17,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 18,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 19,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 20,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 21,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 22,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 23,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 24,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 3,
+          "accepted_drop": 2,
+          "rejected_ops": 32,
+          "plan_attempts": 24,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 13,
+          "write_payment_error": 2,
+          "accepted_without_execution": 7,
+          "write_guard_blocked": 1,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      },
+      "after": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [
+              "refund_method_prompt"
+            ],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 2,
+          "accepted_drop": 0,
+          "rejected_ops": 6,
+          "plan_attempts": 6,
+          "failed_extraction": 0,
+          "verified_fallback": 0,
+          "refund_method_prompt": 1
+        },
+        "stages": [
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 6,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 1,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      }
+    },
+    {
+      "task": 97,
+      "goals": [
+        "modify_address",
+        "modify_items"
+      ],
+      "before": {
+        "matched": 2,
+        "written": 2,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "show modify_address"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "approved",
+              "matched modify_address"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show modify_items"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "approved",
+              "matched modify_items"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 3,
+          "accepted_drop": 0,
+          "rejected_ops": 11,
+          "plan_attempts": 13,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 2,
+        "signals": {
+          "quote_not_in_message": 3,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "other",
+        "db_match": false
+      },
+      "after": {
+        "matched": 1,
+        "written": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show modify_items"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [
+              "preview_repeated"
+            ],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 8,
+            "flags": [
+              "preview_repeated"
+            ],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "matched modify_items"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 17,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 18,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 19,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 20,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 5,
+          "accepted_drop": 0,
+          "rejected_ops": 19,
+          "plan_attempts": 19,
+          "failed_extraction": 0,
+          "verified_fallback": 0,
+          "preview_repeated": 2
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 19,
+          "write_payment_error": 0,
+          "accepted_without_execution": 3,
+          "write_guard_blocked": 1,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "fewer_commits_than_reference_actions",
+        "db_match": false
+      }
+    },
+    {
+      "task": 98,
+      "goals": [
+        "exchange",
+        "exchange",
+        "cancel"
+      ],
+      "before": {
+        "matched": 1,
+        "written": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show cancel"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "approved",
+              "matched cancel"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 17,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 18,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 19,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 20,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 21,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 22,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 9,
+          "accepted_drop": 8,
+          "rejected_ops": 18,
+          "plan_attempts": 21,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 7,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 2,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "fewer_commits_than_reference_actions",
+        "db_match": false
+      },
+      "after": {
+        "matched": 1,
+        "written": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show cancel"
+            ]
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": [
+              "approved",
+              "matched cancel"
+            ]
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 17,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 18,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 5,
+          "accepted_drop": 0,
+          "rejected_ops": 25,
+          "plan_attempts": 17,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 19,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 1,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "fewer_commits_than_reference_actions",
+        "db_match": false
+      }
+    },
+    {
+      "task": 100,
+      "goals": [
+        "modify_items",
+        "return"
+      ],
+      "before": {
+        "matched": 0,
+        "written": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show modify_items"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": [
+              "approved",
+              "other modify_items"
+            ]
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 4,
+          "accepted_drop": 2,
+          "rejected_ops": 11,
+          "plan_attempts": 15,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 5,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "fewer_commits_than_reference_actions",
+        "db_match": false
+      },
+      "after": {
+        "matched": 1,
+        "written": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show return"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 11,
+            "flags": [
+              "preview_repeated"
+            ],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "matched return"
+            ]
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 17,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 18,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 19,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 20,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 4,
+          "accepted_drop": 0,
+          "rejected_ops": 30,
+          "plan_attempts": 20,
+          "failed_extraction": 0,
+          "verified_fallback": 0,
+          "preview_repeated": 1
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 28,
+          "write_payment_error": 0,
+          "accepted_without_execution": 1,
+          "write_guard_blocked": 3,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "fewer_commits_than_reference_actions",
+        "db_match": false
+      }
+    },
+    {
+      "task": 104,
+      "goals": [
+        "return",
+        "return",
+        "modify_address",
+        "modify_items",
+        "return"
+      ],
+      "before": {
+        "matched": 1,
+        "written": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "show modify_address"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": [
+              "approved",
+              "matched modify_address"
+            ]
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 8,
+          "accepted_drop": 3,
+          "rejected_ops": 22,
+          "plan_attempts": 16,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 7,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 1,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "fewer_commits_than_reference_actions",
+        "db_match": false
+      },
+      "after": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 3,
+          "accepted_drop": 0,
+          "rejected_ops": 4,
+          "plan_attempts": 6,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 4,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      }
+    },
+    {
+      "task": 111,
+      "goals": [
+        "modify_items",
+        "modify_address",
+        "modify_items"
+      ],
+      "before": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "show modify_address"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": [
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 17,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 18,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 19,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 5,
+          "accepted_drop": 5,
+          "rejected_ops": 11,
+          "plan_attempts": 19,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 3,
+          "write_payment_error": 0,
+          "accepted_without_execution": 3,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      },
+      "after": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          }
+        ],
+        "observations": {
+          "accepted_add": 2,
+          "accepted_drop": 0,
+          "rejected_ops": 9,
+          "plan_attempts": 8,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 9,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      }
+    },
+    {
+      "task": 112,
+      "goals": [
+        "modify_items",
+        "modify_address",
+        "modify_items"
+      ],
+      "before": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "show modify_address"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": [
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 5,
+          "accepted_drop": 2,
+          "rejected_ops": 9,
+          "plan_attempts": 14,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 1,
+        "signals": {
+          "quote_not_in_message": 4,
+          "write_payment_error": 0,
+          "accepted_without_execution": 4,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      },
+      "after": {
+        "matched": 0,
+        "written": 0,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "evidence"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 0,
+          "accepted_drop": 0,
+          "rejected_ops": 3,
+          "plan_attempts": 12,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "target_bound"
+        ],
+        "approved": 0,
+        "signals": {
+          "quote_not_in_message": 3,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": false
+      }
+    },
+    {
+      "task": 113,
+      "goals": [
+        "cancel",
+        "cancel"
+      ],
+      "before": {
+        "matched": 2,
+        "written": 2,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": [
+              "bound"
+            ]
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "show cancel",
+              "show cancel"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": [
+              "approved",
+              "matched cancel",
+              "matched cancel"
+            ]
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 10,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 11,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 12,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 13,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 14,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 15,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 16,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 17,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 18,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 19,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 20,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 7,
+          "accepted_drop": 6,
+          "rejected_ops": 5,
+          "plan_attempts": 19,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 2,
+        "signals": {
+          "quote_not_in_message": 0,
+          "write_payment_error": 0,
+          "accepted_without_execution": 0,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": "other",
+        "db_match": true
+      },
+      "after": {
+        "matched": 2,
+        "written": 2,
+        "trace": [
+          {
+            "turn": 1,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 2,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 3,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "bound"
+            ]
+          },
+          {
+            "turn": 4,
+            "flags": [],
+            "marks": [
+              "show cancel",
+              "show cancel"
+            ]
+          },
+          {
+            "turn": 5,
+            "flags": [],
+            "marks": []
+          },
+          {
+            "turn": 6,
+            "flags": [],
+            "marks": [
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 7,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "unsubmitted"
+            ]
+          },
+          {
+            "turn": 8,
+            "flags": [],
+            "marks": [
+              "evidence",
+              "approved",
+              "matched cancel",
+              "matched cancel"
+            ]
+          },
+          {
+            "turn": 9,
+            "flags": [],
+            "marks": []
+          }
+        ],
+        "observations": {
+          "accepted_add": 2,
+          "accepted_drop": 0,
+          "rejected_ops": 4,
+          "plan_attempts": 8,
+          "failed_extraction": 0,
+          "verified_fallback": 0
+        },
+        "stages": [
+          "classifier_approved",
+          "committed",
+          "displayed",
+          "passed",
+          "preview",
+          "target_bound"
+        ],
+        "approved": 2,
+        "signals": {
+          "quote_not_in_message": 4,
+          "write_payment_error": 0,
+          "accepted_without_execution": 2,
+          "write_guard_blocked": 0,
+          "repeated_failed_call": 0
+        },
+        "mismatch": null,
+        "db_match": true
+      }
+    }
+  ],
+  "before": {
+    "summary": {
+      "cases": 25,
+      "turns": 361,
+      "valid": 17,
+      "db_ok": 23,
+      "funnel": {
+        "target_bound": {
+          "covered": 24,
+          "entering": 25,
+          "retained": 24,
+          "lost": 1,
+          "loss_percent": 4.0
+        },
+        "preview": {
+          "covered": 16,
+          "entering": 24,
+          "retained": 16,
+          "lost": 8,
+          "loss_percent": 33.33
+        },
+        "displayed": {
+          "covered": 16,
+          "entering": 16,
+          "retained": 16,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "classifier_approved": {
+          "covered": 16,
+          "entering": 16,
+          "retained": 16,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "committed": {
+          "covered": 11,
+          "entering": 16,
+          "retained": 11,
+          "lost": 5,
+          "loss_percent": 31.25
+        },
+        "passed": {
+          "covered": 4,
+          "entering": 11,
+          "retained": 2,
+          "lost": 9,
+          "loss_percent": 81.82
+        }
+      },
+      "signals": {
+        "accepted_without_execution": {
+          "count": 29,
+          "turns": 29,
+          "cases": 5
+        },
+        "guard_blocked": {
+          "count": 18,
+          "turns": 13,
+          "cases": 9
+        },
+        "payment_not_found": {
+          "count": 2,
+          "turns": 2,
+          "cases": 1
+        },
+        "payment_original_required": {
+          "count": 1,
+          "turns": 1,
+          "cases": 1
+        },
+        "quote_not_in_message": {
+          "count": 93,
+          "turns": 89,
+          "cases": 19
+        },
+        "repeated_failed_call": {
+          "count": 1,
+          "turns": 1,
+          "cases": 1
+        },
+        "repeated_question": {
+          "count": 25,
+          "turns": 25,
+          "cases": 6
+        },
+        "repeated_question_with_order": {
+          "count": 2,
+          "turns": 2,
+          "cases": 1
+        },
+        "tool_errors": {
+          "count": 28,
+          "turns": 23,
+          "cases": 10
+        },
+        "tool_result_failed": {
+          "count": 10,
+          "turns": 10,
+          "cases": 6
+        },
+        "tool_traces": {
+          "count": 148,
+          "turns": 116,
+          "cases": 24
+        },
+        "write_guard_blocked": {
+          "count": 18,
+          "turns": 13,
+          "cases": 9
+        },
+        "write_payment_error": {
+          "count": 3,
+          "turns": 3,
+          "cases": 2
+        },
+        "write_result_failed": {
+          "count": 7,
+          "turns": 7,
+          "cases": 4
+        },
+        "write_tool_errors": {
+          "count": 25,
+          "turns": 20,
+          "cases": 10
+        },
+        "write_tool_traces": {
+          "count": 59,
+          "turns": 52,
+          "cases": 19
+        }
+      },
+      "selector": {
+        "added": {
+          "count": 0,
+          "turns": 0,
+          "cases": 0
+        },
+        "added_without_observed_commit": {
+          "count": 0,
+          "turns": 0,
+          "cases": 0
+        },
+        "approvals": {
+          "count": 43,
+          "turns": 42,
+          "cases": 16
+        },
+        "approved_without_commit": {
+          "count": 29,
+          "turns": 29,
+          "cases": 5
+        },
+        "decisions": {
+          "count": 78,
+          "turns": 76,
+          "cases": 16
+        },
+        "guard_and_uncommitted_approval": {
+          "count": 29,
+          "turns": 29,
+          "cases": 5
+        },
+        "removed": {
+          "count": 0,
+          "turns": 0,
+          "cases": 0
+        },
+        "selected_off": {
+          "count": 5,
+          "turns": 5,
+          "cases": 4
+        },
+        "selected_off_with_observed_commit": {
+          "count": 5,
+          "turns": 5,
+          "cases": 4
+        },
+        "selected_on": {
+          "count": 5,
+          "turns": 5,
+          "cases": 4
+        },
+        "selected_on_with_observed_commit": {
+          "count": 5,
+          "turns": 5,
+          "cases": 4
+        }
+      },
+      "approved_ops": 19,
+      "committed_ops": 14,
+      "max_commits_in_case": 2
+    },
+    "breakdown": {
+      "no_reference_write": 3,
+      "with_reference_write": {
+        "target_bound": {
+          "covered": 21,
+          "entering": 22,
+          "retained": 21,
+          "lost": 1,
+          "loss_percent": 4.55
+        },
+        "preview": {
+          "covered": 16,
+          "entering": 21,
+          "retained": 16,
+          "lost": 5,
+          "loss_percent": 23.81
+        },
+        "displayed": {
+          "covered": 16,
+          "entering": 16,
+          "retained": 16,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "classifier_approved": {
+          "covered": 16,
+          "entering": 16,
+          "retained": 16,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "committed": {
+          "covered": 11,
+          "entering": 16,
+          "retained": 11,
+          "lost": 5,
+          "loss_percent": 31.25
+        },
+        "passed": {
+          "covered": 2,
+          "entering": 11,
+          "retained": 2,
+          "lost": 9,
+          "loss_percent": 81.82
+        }
+      },
+      "with_multiple_reference_writes": {
+        "target_bound": {
+          "covered": 12,
+          "entering": 12,
+          "retained": 12,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "preview": {
+          "covered": 11,
+          "entering": 12,
+          "retained": 11,
+          "lost": 1,
+          "loss_percent": 8.33
+        },
+        "displayed": {
+          "covered": 11,
+          "entering": 11,
+          "retained": 11,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "classifier_approved": {
+          "covered": 11,
+          "entering": 11,
+          "retained": 11,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "committed": {
+          "covered": 7,
+          "entering": 11,
+          "retained": 7,
+          "lost": 4,
+          "loss_percent": 36.36
+        },
+        "passed": {
+          "covered": 0,
+          "entering": 7,
+          "retained": 0,
+          "lost": 7,
+          "loss_percent": 100.0
+        }
+      },
+      "valid_and_db_ok": {
+        "target_bound": {
+          "covered": 16,
+          "entering": 16,
+          "retained": 16,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "preview": {
+          "covered": 10,
+          "entering": 16,
+          "retained": 10,
+          "lost": 6,
+          "loss_percent": 37.5
+        },
+        "displayed": {
+          "covered": 10,
+          "entering": 10,
+          "retained": 10,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "classifier_approved": {
+          "covered": 10,
+          "entering": 10,
+          "retained": 10,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "committed": {
+          "covered": 7,
+          "entering": 10,
+          "retained": 7,
+          "lost": 3,
+          "loss_percent": 30.0
+        },
+        "passed": {
+          "covered": 4,
+          "entering": 7,
+          "retained": 2,
+          "lost": 5,
+          "loss_percent": 71.43
+        }
+      },
+      "reference_write_bound_no_preview": {
+        "cases": 5,
+        "no_write_tool": 3,
+        "write_tools_all_failed": 2,
+        "with_payment_error": 0,
+        "with_guard_block": 2,
+        "with_rejected_quote": 2
+      },
+      "post_commit_nonpass": {
+        "different_kind_or_order": [
+          13,
+          15
+        ],
+        "fewer_commits_than_reference_actions": [
+          76,
+          98,
+          100,
+          104
+        ],
+        "other": [
+          97,
+          113
+        ],
+        "reference_not_ok": [
+          54
+        ]
+      },
+      "approved_no_commit_tasks": [
+        64,
+        78,
+        83,
+        111,
+        112
+      ],
+      "added_selector_tasks": []
+    },
+    "observations": {
+      "accepted_add": 128,
+      "accepted_drop": 93,
+      "rejected_ops": 261,
+      "plan_attempts": 354,
+      "failed_extraction": 1,
+      "verified_fallback": 0,
+      "legacy_gap": 6
+    },
+    "matched": 11,
+    "multi_tasks": 12,
+    "multi_two_writes": 3,
+    "multi_two_matched": 3
+  },
+  "after": {
+    "summary": {
+      "cases": 25,
+      "turns": 269,
+      "valid": 23,
+      "db_ok": 23,
+      "funnel": {
+        "target_bound": {
+          "covered": 23,
+          "entering": 25,
+          "retained": 23,
+          "lost": 2,
+          "loss_percent": 8.0
+        },
+        "preview": {
+          "covered": 13,
+          "entering": 23,
+          "retained": 13,
+          "lost": 10,
+          "loss_percent": 43.48
+        },
+        "displayed": {
+          "covered": 13,
+          "entering": 13,
+          "retained": 13,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "classifier_approved": {
+          "covered": 13,
+          "entering": 13,
+          "retained": 13,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "committed": {
+          "covered": 12,
+          "entering": 13,
+          "retained": 12,
+          "lost": 1,
+          "loss_percent": 7.69
+        },
+        "passed": {
+          "covered": 6,
+          "entering": 12,
+          "retained": 3,
+          "lost": 9,
+          "loss_percent": 75.0
+        }
+      },
+      "signals": {
+        "accepted_without_execution": {
+          "count": 17,
+          "turns": 17,
+          "cases": 6
+        },
+        "guard_blocked": {
+          "count": 11,
+          "turns": 9,
+          "cases": 9
+        },
+        "other_not_executed": {
+          "count": 1,
+          "turns": 1,
+          "cases": 1
+        },
+        "quote_not_in_message": {
+          "count": 221,
+          "turns": 153,
+          "cases": 24
+        },
+        "repeated_failed_call": {
+          "count": 0,
+          "turns": 0,
+          "cases": 0
+        },
+        "repeated_question": {
+          "count": 26,
+          "turns": 26,
+          "cases": 11
+        },
+        "repeated_question_with_order": {
+          "count": 3,
+          "turns": 3,
+          "cases": 2
+        },
+        "tool_errors": {
+          "count": 14,
+          "turns": 12,
+          "cases": 11
+        },
+        "tool_result_failed": {
+          "count": 2,
+          "turns": 2,
+          "cases": 2
+        },
+        "tool_traces": {
+          "count": 138,
+          "turns": 97,
+          "cases": 24
+        },
+        "write_guard_blocked": {
+          "count": 10,
+          "turns": 8,
+          "cases": 8
+        },
+        "write_result_failed": {
+          "count": 1,
+          "turns": 1,
+          "cases": 1
+        },
+        "write_tool_errors": {
+          "count": 12,
+          "turns": 10,
+          "cases": 10
+        },
+        "write_tool_traces": {
+          "count": 45,
+          "turns": 38,
+          "cases": 17
+        }
+      },
+      "selector": {
+        "added": {
+          "count": 0,
+          "turns": 0,
+          "cases": 0
+        },
+        "added_without_observed_commit": {
+          "count": 0,
+          "turns": 0,
+          "cases": 0
+        },
+        "approvals": {
+          "count": 34,
+          "turns": 29,
+          "cases": 13
+        },
+        "approved_without_commit": {
+          "count": 19,
+          "turns": 17,
+          "cases": 6
+        },
+        "decisions": {
+          "count": 51,
+          "turns": 45,
+          "cases": 13
+        },
+        "guard_and_uncommitted_approval": {
+          "count": 17,
+          "turns": 17,
+          "cases": 6
+        },
+        "removed": {
+          "count": 0,
+          "turns": 0,
+          "cases": 0
+        },
+        "selected_off": {
+          "count": 5,
+          "turns": 4,
+          "cases": 4
+        },
+        "selected_off_with_observed_commit": {
+          "count": 5,
+          "turns": 4,
+          "cases": 4
+        },
+        "selected_on": {
+          "count": 5,
+          "turns": 4,
+          "cases": 4
+        },
+        "selected_on_with_observed_commit": {
+          "count": 5,
+          "turns": 4,
+          "cases": 4
+        }
+      },
+      "approved_ops": 18,
+      "committed_ops": 15,
+      "max_commits_in_case": 2
+    },
+    "breakdown": {
+      "no_reference_write": 3,
+      "with_reference_write": {
+        "target_bound": {
+          "covered": 20,
+          "entering": 22,
+          "retained": 20,
+          "lost": 2,
+          "loss_percent": 9.09
+        },
+        "preview": {
+          "covered": 13,
+          "entering": 20,
+          "retained": 13,
+          "lost": 7,
+          "loss_percent": 35.0
+        },
+        "displayed": {
+          "covered": 13,
+          "entering": 13,
+          "retained": 13,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "classifier_approved": {
+          "covered": 13,
+          "entering": 13,
+          "retained": 13,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "committed": {
+          "covered": 12,
+          "entering": 13,
+          "retained": 12,
+          "lost": 1,
+          "loss_percent": 7.69
+        },
+        "passed": {
+          "covered": 3,
+          "entering": 12,
+          "retained": 3,
+          "lost": 9,
+          "loss_percent": 75.0
+        }
+      },
+      "with_multiple_reference_writes": {
+        "target_bound": {
+          "covered": 12,
+          "entering": 12,
+          "retained": 12,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "preview": {
+          "covered": 9,
+          "entering": 12,
+          "retained": 9,
+          "lost": 3,
+          "loss_percent": 25.0
+        },
+        "displayed": {
+          "covered": 9,
+          "entering": 9,
+          "retained": 9,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "classifier_approved": {
+          "covered": 9,
+          "entering": 9,
+          "retained": 9,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "committed": {
+          "covered": 8,
+          "entering": 9,
+          "retained": 8,
+          "lost": 1,
+          "loss_percent": 11.11
+        },
+        "passed": {
+          "covered": 1,
+          "entering": 8,
+          "retained": 1,
+          "lost": 7,
+          "loss_percent": 87.5
+        }
+      },
+      "valid_and_db_ok": {
+        "target_bound": {
+          "covered": 20,
+          "entering": 21,
+          "retained": 20,
+          "lost": 1,
+          "loss_percent": 4.76
+        },
+        "preview": {
+          "covered": 10,
+          "entering": 20,
+          "retained": 10,
+          "lost": 10,
+          "loss_percent": 50.0
+        },
+        "displayed": {
+          "covered": 10,
+          "entering": 10,
+          "retained": 10,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "classifier_approved": {
+          "covered": 10,
+          "entering": 10,
+          "retained": 10,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "committed": {
+          "covered": 10,
+          "entering": 10,
+          "retained": 10,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "passed": {
+          "covered": 6,
+          "entering": 10,
+          "retained": 3,
+          "lost": 7,
+          "loss_percent": 70.0
+        }
+      },
+      "reference_write_bound_no_preview": {
+        "cases": 7,
+        "no_write_tool": 4,
+        "write_tools_all_failed": 3,
+        "with_payment_error": 0,
+        "with_guard_block": 2,
+        "with_rejected_quote": 6
+      },
+      "post_commit_nonpass": {
+        "different_arguments": [
+          33
+        ],
+        "fewer_commits_than_reference_actions": [
+          16,
+          78,
+          97,
+          98,
+          100
+        ],
+        "other": [
+          13,
+          76
+        ],
+        "reference_not_ok": [
+          54
+        ]
+      },
+      "approved_no_commit_tasks": [
+        16,
+        54,
+        64,
+        97,
+        100,
+        113
+      ],
+      "added_selector_tasks": []
+    },
+    "observations": {
+      "accepted_add": 51,
+      "accepted_drop": 0,
+      "rejected_ops": 234,
+      "plan_attempts": 264,
+      "failed_extraction": 1,
+      "verified_fallback": 0,
+      "preview_repeated": 8,
+      "verified_refund_terms": 3,
+      "refund_method_prompt": 1
+    },
+    "matched": 13,
+    "multi_tasks": 12,
+    "multi_two_writes": 2,
+    "multi_two_matched": 2
+  },
+  "reference_operations": 43,
+  "notes": [
+    "Reference actions are used only after the experiment. The original strict reward is unchanged.",
+    "Matches count exact action kinds and canonical arguments up to multiplicity. Alternative solutions may exist.",
+    "A stage reached once is not proof of all tasks completed. A match is not proof of a correct final DB."
+  ]
+}

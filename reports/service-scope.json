@@ -1,0 +1,236 @@
+{
+  "config": {
+    "model": "glm-4-flashx-250414",
+    "profile": "plan-multi",
+    "parallel": 2,
+    "trials": 1,
+    "guided_tools": "开",
+    "service_v2": "开",
+    "dialogue_limit": 24,
+    "token_cap": 49999989,
+    "data": "ad807d5fa79f",
+    "source": "e124c02691d7",
+    "transport": "db328418007b",
+    "adapter": "f85bb82d5c6e",
+    "runner": "59580c1ac0b5",
+    "plan": "f047978c448d"
+  },
+  "cases": [
+    {
+      "task": 16,
+      "trial": 1,
+      "valid": true,
+      "success": false,
+      "aborted": false,
+      "pending": false,
+      "stop": "OUT_OF_SCOPE",
+      "db": "fail",
+      "nl": "fail",
+      "reference_error": false,
+      "turns": 5,
+      "recorded_errors": 0,
+      "errors": {
+        "skill": 0,
+        "single_tool": 0,
+        "other": 0
+      },
+      "error_gap": false,
+      "timeline": [
+        {
+          "turn": 1,
+          "tools": []
+        },
+        {
+          "turn": 2,
+          "tools": []
+        },
+        {
+          "turn": 3,
+          "tools": []
+        },
+        {
+          "turn": 4,
+          "tools": []
+        },
+        {
+          "turn": 5,
+          "tools": []
+        }
+      ],
+      "damaged_events": 0,
+      "usage": {
+        "requests": 12,
+        "input_tokens": 6804,
+        "output_tokens": 604,
+        "tokens": 7408,
+        "cny": 0.0007408,
+        "service_requests": 5,
+        "service_cny": 0.0003231,
+        "stages": {
+          "user": 6,
+          "plan": 5,
+          "judge": 1
+        }
+      }
+    },
+    {
+      "task": 113,
+      "trial": 1,
+      "valid": true,
+      "success": true,
+      "aborted": false,
+      "pending": false,
+      "stop": "OUT_OF_SCOPE",
+      "db": "pass",
+      "nl": "pass",
+      "reference_error": false,
+      "turns": 6,
+      "recorded_errors": 0,
+      "errors": {
+        "skill": 0,
+        "single_tool": 0,
+        "other": 0
+      },
+      "error_gap": false,
+      "timeline": [
+        {
+          "turn": 1,
+          "tools": []
+        },
+        {
+          "turn": 2,
+          "tools": [
+            {
+              "tool": "find_user_id_by_name_zip",
+              "error": null
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "tools": [
+            {
+              "tool": "load_skill",
+              "error": null
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "tools": [
+            {
+              "tool": "cancel_pending_order",
+              "error": null
+            },
+            {
+              "tool": "cancel_pending_order",
+              "error": null
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "tools": [
+            {
+              "tool": "cancel_pending_order",
+              "error": null
+            },
+            {
+              "tool": "cancel_pending_order",
+              "error": null
+            }
+          ]
+        },
+        {
+          "turn": 6,
+          "tools": []
+        }
+      ],
+      "damaged_events": 0,
+      "usage": {
+        "requests": 22,
+        "input_tokens": 39329,
+        "output_tokens": 1212,
+        "tokens": 40541,
+        "cny": 0.0040541,
+        "service_requests": 14,
+        "service_cny": 0.0032629,
+        "stages": {
+          "user": 7,
+          "plan": 5,
+          "intent": 3,
+          "roles": 4,
+          "confirm": 1,
+          "composer": 1,
+          "judge": 1
+        }
+      }
+    }
+  ],
+  "summary": {
+    "planned": 2,
+    "valid": 2,
+    "success": 1,
+    "valid_failed": 1,
+    "failed": 1,
+    "invalid": 0,
+    "pending": 0,
+    "aborted": 0,
+    "reference_errors": 0,
+    "terminations": {
+      "OUT_OF_SCOPE": 2
+    },
+    "db": {
+      "pass": 1,
+      "fail": 1,
+      "na": 0,
+      "unknown": 0
+    },
+    "nl": {
+      "pass": 1,
+      "fail": 1,
+      "na": 0,
+      "unknown": 0
+    },
+    "valid_db": {
+      "pass": 1,
+      "fail": 1,
+      "na": 0,
+      "unknown": 0
+    },
+    "valid_nl": {
+      "pass": 1,
+      "fail": 1,
+      "na": 0,
+      "unknown": 0
+    },
+    "errors": {
+      "skill": 0,
+      "single_tool": 0,
+      "other": 0
+    },
+    "recorded_errors": 0,
+    "error_gaps": 0,
+    "damaged_events": 0,
+    "turns": 11,
+    "usage": {
+      "requests": 34,
+      "service_requests": 19,
+      "tokens": 47949,
+      "input_tokens": 46133,
+      "output_tokens": 1816,
+      "cny": 0.0047949,
+      "service_cny": 0.003586
+    },
+    "coverage": {
+      "requests": 2,
+      "service_requests": 2,
+      "tokens": 2,
+      "input_tokens": 2,
+      "output_tokens": 2,
+      "cny": 2,
+      "service_cny": 2
+    }
+  },
+  "missing_manifest": false
+}

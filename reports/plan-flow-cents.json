@@ -1,0 +1,771 @@
+{
+  "version": 1,
+  "scope": "retail_reference_transaction_parity",
+  "source_sha256": {
+    "domain": "fbb5a70a92cea32bcc8c7966d9b20ee7a1597f489e7f5c2acc4b78725e35c075",
+    "db.json": "dbde692e380bb4ad17f9f7841172cf1e69bebad2daa405628ccdc52a42b3b9b0",
+    "tasks.json": "f44563d8f36362e2dc58282bb02cfb85010d22f27d9439808758d3e9b2bc16d2",
+    "policy.md": "4313d3fef8acf919f555fa17fbce929cc3ed1cef2dd8f0d35ff5c8c3364de176",
+    "domains/retail/environment.py": "3e62fee191a1d727275aaab1104afb0cebcb6cbb6175721497bd6158e74beb5b",
+    "domains/retail/tools.py": "b40ceefd87b428792e2fdce545b0156131273be6e3ad36e29093763f5dd370f4",
+    "domains/retail/data_model.py": "0abb14dc3bcddc10769a6b726924359c07eaf74614d3e7769e3ccb766e268806",
+    "environment/environment.py": "da029bace881af938aa332363fbc04c11408f260bed347fce1307a843f00cea1",
+    "environment/toolkit.py": "e78091fdbeddf767b0eab37155e9e47f07a7bb042d0ac0d9ecf600bec298cde5",
+    "environment/db.py": "7482474b00c913ca2031f3e6487f1b4234da1a4be77d5e3976d35d844d35dee7",
+    "utils/utils.py": "2f699d8edf0478a456093fddf60c5ee8a8b9757c1de04fc18bbc9951c454e056"
+  },
+  "amount_format": "cents",
+  "replay_orders": [
+    "ascending",
+    "descending"
+  ],
+  "identical_replay": true,
+  "replay_sha256": "e853272ab25b728436d77c9be3b3e9a14c229604c4f48b7b4cd8c83e3821f2c1",
+  "summary": {
+    "tasks": 114,
+    "actions": 550,
+    "attempted_writes": 176,
+    "official_successful_writes": 174,
+    "local_rejections": 0,
+    "reference_errors": 18,
+    "reference_errors_by_tool": {
+      "exchange_delivered_order_items": 2,
+      "find_user_id_by_email": 5,
+      "find_user_id_by_name_zip": 4,
+      "get_order_details": 4,
+      "get_product_details": 3
+    },
+    "reference_errors_by_type": {
+      "ValueError": 18
+    },
+    "complete_reference_write_tasks": 91,
+    "strict_matches": 61,
+    "strict_match_percent": 67.03,
+    "partition": {
+      "reference_error": {
+        "count": 15,
+        "task_ids": [
+          2,
+          3,
+          4,
+          35,
+          37,
+          38,
+          39,
+          46,
+          47,
+          54,
+          55,
+          64,
+          67,
+          68,
+          105
+        ]
+      },
+      "no_write": {
+        "count": 8,
+        "task_ids": [
+          10,
+          12,
+          24,
+          25,
+          50,
+          57,
+          62,
+          65
+        ]
+      },
+      "local_rejected": {
+        "count": 0,
+        "task_ids": []
+      },
+      "strict_match": {
+        "count": 61,
+        "task_ids": [
+          0,
+          1,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          22,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          40,
+          43,
+          45,
+          48,
+          49,
+          51,
+          52,
+          53,
+          58,
+          59,
+          66,
+          69,
+          70,
+          73,
+          75,
+          76,
+          77,
+          80,
+          81,
+          82,
+          83,
+          84,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          98,
+          99,
+          106,
+          107,
+          108,
+          113
+        ]
+      },
+      "subcent_amount_only": {
+        "count": 26,
+        "task_ids": [
+          15,
+          23,
+          41,
+          42,
+          44,
+          56,
+          60,
+          61,
+          63,
+          71,
+          72,
+          74,
+          78,
+          79,
+          85,
+          86,
+          96,
+          97,
+          101,
+          102,
+          103,
+          104,
+          109,
+          110,
+          111,
+          112
+        ]
+      },
+      "structure_or_value_difference": {
+        "count": 4,
+        "task_ids": [
+          20,
+          21,
+          36,
+          100
+        ]
+      }
+    },
+    "all_no_write": {
+      "count": 10,
+      "task_ids": [
+        10,
+        12,
+        24,
+        25,
+        50,
+        57,
+        62,
+        65,
+        67,
+        68
+      ]
+    },
+    "all_local_rejected": {
+      "count": 0,
+      "task_ids": []
+    },
+    "all_reference_write_error": {
+      "count": 2,
+      "task_ids": [
+        64,
+        105
+      ]
+    },
+    "all_db_comparisons_including_invalid": {
+      "strict_match": 79,
+      "structure_or_value_difference": 5,
+      "subcent_amount_only": 30
+    },
+    "differing_fields_in_complete_write_tasks": {
+      "item_options": {
+        "count": 4,
+        "task_ids": [
+          20,
+          21,
+          36,
+          100
+        ]
+      },
+      "item_price": {
+        "count": 4,
+        "task_ids": [
+          20,
+          21,
+          36,
+          100
+        ]
+      },
+      "subcent_payment_amount": {
+        "count": 30,
+        "task_ids": [
+          15,
+          20,
+          21,
+          23,
+          36,
+          41,
+          42,
+          44,
+          56,
+          60,
+          61,
+          63,
+          71,
+          72,
+          74,
+          78,
+          79,
+          85,
+          86,
+          96,
+          97,
+          100,
+          101,
+          102,
+          103,
+          104,
+          109,
+          110,
+          111,
+          112
+        ]
+      }
+    },
+    "largest_subcent_only_gap": "1.5E-13",
+    "observed_last_variant_reuse": {
+      "count": 4,
+      "task_ids": [
+        20,
+        21,
+        36,
+        100
+      ]
+    },
+    "exceptions_and_mismatches": [
+      {
+        "task": 2,
+        "bucket": "reference_error",
+        "db": "strict_match",
+        "fields": {},
+        "failed_reference_actions": [
+          "get_product_details"
+        ],
+        "local_rejections": []
+      },
+      {
+        "task": 3,
+        "bucket": "reference_error",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [
+          "get_product_details"
+        ],
+        "local_rejections": []
+      },
+      {
+        "task": 4,
+        "bucket": "reference_error",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 2
+        },
+        "failed_reference_actions": [
+          "get_product_details"
+        ],
+        "local_rejections": []
+      },
+      {
+        "task": 15,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 20,
+        "bucket": "structure_or_value_difference",
+        "db": "structure_or_value_difference",
+        "fields": {
+          "item_options": 19,
+          "item_price": 3,
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 21,
+        "bucket": "structure_or_value_difference",
+        "db": "structure_or_value_difference",
+        "fields": {
+          "item_options": 6,
+          "item_price": 1,
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 23,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 35,
+        "bucket": "reference_error",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [
+          "find_user_id_by_email"
+        ],
+        "local_rejections": []
+      },
+      {
+        "task": 36,
+        "bucket": "structure_or_value_difference",
+        "db": "structure_or_value_difference",
+        "fields": {
+          "item_options": 12,
+          "item_price": 2,
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 37,
+        "bucket": "reference_error",
+        "db": "structure_or_value_difference",
+        "fields": {
+          "item_options": 12,
+          "item_price": 2,
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [
+          "find_user_id_by_email"
+        ],
+        "local_rejections": []
+      },
+      {
+        "task": 38,
+        "bucket": "reference_error",
+        "db": "strict_match",
+        "fields": {},
+        "failed_reference_actions": [
+          "find_user_id_by_email"
+        ],
+        "local_rejections": []
+      },
+      {
+        "task": 39,
+        "bucket": "reference_error",
+        "db": "strict_match",
+        "fields": {},
+        "failed_reference_actions": [
+          "find_user_id_by_name_zip"
+        ],
+        "local_rejections": []
+      },
+      {
+        "task": 41,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 42,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 44,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 46,
+        "bucket": "reference_error",
+        "db": "strict_match",
+        "fields": {},
+        "failed_reference_actions": [
+          "get_order_details",
+          "get_order_details"
+        ],
+        "local_rejections": []
+      },
+      {
+        "task": 47,
+        "bucket": "reference_error",
+        "db": "strict_match",
+        "fields": {},
+        "failed_reference_actions": [
+          "get_order_details",
+          "get_order_details"
+        ],
+        "local_rejections": []
+      },
+      {
+        "task": 54,
+        "bucket": "reference_error",
+        "db": "strict_match",
+        "fields": {},
+        "failed_reference_actions": [
+          "find_user_id_by_email"
+        ],
+        "local_rejections": []
+      },
+      {
+        "task": 55,
+        "bucket": "reference_error",
+        "db": "strict_match",
+        "fields": {},
+        "failed_reference_actions": [
+          "find_user_id_by_email"
+        ],
+        "local_rejections": []
+      },
+      {
+        "task": 56,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 60,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 61,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 63,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 64,
+        "bucket": "reference_error",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [
+          "exchange_delivered_order_items"
+        ],
+        "local_rejections": []
+      },
+      {
+        "task": 67,
+        "bucket": "reference_error",
+        "db": "strict_match",
+        "fields": {},
+        "failed_reference_actions": [
+          "find_user_id_by_name_zip",
+          "find_user_id_by_name_zip"
+        ],
+        "local_rejections": []
+      },
+      {
+        "task": 68,
+        "bucket": "reference_error",
+        "db": "strict_match",
+        "fields": {},
+        "failed_reference_actions": [
+          "find_user_id_by_name_zip"
+        ],
+        "local_rejections": []
+      },
+      {
+        "task": 71,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 72,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 74,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 78,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 79,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 85,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 86,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 96,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 97,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 100,
+        "bucket": "structure_or_value_difference",
+        "db": "structure_or_value_difference",
+        "fields": {
+          "item_options": 6,
+          "item_price": 1,
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 101,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 2
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 102,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 103,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 104,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 105,
+        "bucket": "reference_error",
+        "db": "strict_match",
+        "fields": {},
+        "failed_reference_actions": [
+          "exchange_delivered_order_items"
+        ],
+        "local_rejections": []
+      },
+      {
+        "task": 109,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 110,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 1
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 111,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 2
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      },
+      {
+        "task": 112,
+        "bucket": "subcent_amount_only",
+        "db": "subcent_amount_only",
+        "fields": {
+          "subcent_payment_amount": 2
+        },
+        "failed_reference_actions": [],
+        "local_rejections": []
+      }
+    ]
+  },
+  "notes": [
+    "仅检验交易层互操作性。没有调用 Agent、用户模拟器或模型，没有生成或调整任何 τ² 成绩。",
+    "每题在全新官方环境重放完整参考序列，异常按官方语义记录后继续。另一份相同种子仅重放官方成功的写操作，逐次调用 canonical_args 与 apply_write，不继承官方运行时结果。",
+    "只用官方环境 get_db_hash 与本地结果经同一官方 RetailDB 校验后的 get_hash 比较完整数据库。金额差异仍计严格不匹配。",
+    "partition 依次区分参考异常、无写、本地拒绝、严格一致、仅分以下金额差异、其他结构或值差异。另列所有无写和异常标签，允许交叉。",
+    "主分母仅含参考序列无异常且有写动作的任务。附加全量比对包含异常后部分执行的状态，不能视为有效参考结果。",
+    "仅分以下要求每处差异都为白名单金额字段、绝对差小于 0.01 且按分四舍五入相同。其他差异保留字段类别，不把金额差异归为相等。",
+    "末项规格复用标记要求多商品改款中官方前一项的价格和选项与末项相同、本地与前一项自身规格相同，且两规格不同。",
+    "按任务编号正序与倒序各独立运行一次，复核每题双方严格摘要、异常位置、差异分类及汇总一致。"
+  ]
+}

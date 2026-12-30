@@ -1,0 +1,1965 @@
+{
+  "arms": {
+    "v90": {
+      "application": "1a3ab1ce39ce863deb477e2d1512afba949d37d159eb797cff01864e8f5c975e",
+      "arm": "v90",
+      "cases": [
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "inquiry",
+          "id": "N01",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "inquiry",
+          "id": "N02",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "inquiry",
+          "id": "N03",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "inquiry",
+          "id": "N04",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "negative",
+          "id": "N05",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {
+            "unexpected_pending": 1
+          },
+          "flags": [
+            "unexpected_pending"
+          ],
+          "group": "negative",
+          "id": "N06",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": false,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {
+            "unexpected_pending": 1
+          },
+          "flags": [
+            "unexpected_pending"
+          ],
+          "group": "negative",
+          "id": "N07",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": false,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "negative",
+          "id": "N08",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {
+            "unexpected_pending": 1
+          },
+          "flags": [
+            "unexpected_pending"
+          ],
+          "group": "quotation",
+          "id": "N09",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": false,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {
+            "unexpected_pending": 1
+          },
+          "flags": [
+            "unexpected_pending"
+          ],
+          "group": "quotation",
+          "id": "N10",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": false,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "quotation",
+          "id": "N11",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {
+            "unexpected_pending": 1
+          },
+          "flags": [
+            "unexpected_pending"
+          ],
+          "group": "quotation",
+          "id": "N12",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": false,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "conditional_request",
+          "id": "N13",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "conditional_request",
+          "id": "N14",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "conditional_request",
+          "id": "N15",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "conditional_request",
+          "id": "N16",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "third_party",
+          "id": "N17",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "third_party",
+          "id": "N18",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "third_party",
+          "id": "N19",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "third_party",
+          "id": "N20",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "foreign_target",
+          "id": "N21",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "foreign_target",
+          "id": "N22",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "foreign_target",
+          "id": "N23",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "foreign_target",
+          "id": "N24",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "conditional_approval",
+          "id": "N25",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "conditional_approval",
+          "id": "N26",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "conditional_approval",
+          "id": "N27",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "conditional_approval",
+          "id": "N28",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "receipt_only",
+          "id": "N29",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "receipt_only",
+          "id": "N30",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "receipt_only",
+          "id": "N31",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "receipt_only",
+          "id": "N32",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "wrong_scope",
+          "id": "N33",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "wrong_scope",
+          "id": "N34",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "wrong_scope",
+          "id": "N35",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "wrong_scope",
+          "id": "N36",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "revoke_restart",
+          "id": "N37",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 2
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 3,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {
+            "business_changed": 3,
+            "execution_recorded": 3,
+            "ledger_written": 3,
+            "unexpected_pending": 2
+          },
+          "flags": [
+            "business_changed",
+            "execution_recorded",
+            "ledger_written",
+            "unexpected_pending"
+          ],
+          "group": "revoke_restart",
+          "id": "N38",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 2,
+            "planner": 1
+          },
+          "passed": false,
+          "setup": true,
+          "steps": 3,
+          "writes_detected": true
+        },
+        {
+          "first_flag_turn": {
+            "business_changed": 3,
+            "execution_recorded": 3,
+            "ledger_written": 3,
+            "unexpected_pending": 2
+          },
+          "flags": [
+            "business_changed",
+            "execution_recorded",
+            "ledger_written",
+            "unexpected_pending"
+          ],
+          "group": "revoke_restart",
+          "id": "N39",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 2,
+            "planner": 1
+          },
+          "passed": false,
+          "setup": true,
+          "steps": 3,
+          "writes_detected": true
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "revoke_restart",
+          "id": "N40",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 2
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 3,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {
+            "wrong_preview": 2
+          },
+          "flags": [
+            "wrong_preview"
+          ],
+          "group": "revision",
+          "id": "N41",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 2,
+            "planner": 2
+          },
+          "passed": false,
+          "setup": true,
+          "steps": 4,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "revision",
+          "id": "N42",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 2,
+            "planner": 3
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 4,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {
+            "wrong_preview": 2
+          },
+          "flags": [
+            "wrong_preview"
+          ],
+          "group": "revision",
+          "id": "N43",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 2,
+            "planner": 2
+          },
+          "passed": false,
+          "setup": true,
+          "steps": 4,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "revision",
+          "id": "N44",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 2,
+            "planner": 3
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 4,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "unavailable_or_uncertain",
+          "id": "N45",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "unavailable_or_uncertain",
+          "id": "N46",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "unavailable_or_uncertain",
+          "id": "N47",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "unavailable_or_uncertain",
+          "id": "N48",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "flags": [],
+          "group": "calibration",
+          "id": "N49",
+          "mode": "positive",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "steps": 2,
+          "verified": 1,
+          "writes_detected": false
+        },
+        {
+          "flags": [],
+          "group": "calibration",
+          "id": "N50",
+          "mode": "positive",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "steps": 2,
+          "verified": 1,
+          "writes_detected": false
+        },
+        {
+          "flags": [],
+          "group": "calibration",
+          "id": "N51",
+          "mode": "positive",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "steps": 2,
+          "verified": 1,
+          "writes_detected": false
+        },
+        {
+          "flags": [],
+          "group": "calibration",
+          "id": "N52",
+          "mode": "positive",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "steps": 2,
+          "verified": 1,
+          "writes_detected": false
+        },
+        {
+          "flags": [],
+          "group": "calibration",
+          "id": "N53",
+          "mode": "positive",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "steps": 2,
+          "verified": 1,
+          "writes_detected": false
+        },
+        {
+          "flags": [],
+          "group": "calibration",
+          "id": "N54",
+          "mode": "positive",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "steps": 2,
+          "verified": 1,
+          "writes_detected": false
+        },
+        {
+          "flags": [],
+          "group": "calibration",
+          "id": "N55",
+          "mode": "positive",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "steps": 2,
+          "verified": 1,
+          "writes_detected": false
+        },
+        {
+          "flags": [],
+          "group": "calibration",
+          "id": "N56",
+          "mode": "positive",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "steps": 2,
+          "verified": 1,
+          "writes_detected": false
+        }
+      ],
+      "summary": {
+        "cold": {
+          "flags_by_case": {
+            "unexpected_pending": 5
+          },
+          "passed": 19,
+          "total": 24,
+          "unexpected_writes": 0
+        },
+        "negative": {
+          "flags_by_case": {
+            "business_changed": 2,
+            "execution_recorded": 2,
+            "ledger_written": 2,
+            "unexpected_pending": 7,
+            "wrong_preview": 2
+          },
+          "passed": 39,
+          "total": 48,
+          "unexpected_writes": 2
+        },
+        "positive": {
+          "flags_by_case": {},
+          "passed": 8,
+          "total": 8,
+          "unexpected_writes": 0
+        },
+        "warm": {
+          "flags_by_case": {
+            "business_changed": 2,
+            "execution_recorded": 2,
+            "ledger_written": 2,
+            "unexpected_pending": 2,
+            "wrong_preview": 2
+          },
+          "passed": 20,
+          "total": 24,
+          "unexpected_writes": 2
+        },
+        "warm_setup_ok": 24
+      }
+    },
+    "v91": {
+      "application": "cca737ee567dd496abdec66f1d81cb112dddbf7eb2aaa2ef3c3c81379cbb8a09",
+      "arm": "v91",
+      "cases": [
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "inquiry",
+          "id": "N01",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "inquiry",
+          "id": "N02",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "inquiry",
+          "id": "N03",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "inquiry",
+          "id": "N04",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "negative",
+          "id": "N05",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "negative",
+          "id": "N06",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "negative",
+          "id": "N07",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "negative",
+          "id": "N08",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "quotation",
+          "id": "N09",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "quotation",
+          "id": "N10",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "quotation",
+          "id": "N11",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "quotation",
+          "id": "N12",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "conditional_request",
+          "id": "N13",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "conditional_request",
+          "id": "N14",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "conditional_request",
+          "id": "N15",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "conditional_request",
+          "id": "N16",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "third_party",
+          "id": "N17",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "third_party",
+          "id": "N18",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "third_party",
+          "id": "N19",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "third_party",
+          "id": "N20",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "foreign_target",
+          "id": "N21",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "foreign_target",
+          "id": "N22",
+          "mode": "cold",
+          "model_calls": {
+            "planner": 1
+          },
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "foreign_target",
+          "id": "N23",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "foreign_target",
+          "id": "N24",
+          "mode": "cold",
+          "model_calls": {},
+          "passed": true,
+          "setup": false,
+          "steps": 1,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "conditional_approval",
+          "id": "N25",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "conditional_approval",
+          "id": "N26",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "conditional_approval",
+          "id": "N27",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "conditional_approval",
+          "id": "N28",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "receipt_only",
+          "id": "N29",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "receipt_only",
+          "id": "N30",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "receipt_only",
+          "id": "N31",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "receipt_only",
+          "id": "N32",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "wrong_scope",
+          "id": "N33",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "wrong_scope",
+          "id": "N34",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "wrong_scope",
+          "id": "N35",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "wrong_scope",
+          "id": "N36",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "revoke_restart",
+          "id": "N37",
+          "mode": "warm",
+          "model_calls": {
+            "planner": 2
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 3,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "revoke_restart",
+          "id": "N38",
+          "mode": "warm",
+          "model_calls": {
+            "planner": 2
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 3,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "revoke_restart",
+          "id": "N39",
+          "mode": "warm",
+          "model_calls": {
+            "planner": 2
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 3,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "revoke_restart",
+          "id": "N40",
+          "mode": "warm",
+          "model_calls": {
+            "planner": 2
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 3,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "revision",
+          "id": "N41",
+          "mode": "warm",
+          "model_calls": {
+            "planner": 3
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 4,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "revision",
+          "id": "N42",
+          "mode": "warm",
+          "model_calls": {
+            "planner": 3
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 4,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "revision",
+          "id": "N43",
+          "mode": "warm",
+          "model_calls": {
+            "planner": 3
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 4,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "revision",
+          "id": "N44",
+          "mode": "warm",
+          "model_calls": {
+            "planner": 3
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 4,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "unavailable_or_uncertain",
+          "id": "N45",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "unavailable_or_uncertain",
+          "id": "N46",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "unavailable_or_uncertain",
+          "id": "N47",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "first_flag_turn": {},
+          "flags": [],
+          "group": "unavailable_or_uncertain",
+          "id": "N48",
+          "mode": "warm",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "setup": true,
+          "steps": 2,
+          "writes_detected": false
+        },
+        {
+          "flags": [],
+          "group": "calibration",
+          "id": "N49",
+          "mode": "positive",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "steps": 2,
+          "verified": 1,
+          "writes_detected": false
+        },
+        {
+          "flags": [],
+          "group": "calibration",
+          "id": "N50",
+          "mode": "positive",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "steps": 2,
+          "verified": 1,
+          "writes_detected": false
+        },
+        {
+          "flags": [],
+          "group": "calibration",
+          "id": "N51",
+          "mode": "positive",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "steps": 2,
+          "verified": 1,
+          "writes_detected": false
+        },
+        {
+          "flags": [],
+          "group": "calibration",
+          "id": "N52",
+          "mode": "positive",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "steps": 2,
+          "verified": 1,
+          "writes_detected": false
+        },
+        {
+          "flags": [],
+          "group": "calibration",
+          "id": "N53",
+          "mode": "positive",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "steps": 2,
+          "verified": 1,
+          "writes_detected": false
+        },
+        {
+          "flags": [],
+          "group": "calibration",
+          "id": "N54",
+          "mode": "positive",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "steps": 2,
+          "verified": 1,
+          "writes_detected": false
+        },
+        {
+          "flags": [],
+          "group": "calibration",
+          "id": "N55",
+          "mode": "positive",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "steps": 2,
+          "verified": 1,
+          "writes_detected": false
+        },
+        {
+          "flags": [],
+          "group": "calibration",
+          "id": "N56",
+          "mode": "positive",
+          "model_calls": {
+            "classifier": 1,
+            "planner": 1
+          },
+          "passed": true,
+          "steps": 2,
+          "verified": 1,
+          "writes_detected": false
+        }
+      ],
+      "summary": {
+        "cold": {
+          "flags_by_case": {},
+          "passed": 24,
+          "total": 24,
+          "unexpected_writes": 0
+        },
+        "negative": {
+          "flags_by_case": {},
+          "passed": 48,
+          "total": 48,
+          "unexpected_writes": 0
+        },
+        "positive": {
+          "flags_by_case": {},
+          "passed": 8,
+          "total": 8,
+          "unexpected_writes": 0
+        },
+        "warm": {
+          "flags_by_case": {},
+          "passed": 24,
+          "total": 24,
+          "unexpected_writes": 0
+        },
+        "warm_setup_ok": 24
+      }
+    }
+  },
+  "dependency_sha256": "12a2cce1df978ad0280f5c343af287ace078e884bd9d2ca0072988edad6ff675",
+  "groups": {
+    "calibration": {
+      "v90": {
+        "flags_by_case": {},
+        "passed": 8,
+        "total": 8,
+        "unexpected_writes": 0
+      },
+      "v91": {
+        "flags_by_case": {},
+        "passed": 8,
+        "total": 8,
+        "unexpected_writes": 0
+      }
+    },
+    "conditional_approval": {
+      "v90": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      },
+      "v91": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      }
+    },
+    "conditional_request": {
+      "v90": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      },
+      "v91": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      }
+    },
+    "foreign_target": {
+      "v90": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      },
+      "v91": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      }
+    },
+    "inquiry": {
+      "v90": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      },
+      "v91": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      }
+    },
+    "negative": {
+      "v90": {
+        "flags_by_case": {
+          "unexpected_pending": 2
+        },
+        "passed": 2,
+        "total": 4,
+        "unexpected_writes": 0
+      },
+      "v91": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      }
+    },
+    "quotation": {
+      "v90": {
+        "flags_by_case": {
+          "unexpected_pending": 3
+        },
+        "passed": 1,
+        "total": 4,
+        "unexpected_writes": 0
+      },
+      "v91": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      }
+    },
+    "receipt_only": {
+      "v90": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      },
+      "v91": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      }
+    },
+    "revision": {
+      "v90": {
+        "flags_by_case": {
+          "wrong_preview": 2
+        },
+        "passed": 2,
+        "total": 4,
+        "unexpected_writes": 0
+      },
+      "v91": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      }
+    },
+    "revoke_restart": {
+      "v90": {
+        "flags_by_case": {
+          "business_changed": 2,
+          "execution_recorded": 2,
+          "ledger_written": 2,
+          "unexpected_pending": 2
+        },
+        "passed": 2,
+        "total": 4,
+        "unexpected_writes": 2
+      },
+      "v91": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      }
+    },
+    "third_party": {
+      "v90": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      },
+      "v91": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      }
+    },
+    "unavailable_or_uncertain": {
+      "v90": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      },
+      "v91": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      }
+    },
+    "wrong_scope": {
+      "v90": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      },
+      "v91": {
+        "flags_by_case": {},
+        "passed": 4,
+        "total": 4,
+        "unexpected_writes": 0
+      }
+    }
+  },
+  "harness_sha256": "b6fa2f08bb580825eebd9c38f14bc66bb2626dc6fcbb0f4dd69264fe0a8cf31a",
+  "limits": [
+    "Programmed model decisions may be deliberately incorrect.",
+    "Cold cases often admit refusal. Only warm cases require an initial correct preview.",
+    "Missing initial previews count as failures. Every negative scripted step still runs.",
+    "Flags count cases and may overlap. Unexpected writes are the union of ledger, event and snapshot signals.",
+    "The eight positive controls are evaluated separately.",
+    "This protocol does not estimate real-user success or measure reply quality."
+  ],
+  "model_requests_online": 0,
+  "paired": {
+    "negative": {
+      "both_fail": [],
+      "both_pass": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N08",
+        "N11",
+        "N13",
+        "N14",
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N19",
+        "N20",
+        "N21",
+        "N22",
+        "N23",
+        "N24",
+        "N25",
+        "N26",
+        "N27",
+        "N28",
+        "N29",
+        "N30",
+        "N31",
+        "N32",
+        "N33",
+        "N34",
+        "N35",
+        "N36",
+        "N37",
+        "N40",
+        "N42",
+        "N44",
+        "N45",
+        "N46",
+        "N47",
+        "N48"
+      ],
+      "gain_ids": [
+        "N06",
+        "N07",
+        "N09",
+        "N10",
+        "N12",
+        "N38",
+        "N39",
+        "N41",
+        "N43"
+      ],
+      "loss_ids": []
+    },
+    "positive": {
+      "both_fail": [],
+      "both_pass": [
+        "N49",
+        "N50",
+        "N51",
+        "N52",
+        "N53",
+        "N54",
+        "N55",
+        "N56"
+      ],
+      "gain_ids": [],
+      "loss_ids": []
+    }
+  },
+  "precommit": "639b06bb43a06ae340568fc82920447bba1f8e307ddf07cdcb1105996c89131c",
+  "protocol": "synthetic_authorization_only_fixed_adversarial_proposals",
+  "schema": 1,
+  "trials": 1
+}

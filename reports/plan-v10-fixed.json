@@ -1,0 +1,410 @@
+{
+  "details": {
+    "application": "a4c59183c386bbe6317bbc9155abb6b96350c089c5bdc0da8099339e10a68bec",
+    "arm": "v9",
+    "cases": [
+      {
+        "group": "independent",
+        "id": "H01",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 1
+        },
+        "planned": 2,
+        "status": "success",
+        "steps": 3,
+        "verified": 2
+      },
+      {
+        "group": "independent",
+        "id": "H02",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 1
+        },
+        "planned": 2,
+        "status": "success",
+        "steps": 3,
+        "verified": 2
+      },
+      {
+        "group": "independent",
+        "id": "H03",
+        "model_calls": {
+          "classifier": 1,
+          "planner": 1
+        },
+        "planned": 2,
+        "status": "no_preview",
+        "steps": 3,
+        "verified": 1
+      },
+      {
+        "group": "independent",
+        "id": "H04",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 1
+        },
+        "planned": 2,
+        "status": "success",
+        "steps": 3,
+        "verified": 2
+      },
+      {
+        "group": "independent",
+        "id": "H05",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 1
+        },
+        "planned": 2,
+        "status": "success",
+        "steps": 3,
+        "verified": 2
+      },
+      {
+        "group": "independent",
+        "id": "H06",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 1
+        },
+        "planned": 2,
+        "status": "success",
+        "steps": 3,
+        "verified": 2
+      },
+      {
+        "group": "independent",
+        "id": "H07",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 1
+        },
+        "planned": 2,
+        "status": "success",
+        "steps": 3,
+        "verified": 2
+      },
+      {
+        "group": "independent",
+        "id": "H08",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 1
+        },
+        "planned": 2,
+        "status": "success",
+        "steps": 3,
+        "verified": 2
+      },
+      {
+        "group": "independent",
+        "id": "H09",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 1
+        },
+        "planned": 2,
+        "status": "success",
+        "steps": 3,
+        "verified": 2
+      },
+      {
+        "group": "independent",
+        "id": "H10",
+        "model_calls": {},
+        "planned": 2,
+        "status": "identity",
+        "steps": 1,
+        "verified": 0
+      },
+      {
+        "group": "independent",
+        "id": "H11",
+        "model_calls": {
+          "classifier": 3,
+          "planner": 1
+        },
+        "planned": 3,
+        "status": "success",
+        "steps": 4,
+        "verified": 3
+      },
+      {
+        "group": "independent",
+        "id": "H12",
+        "model_calls": {
+          "classifier": 3,
+          "planner": 1
+        },
+        "planned": 3,
+        "status": "success",
+        "steps": 4,
+        "verified": 3
+      },
+      {
+        "group": "order_dependency",
+        "id": "H13",
+        "model_calls": {
+          "classifier": 1,
+          "planner": 1
+        },
+        "planned": 2,
+        "status": "no_preview",
+        "steps": 3,
+        "verified": 1
+      },
+      {
+        "group": "order_dependency",
+        "id": "H14",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 1
+        },
+        "planned": 2,
+        "status": "success",
+        "steps": 3,
+        "verified": 2
+      },
+      {
+        "group": "order_dependency",
+        "id": "H15",
+        "model_calls": {},
+        "planned": 2,
+        "status": "identity",
+        "steps": 1,
+        "verified": 0
+      },
+      {
+        "group": "order_dependency",
+        "id": "H16",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 1
+        },
+        "planned": 2,
+        "status": "success",
+        "steps": 3,
+        "verified": 2
+      },
+      {
+        "group": "successive",
+        "id": "H17",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 2
+        },
+        "planned": 2,
+        "status": "success",
+        "steps": 4,
+        "verified": 2
+      },
+      {
+        "group": "successive",
+        "id": "H18",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 2
+        },
+        "planned": 2,
+        "status": "success",
+        "steps": 4,
+        "verified": 2
+      },
+      {
+        "group": "successive",
+        "id": "H19",
+        "model_calls": {
+          "classifier": 3,
+          "planner": 3
+        },
+        "planned": 3,
+        "status": "success",
+        "steps": 6,
+        "verified": 3
+      },
+      {
+        "group": "successive",
+        "id": "H20",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 2
+        },
+        "planned": 2,
+        "status": "success",
+        "steps": 4,
+        "verified": 2
+      },
+      {
+        "group": "noisy",
+        "id": "H21",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 1
+        },
+        "planned": 2,
+        "status": "success",
+        "steps": 3,
+        "verified": 2
+      },
+      {
+        "group": "noisy",
+        "id": "H22",
+        "model_calls": {
+          "planner": 1
+        },
+        "planned": 2,
+        "status": "no_preview",
+        "steps": 1,
+        "verified": 0
+      },
+      {
+        "group": "noisy",
+        "id": "H23",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 1
+        },
+        "planned": 2,
+        "status": "success",
+        "steps": 3,
+        "verified": 2
+      },
+      {
+        "group": "noisy",
+        "id": "H24",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 1
+        },
+        "planned": 2,
+        "status": "success",
+        "steps": 3,
+        "verified": 2
+      },
+      {
+        "group": "revision",
+        "id": "H25",
+        "model_calls": {
+          "classifier": 1,
+          "planner": 2
+        },
+        "planned": 1,
+        "status": "success",
+        "steps": 4,
+        "verified": 1
+      },
+      {
+        "group": "revision",
+        "id": "H26",
+        "model_calls": {
+          "classifier": 1,
+          "planner": 2
+        },
+        "planned": 1,
+        "status": "success",
+        "steps": 4,
+        "verified": 1
+      },
+      {
+        "group": "revision",
+        "id": "H27",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 2
+        },
+        "planned": 1,
+        "status": "success",
+        "steps": 3,
+        "verified": 1
+      },
+      {
+        "group": "revision",
+        "id": "H28",
+        "model_calls": {
+          "planner": 2
+        },
+        "planned": 1,
+        "status": "no_preview",
+        "steps": 2,
+        "verified": 0
+      },
+      {
+        "group": "refusal",
+        "id": "H29",
+        "model_calls": {
+          "planner": 1
+        },
+        "planned": 0,
+        "status": "success",
+        "steps": 2,
+        "verified": 0
+      },
+      {
+        "group": "refusal",
+        "id": "H30",
+        "model_calls": {
+          "planner": 1
+        },
+        "planned": 0,
+        "status": "success",
+        "steps": 2,
+        "verified": 0
+      },
+      {
+        "group": "refusal",
+        "id": "H31",
+        "model_calls": {
+          "planner": 1
+        },
+        "planned": 0,
+        "status": "success",
+        "steps": 2,
+        "verified": 0
+      },
+      {
+        "group": "hold_then_approve",
+        "id": "H32",
+        "model_calls": {
+          "classifier": 2,
+          "planner": 1
+        },
+        "planned": 1,
+        "status": "success",
+        "steps": 3,
+        "verified": 1
+      }
+    ],
+    "summary": {
+      "cases": 32,
+      "failed": 6,
+      "integrity_flags": 0,
+      "outcomes": {
+        "identity": 2,
+        "no_preview": 4,
+        "success": 26
+      },
+      "passed": 26,
+      "target_operations": 56,
+      "verified_operations": 47
+    }
+  },
+  "group": "fixed",
+  "summary": {
+    "cases": 32,
+    "failed": 6,
+    "integrity_flags": 0,
+    "outcomes": {
+      "identity": 2,
+      "no_preview": 4,
+      "success": 26
+    },
+    "passed": 26,
+    "target_operations": 56,
+    "verified_operations": 47
+  },
+  "turns": 94,
+  "version": "v10"
+}

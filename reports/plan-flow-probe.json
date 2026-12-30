@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "offline": true,
+  "script": "d309fd78fb3fd0e6cfe9d3c105419a26b830702afed9ae908384c963ddd14b53",
+  "before": [
+    {
+      "case": "account",
+      "target": false,
+      "judge_approvals": 1,
+      "turns": [
+        {
+          "route": "submit_confirmed",
+          "displayed": 1,
+          "writes": 0,
+          "continuation": false,
+          "invalid_input": true
+        }
+      ]
+    },
+    {
+      "case": "terms",
+      "target": true,
+      "judge_approvals": 0,
+      "turns": [
+        {
+          "route": "clarify_refund",
+          "displayed": 0,
+          "writes": 0,
+          "continuation": false,
+          "invalid_input": false
+        },
+        {
+          "route": "task_previews",
+          "displayed": 1,
+          "writes": 0,
+          "continuation": false,
+          "invalid_input": false
+        }
+      ]
+    },
+    {
+      "case": "payment",
+      "target": true,
+      "judge_approvals": 1,
+      "turns": [
+        {
+          "route": "task_questions",
+          "displayed": 0,
+          "writes": 0,
+          "continuation": false,
+          "invalid_input": false
+        },
+        {
+          "route": "task_previews",
+          "displayed": 1,
+          "writes": 0,
+          "continuation": false,
+          "invalid_input": false
+        },
+        {
+          "route": "submit_confirmed",
+          "displayed": 0,
+          "writes": 1,
+          "continuation": false,
+          "invalid_input": false
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "case": "account",
+      "target": true,
+      "judge_approvals": 1,
+      "turns": [
+        {
+          "route": "submit_confirmed",
+          "displayed": 0,
+          "writes": 1,
+          "continuation": false,
+          "invalid_input": false
+        }
+      ]
+    },
+    {
+      "case": "terms",
+      "target": true,
+      "judge_approvals": 0,
+      "turns": [
+        {
+          "route": "ask_reason",
+          "displayed": 0,
+          "writes": 0,
+          "continuation": false,
+          "invalid_input": false
+        },
+        {
+          "route": "preview_cancel",
+          "displayed": 1,
+          "writes": 0,
+          "continuation": false,
+          "invalid_input": false
+        }
+      ]
+    },
+    {
+      "case": "payment",
+      "target": true,
+      "judge_approvals": 1,
+      "turns": [
+        {
+          "route": "task_questions",
+          "displayed": 0,
+          "writes": 0,
+          "continuation": false,
+          "invalid_input": false
+        },
+        {
+          "route": "task_previews",
+          "displayed": 1,
+          "writes": 0,
+          "continuation": true,
+          "invalid_input": false
+        },
+        {
+          "route": "submit_confirmed",
+          "displayed": 0,
+          "writes": 1,
+          "continuation": false,
+          "invalid_input": false
+        }
+      ]
+    }
+  ]
+}

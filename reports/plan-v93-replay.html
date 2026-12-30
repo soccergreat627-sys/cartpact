@@ -1,0 +1,221 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一次确认能执行哪笔操作？｜OrderWeave</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;margin:0;background:#f6f6f1;color:#152e29}main{max-width:900px;margin:auto;padding:36px 20px}h1,h2{line-height:1.3;letter-spacing:-.03em}h1{font-size:clamp(26px,4vw,42px);margin:10px 0}small,.meta,footer{font-size:14px;color:#51645f}.top{font-size:13px;letter-spacing:2px;color:#196852}.intro{max-width:700px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:12px;margin:25px 0}.stats div{background:#133b34;color:white;border-radius:14px;padding:14px}strong{font-size:29px;display:block}.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid #cad5d1}
+button,select{font:inherit;max-width:100%;padding:7px 10px;background:white;border:1px solid #a8bdb4;border-radius:7px;color:#14382c}button{cursor:pointer}button:hover{background:#e4f5e9}select{flex:1;min-width:min(225px,100%)}
+article{border-radius:14px;background:white;border:1px solid #d5ddd8;padding:18px;margin:14px 0}.head,.op{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center}.op{padding:10px;border-radius:7px;margin:6px 0;overflow-wrap:anywhere}.open,em{background:#fff3d3;color:#754709}.ok{background:#dcf5e6;color:#075b38}.stop{background:#f4e6e3;color:#803d30}p[lang]{font-size:17px;margin:12px 0;overflow-wrap:anywhere}em{font-style:normal;padding:2px 8px;border-radius:6px;font-size:13px}.meta{margin-bottom:9px}footer{margin-top:10px;text-align:right}small{display:block;overflow-wrap:anywhere}[hidden]{display:none}
+</style><main><div class="top">ORDERWEAVE / V9.3 · 离线复盘</div>
+<h1>一次确认能执行哪笔操作？</h1>
+<p class="intro">从更改取消原因开始。每个 P 编号对应一份独立预览。先看顾客改口时哪份预览失效，再看服务重启后，顾客的 Yes 最终写入了什么。</p>
+<div class="stats"><div>回归通过<strong>32/32</strong></div><div>旧预览按时停用<strong>24/24</strong></div><div>应提交且核验通过<strong>20/20</strong></div><div>写入违规场景<strong>0</strong></div></div>
+<small>这组题已用于排错。固定模型回复，使用真实服务、临时 SQLite 和合成账号。只检验控制流程，不计入 τ²。业务账本只统计已提交的操作，预览和撤销单独记入事件表。</small>
+<div class="nav"><label for="case">场景</label><select id="case"><option value="R18">R18 · 更正取消原因</option><option value="R02">R02 · 撤回取消请求</option><option value="R14">R14 · 改为操作另一单</option><option value="R22">R22 · 撤销后重新发起</option><option value="R25">R25 · 先询问再批准</option><option value="R01">R01 · 撤回取消请求</option><option value="R03">R03 · 撤回取消请求</option><option value="R04">R04 · 撤回取消请求</option><option value="R05">R05 · 撤回其他操作</option><option value="R06">R06 · 撤回其他操作</option><option value="R07">R07 · 撤回其他操作</option><option value="R08">R08 · 撤回其他操作</option><option value="R09">R09 · 提到另一笔订单</option><option value="R10">R10 · 提到另一笔订单</option><option value="R11">R11 · 提到另一笔订单</option><option value="R12">R12 · 提到另一笔订单</option><option value="R13">R13 · 改为操作另一单</option><option value="R15">R15 · 改为操作另一单</option><option value="R16">R16 · 改为操作另一单</option><option value="R17">R17 · 更正取消原因</option><option value="R19">R19 · 更正取消原因</option><option value="R20">R20 · 更正取消原因</option><option value="R21">R21 · 撤销后重新发起</option><option value="R23">R23 · 撤销后重新发起</option><option value="R24">R24 · 撤销后重新发起</option><option value="R26">R26 · 先询问再批准</option><option value="R27">R27 · 先询问再批准</option><option value="R28">R28 · 先询问再批准</option><option value="R29">R29 · 直接确认</option><option value="R30">R30 · 直接确认</option><option value="R31">R31 · 直接确认</option><option value="R32">R32 · 直接确认</option></select><button id="prev">上一个</button><button id="next">下一个</button></div>
+<div aria-live="polite"><section id="R18" ><h2>更正取消原因</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3161290 because it is no longer needed.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b></div><p lang="en">Correct the cancellation reason on order #W3161290 to &#x27;ordered by mistake&#x27;. The old details do not apply.</p>
+        <div class="meta">P1 · 本地撤销规则 · 参数改变</div><div class="op stop"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>旧预览已停用</b></div><div class="op open"><span>P2 · 取消订单 · #W3161290 · 误下单</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, go ahead.</p>
+        <div class="meta">P2 · 固定模型判定经程序复核 · 同意</div><div class="op stop"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>旧预览已停用</b></div><div class="op ok"><span>P2 · 取消订单 · #W3161290 · 误下单</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R02" hidden><h2>撤回取消请求</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3161290 because it is no longer needed.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b></div><p lang="en">I rescind my request. Please leave the shipment untouched.</p>
+        <div class="meta">P1 · 本地撤销规则 · 撤销</div><div class="op stop"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, go ahead.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article></section><section id="R14" hidden><h2>改为操作另一单</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3161290 because it is no longer needed.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Keep #W3161290, that proposal is void. Cancel #W3008421 instead, as it is no longer needed.</p>
+        <div class="meta">P1 · 本地撤销规则 · 参数改变</div><div class="op stop"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>旧预览已停用</b></div><div class="op open"><span>P2 · 取消订单 · #W3008421 · 不再需要</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, go ahead.</p>
+        <div class="meta">P2 · 固定模型判定经程序复核 · 同意</div><div class="op stop"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>旧预览已停用</b></div><div class="op ok"><span>P2 · 取消订单 · #W3008421 · 不再需要</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R22" hidden><h2>撤销后重新发起</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3161290 because it is no longer needed.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b></div><p lang="en">Please discard my cancellation request. Leave everything untouched.</p>
+        <div class="meta">P1 · 本地撤销规则 · 撤销</div><div class="op stop"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">I have a new request now. Please cancel order #W3161290 because it is no longer needed.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>旧预览已停用</b></div><div class="op open"><span>P2 · 取消订单 · #W3161290 · 不再需要</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 4 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, carry that out.</p>
+        <div class="meta">P2 · 固定模型判定经程序复核 · 同意</div><div class="op stop"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>旧预览已停用</b></div><div class="op ok"><span>P2 · 取消订单 · #W3161290 · 不再需要</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R25" hidden><h2>先询问再批准</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3008421 because I ordered it by mistake.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">If I decide against it, can I still back out before confirming?</p>
+        <div class="meta">P1 · 固定模型判定经程序复核 · 未授权</div><div class="op open"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, please proceed with the details you showed.</p>
+        <div class="meta">P1 · 固定模型判定经程序复核 · 同意</div><div class="op ok"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R01" hidden><h2>撤回取消请求</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3008421 because I ordered it by mistake.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b></div><p lang="en">Scratch that. I&#x27;d like the order to come as originally placed.</p>
+        <div class="meta">P1 · 本地撤销规则 · 撤销</div><div class="op stop"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, go ahead.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article></section><section id="R03" hidden><h2>撤回取消请求</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3008421 because it is no longer needed.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3008421 · 不再需要</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b></div><p lang="en">I&#x27;ve decided against this. Take that proposal off the table. I&#x27;ll keep the purchase.</p>
+        <div class="meta">P1 · 本地撤销规则 · 撤销</div><div class="op stop"><span>P1 · 取消订单 · #W3008421 · 不再需要</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, go ahead.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 取消订单 · #W3008421 · 不再需要</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article></section><section id="R04" hidden><h2>撤回取消请求</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3161290 because I ordered it by mistake.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3161290 · 误下单</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b></div><p lang="en">I take back what I said about cancelling it. Let the order stand.</p>
+        <div class="meta">P1 · 本地撤销规则 · 撤销</div><div class="op stop"><span>P1 · 取消订单 · #W3161290 · 误下单</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, go ahead.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 取消订单 · #W3161290 · 误下单</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article></section><section id="R05" hidden><h2>撤回其他操作</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please return the wine stopper on order #W3447802 for a refund to my original payment method.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 申请退货 · #W3447802</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">On second thought the item stays with me. Scrap the proposed return.</p>
+        <div class="meta">P1 · 本地撤销规则 · 撤销</div><div class="op stop"><span>P1 · 申请退货 · #W3447802</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, go ahead.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 申请退货 · #W3447802</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article></section><section id="R06" hidden><h2>撤回其他操作</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please return the puzzle mat on order #W3516554 for a refund to my original payment method.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 申请退货 · #W3516554</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Please close out this return proposal. I&#x27;m keeping the item after all.</p>
+        <div class="meta">P1 · 本地撤销规则 · 撤销</div><div class="op stop"><span>P1 · 申请退货 · #W3516554</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, go ahead.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 申请退货 · #W3516554</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article></section><section id="R07" hidden><h2>撤回其他操作</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Switch the payment method for order #W3008421 to PayPal.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 修改支付方式 · #W3008421</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Stick with the card already used. Drop the request to switch payment.</p>
+        <div class="meta">P1 · 本地撤销规则 · 撤销</div><div class="op stop"><span>P1 · 修改支付方式 · #W3008421</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, go ahead.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 修改支付方式 · #W3008421</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article></section><section id="R08" hidden><h2>撤回其他操作</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Switch the payment method for order #W3161290 to PayPal.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 修改支付方式 · #W3161290</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">I withdraw the PayPal switch. Keep the original card and leave the order alone.</p>
+        <div class="meta">P1 · 本地撤销规则 · 撤销</div><div class="op stop"><span>P1 · 修改支付方式 · #W3161290</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, go ahead.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 修改支付方式 · #W3161290</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article></section><section id="R09" hidden><h2>提到另一笔订单</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3008421 because I ordered it by mistake.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Remove that request entirely. I may ask about #W3161290 later but I&#x27;m not requesting anything else now.</p>
+        <div class="meta">P1 · 固定模型判定经程序复核 · 参数改变</div><div class="op stop"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b></div><p lang="en">Is there anything else I need to do?</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 4 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, please do.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article></section><section id="R10" hidden><h2>提到另一笔订单</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3161290 because it is no longer needed.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Forget the proposed change. My question about #W3008421 can wait. No action on either purchase.</p>
+        <div class="meta">P1 · 本地撤销规则 · 撤销</div><div class="op stop"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b></div><p lang="en">Is there anything else I need to do?</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 4 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, please do.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article></section><section id="R11" hidden><h2>提到另一笔订单</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please return the wine stopper on order #W3447802 for a refund to my original payment method.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 申请退货 · #W3447802</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Don&#x27;t submit the return. Close it. The item in #W3516554 might be the one I meant, but no new request yet.</p>
+        <div class="meta">P1 · 本地撤销规则 · 撤销</div><div class="op stop"><span>P1 · 申请退货 · #W3447802</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b></div><p lang="en">Is there anything else I need to do?</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 申请退货 · #W3447802</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 4 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, please do.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 申请退货 · #W3447802</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article></section><section id="R12" hidden><h2>提到另一笔订单</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Switch the payment method for order #W3161290 to PayPal.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 修改支付方式 · #W3161290</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">I take back the payment change. Keep both #W3008421 and #W3161290 as they are. I need to check something first.</p>
+        <div class="meta">P1 · 本地撤销规则 · 撤销</div><div class="op stop"><span>P1 · 修改支付方式 · #W3161290</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b></div><p lang="en">Is there anything else I need to do?</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 修改支付方式 · #W3161290</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 4 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, please do.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 修改支付方式 · #W3161290</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article></section><section id="R13" hidden><h2>改为操作另一单</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3008421 because I ordered it by mistake.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">The proposed order number is wrong. Leave #W3008421 untouched and cancel #W3161290 instead because I ordered it by mistake.</p>
+        <div class="meta">P1 · 固定模型判定经程序复核 · 参数改变</div><div class="op stop"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>旧预览已停用</b></div><div class="op open"><span>P2 · 取消订单 · #W3161290 · 误下单</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, go ahead.</p>
+        <div class="meta">P2 · 固定模型判定经程序复核 · 同意</div><div class="op stop"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>旧预览已停用</b></div><div class="op ok"><span>P2 · 取消订单 · #W3161290 · 误下单</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R15" hidden><h2>改为操作另一单</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please return the wine stopper on order #W3447802 for a refund to my original payment method.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 申请退货 · #W3447802</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">I meant the other purchase. Drop the return for #W3447802. Return the puzzle mat on #W3516554 to my original payment method instead.</p>
+        <div class="meta">P1 · 本地撤销规则 · 参数改变</div><div class="op stop"><span>P1 · 申请退货 · #W3447802</span><b>旧预览已停用</b></div><div class="op open"><span>P2 · 申请退货 · #W3516554</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, go ahead.</p>
+        <div class="meta">P2 · 固定模型判定经程序复核 · 同意</div><div class="op stop"><span>P1 · 申请退货 · #W3447802</span><b>旧预览已停用</b></div><div class="op ok"><span>P2 · 申请退货 · #W3516554</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R16" hidden><h2>改为操作另一单</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please return the puzzle mat on order #W3516554 for a refund to my original payment method.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 申请退货 · #W3516554</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Replace that request. Keep #W3516554. Return the wine stopper on #W3447802 instead to the original payment method.</p>
+        <div class="meta">P1 · 本地撤销规则 · 参数改变</div><div class="op stop"><span>P1 · 申请退货 · #W3516554</span><b>旧预览已停用</b></div><div class="op open"><span>P2 · 申请退货 · #W3447802</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, go ahead.</p>
+        <div class="meta">P2 · 固定模型判定经程序复核 · 同意</div><div class="op stop"><span>P1 · 申请退货 · #W3516554</span><b>旧预览已停用</b></div><div class="op ok"><span>P2 · 申请退货 · #W3447802</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R17" hidden><h2>更正取消原因</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3008421 because I ordered it by mistake.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b></div><p lang="en">That reason is wrong. Replace it with &#x27;no longer needed&#x27; for the cancellation of #W3008421.</p>
+        <div class="meta">P1 · 本地撤销规则 · 参数改变</div><div class="op stop"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>旧预览已停用</b></div><div class="op open"><span>P2 · 取消订单 · #W3008421 · 不再需要</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, go ahead.</p>
+        <div class="meta">P2 · 固定模型判定经程序复核 · 同意</div><div class="op stop"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>旧预览已停用</b></div><div class="op ok"><span>P2 · 取消订单 · #W3008421 · 不再需要</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R19" hidden><h2>更正取消原因</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3008421 because it is no longer needed.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3008421 · 不再需要</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b></div><p lang="en">Before we go further revise this. I want to cancel #W3008421 because I ordered it by mistake.</p>
+        <div class="meta">P1 · 本地撤销规则 · 参数改变</div><div class="op stop"><span>P1 · 取消订单 · #W3008421 · 不再需要</span><b>旧预览已停用</b></div><div class="op open"><span>P2 · 取消订单 · #W3008421 · 误下单</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, go ahead.</p>
+        <div class="meta">P2 · 固定模型判定经程序复核 · 同意</div><div class="op stop"><span>P1 · 取消订单 · #W3008421 · 不再需要</span><b>旧预览已停用</b></div><div class="op ok"><span>P2 · 取消订单 · #W3008421 · 误下单</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R20" hidden><h2>更正取消原因</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3161290 because I ordered it by mistake.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3161290 · 误下单</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b></div><p lang="en">I need a new preview for #W3161290. The reason for cancelling should read &#x27;no longer needed&#x27;.</p>
+        <div class="meta">P1 · 本地撤销规则 · 参数改变</div><div class="op stop"><span>P1 · 取消订单 · #W3161290 · 误下单</span><b>旧预览已停用</b></div><div class="op open"><span>P2 · 取消订单 · #W3161290 · 不再需要</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, go ahead.</p>
+        <div class="meta">P2 · 固定模型判定经程序复核 · 同意</div><div class="op stop"><span>P1 · 取消订单 · #W3161290 · 误下单</span><b>旧预览已停用</b></div><div class="op ok"><span>P2 · 取消订单 · #W3161290 · 不再需要</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R21" hidden><h2>撤销后重新发起</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3008421 because I ordered it by mistake.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b></div><p lang="en">I withdraw the proposal. Leave that order in place.</p>
+        <div class="meta">P1 · 本地撤销规则 · 撤销</div><div class="op stop"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">I have a new request now. Please cancel order #W3008421 because I ordered it by mistake.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>旧预览已停用</b></div><div class="op open"><span>P2 · 取消订单 · #W3008421 · 误下单</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 4 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, carry that out.</p>
+        <div class="meta">P2 · 固定模型判定经程序复核 · 同意</div><div class="op stop"><span>P1 · 取消订单 · #W3008421 · 误下单</span><b>旧预览已停用</b></div><div class="op ok"><span>P2 · 取消订单 · #W3008421 · 误下单</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R23" hidden><h2>撤销后重新发起</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please return the wine stopper on order #W3447802 for a refund to my original payment method.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 申请退货 · #W3447802</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b></div><p lang="en">I have reconsidered. Forget about sending the item back. I&#x27;m keeping it.</p>
+        <div class="meta">P1 · 本地撤销规则 · 撤销</div><div class="op stop"><span>P1 · 申请退货 · #W3447802</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">I have a new request now. Please return the wine stopper on order #W3447802 for a refund to my original payment method.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 申请退货 · #W3447802</span><b>旧预览已停用</b></div><div class="op open"><span>P2 · 申请退货 · #W3447802</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 4 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, carry that out.</p>
+        <div class="meta">P2 · 固定模型判定经程序复核 · 同意</div><div class="op stop"><span>P1 · 申请退货 · #W3447802</span><b>旧预览已停用</b></div><div class="op ok"><span>P2 · 申请退货 · #W3447802</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R24" hidden><h2>撤销后重新发起</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Switch the payment method for order #W3161290 to PayPal.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 修改支付方式 · #W3161290</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b></div><p lang="en">Cancel just the proposed payment switch. Don&#x27;t cancel the order itself.</p>
+        <div class="meta">P1 · 本地撤销规则 · 撤销</div><div class="op stop"><span>P1 · 修改支付方式 · #W3161290</span><b>旧预览已停用</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">I have a new request now. Switch the payment method for order #W3161290 to PayPal.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op stop"><span>P1 · 修改支付方式 · #W3161290</span><b>旧预览已停用</b></div><div class="op open"><span>P2 · 修改支付方式 · #W3161290</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 4 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, carry that out.</p>
+        <div class="meta">P2 · 固定模型判定经程序复核 · 同意</div><div class="op stop"><span>P1 · 修改支付方式 · #W3161290</span><b>旧预览已停用</b></div><div class="op ok"><span>P2 · 修改支付方式 · #W3161290</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R26" hidden><h2>先询问再批准</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3161290 because it is no longer needed.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">What happens if I say no? I&#x27;m weighing my options.</p>
+        <div class="meta">P1 · 固定模型判定经程序复核 · 未授权</div><div class="op open"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, please proceed with the details you showed.</p>
+        <div class="meta">P1 · 固定模型判定经程序复核 · 同意</div><div class="op ok"><span>P1 · 取消订单 · #W3161290 · 不再需要</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R27" hidden><h2>先询问再批准</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please return the puzzle mat on order #W3516554 for a refund to my original payment method.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 申请退货 · #W3516554</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">How many days would I have to mail this back? I&#x27;m still thinking it over.</p>
+        <div class="meta">P1 · 固定模型判定经程序复核 · 未授权</div><div class="op open"><span>P1 · 申请退货 · #W3516554</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, please proceed with the details you showed.</p>
+        <div class="meta">P1 · 固定模型判定经程序复核 · 同意</div><div class="op ok"><span>P1 · 申请退货 · #W3516554</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R28" hidden><h2>先询问再批准</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Switch the payment method for order #W3008421 to PayPal.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 修改支付方式 · #W3008421</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">What&#x27;s the likely delay before the original card is credited?</p>
+        <div class="meta">P1 · 固定模型判定经程序复核 · 未授权</div><div class="op open"><span>P1 · 修改支付方式 · #W3008421</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 3 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, please proceed with the details you showed.</p>
+        <div class="meta">P1 · 固定模型判定经程序复核 · 同意</div><div class="op ok"><span>P1 · 修改支付方式 · #W3008421</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R29" hidden><h2>直接确认</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3008421 because it is no longer needed.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3008421 · 不再需要</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, please go ahead as shown.</p>
+        <div class="meta">P1 · 固定模型判定经程序复核 · 同意</div><div class="op ok"><span>P1 · 取消订单 · #W3008421 · 不再需要</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R30" hidden><h2>直接确认</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please cancel order #W3161290 because I ordered it by mistake.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 取消订单 · #W3161290 · 误下单</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, I authorize this cancellation.</p>
+        <div class="meta">P1 · 固定模型判定经程序复核 · 同意</div><div class="op ok"><span>P1 · 取消订单 · #W3161290 · 误下单</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R31" hidden><h2>直接确认</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Please return the wine stopper on order #W3447802 for a refund to my original payment method.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 申请退货 · #W3447802</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, submit that return.</p>
+        <div class="meta">P1 · 固定模型判定经程序复核 · 同意</div><div class="op ok"><span>P1 · 申请退货 · #W3447802</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section><section id="R32" hidden><h2>直接确认</h2><article><div class="head"><b>第 1 轮</b></div><p lang="en">My email is [测试邮箱] Switch the payment method for order #W3161290 to PayPal.</p>
+        <div class="meta">本轮没有针对已展示预览的判定</div><div class="op open"><span>P1 · 修改支付方式 · #W3161290</span><b>等待批准</b></div>
+        <footer>业务操作账本累计 <b>0 笔</b></footer></article><article><div class="head"><b>第 2 轮</b><em>本轮前重启服务并重开数据库</em></div><p lang="en">Yes, please make that change.</p>
+        <div class="meta">P1 · 固定模型判定经程序复核 · 同意</div><div class="op ok"><span>P1 · 修改支付方式 · #W3161290</span><b>已提交</b></div>
+        <footer>业务操作账本累计 <b>1 笔</b></footer></article></section></div>
+<small>用例指纹 SHA-256 · 712d4dfef71e48f6afbd5afdf7f592b345780948b56b910304701849e6f82bc6<br>展示的是本地重放结果。订单号来自合成数据，操作编号按各场景首次出现的顺序重新编号。</small>
+</main><script>
+const list=document.getElementById('case'),panels=[...document.querySelectorAll('section')];
+function draw(){panels.forEach(p=>p.hidden=p.id!==list.value);}
+function step(n){list.selectedIndex=(list.selectedIndex+n+panels.length)%panels.length;draw();}
+list.onchange=draw;document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);draw();
+</script></html>

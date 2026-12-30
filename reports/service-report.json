@@ -1,0 +1,5956 @@
+{
+  "schema": 1,
+  "dev": {
+    "before": {
+      "config": {
+        "model": "glm-4-flashx-250414",
+        "profile": "plan-multi",
+        "parallel": 5,
+        "trials": 1,
+        "guided_tools": "开",
+        "service_v2": "关",
+        "dialogue_limit": 24,
+        "token_cap": 49999989,
+        "data": "ad807d5fa79f",
+        "source": "4d17009cd65e",
+        "transport": "db328418007b",
+        "adapter": "f85bb82d5c6e",
+        "runner": "59580c1ac0b5",
+        "plan": "c8cea58615eb"
+      },
+      "cases": [
+        {
+          "task": 16,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "fail",
+          "reference_error": false,
+          "turns": 13,
+          "recorded_errors": 3,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 3
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": []
+            },
+            {
+              "turn": 6,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 7,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 8,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 9,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 10,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 11,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 12,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 13,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 65,
+            "input_tokens": 307772,
+            "output_tokens": 4299,
+            "tokens": 312071,
+            "cny": 0.0312071,
+            "service_requests": 50,
+            "service_cny": 0.0287376,
+            "stages": {
+              "user": 14,
+              "plan": 13,
+              "intent": 8,
+              "roles": 21,
+              "confirm": 8,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 18,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 6,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": [
+                {
+                  "tool": "transfer_to_human_agents",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 2,
+              "tools": []
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "transfer_to_human_agents",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": []
+            },
+            {
+              "turn": 6,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 26,
+            "input_tokens": 31613,
+            "output_tokens": 1076,
+            "tokens": 32689,
+            "cny": 0.0032689,
+            "service_requests": 19,
+            "service_cny": 0.0027953,
+            "stages": {
+              "user": 7,
+              "plan": 6,
+              "intent": 7,
+              "roles": 5,
+              "composer": 1
+            }
+          }
+        },
+        {
+          "task": 24,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "pass",
+          "nl": "fail",
+          "reference_error": false,
+          "turns": 5,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 25,
+            "input_tokens": 69845,
+            "output_tokens": 1305,
+            "tokens": 71150,
+            "cny": 0.007115,
+            "service_requests": 18,
+            "service_cny": 0.0064035,
+            "stages": {
+              "user": 6,
+              "plan": 5,
+              "intent": 5,
+              "roles": 8,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 33,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "OUT_OF_SCOPE",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 3,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": []
+            },
+            {
+              "turn": 3,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 13,
+            "input_tokens": 16575,
+            "output_tokens": 780,
+            "tokens": 17355,
+            "cny": 0.0017355,
+            "service_requests": 9,
+            "service_cny": 0.0014193,
+            "stages": {
+              "user": 4,
+              "plan": 3,
+              "intent": 3,
+              "roles": 3
+            }
+          }
+        },
+        {
+          "task": 54,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "fail",
+          "reference_error": true,
+          "turns": 8,
+          "recorded_errors": 1,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 1
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_email",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_email",
+                  "error": null
+                },
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                },
+                {
+                  "tool": "get_item_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": []
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 8,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 41,
+            "input_tokens": 120439,
+            "output_tokens": 2764,
+            "tokens": 123203,
+            "cny": 0.0123203,
+            "service_requests": 31,
+            "service_cny": 0.0112222,
+            "stages": {
+              "user": 9,
+              "plan": 8,
+              "intent": 8,
+              "roles": 14,
+              "composer": 1,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 57,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 6,
+          "recorded_errors": 1,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 1
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 28,
+            "input_tokens": 78469,
+            "output_tokens": 1645,
+            "tokens": 80114,
+            "cny": 0.0080114,
+            "service_requests": 21,
+            "service_cny": 0.0074419,
+            "stages": {
+              "user": 7,
+              "plan": 6,
+              "intent": 5,
+              "roles": 9,
+              "confirm": 1
+            }
+          }
+        },
+        {
+          "task": 64,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": true,
+          "turns": 7,
+          "recorded_errors": 2,
+          "errors": {
+            "skill": 1,
+            "single_tool": 0,
+            "other": 1
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "get_product_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": [
+                {
+                  "tool": "exchange_delivered_order_items",
+                  "error": "skill"
+                },
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "exchange_delivered_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 7,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 35,
+            "input_tokens": 124710,
+            "output_tokens": 2744,
+            "tokens": 127454,
+            "cny": 0.0127454,
+            "service_requests": 27,
+            "service_cny": 0.0120431,
+            "stages": {
+              "user": 8,
+              "plan": 7,
+              "intent": 7,
+              "roles": 13
+            }
+          }
+        },
+        {
+          "task": 65,
+          "trial": 1,
+          "valid": true,
+          "success": true,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "pass",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 15,
+          "recorded_errors": 5,
+          "errors": {
+            "skill": 3,
+            "single_tool": 0,
+            "other": 2
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "get_item_details",
+                  "error": null
+                },
+                {
+                  "tool": "get_product_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": "skill"
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "exchange_delivered_order_items",
+                  "error": "skill"
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 7,
+              "tools": [
+                {
+                  "tool": "exchange_delivered_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 8,
+              "tools": []
+            },
+            {
+              "turn": 9,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 10,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "skill"
+                }
+              ]
+            },
+            {
+              "turn": 11,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 12,
+              "tools": []
+            },
+            {
+              "turn": 13,
+              "tools": []
+            },
+            {
+              "turn": 14,
+              "tools": []
+            },
+            {
+              "turn": 15,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 77,
+            "input_tokens": 393406,
+            "output_tokens": 5659,
+            "tokens": 399065,
+            "cny": 0.0399065,
+            "service_requests": 61,
+            "service_cny": 0.0373958,
+            "stages": {
+              "user": 16,
+              "plan": 15,
+              "intent": 15,
+              "roles": 29,
+              "composer": 2
+            }
+          }
+        },
+        {
+          "task": 76,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "fail",
+          "reference_error": false,
+          "turns": 8,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": []
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                },
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": []
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": []
+            },
+            {
+              "turn": 8,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 44,
+            "input_tokens": 119120,
+            "output_tokens": 2475,
+            "tokens": 121595,
+            "cny": 0.0121595,
+            "service_requests": 34,
+            "service_cny": 0.0110925,
+            "stages": {
+              "user": 9,
+              "plan": 8,
+              "intent": 6,
+              "roles": 14,
+              "confirm": 4,
+              "composer": 2,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 97,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 8,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": []
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                },
+                {
+                  "tool": "get_item_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": []
+            },
+            {
+              "turn": 8,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 36,
+            "input_tokens": 106375,
+            "output_tokens": 2435,
+            "tokens": 108810,
+            "cny": 0.010881,
+            "service_requests": 27,
+            "service_cny": 0.0099892,
+            "stages": {
+              "user": 9,
+              "plan": 8,
+              "intent": 8,
+              "roles": 11
+            }
+          }
+        },
+        {
+          "task": 100,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 7,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": []
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": []
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 29,
+            "input_tokens": 63016,
+            "output_tokens": 1787,
+            "tokens": 64803,
+            "cny": 0.0064803,
+            "service_requests": 21,
+            "service_cny": 0.005732,
+            "stages": {
+              "user": 8,
+              "plan": 7,
+              "intent": 7,
+              "roles": 7
+            }
+          }
+        },
+        {
+          "task": 104,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "fail",
+          "reference_error": false,
+          "turns": 16,
+          "recorded_errors": 7,
+          "errors": {
+            "skill": 3,
+            "single_tool": 2,
+            "other": 2
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_email",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": "other"
+                },
+                {
+                  "tool": "cancel_pending_order",
+                  "error": "single_tool"
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": "other"
+                },
+                {
+                  "tool": "cancel_pending_order",
+                  "error": "single_tool"
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": []
+            },
+            {
+              "turn": 8,
+              "tools": []
+            },
+            {
+              "turn": 9,
+              "tools": []
+            },
+            {
+              "turn": 10,
+              "tools": []
+            },
+            {
+              "turn": 11,
+              "tools": [
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": "skill"
+                }
+              ]
+            },
+            {
+              "turn": 12,
+              "tools": []
+            },
+            {
+              "turn": 13,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "skill"
+                }
+              ]
+            },
+            {
+              "turn": 14,
+              "tools": []
+            },
+            {
+              "turn": 15,
+              "tools": [
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": "skill"
+                }
+              ]
+            },
+            {
+              "turn": 16,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 75,
+            "input_tokens": 359060,
+            "output_tokens": 6554,
+            "tokens": 365614,
+            "cny": 0.0365614,
+            "service_requests": 57,
+            "service_cny": 0.0330577,
+            "stages": {
+              "user": 17,
+              "plan": 16,
+              "intent": 16,
+              "roles": 23,
+              "composer": 2,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 111,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "fail",
+          "reference_error": false,
+          "turns": 14,
+          "recorded_errors": 6,
+          "errors": {
+            "skill": 4,
+            "single_tool": 2,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": []
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": []
+            },
+            {
+              "turn": 6,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_address",
+                  "error": "skill"
+                },
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "single_tool"
+                },
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": "single_tool"
+                }
+              ]
+            },
+            {
+              "turn": 7,
+              "tools": []
+            },
+            {
+              "turn": 8,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_address",
+                  "error": "skill"
+                }
+              ]
+            },
+            {
+              "turn": 9,
+              "tools": []
+            },
+            {
+              "turn": 10,
+              "tools": [
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": "skill"
+                }
+              ]
+            },
+            {
+              "turn": 11,
+              "tools": []
+            },
+            {
+              "turn": 12,
+              "tools": [
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": "skill"
+                }
+              ]
+            },
+            {
+              "turn": 13,
+              "tools": []
+            },
+            {
+              "turn": 14,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 62,
+            "input_tokens": 238476,
+            "output_tokens": 4822,
+            "tokens": 243298,
+            "cny": 0.0243298,
+            "service_requests": 46,
+            "service_cny": 0.0213298,
+            "stages": {
+              "user": 15,
+              "plan": 14,
+              "intent": 14,
+              "roles": 18,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 113,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "pass",
+          "reference_error": false,
+          "turns": 6,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 31,
+            "input_tokens": 90682,
+            "output_tokens": 1704,
+            "tokens": 92386,
+            "cny": 0.0092386,
+            "service_requests": 23,
+            "service_cny": 0.0085057,
+            "stages": {
+              "user": 7,
+              "plan": 6,
+              "intent": 5,
+              "roles": 10,
+              "confirm": 1,
+              "composer": 1,
+              "judge": 1
+            }
+          }
+        }
+      ],
+      "summary": {
+        "planned": 14,
+        "valid": 14,
+        "success": 1,
+        "valid_failed": 13,
+        "failed": 13,
+        "invalid": 0,
+        "pending": 0,
+        "aborted": 0,
+        "reference_errors": 2,
+        "terminations": {
+          "STOP": 13,
+          "OUT_OF_SCOPE": 1
+        },
+        "db": {
+          "pass": 2,
+          "fail": 12,
+          "na": 0,
+          "unknown": 0
+        },
+        "nl": {
+          "pass": 1,
+          "fail": 6,
+          "na": 7,
+          "unknown": 0
+        },
+        "valid_db": {
+          "pass": 2,
+          "fail": 12,
+          "na": 0,
+          "unknown": 0
+        },
+        "valid_nl": {
+          "pass": 1,
+          "fail": 6,
+          "na": 7,
+          "unknown": 0
+        },
+        "errors": {
+          "skill": 11,
+          "single_tool": 4,
+          "other": 10
+        },
+        "recorded_errors": 25,
+        "error_gaps": 0,
+        "damaged_events": 0,
+        "turns": 122,
+        "usage": {
+          "requests": 587,
+          "service_requests": 444,
+          "tokens": 2159607,
+          "input_tokens": 2119558,
+          "output_tokens": 40049,
+          "cny": 0.2159607,
+          "service_cny": 0.1971656
+        },
+        "coverage": {
+          "requests": 14,
+          "service_requests": 14,
+          "tokens": 14,
+          "input_tokens": 14,
+          "output_tokens": 14,
+          "cny": 14,
+          "service_cny": 14
+        }
+      },
+      "missing_manifest": false
+    },
+    "after": {
+      "config": {
+        "model": "glm-4-flashx-250414",
+        "profile": "plan-multi",
+        "parallel": 5,
+        "trials": 1,
+        "guided_tools": "开",
+        "service_v2": "开",
+        "dialogue_limit": 24,
+        "token_cap": 49999989,
+        "data": "ad807d5fa79f",
+        "source": "b4f24188a620",
+        "transport": "db328418007b",
+        "adapter": "f85bb82d5c6e",
+        "runner": "59580c1ac0b5",
+        "plan": "c8cea58615eb"
+      },
+      "cases": [
+        {
+          "task": 16,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "pass",
+          "nl": "fail",
+          "reference_error": false,
+          "turns": 13,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": []
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                },
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                },
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": []
+            },
+            {
+              "turn": 8,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 9,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 10,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 11,
+              "tools": [
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 12,
+              "tools": [
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 13,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 54,
+            "input_tokens": 152945,
+            "output_tokens": 3529,
+            "tokens": 156474,
+            "cny": 0.0156474,
+            "service_requests": 39,
+            "service_cny": 0.0131588,
+            "stages": {
+              "user": 14,
+              "plan": 12,
+              "intent": 8,
+              "roles": 15,
+              "confirm": 2,
+              "composer": 2,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 18,
+          "trial": 1,
+          "valid": false,
+          "success": false,
+          "aborted": true,
+          "pending": false,
+          "stop": "DIALOGUE_LIMIT",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 24,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": [
+                {
+                  "tool": "transfer_to_human_agents",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 2,
+              "tools": []
+            },
+            {
+              "turn": 3,
+              "tools": []
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": []
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": []
+            },
+            {
+              "turn": 8,
+              "tools": [
+                {
+                  "tool": "transfer_to_human_agents",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 9,
+              "tools": []
+            },
+            {
+              "turn": 10,
+              "tools": []
+            },
+            {
+              "turn": 11,
+              "tools": []
+            },
+            {
+              "turn": 12,
+              "tools": []
+            },
+            {
+              "turn": 13,
+              "tools": []
+            },
+            {
+              "turn": 14,
+              "tools": []
+            },
+            {
+              "turn": 15,
+              "tools": []
+            },
+            {
+              "turn": 16,
+              "tools": []
+            },
+            {
+              "turn": 17,
+              "tools": []
+            },
+            {
+              "turn": 18,
+              "tools": []
+            },
+            {
+              "turn": 19,
+              "tools": []
+            },
+            {
+              "turn": 20,
+              "tools": []
+            },
+            {
+              "turn": 21,
+              "tools": []
+            },
+            {
+              "turn": 22,
+              "tools": []
+            },
+            {
+              "turn": 23,
+              "tools": []
+            },
+            {
+              "turn": 24,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 98,
+            "input_tokens": 135655,
+            "output_tokens": 3480,
+            "tokens": 139135,
+            "cny": 0.0139135,
+            "service_requests": 74,
+            "service_cny": 0.0106292,
+            "stages": {
+              "user": 24,
+              "plan": 24,
+              "intent": 28,
+              "roles": 22
+            }
+          }
+        },
+        {
+          "task": 24,
+          "trial": 1,
+          "valid": true,
+          "success": true,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "pass",
+          "nl": "pass",
+          "reference_error": false,
+          "turns": 4,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 17,
+            "input_tokens": 35743,
+            "output_tokens": 916,
+            "tokens": 36659,
+            "cny": 0.0036659,
+            "service_requests": 11,
+            "service_cny": 0.0031495,
+            "stages": {
+              "user": 5,
+              "plan": 4,
+              "intent": 3,
+              "roles": 4,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 33,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 11,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": []
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 7,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 8,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 9,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 10,
+              "tools": []
+            },
+            {
+              "turn": 11,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 47,
+            "input_tokens": 135121,
+            "output_tokens": 3247,
+            "tokens": 138368,
+            "cny": 0.0138368,
+            "service_requests": 35,
+            "service_cny": 0.012187,
+            "stages": {
+              "user": 12,
+              "plan": 11,
+              "intent": 9,
+              "roles": 15
+            }
+          }
+        },
+        {
+          "task": 54,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "OUT_OF_SCOPE",
+          "db": "fail",
+          "nl": "fail",
+          "reference_error": true,
+          "turns": 19,
+          "recorded_errors": 2,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 2
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_email",
+                  "error": null
+                },
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": []
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": []
+            },
+            {
+              "turn": 6,
+              "tools": [
+                {
+                  "tool": "get_item_details",
+                  "error": null
+                },
+                {
+                  "tool": "get_product_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 7,
+              "tools": []
+            },
+            {
+              "turn": 8,
+              "tools": []
+            },
+            {
+              "turn": 9,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "exchange_delivered_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 10,
+              "tools": []
+            },
+            {
+              "turn": 11,
+              "tools": []
+            },
+            {
+              "turn": 12,
+              "tools": []
+            },
+            {
+              "turn": 13,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 14,
+              "tools": []
+            },
+            {
+              "turn": 15,
+              "tools": []
+            },
+            {
+              "turn": 16,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 17,
+              "tools": []
+            },
+            {
+              "turn": 18,
+              "tools": []
+            },
+            {
+              "turn": 19,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 89,
+            "input_tokens": 281792,
+            "output_tokens": 6394,
+            "tokens": 288186,
+            "cny": 0.0288186,
+            "service_requests": 68,
+            "service_cny": 0.0248509,
+            "stages": {
+              "user": 20,
+              "plan": 19,
+              "intent": 18,
+              "roles": 30,
+              "composer": 1,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 57,
+          "trial": 1,
+          "valid": false,
+          "success": false,
+          "aborted": true,
+          "pending": false,
+          "stop": "CYCLE",
+          "db": "pass",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 11,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                },
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                },
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": []
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": []
+            },
+            {
+              "turn": 8,
+              "tools": []
+            },
+            {
+              "turn": 9,
+              "tools": []
+            },
+            {
+              "turn": 10,
+              "tools": []
+            },
+            {
+              "turn": 11,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 28,
+            "input_tokens": 44152,
+            "output_tokens": 1272,
+            "tokens": 45424,
+            "cny": 0.0045424,
+            "service_requests": 17,
+            "service_cny": 0.0034859,
+            "stages": {
+              "user": 11,
+              "plan": 11,
+              "intent": 2,
+              "roles": 4
+            }
+          }
+        },
+        {
+          "task": 64,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": true,
+          "turns": 8,
+          "recorded_errors": 2,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 2
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": []
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "get_product_details",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": [
+                {
+                  "tool": "get_product_details",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 7,
+              "tools": []
+            },
+            {
+              "turn": 8,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 32,
+            "input_tokens": 77609,
+            "output_tokens": 2214,
+            "tokens": 79823,
+            "cny": 0.0079823,
+            "service_requests": 23,
+            "service_cny": 0.0071658,
+            "stages": {
+              "user": 9,
+              "plan": 8,
+              "intent": 6,
+              "roles": 9
+            }
+          }
+        },
+        {
+          "task": 65,
+          "trial": 1,
+          "valid": true,
+          "success": true,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "pass",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 11,
+          "recorded_errors": 3,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 3
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                },
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "exchange_delivered_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": [
+                {
+                  "tool": "exchange_delivered_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 8,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 9,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_address",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 10,
+              "tools": []
+            },
+            {
+              "turn": 11,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 57,
+            "input_tokens": 169918,
+            "output_tokens": 4344,
+            "tokens": 174262,
+            "cny": 0.0174262,
+            "service_requests": 45,
+            "service_cny": 0.0159978,
+            "stages": {
+              "user": 12,
+              "plan": 11,
+              "intent": 11,
+              "roles": 21,
+              "composer": 2
+            }
+          }
+        },
+        {
+          "task": 76,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "fail",
+          "reference_error": false,
+          "turns": 9,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": []
+            },
+            {
+              "turn": 8,
+              "tools": []
+            },
+            {
+              "turn": 9,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 36,
+            "input_tokens": 87281,
+            "output_tokens": 3131,
+            "tokens": 90412,
+            "cny": 0.0090412,
+            "service_requests": 25,
+            "service_cny": 0.0074959,
+            "stages": {
+              "user": 10,
+              "plan": 9,
+              "intent": 8,
+              "roles": 8,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 97,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 21,
+          "recorded_errors": 1,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 1
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                },
+                {
+                  "tool": "get_product_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": []
+            },
+            {
+              "turn": 8,
+              "tools": []
+            },
+            {
+              "turn": 9,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 10,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_address",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 11,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_address",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 12,
+              "tools": []
+            },
+            {
+              "turn": 13,
+              "tools": []
+            },
+            {
+              "turn": 14,
+              "tools": [
+                {
+                  "tool": "exchange_delivered_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 15,
+              "tools": []
+            },
+            {
+              "turn": 16,
+              "tools": []
+            },
+            {
+              "turn": 17,
+              "tools": []
+            },
+            {
+              "turn": 18,
+              "tools": []
+            },
+            {
+              "turn": 19,
+              "tools": []
+            },
+            {
+              "turn": 20,
+              "tools": []
+            },
+            {
+              "turn": 21,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 88,
+            "input_tokens": 255840,
+            "output_tokens": 5146,
+            "tokens": 260986,
+            "cny": 0.0260986,
+            "service_requests": 66,
+            "service_cny": 0.0224266,
+            "stages": {
+              "user": 22,
+              "plan": 21,
+              "intent": 18,
+              "roles": 26,
+              "confirm": 1
+            }
+          }
+        },
+        {
+          "task": 100,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 6,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": []
+            },
+            {
+              "turn": 6,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 24,
+            "input_tokens": 54049,
+            "output_tokens": 2139,
+            "tokens": 56188,
+            "cny": 0.0056188,
+            "service_requests": 17,
+            "service_cny": 0.0049749,
+            "stages": {
+              "user": 7,
+              "plan": 6,
+              "intent": 5,
+              "roles": 6
+            }
+          }
+        },
+        {
+          "task": 104,
+          "trial": 1,
+          "valid": false,
+          "success": false,
+          "aborted": true,
+          "pending": false,
+          "stop": "DIALOGUE_LIMIT",
+          "db": "fail",
+          "nl": "fail",
+          "reference_error": false,
+          "turns": 24,
+          "recorded_errors": 7,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 7
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_email",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": []
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 8,
+              "tools": []
+            },
+            {
+              "turn": 9,
+              "tools": []
+            },
+            {
+              "turn": 10,
+              "tools": []
+            },
+            {
+              "turn": 11,
+              "tools": []
+            },
+            {
+              "turn": 12,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 13,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 14,
+              "tools": []
+            },
+            {
+              "turn": 15,
+              "tools": []
+            },
+            {
+              "turn": 16,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "get_order_details",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 17,
+              "tools": []
+            },
+            {
+              "turn": 18,
+              "tools": []
+            },
+            {
+              "turn": 19,
+              "tools": []
+            },
+            {
+              "turn": 20,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 21,
+              "tools": []
+            },
+            {
+              "turn": 22,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": "other"
+                },
+                {
+                  "tool": "get_order_details",
+                  "error": "other"
+                },
+                {
+                  "tool": "get_order_details",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 23,
+              "tools": []
+            },
+            {
+              "turn": 24,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 110,
+            "input_tokens": 379542,
+            "output_tokens": 8918,
+            "tokens": 388460,
+            "cny": 0.038846,
+            "service_requests": 85,
+            "service_cny": 0.0336272,
+            "stages": {
+              "user": 24,
+              "plan": 24,
+              "intent": 23,
+              "roles": 37,
+              "composer": 1,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 111,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "fail",
+          "reference_error": false,
+          "turns": 11,
+          "recorded_errors": 1,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 1
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": []
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 8,
+              "tools": []
+            },
+            {
+              "turn": 9,
+              "tools": [
+                {
+                  "tool": "get_product_details",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 10,
+              "tools": []
+            },
+            {
+              "turn": 11,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 47,
+            "input_tokens": 128318,
+            "output_tokens": 3286,
+            "tokens": 131604,
+            "cny": 0.0131604,
+            "service_requests": 34,
+            "service_cny": 0.0113004,
+            "stages": {
+              "user": 12,
+              "plan": 11,
+              "intent": 10,
+              "roles": 13,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 113,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "pass",
+          "reference_error": false,
+          "turns": 5,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": []
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                },
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 17,
+            "input_tokens": 30186,
+            "output_tokens": 801,
+            "tokens": 30987,
+            "cny": 0.0030987,
+            "service_requests": 10,
+            "service_cny": 0.0025798,
+            "stages": {
+              "user": 6,
+              "plan": 4,
+              "intent": 2,
+              "roles": 3,
+              "confirm": 1,
+              "judge": 1
+            }
+          }
+        }
+      ],
+      "summary": {
+        "planned": 14,
+        "valid": 11,
+        "success": 2,
+        "valid_failed": 9,
+        "failed": 12,
+        "invalid": 3,
+        "pending": 0,
+        "aborted": 3,
+        "reference_errors": 2,
+        "terminations": {
+          "STOP": 10,
+          "DIALOGUE_LIMIT": 2,
+          "OUT_OF_SCOPE": 1,
+          "CYCLE": 1
+        },
+        "db": {
+          "pass": 4,
+          "fail": 10,
+          "na": 0,
+          "unknown": 0
+        },
+        "nl": {
+          "pass": 2,
+          "fail": 5,
+          "na": 7,
+          "unknown": 0
+        },
+        "valid_db": {
+          "pass": 3,
+          "fail": 8,
+          "na": 0,
+          "unknown": 0
+        },
+        "valid_nl": {
+          "pass": 2,
+          "fail": 4,
+          "na": 5,
+          "unknown": 0
+        },
+        "errors": {
+          "skill": 0,
+          "single_tool": 0,
+          "other": 16
+        },
+        "recorded_errors": 16,
+        "error_gaps": 0,
+        "damaged_events": 0,
+        "turns": 177,
+        "usage": {
+          "requests": 744,
+          "service_requests": 549,
+          "tokens": 2016968,
+          "input_tokens": 1968151,
+          "output_tokens": 48817,
+          "cny": 0.2016968,
+          "service_cny": 0.1730297
+        },
+        "coverage": {
+          "requests": 14,
+          "service_requests": 14,
+          "tokens": 14,
+          "input_tokens": 14,
+          "output_tokens": 14,
+          "cny": 14,
+          "service_cny": 14
+        }
+      },
+      "missing_manifest": false
+    },
+    "pairs": [
+      {
+        "task": 16,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": true
+      },
+      {
+        "task": 18,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": false
+      },
+      {
+        "task": 24,
+        "trial": 1,
+        "change": "gain",
+        "jointly_valid": true
+      },
+      {
+        "task": 33,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": true
+      },
+      {
+        "task": 54,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": true
+      },
+      {
+        "task": 57,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": false
+      },
+      {
+        "task": 64,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": true
+      },
+      {
+        "task": 65,
+        "trial": 1,
+        "change": "both_pass",
+        "jointly_valid": true
+      },
+      {
+        "task": 76,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": true
+      },
+      {
+        "task": 97,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": true
+      },
+      {
+        "task": 100,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": true
+      },
+      {
+        "task": 104,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": false
+      },
+      {
+        "task": 111,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": true
+      },
+      {
+        "task": 113,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": true
+      }
+    ],
+    "changes": {
+      "gain": 1,
+      "loss": 0,
+      "both_pass": 1,
+      "both_fail": 12,
+      "unknown": 0
+    },
+    "valid_changes": {
+      "gain": 1,
+      "loss": 0,
+      "both_pass": 1,
+      "both_fail": 9,
+      "unknown": 0
+    },
+    "differences": [
+      "service_v2",
+      "source"
+    ]
+  },
+  "fresh": {
+    "before": {
+      "config": {
+        "model": "glm-4-flashx-250414",
+        "profile": "plan-multi",
+        "parallel": 3,
+        "trials": 1,
+        "guided_tools": "开",
+        "service_v2": "关",
+        "dialogue_limit": 24,
+        "token_cap": 49999989,
+        "data": "ad807d5fa79f",
+        "source": "4d17009cd65e",
+        "transport": "db328418007b",
+        "adapter": "f85bb82d5c6e",
+        "runner": "59580c1ac0b5",
+        "plan": "20cc10f5cd5f"
+      },
+      "cases": [
+        {
+          "task": 8,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 6,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": []
+            },
+            {
+              "turn": 3,
+              "tools": []
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": []
+            },
+            {
+              "turn": 6,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 26,
+            "input_tokens": 38176,
+            "output_tokens": 1159,
+            "tokens": 39335,
+            "cny": 0.0039335,
+            "service_requests": 19,
+            "service_cny": 0.0034574,
+            "stages": {
+              "user": 7,
+              "plan": 6,
+              "intent": 6,
+              "roles": 7
+            }
+          }
+        },
+        {
+          "task": 9,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 9,
+          "recorded_errors": 2,
+          "errors": {
+            "skill": 1,
+            "single_tool": 0,
+            "other": 1
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "get_item_details",
+                  "error": null
+                },
+                {
+                  "tool": "get_item_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": [
+                {
+                  "tool": "exchange_delivered_order_items",
+                  "error": "skill"
+                },
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "exchange_delivered_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 8,
+              "tools": []
+            },
+            {
+              "turn": 9,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 43,
+            "input_tokens": 150174,
+            "output_tokens": 2461,
+            "tokens": 152635,
+            "cny": 0.0152635,
+            "service_requests": 33,
+            "service_cny": 0.01426,
+            "stages": {
+              "user": 10,
+              "plan": 9,
+              "intent": 9,
+              "roles": 15
+            }
+          }
+        },
+        {
+          "task": 17,
+          "trial": 1,
+          "valid": true,
+          "success": true,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "pass",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 5,
+          "recorded_errors": 1,
+          "errors": {
+            "skill": 1,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": []
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                },
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_address",
+                  "error": "skill"
+                },
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "modify_pending_order_address",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_address",
+                  "error": null
+                }
+              ]
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 27,
+            "input_tokens": 90564,
+            "output_tokens": 1633,
+            "tokens": 92197,
+            "cny": 0.0092197,
+            "service_requests": 21,
+            "service_cny": 0.0087961,
+            "stages": {
+              "user": 6,
+              "plan": 5,
+              "intent": 4,
+              "roles": 11,
+              "confirm": 1
+            }
+          }
+        },
+        {
+          "task": 27,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "OUT_OF_SCOPE",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 19,
+          "recorded_errors": 7,
+          "errors": {
+            "skill": 6,
+            "single_tool": 0,
+            "other": 1
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": []
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": "other"
+                },
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 8,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "skill"
+                },
+                {
+                  "tool": "load_skill",
+                  "error": "skill"
+                }
+              ]
+            },
+            {
+              "turn": 9,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "skill"
+                }
+              ]
+            },
+            {
+              "turn": 10,
+              "tools": []
+            },
+            {
+              "turn": 11,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "skill"
+                }
+              ]
+            },
+            {
+              "turn": 12,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "skill"
+                }
+              ]
+            },
+            {
+              "turn": 13,
+              "tools": []
+            },
+            {
+              "turn": 14,
+              "tools": [
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": "skill"
+                },
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 15,
+              "tools": []
+            },
+            {
+              "turn": 16,
+              "tools": []
+            },
+            {
+              "turn": 17,
+              "tools": []
+            },
+            {
+              "turn": 18,
+              "tools": []
+            },
+            {
+              "turn": 19,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 98,
+            "input_tokens": 559742,
+            "output_tokens": 6580,
+            "tokens": 566322,
+            "cny": 0.0566322,
+            "service_requests": 78,
+            "service_cny": 0.0526834,
+            "stages": {
+              "user": 20,
+              "plan": 19,
+              "intent": 16,
+              "roles": 36,
+              "composer": 2,
+              "confirm": 5
+            }
+          }
+        },
+        {
+          "task": 28,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "OUT_OF_SCOPE",
+          "db": "fail",
+          "nl": "fail",
+          "reference_error": false,
+          "turns": 4,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 18,
+            "input_tokens": 32431,
+            "output_tokens": 1067,
+            "tokens": 33498,
+            "cny": 0.0033498,
+            "service_requests": 12,
+            "service_cny": 0.0029064,
+            "stages": {
+              "user": 5,
+              "plan": 4,
+              "intent": 4,
+              "roles": 4,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 29,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "fail",
+          "reference_error": false,
+          "turns": 21,
+          "recorded_errors": 5,
+          "errors": {
+            "skill": 2,
+            "single_tool": 0,
+            "other": 3
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "get_product_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": [
+                {
+                  "tool": "exchange_delivered_order_items",
+                  "error": "skill"
+                },
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "exchange_delivered_order_items",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 7,
+              "tools": [
+                {
+                  "tool": "exchange_delivered_order_items",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 8,
+              "tools": []
+            },
+            {
+              "turn": 9,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 10,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 11,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 12,
+              "tools": [
+                {
+                  "tool": "exchange_delivered_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 13,
+              "tools": []
+            },
+            {
+              "turn": 14,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 15,
+              "tools": [
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": "skill"
+                },
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 16,
+              "tools": [
+                {
+                  "tool": "exchange_delivered_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 17,
+              "tools": []
+            },
+            {
+              "turn": 18,
+              "tools": []
+            },
+            {
+              "turn": 19,
+              "tools": []
+            },
+            {
+              "turn": 20,
+              "tools": []
+            },
+            {
+              "turn": 21,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 107,
+            "input_tokens": 853206,
+            "output_tokens": 7891,
+            "tokens": 861097,
+            "cny": 0.0861097,
+            "service_requests": 84,
+            "service_cny": 0.0790129,
+            "stages": {
+              "user": 22,
+              "plan": 21,
+              "intent": 20,
+              "roles": 40,
+              "confirm": 1,
+              "composer": 2,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 55,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": true,
+          "turns": 8,
+          "recorded_errors": 1,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 1
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_email",
+                  "error": "other"
+                },
+                {
+                  "tool": "find_user_id_by_email",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 7,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 8,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 42,
+            "input_tokens": 161981,
+            "output_tokens": 3144,
+            "tokens": 165125,
+            "cny": 0.0165125,
+            "service_requests": 33,
+            "service_cny": 0.0154418,
+            "stages": {
+              "user": 9,
+              "plan": 8,
+              "intent": 6,
+              "roles": 16,
+              "confirm": 2,
+              "composer": 1
+            }
+          }
+        },
+        {
+          "task": 63,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "fail",
+          "reference_error": false,
+          "turns": 8,
+          "recorded_errors": 1,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 1
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": []
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": [
+                {
+                  "tool": "list_all_product_types",
+                  "error": null
+                },
+                {
+                  "tool": "get_item_details",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 8,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 39,
+            "input_tokens": 125078,
+            "output_tokens": 2179,
+            "tokens": 127257,
+            "cny": 0.0127257,
+            "service_requests": 29,
+            "service_cny": 0.0114693,
+            "stages": {
+              "user": 9,
+              "plan": 8,
+              "intent": 8,
+              "roles": 13,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 72,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": true,
+          "pending": false,
+          "stop": "TOO_MANY_ERRORS",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 14,
+          "recorded_errors": 10,
+          "errors": {
+            "skill": 1,
+            "single_tool": 0,
+            "other": 9
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": []
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_address",
+                  "error": "skill"
+                },
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "other"
+                },
+                {
+                  "tool": "modify_pending_order_address",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": []
+            },
+            {
+              "turn": 8,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "other"
+                },
+                {
+                  "tool": "modify_pending_order_address",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 9,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 10,
+              "tools": [
+                {
+                  "tool": "get_item_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 11,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 12,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 13,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 14,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_address",
+                  "error": "other"
+                }
+              ]
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 70,
+            "input_tokens": 310145,
+            "output_tokens": 4648,
+            "tokens": 314793,
+            "cny": 0.0314793,
+            "service_requests": 56,
+            "service_cny": 0.0294416,
+            "stages": {
+              "user": 14,
+              "plan": 14,
+              "intent": 14,
+              "roles": 27,
+              "composer": 1
+            }
+          }
+        },
+        {
+          "task": 91,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 22,
+          "recorded_errors": 3,
+          "errors": {
+            "skill": 1,
+            "single_tool": 0,
+            "other": 2
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": [
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 7,
+              "tools": [
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 8,
+              "tools": []
+            },
+            {
+              "turn": 9,
+              "tools": []
+            },
+            {
+              "turn": 10,
+              "tools": []
+            },
+            {
+              "turn": 11,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 12,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 13,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                },
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 14,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 15,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                },
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                },
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 16,
+              "tools": []
+            },
+            {
+              "turn": 17,
+              "tools": []
+            },
+            {
+              "turn": 18,
+              "tools": []
+            },
+            {
+              "turn": 19,
+              "tools": [
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 20,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "skill"
+                },
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 21,
+              "tools": []
+            },
+            {
+              "turn": 22,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 122,
+            "input_tokens": 852758,
+            "output_tokens": 9328,
+            "tokens": 862086,
+            "cny": 0.0862086,
+            "service_requests": 99,
+            "service_cny": 0.0810189,
+            "stages": {
+              "user": 23,
+              "plan": 22,
+              "intent": 23,
+              "roles": 46,
+              "composer": 7,
+              "confirm": 1
+            }
+          }
+        }
+      ],
+      "summary": {
+        "planned": 10,
+        "valid": 10,
+        "success": 1,
+        "valid_failed": 9,
+        "failed": 9,
+        "invalid": 0,
+        "pending": 0,
+        "aborted": 1,
+        "reference_errors": 1,
+        "terminations": {
+          "STOP": 7,
+          "OUT_OF_SCOPE": 2,
+          "TOO_MANY_ERRORS": 1
+        },
+        "db": {
+          "pass": 1,
+          "fail": 9,
+          "na": 0,
+          "unknown": 0
+        },
+        "nl": {
+          "pass": 0,
+          "fail": 3,
+          "na": 7,
+          "unknown": 0
+        },
+        "valid_db": {
+          "pass": 1,
+          "fail": 9,
+          "na": 0,
+          "unknown": 0
+        },
+        "valid_nl": {
+          "pass": 0,
+          "fail": 3,
+          "na": 7,
+          "unknown": 0
+        },
+        "errors": {
+          "skill": 12,
+          "single_tool": 0,
+          "other": 18
+        },
+        "recorded_errors": 30,
+        "error_gaps": 0,
+        "damaged_events": 0,
+        "turns": 116,
+        "usage": {
+          "requests": 592,
+          "service_requests": 464,
+          "tokens": 3214345,
+          "input_tokens": 3174255,
+          "output_tokens": 40090,
+          "cny": 0.3214345,
+          "service_cny": 0.2984878
+        },
+        "coverage": {
+          "requests": 10,
+          "service_requests": 10,
+          "tokens": 10,
+          "input_tokens": 10,
+          "output_tokens": 10,
+          "cny": 10,
+          "service_cny": 10
+        }
+      },
+      "missing_manifest": false
+    },
+    "after": {
+      "config": {
+        "model": "glm-4-flashx-250414",
+        "profile": "plan-multi",
+        "parallel": 3,
+        "trials": 1,
+        "guided_tools": "开",
+        "service_v2": "开",
+        "dialogue_limit": 24,
+        "token_cap": 49999989,
+        "data": "ad807d5fa79f",
+        "source": "b4f24188a620",
+        "transport": "db328418007b",
+        "adapter": "f85bb82d5c6e",
+        "runner": "59580c1ac0b5",
+        "plan": "20cc10f5cd5f"
+      },
+      "cases": [
+        {
+          "task": 8,
+          "trial": 1,
+          "valid": false,
+          "success": false,
+          "aborted": true,
+          "pending": false,
+          "stop": "CYCLE",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 7,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": []
+            },
+            {
+              "turn": 3,
+              "tools": []
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": []
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 14,
+            "input_tokens": 8114,
+            "output_tokens": 693,
+            "tokens": 8807,
+            "cny": 0.0008807,
+            "service_requests": 7,
+            "service_cny": 0.0004537,
+            "stages": {
+              "user": 7,
+              "plan": 7
+            }
+          }
+        },
+        {
+          "task": 9,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "OUT_OF_SCOPE",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 5,
+          "recorded_errors": 3,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 3
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "transfer_to_human_agents",
+                  "error": null
+                }
+              ]
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 18,
+            "input_tokens": 19413,
+            "output_tokens": 766,
+            "tokens": 20179,
+            "cny": 0.0020179,
+            "service_requests": 12,
+            "service_cny": 0.0016378,
+            "stages": {
+              "user": 6,
+              "plan": 5,
+              "intent": 4,
+              "roles": 3
+            }
+          }
+        },
+        {
+          "task": 17,
+          "trial": 1,
+          "valid": true,
+          "success": true,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "pass",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 5,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": []
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                },
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "modify_pending_order_address",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_address",
+                  "error": null
+                }
+              ]
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 22,
+            "input_tokens": 56908,
+            "output_tokens": 1296,
+            "tokens": 58204,
+            "cny": 0.0058204,
+            "service_requests": 16,
+            "service_cny": 0.0054231,
+            "stages": {
+              "user": 6,
+              "plan": 5,
+              "intent": 3,
+              "roles": 7,
+              "confirm": 1
+            }
+          }
+        },
+        {
+          "task": 27,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 6,
+          "recorded_errors": 0,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 0
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "get_item_details",
+                  "error": null
+                },
+                {
+                  "tool": "get_item_details",
+                  "error": null
+                },
+                {
+                  "tool": "get_product_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 26,
+            "input_tokens": 71051,
+            "output_tokens": 2094,
+            "tokens": 73145,
+            "cny": 0.0073145,
+            "service_requests": 19,
+            "service_cny": 0.0066731,
+            "stages": {
+              "user": 7,
+              "plan": 6,
+              "intent": 5,
+              "roles": 8
+            }
+          }
+        },
+        {
+          "task": 28,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "OUT_OF_SCOPE",
+          "db": "fail",
+          "nl": "fail",
+          "reference_error": false,
+          "turns": 19,
+          "recorded_errors": 3,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 3
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                },
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 8,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 9,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 10,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 11,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 12,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 13,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 14,
+              "tools": []
+            },
+            {
+              "turn": 15,
+              "tools": []
+            },
+            {
+              "turn": 16,
+              "tools": []
+            },
+            {
+              "turn": 17,
+              "tools": []
+            },
+            {
+              "turn": 18,
+              "tools": []
+            },
+            {
+              "turn": 19,
+              "tools": [
+                {
+                  "tool": "transfer_to_human_agents",
+                  "error": null
+                }
+              ]
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 98,
+            "input_tokens": 331088,
+            "output_tokens": 6539,
+            "tokens": 337627,
+            "cny": 0.0337627,
+            "service_requests": 77,
+            "service_cny": 0.0300819,
+            "stages": {
+              "user": 20,
+              "plan": 19,
+              "intent": 17,
+              "roles": 35,
+              "confirm": 1,
+              "composer": 5,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 29,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "fail",
+          "reference_error": false,
+          "turns": 10,
+          "recorded_errors": 1,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 1
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": []
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "get_product_details",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": []
+            },
+            {
+              "turn": 8,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 9,
+              "tools": []
+            },
+            {
+              "turn": 10,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 39,
+            "input_tokens": 95896,
+            "output_tokens": 3115,
+            "tokens": 99011,
+            "cny": 0.0099011,
+            "service_requests": 27,
+            "service_cny": 0.008252,
+            "stages": {
+              "user": 11,
+              "plan": 10,
+              "intent": 8,
+              "roles": 9,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 55,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": true,
+          "turns": 12,
+          "recorded_errors": 1,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 1
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_email",
+                  "error": "other"
+                },
+                {
+                  "tool": "find_user_id_by_email",
+                  "error": null
+                },
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": []
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": []
+            },
+            {
+              "turn": 6,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                },
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 7,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                },
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 8,
+              "tools": []
+            },
+            {
+              "turn": 9,
+              "tools": []
+            },
+            {
+              "turn": 10,
+              "tools": []
+            },
+            {
+              "turn": 11,
+              "tools": []
+            },
+            {
+              "turn": 12,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 57,
+            "input_tokens": 156148,
+            "output_tokens": 4624,
+            "tokens": 160772,
+            "cny": 0.0160772,
+            "service_requests": 44,
+            "service_cny": 0.0139472,
+            "stages": {
+              "user": 13,
+              "plan": 12,
+              "intent": 9,
+              "roles": 18,
+              "confirm": 1,
+              "composer": 4
+            }
+          }
+        },
+        {
+          "task": 63,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "fail",
+          "reference_error": false,
+          "turns": 14,
+          "recorded_errors": 1,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 1
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": []
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": []
+            },
+            {
+              "turn": 8,
+              "tools": []
+            },
+            {
+              "turn": 9,
+              "tools": [
+                {
+                  "tool": "get_product_details",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 10,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 11,
+              "tools": []
+            },
+            {
+              "turn": 12,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 13,
+              "tools": [
+                {
+                  "tool": "cancel_pending_order",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 14,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 59,
+            "input_tokens": 155750,
+            "output_tokens": 3576,
+            "tokens": 159326,
+            "cny": 0.0159326,
+            "service_requests": 43,
+            "service_cny": 0.0133362,
+            "stages": {
+              "user": 15,
+              "plan": 14,
+              "intent": 11,
+              "roles": 17,
+              "confirm": 1,
+              "judge": 1
+            }
+          }
+        },
+        {
+          "task": 72,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 13,
+          "recorded_errors": 2,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 2
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                },
+                {
+                  "tool": "load_skill",
+                  "error": null
+                },
+                {
+                  "tool": "modify_pending_order_address",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": []
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": []
+            },
+            {
+              "turn": 6,
+              "tools": []
+            },
+            {
+              "turn": 7,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 8,
+              "tools": []
+            },
+            {
+              "turn": 9,
+              "tools": [
+                {
+                  "tool": "modify_pending_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 10,
+              "tools": []
+            },
+            {
+              "turn": 11,
+              "tools": []
+            },
+            {
+              "turn": 12,
+              "tools": []
+            },
+            {
+              "turn": 13,
+              "tools": []
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 63,
+            "input_tokens": 166913,
+            "output_tokens": 5071,
+            "tokens": 171984,
+            "cny": 0.0171984,
+            "service_requests": 49,
+            "service_cny": 0.0149961,
+            "stages": {
+              "user": 14,
+              "plan": 13,
+              "intent": 8,
+              "roles": 17,
+              "confirm": 11
+            }
+          }
+        },
+        {
+          "task": 91,
+          "trial": 1,
+          "valid": true,
+          "success": false,
+          "aborted": false,
+          "pending": false,
+          "stop": "STOP",
+          "db": "fail",
+          "nl": "na",
+          "reference_error": false,
+          "turns": 8,
+          "recorded_errors": 1,
+          "errors": {
+            "skill": 0,
+            "single_tool": 0,
+            "other": 1
+          },
+          "error_gap": false,
+          "timeline": [
+            {
+              "turn": 1,
+              "tools": []
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "tool": "find_user_id_by_name_zip",
+                  "error": null
+                },
+                {
+                  "tool": "get_user_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "tool": "load_skill",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": []
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": "other"
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "tools": [
+                {
+                  "tool": "get_order_details",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 7,
+              "tools": [
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": null
+                }
+              ]
+            },
+            {
+              "turn": 8,
+              "tools": [
+                {
+                  "tool": "return_delivered_order_items",
+                  "error": null
+                }
+              ]
+            }
+          ],
+          "damaged_events": 0,
+          "usage": {
+            "requests": 36,
+            "input_tokens": 106904,
+            "output_tokens": 2647,
+            "tokens": 109551,
+            "cny": 0.0109551,
+            "service_requests": 27,
+            "service_cny": 0.0098993,
+            "stages": {
+              "user": 9,
+              "plan": 8,
+              "intent": 6,
+              "roles": 12,
+              "confirm": 1
+            }
+          }
+        }
+      ],
+      "summary": {
+        "planned": 10,
+        "valid": 9,
+        "success": 1,
+        "valid_failed": 8,
+        "failed": 9,
+        "invalid": 1,
+        "pending": 0,
+        "aborted": 1,
+        "reference_errors": 1,
+        "terminations": {
+          "CYCLE": 1,
+          "OUT_OF_SCOPE": 2,
+          "STOP": 7
+        },
+        "db": {
+          "pass": 1,
+          "fail": 9,
+          "na": 0,
+          "unknown": 0
+        },
+        "nl": {
+          "pass": 0,
+          "fail": 3,
+          "na": 7,
+          "unknown": 0
+        },
+        "valid_db": {
+          "pass": 1,
+          "fail": 8,
+          "na": 0,
+          "unknown": 0
+        },
+        "valid_nl": {
+          "pass": 0,
+          "fail": 3,
+          "na": 6,
+          "unknown": 0
+        },
+        "errors": {
+          "skill": 0,
+          "single_tool": 0,
+          "other": 12
+        },
+        "recorded_errors": 12,
+        "error_gaps": 0,
+        "damaged_events": 0,
+        "turns": 99,
+        "usage": {
+          "requests": 432,
+          "service_requests": 321,
+          "tokens": 1198606,
+          "input_tokens": 1168185,
+          "output_tokens": 30421,
+          "cny": 0.1198606,
+          "service_cny": 0.1047004
+        },
+        "coverage": {
+          "requests": 10,
+          "service_requests": 10,
+          "tokens": 10,
+          "input_tokens": 10,
+          "output_tokens": 10,
+          "cny": 10,
+          "service_cny": 10
+        }
+      },
+      "missing_manifest": false
+    },
+    "pairs": [
+      {
+        "task": 8,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": false
+      },
+      {
+        "task": 9,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": true
+      },
+      {
+        "task": 17,
+        "trial": 1,
+        "change": "both_pass",
+        "jointly_valid": true
+      },
+      {
+        "task": 27,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": true
+      },
+      {
+        "task": 28,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": true
+      },
+      {
+        "task": 29,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": true
+      },
+      {
+        "task": 55,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": true
+      },
+      {
+        "task": 63,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": true
+      },
+      {
+        "task": 72,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": true
+      },
+      {
+        "task": 91,
+        "trial": 1,
+        "change": "both_fail",
+        "jointly_valid": true
+      }
+    ],
+    "changes": {
+      "gain": 0,
+      "loss": 0,
+      "both_pass": 1,
+      "both_fail": 9,
+      "unknown": 0
+    },
+    "valid_changes": {
+      "gain": 0,
+      "loss": 0,
+      "both_pass": 1,
+      "both_fail": 8,
+      "unknown": 0
+    },
+    "differences": [
+      "service_v2",
+      "source"
+    ]
+  }
+}

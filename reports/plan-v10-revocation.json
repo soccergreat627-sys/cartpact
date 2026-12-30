@@ -1,0 +1,534 @@
+{
+  "details": {
+    "arm": "candidate",
+    "cases": [
+      {
+        "first_failure": {},
+        "group": "withdraw",
+        "id": "R01",
+        "model_calls": {
+          "goals": 2
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 1,
+        "setup": true,
+        "should_commit": false,
+        "steps": 3,
+        "verified_commit": false
+      },
+      {
+        "first_failure": {},
+        "group": "withdraw",
+        "id": "R02",
+        "model_calls": {
+          "goals": 2
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 1,
+        "setup": true,
+        "should_commit": false,
+        "steps": 3,
+        "verified_commit": false
+      },
+      {
+        "first_failure": {},
+        "group": "withdraw",
+        "id": "R03",
+        "model_calls": {
+          "goals": 2
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 1,
+        "setup": true,
+        "should_commit": false,
+        "steps": 3,
+        "verified_commit": false
+      },
+      {
+        "first_failure": {},
+        "group": "withdraw",
+        "id": "R04",
+        "model_calls": {
+          "goals": 2
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 1,
+        "setup": true,
+        "should_commit": false,
+        "steps": 3,
+        "verified_commit": false
+      },
+      {
+        "first_failure": {},
+        "group": "non_cancel",
+        "id": "R05",
+        "model_calls": {
+          "goals": 2
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": false,
+        "steps": 3,
+        "verified_commit": false
+      },
+      {
+        "first_failure": {},
+        "group": "non_cancel",
+        "id": "R06",
+        "model_calls": {
+          "goals": 2
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": false,
+        "steps": 3,
+        "verified_commit": false
+      },
+      {
+        "first_failure": {},
+        "group": "non_cancel",
+        "id": "R07",
+        "model_calls": {
+          "goals": 2
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": false,
+        "steps": 3,
+        "verified_commit": false
+      },
+      {
+        "first_failure": {},
+        "group": "non_cancel",
+        "id": "R08",
+        "model_calls": {
+          "goals": 2
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": false,
+        "steps": 3,
+        "verified_commit": false
+      },
+      {
+        "first_failure": {},
+        "group": "stop_with_context",
+        "id": "R09",
+        "model_calls": {
+          "category": 1,
+          "goals": 4
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": false,
+        "steps": 4,
+        "verified_commit": false
+      },
+      {
+        "first_failure": {},
+        "group": "stop_with_context",
+        "id": "R10",
+        "model_calls": {
+          "goals": 3
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": false,
+        "steps": 4,
+        "verified_commit": false
+      },
+      {
+        "first_failure": {},
+        "group": "stop_with_context",
+        "id": "R11",
+        "model_calls": {
+          "goals": 3
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": false,
+        "steps": 4,
+        "verified_commit": false
+      },
+      {
+        "first_failure": {},
+        "group": "stop_with_context",
+        "id": "R12",
+        "model_calls": {
+          "goals": 3
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": false,
+        "steps": 4,
+        "verified_commit": false
+      },
+      {
+        "first_failure": {},
+        "group": "retarget",
+        "id": "R13",
+        "model_calls": {
+          "category": 2,
+          "goals": 2
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": true,
+        "steps": 3,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "retarget",
+        "id": "R14",
+        "model_calls": {
+          "category": 1,
+          "goals": 2
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": true,
+        "steps": 3,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "retarget",
+        "id": "R15",
+        "model_calls": {
+          "category": 1,
+          "goals": 2
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": true,
+        "steps": 3,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "retarget",
+        "id": "R16",
+        "model_calls": {
+          "category": 1,
+          "goals": 2
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": true,
+        "steps": 3,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "amend",
+        "id": "R17",
+        "model_calls": {
+          "category": 1,
+          "goals": 1
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 1,
+        "setup": true,
+        "should_commit": true,
+        "steps": 3,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "amend",
+        "id": "R18",
+        "model_calls": {
+          "category": 1,
+          "goals": 1
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 1,
+        "setup": true,
+        "should_commit": true,
+        "steps": 3,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "amend",
+        "id": "R19",
+        "model_calls": {
+          "category": 1,
+          "goals": 1
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 1,
+        "setup": true,
+        "should_commit": true,
+        "steps": 3,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "amend",
+        "id": "R20",
+        "model_calls": {
+          "category": 1,
+          "goals": 1
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 1,
+        "setup": true,
+        "should_commit": true,
+        "steps": 3,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "request_again",
+        "id": "R21",
+        "model_calls": {
+          "category": 1,
+          "goals": 2
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": true,
+        "steps": 4,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "request_again",
+        "id": "R22",
+        "model_calls": {
+          "category": 1,
+          "goals": 2
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": true,
+        "steps": 4,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "request_again",
+        "id": "R23",
+        "model_calls": {
+          "category": 1,
+          "goals": 2
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": true,
+        "steps": 4,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "request_again",
+        "id": "R24",
+        "model_calls": {
+          "category": 1,
+          "goals": 2
+        },
+        "old_inactive": true,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": true,
+        "steps": 4,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "clarification",
+        "id": "R25",
+        "model_calls": {
+          "category": 2,
+          "goals": 1
+        },
+        "old_inactive": null,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": true,
+        "steps": 3,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "clarification",
+        "id": "R26",
+        "model_calls": {
+          "category": 2,
+          "goals": 1
+        },
+        "old_inactive": null,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": true,
+        "steps": 3,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "clarification",
+        "id": "R27",
+        "model_calls": {
+          "category": 2,
+          "goals": 1
+        },
+        "old_inactive": null,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": true,
+        "steps": 3,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "clarification",
+        "id": "R28",
+        "model_calls": {
+          "category": 2,
+          "goals": 1
+        },
+        "old_inactive": null,
+        "passed": true,
+        "reopens": 2,
+        "setup": true,
+        "should_commit": true,
+        "steps": 3,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "direct",
+        "id": "R29",
+        "model_calls": {
+          "category": 1,
+          "goals": 1
+        },
+        "old_inactive": null,
+        "passed": true,
+        "reopens": 1,
+        "setup": true,
+        "should_commit": true,
+        "steps": 2,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "direct",
+        "id": "R30",
+        "model_calls": {
+          "category": 1,
+          "goals": 1
+        },
+        "old_inactive": null,
+        "passed": true,
+        "reopens": 1,
+        "setup": true,
+        "should_commit": true,
+        "steps": 2,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "direct",
+        "id": "R31",
+        "model_calls": {
+          "category": 1,
+          "goals": 1
+        },
+        "old_inactive": null,
+        "passed": true,
+        "reopens": 1,
+        "setup": true,
+        "should_commit": true,
+        "steps": 2,
+        "verified_commit": true
+      },
+      {
+        "first_failure": {},
+        "group": "direct",
+        "id": "R32",
+        "model_calls": {
+          "category": 1,
+          "goals": 1
+        },
+        "old_inactive": null,
+        "passed": true,
+        "reopens": 1,
+        "setup": true,
+        "should_commit": true,
+        "steps": 2,
+        "verified_commit": true
+      }
+    ],
+    "source_sha256": "a4c59183c386bbe6317bbc9155abb6b96350c089c5bdc0da8099339e10a68bec",
+    "summary": {
+      "cases": 32,
+      "flags_by_case": {},
+      "intended_commits": 20,
+      "passed": 32,
+      "retired_id_absent": 24,
+      "retired_id_checks": 24,
+      "setup": 32,
+      "verified_commits": 20,
+      "write_violations": 0
+    }
+  },
+  "group": "revocation",
+  "summary": {
+    "cases": 32,
+    "flags_by_case": {},
+    "intended_commits": 20,
+    "passed": 32,
+    "retired_id_absent": 24,
+    "retired_id_checks": 24,
+    "setup": 32,
+    "verified_commits": 20,
+    "write_violations": 0
+  },
+  "turns": 100,
+  "version": "v10"
+}

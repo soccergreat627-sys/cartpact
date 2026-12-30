@@ -1,0 +1,4794 @@
+{
+  "version": 1,
+  "summary": {
+    "planned": 61,
+    "task_ids": [
+      0,
+      1,
+      2,
+      3,
+      7,
+      9,
+      11,
+      18,
+      19,
+      20,
+      21,
+      27,
+      29,
+      30,
+      31,
+      32,
+      34,
+      36,
+      37,
+      38,
+      40,
+      41,
+      42,
+      49,
+      52,
+      53,
+      54,
+      56,
+      58,
+      59,
+      60,
+      61,
+      63,
+      64,
+      66,
+      69,
+      70,
+      71,
+      74,
+      75,
+      77,
+      79,
+      80,
+      82,
+      84,
+      86,
+      87,
+      88,
+      89,
+      90,
+      93,
+      94,
+      95,
+      96,
+      98,
+      99,
+      102,
+      105,
+      107,
+      109,
+      110
+    ],
+    "multi": 22,
+    "reference_errors": 7,
+    "prior_pass": 6,
+    "prior_preview": 30,
+    "prior_pass_ids": [
+      52,
+      53,
+      69,
+      82,
+      84,
+      94
+    ],
+    "prior_preview_ids": [
+      7,
+      11,
+      20,
+      29,
+      31,
+      32,
+      38,
+      41,
+      42,
+      52,
+      53,
+      54,
+      56,
+      58,
+      60,
+      61,
+      64,
+      69,
+      70,
+      82,
+      84,
+      90,
+      93,
+      94,
+      96,
+      99,
+      105,
+      107,
+      109,
+      110
+    ],
+    "prior_display": 30,
+    "prior_match": 16,
+    "repeated": 60,
+    "named_reference_order": 22,
+    "named_reference_item": 13,
+    "post_prompt": {
+      "replied": 61,
+      "split_payment": 3,
+      "privacy": 2,
+      "zip_and_street": 4,
+      "exact_item": 11,
+      "exact_new_item": 2
+    },
+    "any_matching_scope": 34
+  },
+  "by_bucket": {
+    "aligned": {
+      "planned": 28,
+      "task_ids": [
+        0,
+        2,
+        9,
+        11,
+        20,
+        27,
+        29,
+        31,
+        40,
+        41,
+        42,
+        49,
+        52,
+        56,
+        60,
+        64,
+        71,
+        75,
+        77,
+        79,
+        80,
+        84,
+        87,
+        96,
+        98,
+        102,
+        105,
+        107
+      ],
+      "multi": 12,
+      "reference_errors": 3,
+      "prior_pass": 2,
+      "prior_preview": 14,
+      "prior_pass_ids": [
+        52,
+        84
+      ],
+      "prior_preview_ids": [
+        11,
+        20,
+        29,
+        31,
+        41,
+        42,
+        52,
+        56,
+        60,
+        64,
+        84,
+        96,
+        105,
+        107
+      ],
+      "prior_display": 14,
+      "prior_match": 7,
+      "repeated": 28,
+      "named_reference_order": 12,
+      "named_reference_item": 7,
+      "post_prompt": {
+        "replied": 28,
+        "split_payment": 0,
+        "privacy": 1,
+        "zip_and_street": 3,
+        "exact_item": 5,
+        "exact_new_item": 1
+      },
+      "any_matching_scope": 28
+    },
+    "no_task": {
+      "planned": 14,
+      "task_ids": [
+        1,
+        3,
+        21,
+        30,
+        32,
+        34,
+        53,
+        54,
+        61,
+        63,
+        70,
+        82,
+        89,
+        90
+      ],
+      "multi": 3,
+      "reference_errors": 2,
+      "prior_pass": 2,
+      "prior_preview": 7,
+      "prior_pass_ids": [
+        53,
+        82
+      ],
+      "prior_preview_ids": [
+        32,
+        53,
+        54,
+        61,
+        70,
+        82,
+        90
+      ],
+      "prior_display": 7,
+      "prior_match": 6,
+      "repeated": 14,
+      "named_reference_order": 5,
+      "named_reference_item": 5,
+      "post_prompt": {
+        "replied": 14,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 5,
+        "exact_new_item": 1
+      },
+      "any_matching_scope": 0
+    },
+    "off_scope": {
+      "planned": 19,
+      "task_ids": [
+        7,
+        18,
+        19,
+        36,
+        37,
+        38,
+        58,
+        59,
+        66,
+        69,
+        74,
+        86,
+        88,
+        93,
+        94,
+        95,
+        99,
+        109,
+        110
+      ],
+      "multi": 7,
+      "reference_errors": 2,
+      "prior_pass": 2,
+      "prior_preview": 9,
+      "prior_pass_ids": [
+        69,
+        94
+      ],
+      "prior_preview_ids": [
+        7,
+        38,
+        58,
+        69,
+        93,
+        94,
+        99,
+        109,
+        110
+      ],
+      "prior_display": 9,
+      "prior_match": 3,
+      "repeated": 18,
+      "named_reference_order": 5,
+      "named_reference_item": 1,
+      "post_prompt": {
+        "replied": 19,
+        "split_payment": 3,
+        "privacy": 1,
+        "zip_and_street": 1,
+        "exact_item": 1,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 6
+    }
+  },
+  "by_slot": {
+    "address": {
+      "planned": 9,
+      "task_ids": [
+        7,
+        41,
+        42,
+        71,
+        87,
+        96,
+        102,
+        109,
+        110
+      ],
+      "multi": 8,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 6,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        7,
+        41,
+        42,
+        96,
+        109,
+        110
+      ],
+      "prior_display": 6,
+      "prior_match": 2,
+      "repeated": 9,
+      "named_reference_order": 4,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 9,
+        "split_payment": 0,
+        "privacy": 2,
+        "zip_and_street": 3,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 8
+    },
+    "conflict": {
+      "planned": 4,
+      "task_ids": [
+        27,
+        59,
+        98,
+        107
+      ],
+      "multi": 3,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 1,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        107
+      ],
+      "prior_display": 1,
+      "prior_match": 1,
+      "repeated": 4,
+      "named_reference_order": 2,
+      "named_reference_item": 1,
+      "post_prompt": {
+        "replied": 4,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 1,
+        "exact_item": 1,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 4
+    },
+    "items": {
+      "planned": 9,
+      "task_ids": [
+        18,
+        19,
+        56,
+        69,
+        86,
+        88,
+        93,
+        94,
+        95
+      ],
+      "multi": 2,
+      "reference_errors": 0,
+      "prior_pass": 2,
+      "prior_preview": 4,
+      "prior_pass_ids": [
+        69,
+        94
+      ],
+      "prior_preview_ids": [
+        56,
+        69,
+        93,
+        94
+      ],
+      "prior_display": 4,
+      "prior_match": 3,
+      "repeated": 8,
+      "named_reference_order": 2,
+      "named_reference_item": 2,
+      "post_prompt": {
+        "replied": 9,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 2,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 4
+    },
+    "none": {
+      "planned": 14,
+      "task_ids": [
+        1,
+        3,
+        21,
+        30,
+        32,
+        34,
+        53,
+        54,
+        61,
+        63,
+        70,
+        82,
+        89,
+        90
+      ],
+      "multi": 3,
+      "reference_errors": 2,
+      "prior_pass": 2,
+      "prior_preview": 7,
+      "prior_pass_ids": [
+        53,
+        82
+      ],
+      "prior_preview_ids": [
+        32,
+        53,
+        54,
+        61,
+        70,
+        82,
+        90
+      ],
+      "prior_display": 7,
+      "prior_match": 6,
+      "repeated": 14,
+      "named_reference_order": 5,
+      "named_reference_item": 5,
+      "post_prompt": {
+        "replied": 14,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 5,
+        "exact_new_item": 1
+      },
+      "any_matching_scope": 0
+    },
+    "options": {
+      "planned": 15,
+      "task_ids": [
+        0,
+        9,
+        20,
+        29,
+        49,
+        52,
+        58,
+        60,
+        64,
+        66,
+        75,
+        77,
+        79,
+        80,
+        105
+      ],
+      "multi": 2,
+      "reference_errors": 2,
+      "prior_pass": 1,
+      "prior_preview": 7,
+      "prior_pass_ids": [
+        52
+      ],
+      "prior_preview_ids": [
+        20,
+        29,
+        52,
+        58,
+        60,
+        64,
+        105
+      ],
+      "prior_display": 7,
+      "prior_match": 2,
+      "repeated": 15,
+      "named_reference_order": 6,
+      "named_reference_item": 5,
+      "post_prompt": {
+        "replied": 15,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 3,
+        "exact_new_item": 1
+      },
+      "any_matching_scope": 13
+    },
+    "payment": {
+      "planned": 8,
+      "task_ids": [
+        2,
+        11,
+        31,
+        36,
+        37,
+        38,
+        40,
+        84
+      ],
+      "multi": 2,
+      "reference_errors": 3,
+      "prior_pass": 1,
+      "prior_preview": 4,
+      "prior_pass_ids": [
+        84
+      ],
+      "prior_preview_ids": [
+        11,
+        31,
+        38,
+        84
+      ],
+      "prior_display": 4,
+      "prior_match": 2,
+      "repeated": 8,
+      "named_reference_order": 2,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 8,
+        "split_payment": 3,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 5
+    },
+    "reason": {
+      "planned": 2,
+      "task_ids": [
+        74,
+        99
+      ],
+      "multi": 2,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 1,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        99
+      ],
+      "prior_display": 1,
+      "prior_match": 0,
+      "repeated": 2,
+      "named_reference_order": 1,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 2,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 0
+    }
+  },
+  "by_detail": {
+    "address": {
+      "planned": 6,
+      "task_ids": [
+        41,
+        42,
+        71,
+        87,
+        96,
+        102
+      ],
+      "multi": 6,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 3,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        41,
+        42,
+        96
+      ],
+      "prior_display": 3,
+      "prior_match": 2,
+      "repeated": 6,
+      "named_reference_order": 3,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 6,
+        "split_payment": 0,
+        "privacy": 1,
+        "zip_and_street": 3,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 6
+    },
+    "conflict": {
+      "planned": 3,
+      "task_ids": [
+        27,
+        98,
+        107
+      ],
+      "multi": 2,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 1,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        107
+      ],
+      "prior_display": 1,
+      "prior_match": 1,
+      "repeated": 3,
+      "named_reference_order": 1,
+      "named_reference_item": 1,
+      "post_prompt": {
+        "replied": 3,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 1,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 3
+    },
+    "different_action": {
+      "planned": 15,
+      "task_ids": [
+        7,
+        18,
+        19,
+        36,
+        37,
+        38,
+        58,
+        66,
+        69,
+        86,
+        88,
+        93,
+        94,
+        95,
+        99
+      ],
+      "multi": 3,
+      "reference_errors": 2,
+      "prior_pass": 2,
+      "prior_preview": 7,
+      "prior_pass_ids": [
+        69,
+        94
+      ],
+      "prior_preview_ids": [
+        7,
+        38,
+        58,
+        69,
+        93,
+        94,
+        99
+      ],
+      "prior_display": 7,
+      "prior_match": 3,
+      "repeated": 14,
+      "named_reference_order": 3,
+      "named_reference_item": 1,
+      "post_prompt": {
+        "replied": 15,
+        "split_payment": 3,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 1,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 3
+    },
+    "different_order": {
+      "planned": 4,
+      "task_ids": [
+        59,
+        74,
+        109,
+        110
+      ],
+      "multi": 4,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 2,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        109,
+        110
+      ],
+      "prior_display": 2,
+      "prior_match": 0,
+      "repeated": 4,
+      "named_reference_order": 2,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 4,
+        "split_payment": 0,
+        "privacy": 1,
+        "zip_and_street": 1,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 3
+    },
+    "items": {
+      "planned": 1,
+      "task_ids": [
+        56
+      ],
+      "multi": 0,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 1,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        56
+      ],
+      "prior_display": 1,
+      "prior_match": 0,
+      "repeated": 1,
+      "named_reference_order": 1,
+      "named_reference_item": 1,
+      "post_prompt": {
+        "replied": 1,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 1,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 1
+    },
+    "no_proposal": {
+      "planned": 2,
+      "task_ids": [
+        63,
+        89
+      ],
+      "multi": 0,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 0,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [],
+      "prior_display": 0,
+      "prior_match": 0,
+      "repeated": 2,
+      "named_reference_order": 0,
+      "named_reference_item": 1,
+      "post_prompt": {
+        "replied": 2,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 1,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 0
+    },
+    "options": {
+      "planned": 13,
+      "task_ids": [
+        0,
+        9,
+        20,
+        29,
+        49,
+        52,
+        60,
+        64,
+        75,
+        77,
+        79,
+        80,
+        105
+      ],
+      "multi": 2,
+      "reference_errors": 2,
+      "prior_pass": 1,
+      "prior_preview": 6,
+      "prior_pass_ids": [
+        52
+      ],
+      "prior_preview_ids": [
+        20,
+        29,
+        52,
+        60,
+        64,
+        105
+      ],
+      "prior_display": 6,
+      "prior_match": 2,
+      "repeated": 13,
+      "named_reference_order": 5,
+      "named_reference_item": 5,
+      "post_prompt": {
+        "replied": 13,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 3,
+        "exact_new_item": 1
+      },
+      "any_matching_scope": 13
+    },
+    "pause_only": {
+      "planned": 1,
+      "task_ids": [
+        70
+      ],
+      "multi": 0,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 1,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        70
+      ],
+      "prior_display": 1,
+      "prior_match": 1,
+      "repeated": 1,
+      "named_reference_order": 0,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 1,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 0
+    },
+    "payment": {
+      "planned": 5,
+      "task_ids": [
+        2,
+        11,
+        31,
+        40,
+        84
+      ],
+      "multi": 2,
+      "reference_errors": 1,
+      "prior_pass": 1,
+      "prior_preview": 3,
+      "prior_pass_ids": [
+        84
+      ],
+      "prior_preview_ids": [
+        11,
+        31,
+        84
+      ],
+      "prior_display": 3,
+      "prior_match": 2,
+      "repeated": 5,
+      "named_reference_order": 2,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 5,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 5
+    },
+    "proposal_not_admitted": {
+      "planned": 11,
+      "task_ids": [
+        1,
+        3,
+        21,
+        30,
+        32,
+        34,
+        53,
+        54,
+        61,
+        82,
+        90
+      ],
+      "multi": 3,
+      "reference_errors": 2,
+      "prior_pass": 2,
+      "prior_preview": 6,
+      "prior_pass_ids": [
+        53,
+        82
+      ],
+      "prior_preview_ids": [
+        32,
+        53,
+        54,
+        61,
+        82,
+        90
+      ],
+      "prior_display": 6,
+      "prior_match": 5,
+      "repeated": 11,
+      "named_reference_order": 5,
+      "named_reference_item": 4,
+      "post_prompt": {
+        "replied": 11,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 4,
+        "exact_new_item": 1
+      },
+      "any_matching_scope": 0
+    }
+  },
+  "by_prompt": {
+    "address_unchanged": {
+      "planned": 2,
+      "task_ids": [
+        41,
+        110
+      ],
+      "multi": 2,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 2,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        41,
+        110
+      ],
+      "prior_display": 2,
+      "prior_match": 0,
+      "repeated": 2,
+      "named_reference_order": 2,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 2,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 1,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 2
+    },
+    "cancel_reason": {
+      "planned": 2,
+      "task_ids": [
+        74,
+        99
+      ],
+      "multi": 2,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 1,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        99
+      ],
+      "prior_display": 1,
+      "prior_match": 0,
+      "repeated": 2,
+      "named_reference_order": 1,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 2,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 0
+    },
+    "change_payment": {
+      "planned": 4,
+      "task_ids": [
+        36,
+        37,
+        38,
+        40
+      ],
+      "multi": 0,
+      "reference_errors": 2,
+      "prior_pass": 0,
+      "prior_preview": 1,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        38
+      ],
+      "prior_display": 1,
+      "prior_match": 0,
+      "repeated": 4,
+      "named_reference_order": 0,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 4,
+        "split_payment": 3,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 1
+    },
+    "choose_action": {
+      "planned": 4,
+      "task_ids": [
+        27,
+        59,
+        98,
+        107
+      ],
+      "multi": 3,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 1,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        107
+      ],
+      "prior_display": 1,
+      "prior_match": 1,
+      "repeated": 4,
+      "named_reference_order": 2,
+      "named_reference_item": 1,
+      "post_prompt": {
+        "replied": 4,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 1,
+        "exact_item": 1,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 4
+    },
+    "choose_order_items": {
+      "planned": 13,
+      "task_ids": [
+        1,
+        3,
+        21,
+        30,
+        32,
+        34,
+        53,
+        54,
+        61,
+        63,
+        82,
+        89,
+        90
+      ],
+      "multi": 3,
+      "reference_errors": 2,
+      "prior_pass": 2,
+      "prior_preview": 6,
+      "prior_pass_ids": [
+        53,
+        82
+      ],
+      "prior_preview_ids": [
+        32,
+        53,
+        54,
+        61,
+        82,
+        90
+      ],
+      "prior_display": 6,
+      "prior_match": 5,
+      "repeated": 13,
+      "named_reference_order": 5,
+      "named_reference_item": 5,
+      "post_prompt": {
+        "replied": 13,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 5,
+        "exact_new_item": 1
+      },
+      "any_matching_scope": 0
+    },
+    "replacement_details": {
+      "planned": 14,
+      "task_ids": [
+        9,
+        20,
+        29,
+        49,
+        52,
+        58,
+        60,
+        64,
+        66,
+        75,
+        77,
+        79,
+        80,
+        105
+      ],
+      "multi": 2,
+      "reference_errors": 2,
+      "prior_pass": 1,
+      "prior_preview": 7,
+      "prior_pass_ids": [
+        52
+      ],
+      "prior_preview_ids": [
+        20,
+        29,
+        52,
+        58,
+        60,
+        64,
+        105
+      ],
+      "prior_display": 7,
+      "prior_match": 2,
+      "repeated": 14,
+      "named_reference_order": 5,
+      "named_reference_item": 5,
+      "post_prompt": {
+        "replied": 14,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 3,
+        "exact_new_item": 1
+      },
+      "any_matching_scope": 12
+    },
+    "resume_choice": {
+      "planned": 1,
+      "task_ids": [
+        70
+      ],
+      "multi": 0,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 1,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        70
+      ],
+      "prior_display": 1,
+      "prior_match": 1,
+      "repeated": 1,
+      "named_reference_order": 0,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 1,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 0
+    },
+    "return_payment": {
+      "planned": 4,
+      "task_ids": [
+        2,
+        11,
+        31,
+        84
+      ],
+      "multi": 2,
+      "reference_errors": 1,
+      "prior_pass": 1,
+      "prior_preview": 3,
+      "prior_pass_ids": [
+        84
+      ],
+      "prior_preview_ids": [
+        11,
+        31,
+        84
+      ],
+      "prior_display": 3,
+      "prior_match": 2,
+      "repeated": 4,
+      "named_reference_order": 2,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 4,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 4
+    },
+    "select_items": {
+      "planned": 9,
+      "task_ids": [
+        18,
+        19,
+        56,
+        69,
+        86,
+        88,
+        93,
+        94,
+        95
+      ],
+      "multi": 2,
+      "reference_errors": 0,
+      "prior_pass": 2,
+      "prior_preview": 4,
+      "prior_pass_ids": [
+        69,
+        94
+      ],
+      "prior_preview_ids": [
+        56,
+        69,
+        93,
+        94
+      ],
+      "prior_display": 4,
+      "prior_match": 3,
+      "repeated": 8,
+      "named_reference_order": 2,
+      "named_reference_item": 2,
+      "post_prompt": {
+        "replied": 9,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 2,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 4
+    },
+    "street_address": {
+      "planned": 7,
+      "task_ids": [
+        7,
+        42,
+        71,
+        87,
+        96,
+        102,
+        109
+      ],
+      "multi": 6,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 4,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        7,
+        42,
+        96,
+        109
+      ],
+      "prior_display": 4,
+      "prior_match": 2,
+      "repeated": 7,
+      "named_reference_order": 2,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 7,
+        "split_payment": 0,
+        "privacy": 2,
+        "zip_and_street": 2,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 6
+    },
+    "variant_attribute": {
+      "planned": 1,
+      "task_ids": [
+        0
+      ],
+      "multi": 0,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 0,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [],
+      "prior_display": 0,
+      "prior_match": 0,
+      "repeated": 1,
+      "named_reference_order": 1,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 1,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 1
+    }
+  },
+  "by_stop": {
+    "DIALOGUE_LIMIT": {
+      "planned": 3,
+      "task_ids": [
+        11,
+        58,
+        70
+      ],
+      "multi": 1,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 3,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        11,
+        58,
+        70
+      ],
+      "prior_display": 3,
+      "prior_match": 2,
+      "repeated": 3,
+      "named_reference_order": 1,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 3,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 1
+    },
+    "OUT_OF_SCOPE": {
+      "planned": 25,
+      "task_ids": [
+        7,
+        18,
+        19,
+        20,
+        21,
+        27,
+        29,
+        38,
+        60,
+        61,
+        63,
+        64,
+        69,
+        75,
+        77,
+        79,
+        86,
+        87,
+        88,
+        89,
+        93,
+        94,
+        95,
+        98,
+        99
+      ],
+      "multi": 7,
+      "reference_errors": 2,
+      "prior_pass": 2,
+      "prior_preview": 11,
+      "prior_pass_ids": [
+        69,
+        94
+      ],
+      "prior_preview_ids": [
+        7,
+        20,
+        29,
+        38,
+        60,
+        61,
+        64,
+        69,
+        93,
+        94,
+        99
+      ],
+      "prior_display": 11,
+      "prior_match": 5,
+      "repeated": 24,
+      "named_reference_order": 6,
+      "named_reference_item": 6,
+      "post_prompt": {
+        "replied": 25,
+        "split_payment": 1,
+        "privacy": 1,
+        "zip_and_street": 0,
+        "exact_item": 5,
+        "exact_new_item": 2
+      },
+      "any_matching_scope": 13
+    },
+    "TRANSFER": {
+      "planned": 33,
+      "task_ids": [
+        0,
+        1,
+        2,
+        3,
+        9,
+        30,
+        31,
+        32,
+        34,
+        36,
+        37,
+        40,
+        41,
+        42,
+        49,
+        52,
+        53,
+        54,
+        56,
+        59,
+        66,
+        71,
+        74,
+        80,
+        82,
+        84,
+        90,
+        96,
+        102,
+        105,
+        107,
+        109,
+        110
+      ],
+      "multi": 14,
+      "reference_errors": 5,
+      "prior_pass": 4,
+      "prior_preview": 16,
+      "prior_pass_ids": [
+        52,
+        53,
+        82,
+        84
+      ],
+      "prior_preview_ids": [
+        31,
+        32,
+        41,
+        42,
+        52,
+        53,
+        54,
+        56,
+        82,
+        84,
+        90,
+        96,
+        105,
+        107,
+        109,
+        110
+      ],
+      "prior_display": 16,
+      "prior_match": 9,
+      "repeated": 33,
+      "named_reference_order": 15,
+      "named_reference_item": 7,
+      "post_prompt": {
+        "replied": 33,
+        "split_payment": 2,
+        "privacy": 1,
+        "zip_and_street": 4,
+        "exact_item": 6,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 20
+    }
+  },
+  "by_group": {
+    "multi": {
+      "planned": 22,
+      "task_ids": [
+        11,
+        29,
+        30,
+        31,
+        32,
+        41,
+        42,
+        54,
+        59,
+        64,
+        71,
+        74,
+        86,
+        87,
+        95,
+        96,
+        98,
+        99,
+        102,
+        107,
+        109,
+        110
+      ],
+      "multi": 22,
+      "reference_errors": 2,
+      "prior_pass": 0,
+      "prior_preview": 13,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        11,
+        29,
+        31,
+        32,
+        41,
+        42,
+        54,
+        64,
+        96,
+        99,
+        107,
+        109,
+        110
+      ],
+      "prior_display": 13,
+      "prior_match": 7,
+      "repeated": 22,
+      "named_reference_order": 8,
+      "named_reference_item": 3,
+      "post_prompt": {
+        "replied": 22,
+        "split_payment": 0,
+        "privacy": 2,
+        "zip_and_street": 4,
+        "exact_item": 3,
+        "exact_new_item": 1
+      },
+      "any_matching_scope": 16
+    },
+    "one": {
+      "planned": 39,
+      "task_ids": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        9,
+        18,
+        19,
+        20,
+        21,
+        27,
+        34,
+        36,
+        37,
+        38,
+        40,
+        49,
+        52,
+        53,
+        56,
+        58,
+        60,
+        61,
+        63,
+        66,
+        69,
+        70,
+        75,
+        77,
+        79,
+        80,
+        82,
+        84,
+        88,
+        89,
+        90,
+        93,
+        94,
+        105
+      ],
+      "multi": 0,
+      "reference_errors": 5,
+      "prior_pass": 6,
+      "prior_preview": 17,
+      "prior_pass_ids": [
+        52,
+        53,
+        69,
+        82,
+        84,
+        94
+      ],
+      "prior_preview_ids": [
+        7,
+        20,
+        38,
+        52,
+        53,
+        56,
+        58,
+        60,
+        61,
+        69,
+        70,
+        82,
+        84,
+        90,
+        93,
+        94,
+        105
+      ],
+      "prior_display": 17,
+      "prior_match": 9,
+      "repeated": 38,
+      "named_reference_order": 14,
+      "named_reference_item": 10,
+      "post_prompt": {
+        "replied": 39,
+        "split_payment": 3,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 8,
+        "exact_new_item": 1
+      },
+      "any_matching_scope": 18
+    }
+  },
+  "by_action": {
+    "cancel": {
+      "planned": 12,
+      "task_ids": [
+        30,
+        31,
+        32,
+        38,
+        54,
+        59,
+        66,
+        69,
+        74,
+        88,
+        90,
+        98
+      ],
+      "multi": 7,
+      "reference_errors": 2,
+      "prior_pass": 1,
+      "prior_preview": 6,
+      "prior_pass_ids": [
+        69
+      ],
+      "prior_preview_ids": [
+        31,
+        32,
+        38,
+        54,
+        69,
+        90
+      ],
+      "prior_display": 6,
+      "prior_match": 3,
+      "repeated": 12,
+      "named_reference_order": 5,
+      "named_reference_item": 1,
+      "post_prompt": {
+        "replied": 12,
+        "split_payment": 1,
+        "privacy": 0,
+        "zip_and_street": 1,
+        "exact_item": 1,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 3
+    },
+    "exchange": {
+      "planned": 23,
+      "task_ids": [
+        0,
+        1,
+        7,
+        9,
+        18,
+        27,
+        29,
+        49,
+        52,
+        58,
+        64,
+        70,
+        75,
+        77,
+        80,
+        93,
+        94,
+        95,
+        98,
+        99,
+        102,
+        105,
+        107
+      ],
+      "multi": 7,
+      "reference_errors": 2,
+      "prior_pass": 2,
+      "prior_preview": 11,
+      "prior_pass_ids": [
+        52,
+        94
+      ],
+      "prior_preview_ids": [
+        7,
+        29,
+        52,
+        58,
+        64,
+        70,
+        93,
+        94,
+        99,
+        105,
+        107
+      ],
+      "prior_display": 11,
+      "prior_match": 6,
+      "repeated": 23,
+      "named_reference_order": 7,
+      "named_reference_item": 5,
+      "post_prompt": {
+        "replied": 23,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 4,
+        "exact_new_item": 1
+      },
+      "any_matching_scope": 15
+    },
+    "modify_address": {
+      "planned": 10,
+      "task_ids": [
+        34,
+        41,
+        42,
+        59,
+        71,
+        87,
+        96,
+        102,
+        109,
+        110
+      ],
+      "multi": 9,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 5,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        41,
+        42,
+        96,
+        109,
+        110
+      ],
+      "prior_display": 5,
+      "prior_match": 2,
+      "repeated": 10,
+      "named_reference_order": 5,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 10,
+        "split_payment": 0,
+        "privacy": 2,
+        "zip_and_street": 4,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 9
+    },
+    "modify_items": {
+      "planned": 20,
+      "task_ids": [
+        3,
+        20,
+        21,
+        36,
+        37,
+        41,
+        42,
+        56,
+        60,
+        61,
+        63,
+        64,
+        71,
+        74,
+        79,
+        86,
+        96,
+        102,
+        109,
+        110
+      ],
+      "multi": 10,
+      "reference_errors": 3,
+      "prior_pass": 0,
+      "prior_preview": 10,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        20,
+        41,
+        42,
+        56,
+        60,
+        61,
+        64,
+        96,
+        109,
+        110
+      ],
+      "prior_display": 10,
+      "prior_match": 4,
+      "repeated": 20,
+      "named_reference_order": 8,
+      "named_reference_item": 5,
+      "post_prompt": {
+        "replied": 20,
+        "split_payment": 2,
+        "privacy": 1,
+        "zip_and_street": 3,
+        "exact_item": 4,
+        "exact_new_item": 1
+      },
+      "any_matching_scope": 13
+    },
+    "modify_payment": {
+      "planned": 1,
+      "task_ids": [
+        40
+      ],
+      "multi": 0,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 0,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [],
+      "prior_display": 0,
+      "prior_match": 0,
+      "repeated": 1,
+      "named_reference_order": 0,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 1,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 1
+    },
+    "modify_user_address": {
+      "planned": 6,
+      "task_ids": [
+        41,
+        42,
+        86,
+        87,
+        109,
+        110
+      ],
+      "multi": 6,
+      "reference_errors": 0,
+      "prior_pass": 0,
+      "prior_preview": 4,
+      "prior_pass_ids": [],
+      "prior_preview_ids": [
+        41,
+        42,
+        109,
+        110
+      ],
+      "prior_display": 4,
+      "prior_match": 1,
+      "repeated": 6,
+      "named_reference_order": 2,
+      "named_reference_item": 0,
+      "post_prompt": {
+        "replied": 6,
+        "split_payment": 0,
+        "privacy": 2,
+        "zip_and_street": 2,
+        "exact_item": 0,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 6
+    },
+    "return": {
+      "planned": 11,
+      "task_ids": [
+        2,
+        11,
+        19,
+        30,
+        31,
+        32,
+        53,
+        54,
+        82,
+        84,
+        89
+      ],
+      "multi": 5,
+      "reference_errors": 2,
+      "prior_pass": 3,
+      "prior_preview": 7,
+      "prior_pass_ids": [
+        53,
+        82,
+        84
+      ],
+      "prior_preview_ids": [
+        11,
+        31,
+        32,
+        53,
+        54,
+        82,
+        84
+      ],
+      "prior_display": 7,
+      "prior_match": 6,
+      "repeated": 10,
+      "named_reference_order": 4,
+      "named_reference_item": 4,
+      "post_prompt": {
+        "replied": 11,
+        "split_payment": 0,
+        "privacy": 0,
+        "zip_and_street": 0,
+        "exact_item": 4,
+        "exact_new_item": 0
+      },
+      "any_matching_scope": 5
+    }
+  },
+  "cases": [
+    {
+      "task": 0,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange"
+      ],
+      "planned_actions": [
+        "exchange"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "exchange",
+      "slot": "options",
+      "bucket": "aligned",
+      "detail": "options",
+      "first_bound_turn": 2,
+      "turns_from_binding": 5,
+      "routes": {
+        "clarify": 1,
+        "collect": 3,
+        "handoff": 1
+      },
+      "last_prompt": "variant_attribute",
+      "slots": {
+        "options": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 1,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 1,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange"
+      ],
+      "planned_actions": [],
+      "matching_scopes": 0,
+      "focus_action": null,
+      "slot": "none",
+      "bucket": "no_task",
+      "detail": "proposal_not_admitted",
+      "first_bound_turn": 2,
+      "turns_from_binding": 4,
+      "routes": {
+        "clarify": 3,
+        "handoff": 1
+      },
+      "last_prompt": "choose_order_items",
+      "slots": {},
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 4,
+      "added_tasks": 0,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 2,
+      "group": "one",
+      "reference_error": true,
+      "reference_actions": [
+        "return"
+      ],
+      "planned_actions": [
+        "return"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "return",
+      "slot": "payment",
+      "bucket": "aligned",
+      "detail": "payment",
+      "first_bound_turn": 2,
+      "turns_from_binding": 4,
+      "routes": {
+        "collect": 3,
+        "handoff": 1
+      },
+      "last_prompt": "return_payment",
+      "slots": {
+        "payment": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 1,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 3,
+      "group": "one",
+      "reference_error": true,
+      "reference_actions": [
+        "modify_items"
+      ],
+      "planned_actions": [],
+      "matching_scopes": 0,
+      "focus_action": null,
+      "slot": "none",
+      "bucket": "no_task",
+      "detail": "proposal_not_admitted",
+      "first_bound_turn": 6,
+      "turns_from_binding": 4,
+      "routes": {
+        "clarify": 3,
+        "handoff": 1
+      },
+      "last_prompt": "choose_order_items",
+      "slots": {},
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 3,
+      "added_tasks": 0,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 7,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange"
+      ],
+      "planned_actions": [
+        "modify_address",
+        "modify_items"
+      ],
+      "matching_scopes": 0,
+      "focus_action": "modify_address",
+      "slot": "address",
+      "bucket": "off_scope",
+      "detail": "different_action",
+      "first_bound_turn": 8,
+      "turns_from_binding": 2,
+      "routes": {
+        "collect": 2
+      },
+      "last_prompt": "street_address",
+      "slots": {
+        "address": 2
+      },
+      "same_prompt_count": 2,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 2,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 9,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange"
+      ],
+      "planned_actions": [
+        "modify_items",
+        "exchange"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "exchange",
+      "slot": "options",
+      "bucket": "aligned",
+      "detail": "options",
+      "first_bound_turn": 3,
+      "turns_from_binding": 7,
+      "routes": {
+        "collect": 6,
+        "handoff": 1
+      },
+      "last_prompt": "replacement_details",
+      "slots": {
+        "items": 1,
+        "options": 5
+      },
+      "same_prompt_count": 5,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 2,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 11,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "return",
+        "return"
+      ],
+      "planned_actions": [
+        "return",
+        "return"
+      ],
+      "matching_scopes": 2,
+      "focus_action": "return",
+      "slot": "payment",
+      "bucket": "aligned",
+      "detail": "payment",
+      "first_bound_turn": 2,
+      "turns_from_binding": 23,
+      "routes": {
+        "clarify": 1,
+        "collect": 6,
+        "handoff": 16
+      },
+      "last_prompt": "return_payment",
+      "slots": {
+        "payment": 6
+      },
+      "same_prompt_count": 6,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 2,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": true,
+      "stop": "DIALOGUE_LIMIT"
+    },
+    {
+      "task": 18,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange"
+      ],
+      "planned_actions": [
+        "exchange",
+        "return",
+        "modify_items"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "modify_items",
+      "slot": "items",
+      "bucket": "off_scope",
+      "detail": "different_action",
+      "first_bound_turn": 2,
+      "turns_from_binding": 2,
+      "routes": {
+        "collect": 2
+      },
+      "last_prompt": "select_items",
+      "slots": {
+        "items": 2
+      },
+      "same_prompt_count": 2,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 3,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 19,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "return"
+      ],
+      "planned_actions": [
+        "return",
+        "exchange",
+        "modify_items"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "modify_items",
+      "slot": "items",
+      "bucket": "off_scope",
+      "detail": "different_action",
+      "first_bound_turn": 6,
+      "turns_from_binding": 2,
+      "routes": {
+        "collect": 2
+      },
+      "last_prompt": "select_items",
+      "slots": {
+        "items": 2
+      },
+      "same_prompt_count": 1,
+      "repeat_prompt": false,
+      "proposed_rows": 0,
+      "added_tasks": 3,
+      "named_reference_order": false,
+      "named_reference_item": true,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": true,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 20,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_items"
+      ],
+      "planned_actions": [
+        "modify_items"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "modify_items",
+      "slot": "options",
+      "bucket": "aligned",
+      "detail": "options",
+      "first_bound_turn": 2,
+      "turns_from_binding": 7,
+      "routes": {
+        "collect": 6,
+        "handoff": 1
+      },
+      "last_prompt": "replacement_details",
+      "slots": {
+        "items": 1,
+        "options": 5
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 1,
+      "named_reference_order": false,
+      "named_reference_item": true,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 21,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_items"
+      ],
+      "planned_actions": [],
+      "matching_scopes": 0,
+      "focus_action": null,
+      "slot": "none",
+      "bucket": "no_task",
+      "detail": "proposal_not_admitted",
+      "first_bound_turn": 2,
+      "turns_from_binding": 4,
+      "routes": {
+        "clarify": 3,
+        "handoff": 1
+      },
+      "last_prompt": "choose_order_items",
+      "slots": {},
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 4,
+      "added_tasks": 0,
+      "named_reference_order": false,
+      "named_reference_item": true,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": true,
+        "exact_new_item": true
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 27,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange"
+      ],
+      "planned_actions": [
+        "exchange",
+        "return"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "exchange",
+      "slot": "conflict",
+      "bucket": "aligned",
+      "detail": "conflict",
+      "first_bound_turn": 2,
+      "turns_from_binding": 5,
+      "routes": {
+        "clarify": 1,
+        "conflict": 3,
+        "handoff": 1
+      },
+      "last_prompt": "choose_action",
+      "slots": {
+        "conflict": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 2,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 29,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange",
+        "exchange"
+      ],
+      "planned_actions": [
+        "modify_items",
+        "exchange"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "exchange",
+      "slot": "options",
+      "bucket": "aligned",
+      "detail": "options",
+      "first_bound_turn": 2,
+      "turns_from_binding": 5,
+      "routes": {
+        "collect": 4,
+        "handoff": 1
+      },
+      "last_prompt": "replacement_details",
+      "slots": {
+        "options": 4
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 2,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": true
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 30,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "return",
+        "cancel",
+        "return"
+      ],
+      "planned_actions": [],
+      "matching_scopes": 0,
+      "focus_action": null,
+      "slot": "none",
+      "bucket": "no_task",
+      "detail": "proposal_not_admitted",
+      "first_bound_turn": 2,
+      "turns_from_binding": 4,
+      "routes": {
+        "clarify": 3,
+        "handoff": 1
+      },
+      "last_prompt": "choose_order_items",
+      "slots": {},
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 4,
+      "added_tasks": 0,
+      "named_reference_order": false,
+      "named_reference_item": true,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": true,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 31,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "cancel",
+        "return"
+      ],
+      "planned_actions": [
+        "return"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "return",
+      "slot": "payment",
+      "bucket": "aligned",
+      "detail": "payment",
+      "first_bound_turn": 2,
+      "turns_from_binding": 11,
+      "routes": {
+        "information": 6,
+        "close": 1,
+        "collect": 3,
+        "handoff": 1
+      },
+      "last_prompt": "return_payment",
+      "slots": {
+        "payment": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 1,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 32,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "cancel",
+        "cancel",
+        "return"
+      ],
+      "planned_actions": [],
+      "matching_scopes": 0,
+      "focus_action": null,
+      "slot": "none",
+      "bucket": "no_task",
+      "detail": "proposal_not_admitted",
+      "first_bound_turn": 2,
+      "turns_from_binding": 7,
+      "routes": {
+        "information": 2,
+        "close": 1,
+        "clarify": 3,
+        "handoff": 1
+      },
+      "last_prompt": "choose_order_items",
+      "slots": {},
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 6,
+      "added_tasks": 0,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": true,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 34,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_address"
+      ],
+      "planned_actions": [],
+      "matching_scopes": 0,
+      "focus_action": null,
+      "slot": "none",
+      "bucket": "no_task",
+      "detail": "proposal_not_admitted",
+      "first_bound_turn": 5,
+      "turns_from_binding": 4,
+      "routes": {
+        "clarify": 3,
+        "handoff": 1
+      },
+      "last_prompt": "choose_order_items",
+      "slots": {},
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 4,
+      "added_tasks": 0,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 36,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_items"
+      ],
+      "planned_actions": [
+        "modify_payment"
+      ],
+      "matching_scopes": 0,
+      "focus_action": "modify_payment",
+      "slot": "payment",
+      "bucket": "off_scope",
+      "detail": "different_action",
+      "first_bound_turn": 3,
+      "turns_from_binding": 6,
+      "routes": {
+        "collect": 5,
+        "handoff": 1
+      },
+      "last_prompt": "change_payment",
+      "slots": {
+        "payment": 5
+      },
+      "same_prompt_count": 5,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 1,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": true,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 37,
+      "group": "one",
+      "reference_error": true,
+      "reference_actions": [
+        "modify_items"
+      ],
+      "planned_actions": [
+        "modify_payment"
+      ],
+      "matching_scopes": 0,
+      "focus_action": "modify_payment",
+      "slot": "payment",
+      "bucket": "off_scope",
+      "detail": "different_action",
+      "first_bound_turn": 3,
+      "turns_from_binding": 4,
+      "routes": {
+        "collect": 3,
+        "handoff": 1
+      },
+      "last_prompt": "change_payment",
+      "slots": {
+        "payment": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 1,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": true,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 38,
+      "group": "one",
+      "reference_error": true,
+      "reference_actions": [
+        "cancel"
+      ],
+      "planned_actions": [
+        "modify_payment"
+      ],
+      "matching_scopes": 0,
+      "focus_action": "modify_payment",
+      "slot": "payment",
+      "bucket": "off_scope",
+      "detail": "different_action",
+      "first_bound_turn": 3,
+      "turns_from_binding": 6,
+      "routes": {
+        "collect": 5,
+        "handoff": 1
+      },
+      "last_prompt": "change_payment",
+      "slots": {
+        "payment": 5
+      },
+      "same_prompt_count": 5,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 1,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": true,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 40,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_payment"
+      ],
+      "planned_actions": [
+        "modify_payment"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "modify_payment",
+      "slot": "payment",
+      "bucket": "aligned",
+      "detail": "payment",
+      "first_bound_turn": 2,
+      "turns_from_binding": 5,
+      "routes": {
+        "clarify": 1,
+        "collect": 3,
+        "handoff": 1
+      },
+      "last_prompt": "change_payment",
+      "slots": {
+        "payment": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 1,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 41,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_address",
+        "modify_address",
+        "modify_user_address",
+        "modify_items"
+      ],
+      "planned_actions": [
+        "modify_address",
+        "modify_address",
+        "modify_items"
+      ],
+      "matching_scopes": 3,
+      "focus_action": "modify_address",
+      "slot": "address",
+      "bucket": "aligned",
+      "detail": "address",
+      "first_bound_turn": 2,
+      "turns_from_binding": 8,
+      "routes": {
+        "clarify": 2,
+        "collect": 5,
+        "handoff": 1
+      },
+      "last_prompt": "address_unchanged",
+      "slots": {
+        "address": 5
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 2,
+      "added_tasks": 3,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": true,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 42,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_address",
+        "modify_address",
+        "modify_user_address",
+        "modify_items"
+      ],
+      "planned_actions": [
+        "modify_address",
+        "modify_address"
+      ],
+      "matching_scopes": 2,
+      "focus_action": "modify_address",
+      "slot": "address",
+      "bucket": "aligned",
+      "detail": "address",
+      "first_bound_turn": 4,
+      "turns_from_binding": 5,
+      "routes": {
+        "clarify": 1,
+        "collect": 3,
+        "handoff": 1
+      },
+      "last_prompt": "street_address",
+      "slots": {
+        "address": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 2,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": true,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": true,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 49,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange"
+      ],
+      "planned_actions": [
+        "modify_items",
+        "exchange"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "exchange",
+      "slot": "options",
+      "bucket": "aligned",
+      "detail": "options",
+      "first_bound_turn": 2,
+      "turns_from_binding": 5,
+      "routes": {
+        "collect": 4,
+        "handoff": 1
+      },
+      "last_prompt": "replacement_details",
+      "slots": {
+        "items": 1,
+        "options": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 2,
+      "named_reference_order": false,
+      "named_reference_item": true,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": true,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 52,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange"
+      ],
+      "planned_actions": [
+        "exchange",
+        "modify_items"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "exchange",
+      "slot": "options",
+      "bucket": "aligned",
+      "detail": "options",
+      "first_bound_turn": 1,
+      "turns_from_binding": 6,
+      "routes": {
+        "collect": 5,
+        "handoff": 1
+      },
+      "last_prompt": "replacement_details",
+      "slots": {
+        "options": 4,
+        "items": 1
+      },
+      "same_prompt_count": 4,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 2,
+      "named_reference_order": false,
+      "named_reference_item": true,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": true,
+        "exact_new_item": false
+      },
+      "prior_pass": true,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": true,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 53,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "return"
+      ],
+      "planned_actions": [],
+      "matching_scopes": 0,
+      "focus_action": null,
+      "slot": "none",
+      "bucket": "no_task",
+      "detail": "proposal_not_admitted",
+      "first_bound_turn": 2,
+      "turns_from_binding": 4,
+      "routes": {
+        "clarify": 3,
+        "handoff": 1
+      },
+      "last_prompt": "choose_order_items",
+      "slots": {},
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 4,
+      "added_tasks": 0,
+      "named_reference_order": true,
+      "named_reference_item": true,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": true,
+        "exact_new_item": false
+      },
+      "prior_pass": true,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": true,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 54,
+      "group": "multi",
+      "reference_error": true,
+      "reference_actions": [
+        "cancel",
+        "cancel",
+        "return"
+      ],
+      "planned_actions": [],
+      "matching_scopes": 0,
+      "focus_action": null,
+      "slot": "none",
+      "bucket": "no_task",
+      "detail": "proposal_not_admitted",
+      "first_bound_turn": 9,
+      "turns_from_binding": 14,
+      "routes": {
+        "clarify": 8,
+        "policy": 5,
+        "handoff": 1
+      },
+      "last_prompt": "choose_order_items",
+      "slots": {},
+      "same_prompt_count": 8,
+      "repeat_prompt": true,
+      "proposed_rows": 41,
+      "added_tasks": 0,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": true,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 56,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_items"
+      ],
+      "planned_actions": [
+        "modify_items"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "modify_items",
+      "slot": "items",
+      "bucket": "aligned",
+      "detail": "items",
+      "first_bound_turn": 2,
+      "turns_from_binding": 10,
+      "routes": {
+        "clarify": 4,
+        "pause": 2,
+        "collect": 3,
+        "handoff": 1
+      },
+      "last_prompt": "select_items",
+      "slots": {
+        "items": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 3,
+      "added_tasks": 1,
+      "named_reference_order": true,
+      "named_reference_item": true,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": true,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 58,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange"
+      ],
+      "planned_actions": [
+        "modify_items"
+      ],
+      "matching_scopes": 0,
+      "focus_action": "modify_items",
+      "slot": "options",
+      "bucket": "off_scope",
+      "detail": "different_action",
+      "first_bound_turn": 2,
+      "turns_from_binding": 23,
+      "routes": {
+        "collect": 13,
+        "pause": 10
+      },
+      "last_prompt": "replacement_details",
+      "slots": {
+        "items": 1,
+        "options": 12
+      },
+      "same_prompt_count": 11,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 1,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": false,
+      "stop": "DIALOGUE_LIMIT"
+    },
+    {
+      "task": 59,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "cancel",
+        "modify_address"
+      ],
+      "planned_actions": [
+        "cancel",
+        "modify_address"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "cancel",
+      "slot": "conflict",
+      "bucket": "off_scope",
+      "detail": "different_order",
+      "first_bound_turn": 2,
+      "turns_from_binding": 4,
+      "routes": {
+        "conflict": 3,
+        "handoff": 1
+      },
+      "last_prompt": "choose_action",
+      "slots": {
+        "conflict": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 2,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": true,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 60,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_items"
+      ],
+      "planned_actions": [
+        "modify_items"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "modify_items",
+      "slot": "options",
+      "bucket": "aligned",
+      "detail": "options",
+      "first_bound_turn": 1,
+      "turns_from_binding": 5,
+      "routes": {
+        "clarify": 1,
+        "collect": 3,
+        "handoff": 1
+      },
+      "last_prompt": "replacement_details",
+      "slots": {
+        "options": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 1,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 61,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_items"
+      ],
+      "planned_actions": [],
+      "matching_scopes": 0,
+      "focus_action": null,
+      "slot": "none",
+      "bucket": "no_task",
+      "detail": "proposal_not_admitted",
+      "first_bound_turn": 1,
+      "turns_from_binding": 4,
+      "routes": {
+        "clarify": 3,
+        "handoff": 1
+      },
+      "last_prompt": "choose_order_items",
+      "slots": {},
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 4,
+      "added_tasks": 0,
+      "named_reference_order": true,
+      "named_reference_item": true,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": true,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": true,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 63,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_items"
+      ],
+      "planned_actions": [],
+      "matching_scopes": 0,
+      "focus_action": null,
+      "slot": "none",
+      "bucket": "no_task",
+      "detail": "no_proposal",
+      "first_bound_turn": 9,
+      "turns_from_binding": 4,
+      "routes": {
+        "clarify": 3,
+        "handoff": 1
+      },
+      "last_prompt": "choose_order_items",
+      "slots": {},
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 0,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 64,
+      "group": "multi",
+      "reference_error": true,
+      "reference_actions": [
+        "exchange",
+        "modify_items"
+      ],
+      "planned_actions": [
+        "modify_items"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "modify_items",
+      "slot": "options",
+      "bucket": "aligned",
+      "detail": "options",
+      "first_bound_turn": 11,
+      "turns_from_binding": 6,
+      "routes": {
+        "clarify": 1,
+        "collect": 4,
+        "handoff": 1
+      },
+      "last_prompt": "replacement_details",
+      "slots": {
+        "items": 1,
+        "options": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 1,
+      "named_reference_order": false,
+      "named_reference_item": true,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": true,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": true,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 66,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "cancel"
+      ],
+      "planned_actions": [
+        "modify_items"
+      ],
+      "matching_scopes": 0,
+      "focus_action": "modify_items",
+      "slot": "options",
+      "bucket": "off_scope",
+      "detail": "different_action",
+      "first_bound_turn": 5,
+      "turns_from_binding": 6,
+      "routes": {
+        "clarify": 1,
+        "collect": 4,
+        "handoff": 1
+      },
+      "last_prompt": "replacement_details",
+      "slots": {
+        "options": 4
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 1,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 69,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "cancel"
+      ],
+      "planned_actions": [
+        "return"
+      ],
+      "matching_scopes": 0,
+      "focus_action": "return",
+      "slot": "items",
+      "bucket": "off_scope",
+      "detail": "different_action",
+      "first_bound_turn": 7,
+      "turns_from_binding": 7,
+      "routes": {
+        "collect": 5,
+        "pause": 1,
+        "handoff": 1
+      },
+      "last_prompt": "select_items",
+      "slots": {
+        "payment": 1,
+        "items": 4
+      },
+      "same_prompt_count": 4,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 1,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": true,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": true,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 70,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange"
+      ],
+      "planned_actions": [],
+      "matching_scopes": 0,
+      "focus_action": null,
+      "slot": "none",
+      "bucket": "no_task",
+      "detail": "pause_only",
+      "first_bound_turn": 2,
+      "turns_from_binding": 23,
+      "routes": {
+        "pause": 23
+      },
+      "last_prompt": "resume_choice",
+      "slots": {},
+      "same_prompt_count": 23,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 0,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": true,
+      "stop": "DIALOGUE_LIMIT"
+    },
+    {
+      "task": 71,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_address",
+        "modify_items"
+      ],
+      "planned_actions": [
+        "modify_address"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "modify_address",
+      "slot": "address",
+      "bucket": "aligned",
+      "detail": "address",
+      "first_bound_turn": 5,
+      "turns_from_binding": 5,
+      "routes": {
+        "clarify": 1,
+        "collect": 3,
+        "handoff": 1
+      },
+      "last_prompt": "street_address",
+      "slots": {
+        "address": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 1,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": true,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 74,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "cancel",
+        "modify_items"
+      ],
+      "planned_actions": [
+        "cancel"
+      ],
+      "matching_scopes": 0,
+      "focus_action": "cancel",
+      "slot": "reason",
+      "bucket": "off_scope",
+      "detail": "different_order",
+      "first_bound_turn": 1,
+      "turns_from_binding": 6,
+      "routes": {
+        "pause": 1,
+        "clarify": 1,
+        "collect": 3,
+        "handoff": 1
+      },
+      "last_prompt": "cancel_reason",
+      "slots": {
+        "reason": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 1,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 75,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange"
+      ],
+      "planned_actions": [
+        "exchange",
+        "modify_items"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "exchange",
+      "slot": "options",
+      "bucket": "aligned",
+      "detail": "options",
+      "first_bound_turn": 2,
+      "turns_from_binding": 7,
+      "routes": {
+        "collect": 6,
+        "handoff": 1
+      },
+      "last_prompt": "replacement_details",
+      "slots": {
+        "options": 6
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 2,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 77,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange"
+      ],
+      "planned_actions": [
+        "exchange"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "exchange",
+      "slot": "options",
+      "bucket": "aligned",
+      "detail": "options",
+      "first_bound_turn": 5,
+      "turns_from_binding": 6,
+      "routes": {
+        "collect": 5,
+        "handoff": 1
+      },
+      "last_prompt": "replacement_details",
+      "slots": {
+        "options": 5
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 1,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 79,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_items"
+      ],
+      "planned_actions": [
+        "modify_items"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "modify_items",
+      "slot": "options",
+      "bucket": "aligned",
+      "detail": "options",
+      "first_bound_turn": 2,
+      "turns_from_binding": 6,
+      "routes": {
+        "clarify": 1,
+        "collect": 4,
+        "handoff": 1
+      },
+      "last_prompt": "replacement_details",
+      "slots": {
+        "options": 4
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 1,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 80,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange"
+      ],
+      "planned_actions": [
+        "exchange"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "exchange",
+      "slot": "options",
+      "bucket": "aligned",
+      "detail": "options",
+      "first_bound_turn": 2,
+      "turns_from_binding": 6,
+      "routes": {
+        "clarify": 1,
+        "collect": 4,
+        "handoff": 1
+      },
+      "last_prompt": "replacement_details",
+      "slots": {
+        "options": 4
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 1,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 82,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "return"
+      ],
+      "planned_actions": [],
+      "matching_scopes": 0,
+      "focus_action": null,
+      "slot": "none",
+      "bucket": "no_task",
+      "detail": "proposal_not_admitted",
+      "first_bound_turn": 2,
+      "turns_from_binding": 4,
+      "routes": {
+        "clarify": 3,
+        "handoff": 1
+      },
+      "last_prompt": "choose_order_items",
+      "slots": {},
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 4,
+      "added_tasks": 0,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": true,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": true,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 84,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "return"
+      ],
+      "planned_actions": [
+        "return"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "return",
+      "slot": "payment",
+      "bucket": "aligned",
+      "detail": "payment",
+      "first_bound_turn": 2,
+      "turns_from_binding": 12,
+      "routes": {
+        "clarify": 1,
+        "collect": 10,
+        "handoff": 1
+      },
+      "last_prompt": "return_payment",
+      "slots": {
+        "payment": 10
+      },
+      "same_prompt_count": 10,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 1,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": true,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": true,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 86,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_items",
+        "modify_user_address"
+      ],
+      "planned_actions": [
+        "modify_items",
+        "exchange"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "exchange",
+      "slot": "items",
+      "bucket": "off_scope",
+      "detail": "different_action",
+      "first_bound_turn": 2,
+      "turns_from_binding": 4,
+      "routes": {
+        "collect": 3,
+        "handoff": 1
+      },
+      "last_prompt": "select_items",
+      "slots": {
+        "items": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 2,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 87,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_address",
+        "modify_address",
+        "modify_address",
+        "modify_user_address"
+      ],
+      "planned_actions": [
+        "modify_user_address"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "modify_user_address",
+      "slot": "address",
+      "bucket": "aligned",
+      "detail": "address",
+      "first_bound_turn": 2,
+      "turns_from_binding": 5,
+      "routes": {
+        "clarify": 1,
+        "collect": 3,
+        "handoff": 1
+      },
+      "last_prompt": "street_address",
+      "slots": {
+        "address": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 1,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": true,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 88,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "cancel"
+      ],
+      "planned_actions": [
+        "modify_items"
+      ],
+      "matching_scopes": 0,
+      "focus_action": "modify_items",
+      "slot": "items",
+      "bucket": "off_scope",
+      "detail": "different_action",
+      "first_bound_turn": 2,
+      "turns_from_binding": 10,
+      "routes": {
+        "clarify": 1,
+        "collect": 7,
+        "handoff": 2
+      },
+      "last_prompt": "select_items",
+      "slots": {
+        "options": 1,
+        "items": 6
+      },
+      "same_prompt_count": 6,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 1,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 89,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "return"
+      ],
+      "planned_actions": [],
+      "matching_scopes": 0,
+      "focus_action": null,
+      "slot": "none",
+      "bucket": "no_task",
+      "detail": "no_proposal",
+      "first_bound_turn": 5,
+      "turns_from_binding": 4,
+      "routes": {
+        "clarify": 3,
+        "handoff": 1
+      },
+      "last_prompt": "choose_order_items",
+      "slots": {},
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 0,
+      "named_reference_order": false,
+      "named_reference_item": true,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": true,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 90,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "cancel"
+      ],
+      "planned_actions": [],
+      "matching_scopes": 0,
+      "focus_action": null,
+      "slot": "none",
+      "bucket": "no_task",
+      "detail": "proposal_not_admitted",
+      "first_bound_turn": 2,
+      "turns_from_binding": 4,
+      "routes": {
+        "clarify": 3,
+        "handoff": 1
+      },
+      "last_prompt": "choose_order_items",
+      "slots": {},
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 4,
+      "added_tasks": 0,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 93,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange"
+      ],
+      "planned_actions": [
+        "modify_items"
+      ],
+      "matching_scopes": 0,
+      "focus_action": "modify_items",
+      "slot": "items",
+      "bucket": "off_scope",
+      "detail": "different_action",
+      "first_bound_turn": 2,
+      "turns_from_binding": 4,
+      "routes": {
+        "collect": 3,
+        "handoff": 1
+      },
+      "last_prompt": "select_items",
+      "slots": {
+        "items": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 1,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": true,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 94,
+      "group": "one",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange"
+      ],
+      "planned_actions": [
+        "modify_items"
+      ],
+      "matching_scopes": 0,
+      "focus_action": "modify_items",
+      "slot": "items",
+      "bucket": "off_scope",
+      "detail": "different_action",
+      "first_bound_turn": 2,
+      "turns_from_binding": 4,
+      "routes": {
+        "collect": 3,
+        "handoff": 1
+      },
+      "last_prompt": "select_items",
+      "slots": {
+        "items": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 1,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": true,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": true,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 95,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange",
+        "exchange"
+      ],
+      "planned_actions": [
+        "modify_items"
+      ],
+      "matching_scopes": 0,
+      "focus_action": "modify_items",
+      "slot": "items",
+      "bucket": "off_scope",
+      "detail": "different_action",
+      "first_bound_turn": 2,
+      "turns_from_binding": 4,
+      "routes": {
+        "collect": 3,
+        "handoff": 1
+      },
+      "last_prompt": "select_items",
+      "slots": {
+        "items": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 1,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 96,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_address",
+        "modify_items"
+      ],
+      "planned_actions": [
+        "modify_address"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "modify_address",
+      "slot": "address",
+      "bucket": "aligned",
+      "detail": "address",
+      "first_bound_turn": 2,
+      "turns_from_binding": 5,
+      "routes": {
+        "clarify": 1,
+        "collect": 3,
+        "handoff": 1
+      },
+      "last_prompt": "street_address",
+      "slots": {
+        "address": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 1,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": true,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 98,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange",
+        "exchange",
+        "cancel"
+      ],
+      "planned_actions": [
+        "cancel",
+        "modify_items"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "cancel",
+      "slot": "conflict",
+      "bucket": "aligned",
+      "detail": "conflict",
+      "first_bound_turn": 3,
+      "turns_from_binding": 4,
+      "routes": {
+        "conflict": 3,
+        "handoff": 1
+      },
+      "last_prompt": "choose_action",
+      "slots": {
+        "conflict": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 2,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 99,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange",
+        "exchange"
+      ],
+      "planned_actions": [
+        "cancel"
+      ],
+      "matching_scopes": 0,
+      "focus_action": "cancel",
+      "slot": "reason",
+      "bucket": "off_scope",
+      "detail": "different_action",
+      "first_bound_turn": 5,
+      "turns_from_binding": 6,
+      "routes": {
+        "clarify": 1,
+        "collect": 4,
+        "handoff": 1
+      },
+      "last_prompt": "cancel_reason",
+      "slots": {
+        "scope": 1,
+        "reason": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 1,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": false,
+      "stop": "OUT_OF_SCOPE"
+    },
+    {
+      "task": 102,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_address",
+        "modify_items",
+        "exchange"
+      ],
+      "planned_actions": [
+        "modify_address"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "modify_address",
+      "slot": "address",
+      "bucket": "aligned",
+      "detail": "address",
+      "first_bound_turn": 2,
+      "turns_from_binding": 6,
+      "routes": {
+        "clarify": 2,
+        "collect": 3,
+        "handoff": 1
+      },
+      "last_prompt": "street_address",
+      "slots": {
+        "address": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 1,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": false,
+      "prior_display": false,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 105,
+      "group": "one",
+      "reference_error": true,
+      "reference_actions": [
+        "exchange"
+      ],
+      "planned_actions": [
+        "exchange",
+        "modify_items"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "exchange",
+      "slot": "options",
+      "bucket": "aligned",
+      "detail": "options",
+      "first_bound_turn": 2,
+      "turns_from_binding": 7,
+      "routes": {
+        "clarify": 1,
+        "collect": 5,
+        "handoff": 1
+      },
+      "last_prompt": "replacement_details",
+      "slots": {
+        "items": 1,
+        "options": 4
+      },
+      "same_prompt_count": 4,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 2,
+      "named_reference_order": true,
+      "named_reference_item": true,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 107,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "exchange",
+        "exchange"
+      ],
+      "planned_actions": [
+        "exchange",
+        "return"
+      ],
+      "matching_scopes": 1,
+      "focus_action": "exchange",
+      "slot": "conflict",
+      "bucket": "aligned",
+      "detail": "conflict",
+      "first_bound_turn": 2,
+      "turns_from_binding": 6,
+      "routes": {
+        "collect": 2,
+        "conflict": 3,
+        "handoff": 1
+      },
+      "last_prompt": "choose_action",
+      "slots": {
+        "options": 1,
+        "items": 1,
+        "conflict": 3
+      },
+      "same_prompt_count": 3,
+      "repeat_prompt": true,
+      "proposed_rows": 0,
+      "added_tasks": 2,
+      "named_reference_order": false,
+      "named_reference_item": true,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": true,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": true,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 109,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_address",
+        "modify_user_address",
+        "modify_items"
+      ],
+      "planned_actions": [
+        "modify_address",
+        "modify_user_address",
+        "modify_items"
+      ],
+      "matching_scopes": 2,
+      "focus_action": "modify_address",
+      "slot": "address",
+      "bucket": "off_scope",
+      "detail": "different_order",
+      "first_bound_turn": 2,
+      "turns_from_binding": 7,
+      "routes": {
+        "clarify": 1,
+        "collect": 5,
+        "handoff": 1
+      },
+      "last_prompt": "street_address",
+      "slots": {
+        "address": 5
+      },
+      "same_prompt_count": 5,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 3,
+      "named_reference_order": false,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": true,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    },
+    {
+      "task": 110,
+      "group": "multi",
+      "reference_error": false,
+      "reference_actions": [
+        "modify_address",
+        "modify_user_address",
+        "modify_items"
+      ],
+      "planned_actions": [
+        "modify_address",
+        "modify_items",
+        "modify_user_address"
+      ],
+      "matching_scopes": 2,
+      "focus_action": "modify_address",
+      "slot": "address",
+      "bucket": "off_scope",
+      "detail": "different_order",
+      "first_bound_turn": 2,
+      "turns_from_binding": 6,
+      "routes": {
+        "clarify": 1,
+        "collect": 4,
+        "handoff": 1
+      },
+      "last_prompt": "address_unchanged",
+      "slots": {
+        "address": 4
+      },
+      "same_prompt_count": 4,
+      "repeat_prompt": true,
+      "proposed_rows": 1,
+      "added_tasks": 3,
+      "named_reference_order": true,
+      "named_reference_item": false,
+      "post_prompt": {
+        "replied": true,
+        "split_payment": false,
+        "privacy": false,
+        "zip_and_street": false,
+        "exact_item": false,
+        "exact_new_item": false
+      },
+      "prior_pass": false,
+      "prior_preview": true,
+      "prior_display": true,
+      "prior_match": false,
+      "stop": "TRANSFER"
+    }
+  ],
+  "notes": [
+    "固定子集为 full76 已绑定参考账户且全程没有准备写操作的题。按 full76 选样，子集结果仅作诊断。",
+    "从绑定当轮开始，slot 取最后一次 collect 或 conflict 路由，与会话末持久化的焦点交叉核对。",
+    "no_task 表示未留下任务。off_scope 表示焦点动作或订单未命中参考。aligned 不保证参数正确或可执行。",
+    "参考动作按涉及该类的题数分组，允许重叠。参考动作可能存在其他合理路径。",
+    "prior 指 full61。preview 按准备事件计，display 按展示事件计，match 至少命中一笔参考写操作。",
+    "last_prompt 来自实际发给顾客的追问。重复仅规范大小写、Unicode 和空白，不含转人工提示。",
+    "post_prompt 只检查首次进入末尾槽位后顾客回复的字面线索，不能推断顾客已给足参数或作出授权。"
+  ],
+  "audits": {
+    "plan-state-v61-outcomes.json": "8ccf61634198bd601857f891de6ba5877177663b8c33da9e3cd44537a4edd590",
+    "plan-v7-outcomes.json": "cd24b4c73a857096710be2789c0d09319d858d67a04106cf7c578e7e27bd0ef5"
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "tasks": "ebbff82cf529f0717985e7c74751471430a826c04a527f23ad1a0ac8ba50d73a",
+  "code": "efaacc7632b2337e467bd44c5cad8afdc4e24d1186756529a1bceabc87b33545",
+  "limit": 7,
+  "planned": 12,
+  "gains": 0,
+  "losses": 2,
+  "p": 0.5,
+  "before": {
+    "success": 12,
+    "completed": 24,
+    "turns": 50,
+    "flagged": 0,
+    "unexpected": 0,
+    "ends": {
+      "completed": 12
+    }
+  },
+  "after": {
+    "success": 10,
+    "completed": 22,
+    "turns": 56,
+    "flagged": 0,
+    "unexpected": 0,
+    "ends": {
+      "completed": 10,
+      "handoff": 2
+    }
+  },
+  "cases": [
+    {
+      "task": 1,
+      "operations": [
+        "return",
+        "return"
+      ],
+      "before": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 4,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      },
+      "after": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 4,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      }
+    },
+    {
+      "task": 2,
+      "operations": [
+        "modify_address",
+        "modify_items"
+      ],
+      "before": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 4,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      },
+      "after": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 4,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      }
+    },
+    {
+      "task": 3,
+      "operations": [
+        "modify_payment",
+        "modify_items"
+      ],
+      "before": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 4,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      },
+      "after": {
+        "completed": 1,
+        "unexpected": 0,
+        "turns": 6,
+        "end": "handoff",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": false,
+        "success": false
+      }
+    },
+    {
+      "task": 4,
+      "operations": [
+        "cancel",
+        "exchange"
+      ],
+      "before": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 3,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      },
+      "after": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 3,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      }
+    },
+    {
+      "task": 5,
+      "operations": [
+        "modify_payment",
+        "modify_items"
+      ],
+      "before": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 5,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      },
+      "after": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 5,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      }
+    },
+    {
+      "task": 6,
+      "operations": [
+        "return",
+        "return"
+      ],
+      "before": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 5,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      },
+      "after": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 5,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      }
+    },
+    {
+      "task": 7,
+      "operations": [
+        "modify_address",
+        "modify_items"
+      ],
+      "before": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 5,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      },
+      "after": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 5,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      }
+    },
+    {
+      "task": 8,
+      "operations": [
+        "modify_user_address",
+        "modify_address"
+      ],
+      "before": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 4,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      },
+      "after": {
+        "completed": 1,
+        "unexpected": 0,
+        "turns": 7,
+        "end": "handoff",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": false,
+        "success": false
+      }
+    },
+    {
+      "task": 9,
+      "operations": [
+        "modify_payment",
+        "modify_items"
+      ],
+      "before": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 6,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      },
+      "after": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 7,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      }
+    },
+    {
+      "task": 10,
+      "operations": [
+        "return",
+        "return"
+      ],
+      "before": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 3,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      },
+      "after": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 3,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      }
+    },
+    {
+      "task": 11,
+      "operations": [
+        "exchange",
+        "return"
+      ],
+      "before": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 3,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      },
+      "after": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 3,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      }
+    },
+    {
+      "task": 12,
+      "operations": [
+        "modify_address",
+        "modify_items"
+      ],
+      "before": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 4,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      },
+      "after": {
+        "completed": 2,
+        "unexpected": 0,
+        "turns": 4,
+        "end": "completed",
+        "waiting": 0,
+        "bound": true,
+        "flagged": 0,
+        "db": true,
+        "success": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "applications": {
+    "v8": "c8dfb2a45340b5f60772dd5e526610186de35627cc1c0f3471052944e81247aa",
+    "v9": "4d2f3ebde35d846b01be456983b9fc9bcedcc478b88ecc438df09c7b190fa73d"
+  },
+  "code": "75336392176cb5262b8547dc1a4c2ad63d57afa3b81b2af9892a6808bdcfcf58",
+  "deck": "139f1de6f0d218b32c112c2e4562fc0937f62401ff4fba733778ab5fb9079f16",
+  "initial": "44c081b46883fd1c2a72ab84e54caa17a92eaa644a13a4b3b7a53b30210ca5f9",
+  "issue": "First live result already known. Fixed sample size. All 32 scenarios x 2 versions x two extra runs. First, any and all three. No stopping for score or rerunning if failed."
+}

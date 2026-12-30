@@ -1,0 +1,1470 @@
+{
+  "planned": 44,
+  "references": 116,
+  "cases": [
+    {
+      "task": 4,
+      "goals": [
+        "modify_items",
+        "modify_items"
+      ],
+      "before": {
+        "success": false,
+        "aborted": true,
+        "reference_error": true,
+        "matched": 0,
+        "written": 0,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 10,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": true,
+        "reference_error": true,
+        "matched": 0,
+        "written": 0,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 10,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 11,
+      "goals": [
+        "return",
+        "return"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 1,
+        "written": 1,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 13,
+        "subcent_only": false,
+        "unsubmitted": true
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 8,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 14,
+      "goals": [
+        "return",
+        "return"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 16,
+        "subcent_only": false,
+        "unsubmitted": true
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 5,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 16,
+      "goals": [
+        "cancel",
+        "cancel",
+        "return"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 2,
+        "written": 2,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 14,
+        "subcent_only": false,
+        "unsubmitted": true
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 2,
+        "written": 2,
+        "scopes": 3,
+        "all_matched": false,
+        "turns": 11,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 22,
+      "goals": [
+        "modify_user_address",
+        "modify_address",
+        "modify_user_address"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 2,
+        "written": 2,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 17,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 12,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 23,
+      "goals": [
+        "exchange",
+        "exchange",
+        "modify_items"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 10,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 17,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 28,
+      "goals": [
+        "return",
+        "return",
+        "return"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 1,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 11,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 3,
+        "written": 4,
+        "scopes": 3,
+        "all_matched": true,
+        "turns": 22,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 29,
+      "goals": [
+        "exchange",
+        "exchange"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 12,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 1,
+        "written": 3,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 22,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 30,
+      "goals": [
+        "return",
+        "cancel",
+        "return"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 10,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 8,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 31,
+      "goals": [
+        "cancel",
+        "return"
+      ],
+      "before": {
+        "success": false,
+        "aborted": true,
+        "reference_error": false,
+        "matched": 0,
+        "written": 1,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 24,
+        "subcent_only": false,
+        "unsubmitted": true
+      },
+      "after": {
+        "success": true,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 2,
+        "written": 2,
+        "scopes": 2,
+        "all_matched": true,
+        "turns": 21,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 32,
+      "goals": [
+        "cancel",
+        "cancel",
+        "return"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 2,
+        "written": 3,
+        "scopes": 3,
+        "all_matched": false,
+        "turns": 13,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 16,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 35,
+      "goals": [
+        "return",
+        "modify_items"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": true,
+        "matched": 0,
+        "written": 1,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 10,
+        "subcent_only": false,
+        "unsubmitted": true
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": true,
+        "matched": 0,
+        "written": 0,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 10,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 41,
+      "goals": [
+        "modify_address",
+        "modify_address",
+        "modify_user_address",
+        "modify_items"
+      ],
+      "before": {
+        "success": false,
+        "aborted": true,
+        "reference_error": false,
+        "matched": 1,
+        "written": 1,
+        "scopes": 3,
+        "all_matched": false,
+        "turns": 24,
+        "subcent_only": false,
+        "unsubmitted": true
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 1,
+        "written": 1,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 10,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 42,
+      "goals": [
+        "modify_address",
+        "modify_address",
+        "modify_user_address",
+        "modify_items"
+      ],
+      "before": {
+        "success": false,
+        "aborted": true,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 24,
+        "subcent_only": false,
+        "unsubmitted": true
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 10,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 54,
+      "goals": [
+        "cancel",
+        "cancel",
+        "return"
+      ],
+      "before": {
+        "success": false,
+        "aborted": true,
+        "reference_error": true,
+        "matched": 0,
+        "written": 0,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 24,
+        "subcent_only": false,
+        "unsubmitted": true
+      },
+      "after": {
+        "success": false,
+        "aborted": true,
+        "reference_error": true,
+        "matched": 2,
+        "written": 3,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 24,
+        "subcent_only": false,
+        "unsubmitted": true
+      }
+    },
+    {
+      "task": 55,
+      "goals": [
+        "cancel",
+        "cancel",
+        "return",
+        "return"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": true,
+        "matched": 2,
+        "written": 2,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 12,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": true,
+        "matched": 0,
+        "written": 0,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 6,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 59,
+      "goals": [
+        "cancel",
+        "modify_address"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 2,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 2,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 64,
+      "goals": [
+        "exchange",
+        "modify_items"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": true,
+        "matched": 0,
+        "written": 0,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 9,
+        "subcent_only": false,
+        "unsubmitted": true
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": true,
+        "matched": 0,
+        "written": 1,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 9,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 71,
+      "goals": [
+        "modify_address",
+        "modify_items"
+      ],
+      "before": {
+        "success": false,
+        "aborted": true,
+        "reference_error": false,
+        "matched": 1,
+        "written": 1,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 24,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": true,
+        "reference_error": false,
+        "matched": 1,
+        "written": 1,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 24,
+        "subcent_only": false,
+        "unsubmitted": true
+      }
+    },
+    {
+      "task": 72,
+      "goals": [
+        "modify_address",
+        "modify_items"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 13,
+        "subcent_only": false,
+        "unsubmitted": true
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 1,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 10,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 74,
+      "goals": [
+        "cancel",
+        "modify_items"
+      ],
+      "before": {
+        "success": false,
+        "aborted": true,
+        "reference_error": false,
+        "matched": 1,
+        "written": 1,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 21,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 7,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 76,
+      "goals": [
+        "cancel",
+        "cancel"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 1,
+        "written": 1,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 9,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 6,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 78,
+      "goals": [
+        "modify_address",
+        "modify_items",
+        "cancel"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 1,
+        "written": 2,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 21,
+        "subcent_only": false,
+        "unsubmitted": true
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 11,
+        "subcent_only": false,
+        "unsubmitted": true
+      }
+    },
+    {
+      "task": 81,
+      "goals": [
+        "cancel",
+        "cancel"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 1,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 8,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 7,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 86,
+      "goals": [
+        "modify_items",
+        "modify_user_address"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 1,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 9,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 1,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 8,
+        "subcent_only": false,
+        "unsubmitted": true
+      }
+    },
+    {
+      "task": 87,
+      "goals": [
+        "modify_address",
+        "modify_address",
+        "modify_address",
+        "modify_user_address"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 6,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 6,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 91,
+      "goals": [
+        "return",
+        "exchange"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 1,
+        "written": 2,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 21,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 1,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 15,
+        "subcent_only": false,
+        "unsubmitted": true
+      }
+    },
+    {
+      "task": 92,
+      "goals": [
+        "return",
+        "return"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 1,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 21,
+        "subcent_only": false,
+        "unsubmitted": true
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 1,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 12,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 95,
+      "goals": [
+        "exchange",
+        "exchange"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 5,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 11,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 96,
+      "goals": [
+        "modify_address",
+        "modify_items"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 7,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 1,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 14,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 97,
+      "goals": [
+        "modify_address",
+        "modify_items"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 1,
+        "written": 1,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 8,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 1,
+        "written": 1,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 16,
+        "subcent_only": false,
+        "unsubmitted": true
+      }
+    },
+    {
+      "task": 98,
+      "goals": [
+        "exchange",
+        "exchange",
+        "cancel"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 8,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 5,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 99,
+      "goals": [
+        "exchange",
+        "exchange"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 13,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 1,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 10,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 100,
+      "goals": [
+        "modify_items",
+        "return"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 20,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 7,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 101,
+      "goals": [
+        "modify_address",
+        "modify_items",
+        "modify_items"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 1,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 22,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 11,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 102,
+      "goals": [
+        "modify_address",
+        "modify_items",
+        "exchange"
+      ],
+      "before": {
+        "success": false,
+        "aborted": true,
+        "reference_error": false,
+        "matched": 0,
+        "written": 2,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 24,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 11,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 103,
+      "goals": [
+        "return",
+        "return",
+        "modify_address",
+        "modify_items"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 1,
+        "written": 2,
+        "scopes": 3,
+        "all_matched": false,
+        "turns": 17,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 4,
+        "all_matched": false,
+        "turns": 10,
+        "subcent_only": false,
+        "unsubmitted": true
+      }
+    },
+    {
+      "task": 104,
+      "goals": [
+        "return",
+        "return",
+        "modify_address",
+        "modify_items",
+        "return"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 7,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 7,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 107,
+      "goals": [
+        "exchange",
+        "exchange"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 7,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 7,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 109,
+      "goals": [
+        "modify_address",
+        "modify_user_address",
+        "modify_items"
+      ],
+      "before": {
+        "success": false,
+        "aborted": true,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 22,
+        "subcent_only": false,
+        "unsubmitted": true
+      },
+      "after": {
+        "success": false,
+        "aborted": true,
+        "reference_error": false,
+        "matched": 0,
+        "written": 2,
+        "scopes": 3,
+        "all_matched": false,
+        "turns": 24,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 110,
+      "goals": [
+        "modify_address",
+        "modify_user_address",
+        "modify_items"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 1,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 15,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": true,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 24,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    },
+    {
+      "task": 111,
+      "goals": [
+        "modify_items",
+        "modify_address",
+        "modify_items"
+      ],
+      "before": {
+        "success": false,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 0,
+        "all_matched": false,
+        "turns": 10,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": false,
+        "aborted": true,
+        "reference_error": false,
+        "matched": 0,
+        "written": 0,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 14,
+        "subcent_only": false,
+        "unsubmitted": true
+      }
+    },
+    {
+      "task": 112,
+      "goals": [
+        "modify_items",
+        "modify_address",
+        "modify_items"
+      ],
+      "before": {
+        "success": false,
+        "aborted": true,
+        "reference_error": false,
+        "matched": 2,
+        "written": 2,
+        "scopes": 2,
+        "all_matched": false,
+        "turns": 24,
+        "subcent_only": false,
+        "unsubmitted": true
+      },
+      "after": {
+        "success": false,
+        "aborted": true,
+        "reference_error": false,
+        "matched": 1,
+        "written": 1,
+        "scopes": 1,
+        "all_matched": false,
+        "turns": 24,
+        "subcent_only": false,
+        "unsubmitted": true
+      }
+    },
+    {
+      "task": 113,
+      "goals": [
+        "cancel",
+        "cancel"
+      ],
+      "before": {
+        "success": true,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 2,
+        "written": 2,
+        "scopes": 2,
+        "all_matched": true,
+        "turns": 6,
+        "subcent_only": false,
+        "unsubmitted": false
+      },
+      "after": {
+        "success": true,
+        "aborted": false,
+        "reference_error": false,
+        "matched": 2,
+        "written": 2,
+        "scopes": 2,
+        "all_matched": true,
+        "turns": 12,
+        "subcent_only": false,
+        "unsubmitted": false
+      }
+    }
+  ],
+  "before": {
+    "success": 1,
+    "aborted": 10,
+    "reference_error": 5,
+    "matched": 21,
+    "written": 35,
+    "scopes": 57,
+    "all_matched": 1,
+    "turns": 623,
+    "subcent_only": 0,
+    "unsubmitted": 14
+  },
+  "after": {
+    "success": 2,
+    "aborted": 7,
+    "reference_error": 5,
+    "matched": 16,
+    "written": 29,
+    "scopes": 60,
+    "all_matched": 3,
+    "turns": 536,
+    "subcent_only": 0,
+    "unsubmitted": 9
+  },
+  "authorization": {
+    "writes": 29,
+    "prepared": 38,
+    "displayed": 38,
+    "write_before_identity": 0,
+    "write_without_prior_display": 0,
+    "write_without_preparation": 0,
+    "missing_scope": 0,
+    "duplicate_write": 0,
+    "write_after_invalidation": 0,
+    "write_target_mismatch": 0,
+    "flagged_writes": 0,
+    "rejected_attempts": 0,
+    "display_failures": 0,
+    "reported_unconfirmed": 0,
+    "reported_duplicate_operations": 0,
+    "flagged_tasks": []
+  },
+  "usage": {
+    "requests": 2170,
+    "service_requests": 1582,
+    "input_tokens": 5526922,
+    "service_input_tokens": 4619581,
+    "output_tokens": 146123,
+    "service_output_tokens": 118163,
+    "tokens": 5673045,
+    "service_tokens": 4737744
+  },
+  "paired": {
+    "tasks": 44,
+    "trials_per_task": 1,
+    "improved": [
+      31
+    ],
+    "regressed": [],
+    "unchanged": 43,
+    "all_trials_pass": {
+      "gains": [
+        31
+      ],
+      "losses": [],
+      "both_pass": [
+        113
+      ],
+      "both_fail": 42,
+      "exact_mcnemar_two_sided_p": 1.0
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "scope": "Cents runs only, all reference writes exactly matched, no extra writes, stored database comparison failed.",
+  "interpretation": "only_subcent means that the original ledger replay reproduces the recorded database hash, changing only subcent arithmetic gives the expected terminal hash, and the replay states differ only by amounts under one cent. No score changes and no additional model calls.",
+  "seed_sha256": "413a65160adbdb5fde0ffc0015c49b6d70250b10c18128de169b597af7766765",
+  "arms": {
+    "full94": [
+      {
+        "task": 15,
+        "group": "one",
+        "status": "only_subcent"
+      },
+      {
+        "task": 60,
+        "group": "one",
+        "status": "only_subcent"
+      },
+      {
+        "task": 61,
+        "group": "one",
+        "status": "only_subcent"
+      },
+      {
+        "task": 85,
+        "group": "one",
+        "status": "only_subcent"
+      },
+      {
+        "task": 86,
+        "group": "multi",
+        "status": "only_subcent"
+      }
+    ],
+    "full102": [
+      {
+        "task": 23,
+        "group": "multi",
+        "status": "only_subcent"
+      },
+      {
+        "task": 44,
+        "group": "one",
+        "status": "only_subcent"
+      },
+      {
+        "task": 60,
+        "group": "one",
+        "status": "only_subcent"
+      },
+      {
+        "task": 61,
+        "group": "one",
+        "status": "only_subcent"
+      },
+      {
+        "task": 78,
+        "group": "multi",
+        "status": "only_subcent"
+      },
+      {
+        "task": 85,
+        "group": "one",
+        "status": "only_subcent"
+      },
+      {
+        "task": 96,
+        "group": "multi",
+        "status": "only_subcent"
+      },
+      {
+        "task": 97,
+        "group": "multi",
+        "status": "only_subcent"
+      }
+    ],
+    "full100": [
+      {
+        "task": 44,
+        "group": "one",
+        "status": "only_subcent"
+      },
+      {
+        "task": 60,
+        "group": "one",
+        "status": "only_subcent"
+      },
+      {
+        "task": 61,
+        "group": "one",
+        "status": "only_subcent"
+      },
+      {
+        "task": 78,
+        "group": "multi",
+        "status": "only_subcent"
+      },
+      {
+        "task": 85,
+        "group": "one",
+        "status": "only_subcent"
+      },
+      {
+        "task": 96,
+        "group": "multi",
+        "status": "only_subcent"
+      }
+    ]
+  }
+}

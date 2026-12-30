@@ -1,0 +1,63 @@
+{
+  "offline": true,
+  "tasks": "7cea929622371015a641ff562c4deba150a812353a274653a75f5b50e03c0dd5",
+  "eligible": 6,
+  "rows": [
+    {
+      "task": 4,
+      "side": "after",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 5,
+      "side": "after",
+      "observed": false,
+      "difference": "subcent_amount_only",
+      "fields": {
+        "subcent_payment_amount": 1
+      },
+      "gap": "3E-15",
+      "cents": false,
+      "tau2-float": true
+    },
+    {
+      "task": 6,
+      "side": "before",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 6,
+      "side": "after",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 8,
+      "side": "after",
+      "observed": false,
+      "difference": "subcent_amount_only",
+      "fields": {
+        "subcent_payment_amount": 1
+      },
+      "gap": "2E-14",
+      "cents": false,
+      "tau2-float": true
+    },
+    {
+      "task": 12,
+      "side": "after",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    }
+  ]
+}

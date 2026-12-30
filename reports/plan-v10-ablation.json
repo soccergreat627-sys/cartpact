@@ -1,0 +1,1902 @@
+{
+  "design": [
+    "Hold each recorded customer prefix fixed up to the first preview or end of dialogue. Use the recorded account binding time, original seed and no model-supplied proposals in all arms.",
+    "Compare V9 update and common explicit-set resolution with V10 canonicalization, incremental compilation and optional competing-scope validation. No prompts, slot management, previews, dispatch or approvals.",
+    "Only active action + order pairs count, with multiplicity. Target is the entire task, including future requests. No credit for an unauthenticated customer.",
+    "This is an offline module ablation on seen traces. It neither reconstructs a live conversation nor scores item choice, permission, database results or causal impact on pass rate."
+  ],
+  "prefixes": {
+    "full94": {
+      "summary": {
+        "authenticated": 40,
+        "legacy": {
+          "proposed": 58,
+          "matched": 48,
+          "extra": 10
+        },
+        "incremental": {
+          "proposed": 64,
+          "matched": 55,
+          "extra": 9
+        },
+        "checked": {
+          "proposed": 64,
+          "matched": 55,
+          "extra": 9
+        }
+      },
+      "cases": [
+        {
+          "task": 4,
+          "prefix": 5,
+          "bound": false,
+          "refs": 2,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 11,
+          "prefix": 7,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 14,
+          "prefix": 3,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 16,
+          "prefix": 5,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 22,
+          "prefix": 6,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 23,
+          "prefix": 3,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 28,
+          "prefix": 6,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 4,
+            "matched": 3,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 4,
+            "matched": 3,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 4,
+            "matched": 3,
+            "extra": 1
+          }
+        },
+        {
+          "task": 29,
+          "prefix": 6,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 30,
+          "prefix": 7,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          }
+        },
+        {
+          "task": 31,
+          "prefix": 9,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 4,
+            "matched": 2,
+            "extra": 2
+          },
+          "incremental": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          }
+        },
+        {
+          "task": 32,
+          "prefix": 7,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 35,
+          "prefix": 5,
+          "bound": false,
+          "refs": 2,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 41,
+          "prefix": 3,
+          "bound": true,
+          "refs": 4,
+          "legacy": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 3,
+            "matched": 3,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 3,
+            "matched": 3,
+            "extra": 0
+          }
+        },
+        {
+          "task": 42,
+          "prefix": 6,
+          "bound": true,
+          "refs": 4,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 54,
+          "prefix": 6,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          }
+        },
+        {
+          "task": 55,
+          "prefix": 5,
+          "bound": false,
+          "refs": 4,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 59,
+          "prefix": 2,
+          "bound": false,
+          "refs": 2,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 64,
+          "prefix": 6,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 71,
+          "prefix": 10,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 72,
+          "prefix": 11,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 1,
+            "matched": 0,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          }
+        },
+        {
+          "task": 74,
+          "prefix": 4,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 1,
+            "matched": 0,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 0,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 0,
+            "extra": 1
+          }
+        },
+        {
+          "task": 76,
+          "prefix": 5,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 0,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 0,
+            "extra": 1
+          }
+        },
+        {
+          "task": 78,
+          "prefix": 6,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 3,
+            "matched": 3,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 3,
+            "matched": 3,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 3,
+            "matched": 3,
+            "extra": 0
+          }
+        },
+        {
+          "task": 81,
+          "prefix": 7,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 86,
+          "prefix": 4,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 87,
+          "prefix": 4,
+          "bound": true,
+          "refs": 4,
+          "legacy": {
+            "proposed": 4,
+            "matched": 4,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 4,
+            "matched": 4,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 4,
+            "matched": 4,
+            "extra": 0
+          }
+        },
+        {
+          "task": 91,
+          "prefix": 4,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 92,
+          "prefix": 5,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 95,
+          "prefix": 4,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 96,
+          "prefix": 7,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 97,
+          "prefix": 4,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 98,
+          "prefix": 3,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 99,
+          "prefix": 9,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 1,
+            "matched": 0,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 0,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 0,
+            "extra": 1
+          }
+        },
+        {
+          "task": 100,
+          "prefix": 4,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 101,
+          "prefix": 5,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 102,
+          "prefix": 7,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 103,
+          "prefix": 6,
+          "bound": true,
+          "refs": 4,
+          "legacy": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 104,
+          "prefix": 6,
+          "bound": true,
+          "refs": 5,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 107,
+          "prefix": 4,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 109,
+          "prefix": 10,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 3,
+            "matched": 3,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 3,
+            "matched": 3,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 3,
+            "matched": 3,
+            "extra": 0
+          }
+        },
+        {
+          "task": 110,
+          "prefix": 10,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          }
+        },
+        {
+          "task": 111,
+          "prefix": 6,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 112,
+          "prefix": 6,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 113,
+          "prefix": 4,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        }
+      ]
+    },
+    "full102": {
+      "summary": {
+        "authenticated": 37,
+        "legacy": {
+          "proposed": 60,
+          "matched": 50,
+          "extra": 10
+        },
+        "incremental": {
+          "proposed": 65,
+          "matched": 56,
+          "extra": 9
+        },
+        "checked": {
+          "proposed": 65,
+          "matched": 56,
+          "extra": 9
+        }
+      },
+      "cases": [
+        {
+          "task": 4,
+          "prefix": 5,
+          "bound": false,
+          "refs": 2,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 11,
+          "prefix": 9,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 14,
+          "prefix": 4,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 16,
+          "prefix": 4,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 22,
+          "prefix": 6,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 23,
+          "prefix": 3,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 28,
+          "prefix": 4,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 4,
+            "matched": 3,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 4,
+            "matched": 3,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 4,
+            "matched": 3,
+            "extra": 1
+          }
+        },
+        {
+          "task": 29,
+          "prefix": 6,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 30,
+          "prefix": 3,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          }
+        },
+        {
+          "task": 31,
+          "prefix": 7,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 32,
+          "prefix": 10,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 35,
+          "prefix": 7,
+          "bound": false,
+          "refs": 2,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 41,
+          "prefix": 4,
+          "bound": true,
+          "refs": 4,
+          "legacy": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 3,
+            "matched": 3,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 3,
+            "matched": 3,
+            "extra": 0
+          }
+        },
+        {
+          "task": 42,
+          "prefix": 8,
+          "bound": true,
+          "refs": 4,
+          "legacy": {
+            "proposed": 3,
+            "matched": 3,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 3,
+            "matched": 3,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 3,
+            "matched": 3,
+            "extra": 0
+          }
+        },
+        {
+          "task": 54,
+          "prefix": 6,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 55,
+          "prefix": 5,
+          "bound": false,
+          "refs": 4,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 59,
+          "prefix": 2,
+          "bound": false,
+          "refs": 2,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 64,
+          "prefix": 6,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 71,
+          "prefix": 5,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 72,
+          "prefix": 4,
+          "bound": false,
+          "refs": 2,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 74,
+          "prefix": 3,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 1,
+            "matched": 0,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 0,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 0,
+            "extra": 1
+          }
+        },
+        {
+          "task": 76,
+          "prefix": 7,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          }
+        },
+        {
+          "task": 78,
+          "prefix": 3,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 81,
+          "prefix": 6,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          }
+        },
+        {
+          "task": 86,
+          "prefix": 6,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 87,
+          "prefix": 4,
+          "bound": true,
+          "refs": 4,
+          "legacy": {
+            "proposed": 4,
+            "matched": 4,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 4,
+            "matched": 4,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 4,
+            "matched": 4,
+            "extra": 0
+          }
+        },
+        {
+          "task": 91,
+          "prefix": 5,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 92,
+          "prefix": 3,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 95,
+          "prefix": 4,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 96,
+          "prefix": 3,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 97,
+          "prefix": 3,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 98,
+          "prefix": 5,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 99,
+          "prefix": 7,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 1,
+            "extra": 1
+          }
+        },
+        {
+          "task": 100,
+          "prefix": 4,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 101,
+          "prefix": 3,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 102,
+          "prefix": 3,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 103,
+          "prefix": 4,
+          "bound": true,
+          "refs": 4,
+          "legacy": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          }
+        },
+        {
+          "task": 104,
+          "prefix": 2,
+          "bound": false,
+          "refs": 5,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 107,
+          "prefix": 4,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 1,
+            "matched": 1,
+            "extra": 0
+          }
+        },
+        {
+          "task": 109,
+          "prefix": 9,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          }
+        },
+        {
+          "task": 110,
+          "prefix": 8,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          },
+          "incremental": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          },
+          "checked": {
+            "proposed": 3,
+            "matched": 2,
+            "extra": 1
+          }
+        },
+        {
+          "task": 111,
+          "prefix": 24,
+          "bound": false,
+          "refs": 3,
+          "legacy": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 0,
+            "matched": 0,
+            "extra": 0
+          }
+        },
+        {
+          "task": 112,
+          "prefix": 5,
+          "bound": true,
+          "refs": 3,
+          "legacy": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        },
+        {
+          "task": 113,
+          "prefix": 4,
+          "bound": true,
+          "refs": 2,
+          "legacy": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "incremental": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          },
+          "checked": {
+            "proposed": 2,
+            "matched": 2,
+            "extra": 0
+          }
+        }
+      ]
+    }
+  }
+}

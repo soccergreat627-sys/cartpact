@@ -1,0 +1,53 @@
+{
+  "source": "4f73267a0f0049dd77f2c88dcd613873280b3b2ef288a6d2e41854c0a23b96c5",
+  "groups": [
+    {
+      "group": 0,
+      "planned": 0,
+      "gains": 0,
+      "losses": 0,
+      "reference_issues": 0,
+      "p": 1.0,
+      "before": {
+        "success": 0,
+        "aborted": 0
+      },
+      "after": {
+        "success": 0,
+        "aborted": 0
+      }
+    },
+    {
+      "group": 1,
+      "planned": 8,
+      "gains": 1,
+      "losses": 0,
+      "reference_issues": 0,
+      "p": 1.0,
+      "before": {
+        "success": 0,
+        "aborted": 1
+      },
+      "after": {
+        "success": 1,
+        "aborted": 3
+      }
+    },
+    {
+      "group": 2,
+      "planned": 3,
+      "gains": 0,
+      "losses": 0,
+      "reference_issues": 0,
+      "p": 1.0,
+      "before": {
+        "success": 0,
+        "aborted": 0
+      },
+      "after": {
+        "success": 0,
+        "aborted": 0
+      }
+    }
+  ]
+}

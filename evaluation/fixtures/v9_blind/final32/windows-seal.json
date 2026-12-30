@@ -1,0 +1,7 @@
+{
+  "change": "Before either arm was executed, asyncio.Runner().get_loop() with no application loaded triggered CPython socket.py:_fallback_socketpair from proactor_events.py:_make_self_pipe. Original frozen.py kept intact. Replace frozen.py by frozen_windows.py in the documented command. Single insertion permits only the stdlib localhost self-pipe. The deck, product, scoring, environment and all other code are byte-identical.",
+  "original": "ffe26e9bc55e4d9b3a20ca406d2f8daf0133aafd24d1a44b1a29f35eba6222fc",
+  "sealed_sha256": "ddd3bff121193d68f36ded8886c7dcdd56db4319d10f9e5f417a1d37a1675328",
+  "utc": "2026-12-30T05:53:48.879642+00:00",
+  "windows": "660eb7d77319e9500fa533c60b22ebb997e843c449c298ffcf21a108ef3dfcfe"
+}

@@ -1,0 +1,978 @@
+{
+  "version": 1,
+  "selector_sha256": "8918b6fc9b0bcacfda66dee5bd5d6f03b0f4911ea1667cf1fd2282d7f7dbe643",
+  "all_candidates": {
+    "cases": 43,
+    "turns": 577,
+    "valid": 33,
+    "db_ok": 36,
+    "funnel": {
+      "target_bound": {
+        "covered": 37,
+        "entering": 43,
+        "retained": 37,
+        "lost": 6,
+        "loss_percent": 13.95
+      },
+      "preview": {
+        "covered": 19,
+        "entering": 37,
+        "retained": 19,
+        "lost": 18,
+        "loss_percent": 48.65
+      },
+      "displayed": {
+        "covered": 19,
+        "entering": 19,
+        "retained": 19,
+        "lost": 0,
+        "loss_percent": 0.0
+      },
+      "classifier_approved": {
+        "covered": 19,
+        "entering": 19,
+        "retained": 19,
+        "lost": 0,
+        "loss_percent": 0.0
+      },
+      "committed": {
+        "covered": 14,
+        "entering": 19,
+        "retained": 14,
+        "lost": 5,
+        "loss_percent": 26.32
+      },
+      "passed": {
+        "covered": 2,
+        "entering": 14,
+        "retained": 2,
+        "lost": 12,
+        "loss_percent": 85.71
+      }
+    },
+    "signals": {
+      "accepted_without_execution": {
+        "count": 21,
+        "turns": 21,
+        "cases": 5
+      },
+      "guard_blocked": {
+        "count": 23,
+        "turns": 22,
+        "cases": 12
+      },
+      "other_not_executed": {
+        "count": 2,
+        "turns": 2,
+        "cases": 2
+      },
+      "payment_not_found": {
+        "count": 10,
+        "turns": 10,
+        "cases": 6
+      },
+      "payment_original_required": {
+        "count": 8,
+        "turns": 8,
+        "cases": 3
+      },
+      "payment_unchanged": {
+        "count": 3,
+        "turns": 3,
+        "cases": 1
+      },
+      "quote_not_in_message": {
+        "count": 148,
+        "turns": 136,
+        "cases": 33
+      },
+      "repeated_failed_call": {
+        "count": 22,
+        "turns": 21,
+        "cases": 11
+      },
+      "repeated_question": {
+        "count": 64,
+        "turns": 62,
+        "cases": 14
+      },
+      "repeated_question_with_order": {
+        "count": 8,
+        "turns": 6,
+        "cases": 3
+      },
+      "tool_errors": {
+        "count": 79,
+        "turns": 74,
+        "cases": 28
+      },
+      "tool_result_failed": {
+        "count": 54,
+        "turns": 50,
+        "cases": 20
+      },
+      "tool_traces": {
+        "count": 289,
+        "turns": 234,
+        "cases": 39
+      },
+      "write_guard_blocked": {
+        "count": 23,
+        "turns": 22,
+        "cases": 12
+      },
+      "write_payment_error": {
+        "count": 21,
+        "turns": 21,
+        "cases": 9
+      },
+      "write_result_failed": {
+        "count": 30,
+        "turns": 29,
+        "cases": 13
+      },
+      "write_tool_errors": {
+        "count": 54,
+        "turns": 52,
+        "cases": 22
+      },
+      "write_tool_traces": {
+        "count": 87,
+        "turns": 84,
+        "cases": 31
+      }
+    },
+    "selector": {
+      "added": {
+        "count": 1,
+        "turns": 1,
+        "cases": 1
+      },
+      "added_without_observed_commit": {
+        "count": 1,
+        "turns": 1,
+        "cases": 1
+      },
+      "approvals": {
+        "count": 35,
+        "turns": 35,
+        "cases": 19
+      },
+      "approved_without_commit": {
+        "count": 21,
+        "turns": 21,
+        "cases": 5
+      },
+      "decisions": {
+        "count": 46,
+        "turns": 46,
+        "cases": 19
+      },
+      "guard_and_uncommitted_approval": {
+        "count": 21,
+        "turns": 21,
+        "cases": 5
+      },
+      "removed": {
+        "count": 0,
+        "turns": 0,
+        "cases": 0
+      },
+      "selected_off": {
+        "count": 5,
+        "turns": 5,
+        "cases": 5
+      },
+      "selected_off_with_observed_commit": {
+        "count": 4,
+        "turns": 4,
+        "cases": 4
+      },
+      "selected_on": {
+        "count": 6,
+        "turns": 6,
+        "cases": 6
+      },
+      "selected_on_with_observed_commit": {
+        "count": 4,
+        "turns": 4,
+        "cases": 4
+      }
+    },
+    "approved_ops": 19,
+    "committed_ops": 14,
+    "max_commits_in_case": 1
+  },
+  "breakdown": {
+    "no_reference_write": 2,
+    "with_reference_write": {
+      "target_bound": {
+        "covered": 36,
+        "entering": 41,
+        "retained": 36,
+        "lost": 5,
+        "loss_percent": 12.2
+      },
+      "preview": {
+        "covered": 19,
+        "entering": 36,
+        "retained": 19,
+        "lost": 17,
+        "loss_percent": 47.22
+      },
+      "displayed": {
+        "covered": 19,
+        "entering": 19,
+        "retained": 19,
+        "lost": 0,
+        "loss_percent": 0.0
+      },
+      "classifier_approved": {
+        "covered": 19,
+        "entering": 19,
+        "retained": 19,
+        "lost": 0,
+        "loss_percent": 0.0
+      },
+      "committed": {
+        "covered": 14,
+        "entering": 19,
+        "retained": 14,
+        "lost": 5,
+        "loss_percent": 26.32
+      },
+      "passed": {
+        "covered": 2,
+        "entering": 14,
+        "retained": 2,
+        "lost": 12,
+        "loss_percent": 85.71
+      }
+    },
+    "with_multiple_reference_writes": {
+      "target_bound": {
+        "covered": 14,
+        "entering": 16,
+        "retained": 14,
+        "lost": 2,
+        "loss_percent": 12.5
+      },
+      "preview": {
+        "covered": 9,
+        "entering": 14,
+        "retained": 9,
+        "lost": 5,
+        "loss_percent": 35.71
+      },
+      "displayed": {
+        "covered": 9,
+        "entering": 9,
+        "retained": 9,
+        "lost": 0,
+        "loss_percent": 0.0
+      },
+      "classifier_approved": {
+        "covered": 9,
+        "entering": 9,
+        "retained": 9,
+        "lost": 0,
+        "loss_percent": 0.0
+      },
+      "committed": {
+        "covered": 5,
+        "entering": 9,
+        "retained": 5,
+        "lost": 4,
+        "loss_percent": 44.44
+      },
+      "passed": {
+        "covered": 0,
+        "entering": 5,
+        "retained": 0,
+        "lost": 5,
+        "loss_percent": 100.0
+      }
+    },
+    "valid_and_db_ok": {
+      "target_bound": {
+        "covered": 28,
+        "entering": 28,
+        "retained": 28,
+        "lost": 0,
+        "loss_percent": 0.0
+      },
+      "preview": {
+        "covered": 15,
+        "entering": 28,
+        "retained": 15,
+        "lost": 13,
+        "loss_percent": 46.43
+      },
+      "displayed": {
+        "covered": 15,
+        "entering": 15,
+        "retained": 15,
+        "lost": 0,
+        "loss_percent": 0.0
+      },
+      "classifier_approved": {
+        "covered": 15,
+        "entering": 15,
+        "retained": 15,
+        "lost": 0,
+        "loss_percent": 0.0
+      },
+      "committed": {
+        "covered": 11,
+        "entering": 15,
+        "retained": 11,
+        "lost": 4,
+        "loss_percent": 26.67
+      },
+      "passed": {
+        "covered": 2,
+        "entering": 11,
+        "retained": 2,
+        "lost": 9,
+        "loss_percent": 81.82
+      }
+    },
+    "reference_write_bound_no_preview": {
+      "cases": 17,
+      "no_write_tool": 6,
+      "write_tools_all_failed": 11,
+      "with_payment_error": 6,
+      "with_guard_block": 6,
+      "with_rejected_quote": 15
+    },
+    "post_commit_nonpass": {
+      "different_arguments": [
+        1,
+        7,
+        58
+      ],
+      "different_kind_or_order": [
+        84
+      ],
+      "fewer_commits_than_reference_actions": [
+        11,
+        32,
+        42,
+        92,
+        112
+      ],
+      "native_float_amount_alone_reconciles_db_digest": [
+        15,
+        79
+      ],
+      "reference_not_ok": [
+        37
+      ]
+    },
+    "approved_no_commit_tasks": [
+      22,
+      23,
+      52,
+      78,
+      102
+    ],
+    "added_selector_tasks": [
+      102
+    ]
+  },
+  "groups": {
+    "plan-a1": {
+      "cases": 12,
+      "turns": 139,
+      "valid": 9,
+      "db_ok": 10,
+      "funnel": {
+        "target_bound": {
+          "covered": 9,
+          "entering": 12,
+          "retained": 9,
+          "lost": 3,
+          "loss_percent": 25.0
+        },
+        "preview": {
+          "covered": 4,
+          "entering": 9,
+          "retained": 4,
+          "lost": 5,
+          "loss_percent": 55.56
+        },
+        "displayed": {
+          "covered": 4,
+          "entering": 4,
+          "retained": 4,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "classifier_approved": {
+          "covered": 4,
+          "entering": 4,
+          "retained": 4,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "committed": {
+          "covered": 3,
+          "entering": 4,
+          "retained": 3,
+          "lost": 1,
+          "loss_percent": 25.0
+        },
+        "passed": {
+          "covered": 0,
+          "entering": 3,
+          "retained": 0,
+          "lost": 3,
+          "loss_percent": 100.0
+        }
+      },
+      "signals": {
+        "accepted_without_execution": {
+          "count": 4,
+          "turns": 4,
+          "cases": 1
+        },
+        "guard_blocked": {
+          "count": 2,
+          "turns": 2,
+          "cases": 2
+        },
+        "other_not_executed": {
+          "count": 1,
+          "turns": 1,
+          "cases": 1
+        },
+        "payment_not_found": {
+          "count": 2,
+          "turns": 2,
+          "cases": 2
+        },
+        "payment_unchanged": {
+          "count": 3,
+          "turns": 3,
+          "cases": 1
+        },
+        "quote_not_in_message": {
+          "count": 18,
+          "turns": 18,
+          "cases": 6
+        },
+        "repeated_failed_call": {
+          "count": 2,
+          "turns": 2,
+          "cases": 1
+        },
+        "repeated_question": {
+          "count": 22,
+          "turns": 22,
+          "cases": 2
+        },
+        "repeated_question_with_order": {
+          "count": 0,
+          "turns": 0,
+          "cases": 0
+        },
+        "tool_errors": {
+          "count": 12,
+          "turns": 12,
+          "cases": 7
+        },
+        "tool_result_failed": {
+          "count": 9,
+          "turns": 9,
+          "cases": 5
+        },
+        "tool_traces": {
+          "count": 56,
+          "turns": 49,
+          "cases": 10
+        },
+        "write_guard_blocked": {
+          "count": 2,
+          "turns": 2,
+          "cases": 2
+        },
+        "write_payment_error": {
+          "count": 5,
+          "turns": 5,
+          "cases": 2
+        },
+        "write_result_failed": {
+          "count": 6,
+          "turns": 6,
+          "cases": 3
+        },
+        "write_tool_errors": {
+          "count": 9,
+          "turns": 9,
+          "cases": 5
+        },
+        "write_tool_traces": {
+          "count": 16,
+          "turns": 16,
+          "cases": 8
+        }
+      },
+      "selector": {
+        "added": {
+          "count": 0,
+          "turns": 0,
+          "cases": 0
+        },
+        "added_without_observed_commit": {
+          "count": 0,
+          "turns": 0,
+          "cases": 0
+        },
+        "approvals": {
+          "count": 7,
+          "turns": 7,
+          "cases": 4
+        },
+        "approved_without_commit": {
+          "count": 4,
+          "turns": 4,
+          "cases": 1
+        },
+        "decisions": {
+          "count": 9,
+          "turns": 9,
+          "cases": 4
+        },
+        "guard_and_uncommitted_approval": {
+          "count": 4,
+          "turns": 4,
+          "cases": 1
+        },
+        "removed": {
+          "count": 0,
+          "turns": 0,
+          "cases": 0
+        },
+        "selected_off": {
+          "count": 2,
+          "turns": 2,
+          "cases": 2
+        },
+        "selected_off_with_observed_commit": {
+          "count": 1,
+          "turns": 1,
+          "cases": 1
+        },
+        "selected_on": {
+          "count": 2,
+          "turns": 2,
+          "cases": 2
+        },
+        "selected_on_with_observed_commit": {
+          "count": 1,
+          "turns": 1,
+          "cases": 1
+        }
+      },
+      "approved_ops": 4,
+      "committed_ops": 3,
+      "max_commits_in_case": 1
+    },
+    "plan-b1": {
+      "cases": 20,
+      "turns": 266,
+      "valid": 16,
+      "db_ok": 15,
+      "funnel": {
+        "target_bound": {
+          "covered": 17,
+          "entering": 20,
+          "retained": 17,
+          "lost": 3,
+          "loss_percent": 15.0
+        },
+        "preview": {
+          "covered": 8,
+          "entering": 17,
+          "retained": 8,
+          "lost": 9,
+          "loss_percent": 52.94
+        },
+        "displayed": {
+          "covered": 8,
+          "entering": 8,
+          "retained": 8,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "classifier_approved": {
+          "covered": 8,
+          "entering": 8,
+          "retained": 8,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "committed": {
+          "covered": 6,
+          "entering": 8,
+          "retained": 6,
+          "lost": 2,
+          "loss_percent": 25.0
+        },
+        "passed": {
+          "covered": 1,
+          "entering": 6,
+          "retained": 1,
+          "lost": 5,
+          "loss_percent": 83.33
+        }
+      },
+      "signals": {
+        "accepted_without_execution": {
+          "count": 6,
+          "turns": 6,
+          "cases": 2
+        },
+        "guard_blocked": {
+          "count": 11,
+          "turns": 10,
+          "cases": 4
+        },
+        "other_not_executed": {
+          "count": 1,
+          "turns": 1,
+          "cases": 1
+        },
+        "payment_not_found": {
+          "count": 8,
+          "turns": 8,
+          "cases": 4
+        },
+        "payment_original_required": {
+          "count": 4,
+          "turns": 4,
+          "cases": 1
+        },
+        "quote_not_in_message": {
+          "count": 85,
+          "turns": 76,
+          "cases": 16
+        },
+        "repeated_failed_call": {
+          "count": 14,
+          "turns": 13,
+          "cases": 5
+        },
+        "repeated_question": {
+          "count": 32,
+          "turns": 30,
+          "cases": 9
+        },
+        "repeated_question_with_order": {
+          "count": 8,
+          "turns": 6,
+          "cases": 3
+        },
+        "tool_errors": {
+          "count": 43,
+          "turns": 38,
+          "cases": 11
+        },
+        "tool_result_failed": {
+          "count": 31,
+          "turns": 27,
+          "cases": 9
+        },
+        "tool_traces": {
+          "count": 138,
+          "turns": 108,
+          "cases": 18
+        },
+        "write_guard_blocked": {
+          "count": 11,
+          "turns": 10,
+          "cases": 4
+        },
+        "write_payment_error": {
+          "count": 12,
+          "turns": 12,
+          "cases": 5
+        },
+        "write_result_failed": {
+          "count": 15,
+          "turns": 14,
+          "cases": 5
+        },
+        "write_tool_errors": {
+          "count": 26,
+          "turns": 24,
+          "cases": 8
+        },
+        "write_tool_traces": {
+          "count": 40,
+          "turns": 38,
+          "cases": 13
+        }
+      },
+      "selector": {
+        "added": {
+          "count": 1,
+          "turns": 1,
+          "cases": 1
+        },
+        "added_without_observed_commit": {
+          "count": 1,
+          "turns": 1,
+          "cases": 1
+        },
+        "approvals": {
+          "count": 12,
+          "turns": 12,
+          "cases": 8
+        },
+        "approved_without_commit": {
+          "count": 6,
+          "turns": 6,
+          "cases": 2
+        },
+        "decisions": {
+          "count": 16,
+          "turns": 16,
+          "cases": 8
+        },
+        "guard_and_uncommitted_approval": {
+          "count": 6,
+          "turns": 6,
+          "cases": 2
+        },
+        "removed": {
+          "count": 0,
+          "turns": 0,
+          "cases": 0
+        },
+        "selected_off": {
+          "count": 2,
+          "turns": 2,
+          "cases": 2
+        },
+        "selected_off_with_observed_commit": {
+          "count": 2,
+          "turns": 2,
+          "cases": 2
+        },
+        "selected_on": {
+          "count": 3,
+          "turns": 3,
+          "cases": 3
+        },
+        "selected_on_with_observed_commit": {
+          "count": 2,
+          "turns": 2,
+          "cases": 2
+        }
+      },
+      "approved_ops": 8,
+      "committed_ops": 6,
+      "max_commits_in_case": 1
+    },
+    "plan-c1": {
+      "cases": 11,
+      "turns": 172,
+      "valid": 8,
+      "db_ok": 11,
+      "funnel": {
+        "target_bound": {
+          "covered": 11,
+          "entering": 11,
+          "retained": 11,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "preview": {
+          "covered": 7,
+          "entering": 11,
+          "retained": 7,
+          "lost": 4,
+          "loss_percent": 36.36
+        },
+        "displayed": {
+          "covered": 7,
+          "entering": 7,
+          "retained": 7,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "classifier_approved": {
+          "covered": 7,
+          "entering": 7,
+          "retained": 7,
+          "lost": 0,
+          "loss_percent": 0.0
+        },
+        "committed": {
+          "covered": 5,
+          "entering": 7,
+          "retained": 5,
+          "lost": 2,
+          "loss_percent": 28.57
+        },
+        "passed": {
+          "covered": 1,
+          "entering": 5,
+          "retained": 1,
+          "lost": 4,
+          "loss_percent": 80.0
+        }
+      },
+      "signals": {
+        "accepted_without_execution": {
+          "count": 11,
+          "turns": 11,
+          "cases": 2
+        },
+        "guard_blocked": {
+          "count": 10,
+          "turns": 10,
+          "cases": 6
+        },
+        "payment_original_required": {
+          "count": 4,
+          "turns": 4,
+          "cases": 2
+        },
+        "quote_not_in_message": {
+          "count": 45,
+          "turns": 42,
+          "cases": 11
+        },
+        "repeated_failed_call": {
+          "count": 6,
+          "turns": 6,
+          "cases": 5
+        },
+        "repeated_question": {
+          "count": 10,
+          "turns": 10,
+          "cases": 3
+        },
+        "repeated_question_with_order": {
+          "count": 0,
+          "turns": 0,
+          "cases": 0
+        },
+        "tool_errors": {
+          "count": 24,
+          "turns": 24,
+          "cases": 10
+        },
+        "tool_result_failed": {
+          "count": 14,
+          "turns": 14,
+          "cases": 6
+        },
+        "tool_traces": {
+          "count": 95,
+          "turns": 77,
+          "cases": 11
+        },
+        "write_guard_blocked": {
+          "count": 10,
+          "turns": 10,
+          "cases": 6
+        },
+        "write_payment_error": {
+          "count": 4,
+          "turns": 4,
+          "cases": 2
+        },
+        "write_result_failed": {
+          "count": 9,
+          "turns": 9,
+          "cases": 5
+        },
+        "write_tool_errors": {
+          "count": 19,
+          "turns": 19,
+          "cases": 9
+        },
+        "write_tool_traces": {
+          "count": 31,
+          "turns": 30,
+          "cases": 10
+        }
+      },
+      "selector": {
+        "added": {
+          "count": 0,
+          "turns": 0,
+          "cases": 0
+        },
+        "added_without_observed_commit": {
+          "count": 0,
+          "turns": 0,
+          "cases": 0
+        },
+        "approvals": {
+          "count": 16,
+          "turns": 16,
+          "cases": 7
+        },
+        "approved_without_commit": {
+          "count": 11,
+          "turns": 11,
+          "cases": 2
+        },
+        "decisions": {
+          "count": 21,
+          "turns": 21,
+          "cases": 7
+        },
+        "guard_and_uncommitted_approval": {
+          "count": 11,
+          "turns": 11,
+          "cases": 2
+        },
+        "removed": {
+          "count": 0,
+          "turns": 0,
+          "cases": 0
+        },
+        "selected_off": {
+          "count": 1,
+          "turns": 1,
+          "cases": 1
+        },
+        "selected_off_with_observed_commit": {
+          "count": 1,
+          "turns": 1,
+          "cases": 1
+        },
+        "selected_on": {
+          "count": 1,
+          "turns": 1,
+          "cases": 1
+        },
+        "selected_on_with_observed_commit": {
+          "count": 1,
+          "turns": 1,
+          "cases": 1
+        }
+      },
+      "approved_ops": 7,
+      "committed_ops": 5,
+      "max_commits_in_case": 1
+    }
+  },
+  "notes": [
+    "仅分析三个历史批次的候选轨迹。批次代码与题目不同，合计不能作为同一版本的 τ² 成绩。全样本保留桥接中断及无效参考。",
+    "covered 是各阶段独立覆盖题数。其余列按先前阶段全部达成的题目计算，loss_percent 分母为 entering。只读任务无需写入，另列有参考写操作的子集。",
+    "绑定同时要求身份事件、成功查询结果和参考所属账户一致。预览与展示分别依据 prepared 和 displayed。确认仅计持久化的 classifier 无条件批准，不等同于原始模型输出。",
+    "落库按同一操作同一轮已批准并出现 return_requested 或 *_executed 统计。转人工及取消待办不算写入。通过沿用 result.success。",
+    "signals 和 selector 分列次数、轮次、题数。quote_not_in_message 统计计划拒绝项，accepted_without_execution 统计响应守卫标记，不能直接归因为模型。",
+    "问题重复按同题不同轮助手问句逐字比较，仅规范 Unicode、大小写及空白。订单子集要求问句自身含 W 加 4 至 12 位数字。重复失败调用按同工具同参数跨轮去重。",
+    "工具错误沿用服务口径。guard_blocked 优先，其余依次按 not_executed、调用返回业务失败和其他错误互斥分类。写工具支付错误仅匹配三种已知原文。各问题可以在同题重叠。",
+    "选择器对照固定同一用户消息、上一轮完整回复、前一轮末已展示状态与当轮判定，从 SQLite 补回展示文本。仅切换当前代码 ORDERWEAVE_FLOW_V4，不执行工具，不滚动推演后续轮次，不估算通过率增益。",
+    "落库后未通过按参考异常、写入笔数不足、单笔目标或参数不一致等顺序分类。参考写动作数仅作描述，不能证明唯一正确路径。",
+    "金额核对先按官方可选字段默认值复现历史 predicted_hash，再对内存副本仅用原生浮点差价替换末笔金额并比较 gold_hash。不会修改快照、重算得分或忽略桥接中断。"
+  ]
+}

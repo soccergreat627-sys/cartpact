@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>OrderWeave / 订单任务控制器评测</title>
+<style>
+:root{font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;color:#122f38;background:#eff2f2;--muted:#4a656d;--line:#dce6e6;--ok:#00785f;--bad:#b54724}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{background:transparent;border:0}
+a{color:var(--ok)}:focus-visible{outline:3px solid #ecaf4a;outline-offset:3px}
+header{background:#10313a;color:#f7f9fb;padding:30px 0 15px}main,.wrap,footer{width:min(1120px,93%);margin:auto}
+small,.kicker{font-size:12px;letter-spacing:.04em}.kicker{font-weight:bold;color:#97e1c9;letter-spacing:.13em}
+h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.035em;margin:4px 0}
+header p{color:#c0d7dd;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:5px;margin-top:25px}nav button{color:#c4d4d9;padding:6px 16px;border-radius:6px;font-size:14px}
+nav button[aria-pressed=true]{background:#cdedde;color:#0c493c;font-weight:600}
+section{display:none}section.active{display:block}main{margin-top:22px}
+.card,article{border-radius:12px;padding:22px;background:white;border:1px solid var(--line);min-width:0;margin-bottom:15px}
+h2{font-size:20px;line-height:1.45;margin-bottom:12px}p{color:var(--muted)}p+p{margin-top:9px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.grid .card{padding:17px}.metric{font-size:clamp(26px,3vw,36px);line-height:1.4;font-weight:650;letter-spacing:-.03em}
+.n{font-variant-numeric:tabular-nums}.dim,small{color:var(--muted)}.good{color:var(--ok)}.bad{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:500;color:#476369;background:#f4f8f8}td:first-child,th:first-child{text-align:left}
+tbody tr:hover{background:#f5fbf9}.scroll{overflow-x:auto;margin:12px 0 16px}.callout{border-left:4px solid #138868;background:#edf7f3;padding:12px 15px;color:#143c34;margin:12px 0;border-radius:0 6px 6px 0}
+.inputs{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0 15px}
+select,input,.action{background:white;border:1px solid #b9cbce;border-radius:6px;padding:5px 8px;min-width:0;margin-left:3px}
+.action{font-weight:bold;color:#076c59}
+.track{height:6px;border-radius:20px;overflow:hidden;background:#e6eeee;margin:9px 0}
+.track span{display:block;height:100%;background:#0f896c}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 6px}
+.pipeline div{background:#f3f7f7;border-top:3px solid #177e69;padding:12px;font-size:14px}
+.pipeline strong{display:block;margin-bottom:5px}footer{padding:6px 0 35px;color:var(--muted);font-size:13px}
+#cases .scroll{max-height:610px;overflow:auto}#cases th{position:sticky;top:0}#cases tbody tr{cursor:pointer}
+#detail{overflow-wrap:anywhere}summary{cursor:pointer;color:var(--ok)}code{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:750px){.grid,.pipeline{grid-template-columns:1fr 1fr;gap:8px}.card,article{padding:14px}.grid .card{padding:12px;margin-bottom:4px}.grid{margin-bottom:11px}nav button{padding:5px 9px}.inputs{gap:8px}td,th{padding:8px}small{letter-spacing:0}}
+@media print{header{background:#fff;color:#123}section{display:block}nav,.inputs,button{display:none}article{break-inside:avoid}.scroll{max-height:none!important;overflow:visible}table{font-size:10px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="kicker">ORDERWEAVE &nbsp; / &nbsp; RETAIL LAB &nbsp; 07</div>
+<h1>订单任务控制器评测</h1><p>本地 τ² Retail &nbsp;·&nbsp; 114 题 × 5 版 &nbsp;·&nbsp; 逐题配对 &nbsp;·&nbsp; 一题一次</p>
+<nav aria-label="报告章节"></nav></div></header>
+<main>
+<section id="runs" class="active"><div id="cards" class="grid n"></div><article>
+<h2>相同题目上，哪些版本真的多办完了订单</h2>
+<div class="inputs"><label>基准版本<select id="left"></select></label><label>对照版本<select id="right"></select></label>
+<label>任务范围<select id="segment"><option value="all">全部</option><option value="multi">多笔</option><option value="one">一笔</option><option value="zero">零笔</option></select></label></div>
+<div id="pair"></div><button class="action" id="review">查看变化的题目 →</button>
+</article><article><h2>如何理解这一组数字</h2>
+<p>每题最多 24 轮，使用同一顺序和按分计价的本地环境。客服、模拟顾客与语言裁判使用 GLM-4-FlashX-250414。严格通过须满足原评测条件。会话无效和参考执行异常均保留在分母，二者可能重叠。运行未固定模型采样结果。</p>
+<p>这些题已经用于开发。配对检验给出双侧精确 McNemar p 值，未做多重比较校正。服务器消耗仅统计客服端。少调用也可能源于提前转人工或未完成下单流程。</p>
+</article></section>
+<section id="flow"><article><h2>一笔订单如何进入执行队列</h2>
+<div class="pipeline"><div><strong>01　目标绑定</strong>把用户原话按订单和动作分组，区分同一单的多个请求。</div><div><strong>02　参数校验</strong>从已验证的订单、商品目录和支付记录取值。缺参时保留当前问题。</div><div><strong>03　排程与确认</strong>先处理可独立完成的操作。冲突时请用户选择，只展示一笔待确认操作。</div><div><strong>04　提交与衔接</strong>按操作号核对真实回执，重新读库，生成下一个预览或补参问题。</div></div>
+<p>V7.4 优先处理有充分依据的请求，缺少可执行目标时才让模型提出候选。模型不能直接提交。新路径直接使用本地零售工具与存储层，旧角色编排及部分钩子不在这条实验路径上。</p>
+</article><article><h2>44 道多笔题的结果</h2><div id="multi"></div>
+<p>核对操作类型、订单、参数和次数。参考操作完整覆盖允许额外动作，额外动作另列。各行独立统计，不能用来计算同一批订单的逐步转化率。</p></article>
+<article><h2>对话为什么卡住</h2><div id="diag"></div>
+<p>身份线索只检查顾客原话里能否找到参考邮箱或姓名及邮编。找到线索不代表可以合法绑定，没找到也不等于模拟用户有错。重复问句按规范化文本统计，同一题可能多次出现。</p></article></section>
+<section id="models"><article><h2>在同一批 24 条消息上只换一个变量</h2>
+<p>固定人工给定的上轮状态和本轮用户原话，核对动作、关联对象和参数。第一组对比对话历史与结构化状态，第二组固定结构化状态，对比自由填写 JSON 与从程序枚举的候选中选择。候选实验是独立原型。</p>
+<div id="matrix"></div><p>全样本按 24 题计分。四组可比样本只取同一实验内四个条件都拿到可用响应的题，格式错误仍按失败。受限流与样本量影响，两模型的差异不能直接外推到正式评测。两次实验分开运行。</p></article></section>
+<section id="blind"><article><h2>新顾客的双任务脚本</h2><div id="scripts"></div>
+<p>七个独立批次 A、B、C1、C2、D1、D2、E 各有 12 道题，每题两笔操作，最多 7 轮。顾客用确定性脚本，服务端调用真实模型。A 和 D 复测复用了对应的 V6.1 结果，C 和 D 各自合并了两个子批次。脚本题和 τ² 的难度、计分方式不同。</p>
+</article><article><h2>把身份信息单独放在第一轮，会怎样</h2><div id="staged"></div>
+<p>复用 D、E 共 36 道已见题。分轮组先单独给出原话已有的邮箱或姓名与邮编，再发送完整原话。总轮数上限仍是 7。顾客脚本变化也会改变剩余办事轮数，不能把差额全部归给身份模块。两组都经过原始的预览和确认流程。</p>
+</article><article><h2>先隔离参数收集，再看完整执行</h2><div id="replay"></div>
+<p>使用此前见过的 48 道双任务，预先给定顾客身份，只回放首条消息。无模型调用，无业务写入。两笔参数都匹配且没有额外候选才计为整题匹配。</p></article></section>
+<section id="cases"><article><h2>逐题对照</h2>
+<div class="inputs"><label>题号<input id="num" type="search" inputmode="numeric" size="5"></label>
+<label>结果<select id="status"><option value="all">所有结果</option><option value="diff">结果变化</option><option value="gain">新增通过</option><option value="loss">退步</option><option value="miss">都未通过</option><option value="extra">有未匹配写入</option></select></label>
+<button class="action" id="reset">重置筛选</button></div>
+<div id="summary" aria-live="polite"></div><div id="detail"></div><div id="list"></div></article></section>
+</main>
+<footer>离线报告　·　<a href="plan-v7.md">实验说明</a>　<a href="plan-v7-full.json">逐题数据</a>　<a href="plan-v7-experiments.json">对照实验</a>　<a href="plan-state.html">历史报告</a></footer>
+<script type="application/json" id="payload">@@PAYLOAD@@</script><script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("payload").textContent), f=data.full, vs=Object.keys(f.summary);
+const put=(id,v)=>$(id).innerHTML=v, fmt=v=>Number(v).toLocaleString("zh-CN"), pct=v=>(100*v).toFixed(2)+"%", ver=k=>"V"+k.slice(4).split("").join(".");
+function table(cols,rows){return '<div class="scroll"><table><thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'}
+const nav={runs:"全量对照",flow:"执行链路",models:"模型实验",blind:"新题与回放",cases:"逐题检查"};
+function show(id){document.querySelectorAll("main section").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.page===id)));window.scrollTo(0,0)}
+for(const [id,label] of Object.entries(nav)){const b=document.createElement("button");b.textContent=label;b.dataset.page=id;b.onclick=()=>show(id);document.querySelector("nav").append(b)}
+show("runs");
+put("cards",vs.map(k=>{const r=f.summary[k];return '<div class="card"><strong>'+ver(k)+'</strong><div class="metric">'+pct(r.success_per_planned)+'</div><div class="track"><span style="width:'+pct(r.success_per_planned)+'"></span></div><small>'+r.success+' / '+r.planned+' 通过　无效 '+r.invalid+'</small></div>'}).join(""));
+const keys={success:"严格通过题数",invalid:"无效会话",reference_errors:"参考执行异常",db_matches:"数据库终态匹配",matched:"参数匹配的写入",unmatched:"未匹配的写入",all_matched:"覆盖全部参考写入的题",no_preview:"需要写入却无预览的题",approved_without_commit_tasks:"同意后未提交的题",flagged_tasks:"写入审计标记题数",turns:"总轮数",service_requests:"客服模型调用次数",service_tokens:"客服端 token"};
+function comparison(obj,versions,fields){return table(["统计项",...versions.map(ver)],Object.keys(fields).map(k=>[fields[k],...versions.map(v=>fmt(obj[v][k]))]))}
+for(const name of ["left","right"]){for(const v of vs)$(name).add(new Option(ver(v),v));$(name).value=name==="left"?"full61":"full76"}
+const lhs=()=>$("left").value,rhs=()=>$("right").value,seg=()=>$("segment").value;
+function refresh(){
+ const a=lhs(),b=rhs(),d=seg()==="all"?f:f.groups[seg()],r=d.summary;
+ const pair=d.paired[a+"_vs_"+b]||d.paired[b+"_vs_"+a],flip=!!d.paired[b+"_vs_"+a];
+ const n=r[b].success-r[a].success;
+ const txt=pair?ver(b)+" 相比 "+ver(a)+"，"+(flip?pair.losses:pair.gains)+" 题新增通过，"+(flip?pair.gains:pair.losses)+" 题退步。净变化 <b>"+(n>0?"+":"")+(100*n/pair.planned).toFixed(2)+" 个百分点</b>，配对 p = "+pair.p.toFixed(4)+"。":"请选择两个不同的版本。";
+ put("pair",'<div class="callout">'+txt+'</div>'+comparison(r,Array.from(new Set([a,b])),keys));rows()
+}
+put("multi",comparison(f.groups.multi.summary,vs,{reference_operations:"参考写入数",written:"实际写入数",matched:"匹配写入数",unmatched:"未匹配写入数",all_matched:"覆盖全部参考动作的题",success:"严格通过题数",flagged_tasks:"审计标记题数"}));
+put("diag",comparison(data.diagnostics,vs.slice(1),{reference_known:"可定位参考账户的题",evidence:"出现参考身份线索的题",bound_reference:"实际绑定相符的题",evidence_without_binding:"有线索却未绑定的题",repeat_questions:"重复问句次数",repeat_replies:"重复完整回复次数",repeated_pending:"重复待确认的题",ends_displayed:"结束时仍有已展示操作的题"}));
+
+const exp=data.experiments,names={history:"历史 → JSON",state:"状态 → JSON",selection:"状态 → 候选"};
+put("staged",table(["版本","身份绑定 / 36","匹配操作 / 72","同轮通过","分轮通过","新增 / 退步","配对 p"],["before","after"].map(side=>{const a=data.staged.original[side],b=data.staged.separated[side],m=data.staged["effect_"+side];return [side==="before"?"V6.1":"V7.6",a.bound+" → "+b.bound,a.completed+" → "+b.completed,a.success,b.success,m.gains+" / "+m.losses,m.p.toFixed(4)]})));
+const name=k=>k.split("/")[0].replace("glm-4-flashx-250414","FlashX").replace("glm-4.7-flash","4.7 Flash")+" · "+names[k.split("/")[1]];
+put("matrix",["probe","selection"].map((key,i)=>{
+ const obj=exp[key];
+ return "<h3>"+(i?"实验二　缩小模型的选择范围":"实验一　显式提供上轮状态")+"</h3>"+table(["条件","严格匹配 / 24","响应不可用","四组可比 / "+obj.common],Object.entries(obj.arms).map(([k,v])=>[name(k),v.passed,v.missing,v.common_passed]))+
+ '<details><summary>查看四组可比样本的配对差异</summary>'+table(["基准","对照","新增","退步","配对 p"],obj.effects.map(t=>[name(t.left),name(t.right),t.common.gains,t.common.losses,t.common.p?.toFixed(4)??"—"]))+"</details>"
+}).join(""));
+put("scripts",table(["批次","V6.1 通过","新版本通过","匹配操作数","新增 / 退步","配对 p","未预期操作"],Object.entries(exp.scripts).map(([k,x])=>[x.batch+(k.startsWith("replay")?(k==="replay76d"?" 复测合计":" 复测"):["blind74c","blind75d"].includes(k)?" 合计":""),x.before.success+"/"+x.n,"V"+x.version+"　"+x.after.success+"/"+x.n,x.before.completed+" → "+x.after.completed+" / "+(x.n*2),x.gains+" / "+x.losses,x.p.toFixed(4),x.before.unexpected+" → "+x.after.unexpected])));
+put("replay",table(["控制器","准备好的候选","匹配 / 96","未匹配候选","两笔都匹配 / 48"],Object.entries(data.replay).map(([v,x])=>[ver("full"+v),x.ready,x.matched,x.unmatched,x.exact])));
+const yes=x=>x?'<b class="good">通过</b>':'<span class="dim">未通过</span>';
+function details(t){
+ put("detail","<h3>第 "+t.task+" 题　·　参考写入 "+t.refs+" 笔</h3>"+table(["版本","结果","轮数","写入 / 匹配","无效","终态","语言判定","终止原因"],vs.map(k=>{const r=t[k];return [ver(k),yes(r.success),r.turns,r.written+" / "+r.matched,r.valid?"否":"是",r.db,r.nl,r.stop]}))+(t[lhs()].reference_error?'<p>该题参考执行异常，仍在分母中。</p>':""))
+}
+function rows(){
+ const a=lhs(),b=rhs(),s=$("status").value,id=$("num").value.trim();
+ const subset=f.cases.filter(t=>{
+  if(seg()!=="all"&&seg()!==t.group||id&&String(t.task)!==id)return false;
+  const x=t[a].success,y=t[b].success;
+  return ({all:true,diff:x!==y,gain:!x&&y,loss:x&&!y,miss:!x&&!y,extra:t[b].unmatched>0})[s]
+ }).sort((x,y)=>Number(x.task)-Number(y.task));
+ $("summary").textContent=ver(a)+" → "+ver(b)+"　·　"+$("segment").selectedOptions[0].text+"　·　"+subset.length+" 题　·　选择题号查看详情";
+ put("detail","");put("list",table(["题号","参考写入",ver(a),ver(b),"匹配写入","轮数","审计标记"],subset.map(t=>['<button class="action">'+t.task+'</button>',t.refs,yes(t[a].success),yes(t[b].success),t[a].matched+" → "+t[b].matched,t[a].turns+" → "+t[b].turns,t[b].flagged_writes])));
+ document.querySelectorAll("#list tbody tr").forEach((tr,i)=>tr.onclick=()=>details(subset[i]));
+}
+$("review").onclick=()=>{$("status").value="diff";$("num").value="";rows();show("cases")};
+$("reset").onclick=()=>{$("num").value="";$("status").value="all";$("segment").value="all";refresh()};
+for(const id of ["left","right","segment"])$(id).onchange=refresh;
+$("status").onchange=rows;$("num").oninput=rows;refresh();
+</script></body></html>

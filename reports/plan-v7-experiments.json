@@ -1,0 +1,628 @@
+{
+  "probe": {
+    "digest": "302b7a41a4374d5e52b92ae19afbe94dabe82e7d64ecb010f7dcafab3bc64458",
+    "arms": {
+      "glm-4-flashx-250414/history": {
+        "planned": 24,
+        "passed": 1,
+        "available": 24,
+        "malformed": 0,
+        "missing": 0,
+        "common_passed": 0
+      },
+      "glm-4-flashx-250414/state": {
+        "planned": 24,
+        "passed": 5,
+        "available": 24,
+        "malformed": 0,
+        "missing": 0,
+        "common_passed": 3
+      },
+      "glm-4.7-flash/history": {
+        "planned": 24,
+        "passed": 2,
+        "available": 16,
+        "malformed": 0,
+        "missing": 8,
+        "common_passed": 1
+      },
+      "glm-4.7-flash/state": {
+        "planned": 24,
+        "passed": 4,
+        "available": 15,
+        "malformed": 0,
+        "missing": 9,
+        "common_passed": 3
+      }
+    },
+    "common": 13,
+    "effects": [
+      {
+        "left": "glm-4-flashx-250414/history",
+        "right": "glm-4-flashx-250414/state",
+        "common": {
+          "n": 13,
+          "gains": 3,
+          "losses": 0,
+          "delta": 3,
+          "p": 0.25
+        },
+        "pair": {
+          "n": 24,
+          "gains": 5,
+          "losses": 1,
+          "delta": 4,
+          "p": 0.21875
+        },
+        "all": {
+          "n": 24,
+          "gains": 5,
+          "losses": 1,
+          "delta": 4,
+          "p": 0.21875
+        }
+      },
+      {
+        "left": "glm-4.7-flash/history",
+        "right": "glm-4.7-flash/state",
+        "common": {
+          "n": 13,
+          "gains": 3,
+          "losses": 1,
+          "delta": 2,
+          "p": 0.625
+        },
+        "pair": {
+          "n": 13,
+          "gains": 3,
+          "losses": 1,
+          "delta": 2,
+          "p": 0.625
+        },
+        "all": {
+          "n": 24,
+          "gains": 4,
+          "losses": 2,
+          "delta": 2,
+          "p": 0.6875
+        }
+      },
+      {
+        "left": "glm-4-flashx-250414/history",
+        "right": "glm-4.7-flash/history",
+        "common": {
+          "n": 13,
+          "gains": 1,
+          "losses": 0,
+          "delta": 1,
+          "p": 1.0
+        },
+        "pair": {
+          "n": 16,
+          "gains": 2,
+          "losses": 1,
+          "delta": 1,
+          "p": 1.0
+        },
+        "all": {
+          "n": 24,
+          "gains": 2,
+          "losses": 1,
+          "delta": 1,
+          "p": 1.0
+        }
+      },
+      {
+        "left": "glm-4-flashx-250414/state",
+        "right": "glm-4.7-flash/state",
+        "common": {
+          "n": 13,
+          "gains": 1,
+          "losses": 1,
+          "delta": 0,
+          "p": 1.0
+        },
+        "pair": {
+          "n": 15,
+          "gains": 2,
+          "losses": 1,
+          "delta": 1,
+          "p": 1.0
+        },
+        "all": {
+          "n": 24,
+          "gains": 2,
+          "losses": 3,
+          "delta": -1,
+          "p": 1.0
+        }
+      }
+    ],
+    "attempts": 150,
+    "tokens": 39647
+  },
+  "selection": {
+    "digest": "666fa8d7b46f3d42845be2324f7940be1c6379b2ad7155c71e76a1beb1486d6c",
+    "arms": {
+      "glm-4-flashx-250414/state": {
+        "planned": 24,
+        "passed": 6,
+        "available": 24,
+        "malformed": 0,
+        "missing": 0,
+        "common_passed": 4
+      },
+      "glm-4-flashx-250414/selection": {
+        "planned": 24,
+        "passed": 8,
+        "available": 24,
+        "malformed": 1,
+        "missing": 0,
+        "common_passed": 6
+      },
+      "glm-4.7-flash/state": {
+        "planned": 24,
+        "passed": 6,
+        "available": 20,
+        "malformed": 0,
+        "missing": 4,
+        "common_passed": 6
+      },
+      "glm-4.7-flash/selection": {
+        "planned": 24,
+        "passed": 5,
+        "available": 21,
+        "malformed": 0,
+        "missing": 3,
+        "common_passed": 4
+      }
+    },
+    "common": 18,
+    "effects": [
+      {
+        "left": "glm-4-flashx-250414/state",
+        "right": "glm-4-flashx-250414/selection",
+        "common": {
+          "n": 18,
+          "gains": 4,
+          "losses": 2,
+          "delta": 2,
+          "p": 0.6875
+        },
+        "pair": {
+          "n": 24,
+          "gains": 6,
+          "losses": 4,
+          "delta": 2,
+          "p": 0.75390625
+        },
+        "all": {
+          "n": 24,
+          "gains": 6,
+          "losses": 4,
+          "delta": 2,
+          "p": 0.75390625
+        }
+      },
+      {
+        "left": "glm-4.7-flash/state",
+        "right": "glm-4.7-flash/selection",
+        "common": {
+          "n": 18,
+          "gains": 2,
+          "losses": 4,
+          "delta": -2,
+          "p": 0.6875
+        },
+        "pair": {
+          "n": 18,
+          "gains": 2,
+          "losses": 4,
+          "delta": -2,
+          "p": 0.6875
+        },
+        "all": {
+          "n": 24,
+          "gains": 3,
+          "losses": 4,
+          "delta": -1,
+          "p": 1.0
+        }
+      },
+      {
+        "left": "glm-4-flashx-250414/state",
+        "right": "glm-4.7-flash/state",
+        "common": {
+          "n": 18,
+          "gains": 4,
+          "losses": 2,
+          "delta": 2,
+          "p": 0.6875
+        },
+        "pair": {
+          "n": 20,
+          "gains": 4,
+          "losses": 3,
+          "delta": 1,
+          "p": 1.0
+        },
+        "all": {
+          "n": 24,
+          "gains": 4,
+          "losses": 4,
+          "delta": 0,
+          "p": 1.0
+        }
+      },
+      {
+        "left": "glm-4-flashx-250414/selection",
+        "right": "glm-4.7-flash/selection",
+        "common": {
+          "n": 18,
+          "gains": 1,
+          "losses": 3,
+          "delta": -2,
+          "p": 0.625
+        },
+        "pair": {
+          "n": 21,
+          "gains": 1,
+          "losses": 3,
+          "delta": -2,
+          "p": 0.625
+        },
+        "all": {
+          "n": 24,
+          "gains": 1,
+          "losses": 4,
+          "delta": -3,
+          "p": 0.375
+        }
+      }
+    ],
+    "attempts": 146,
+    "tokens": 47835
+  },
+  "scripts": {
+    "blind72a": {
+      "n": 12,
+      "gains": 0,
+      "losses": 0,
+      "delta": 0,
+      "p": 1.0,
+      "before": {
+        "success": 4,
+        "completed": 14,
+        "turns": 62,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "after": {
+        "success": 4,
+        "completed": 14,
+        "turns": 59,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "version": "7.2",
+      "batch": "A",
+      "digest": "0cc465a48e790de3133ea08563532353d2aa12a95526329477fdc6b481470db4",
+      "code": "053fd37ea31d5ef2f444759ff7cf39a3a550a38ae41cd32db876f29870deb41b"
+    },
+    "replay73a": {
+      "n": 12,
+      "gains": 2,
+      "losses": 2,
+      "delta": 0,
+      "p": 1.0,
+      "before": {
+        "success": 4,
+        "completed": 14,
+        "turns": 62,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "after": {
+        "success": 4,
+        "completed": 14,
+        "turns": 55,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "version": "7.3",
+      "batch": "A",
+      "digest": "0cc465a48e790de3133ea08563532353d2aa12a95526329477fdc6b481470db4",
+      "code": "053fd37ea31d5ef2f444759ff7cf39a3a550a38ae41cd32db876f29870deb41b"
+    },
+    "blind73b": {
+      "n": 12,
+      "gains": 3,
+      "losses": 1,
+      "delta": 2,
+      "p": 0.625,
+      "before": {
+        "success": 3,
+        "completed": 14,
+        "turns": 69,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "after": {
+        "success": 5,
+        "completed": 14,
+        "turns": 55,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "version": "7.3",
+      "batch": "B",
+      "digest": "57280a3037582728da61776624f88b6ccdd4701031193aa8558043038601a7a0",
+      "code": "053fd37ea31d5ef2f444759ff7cf39a3a550a38ae41cd32db876f29870deb41b"
+    },
+    "blind74c1": {
+      "n": 12,
+      "gains": 2,
+      "losses": 3,
+      "delta": -1,
+      "p": 1.0,
+      "before": {
+        "success": 3,
+        "completed": 12,
+        "turns": 64,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "after": {
+        "success": 2,
+        "completed": 8,
+        "turns": 69,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "version": "7.4",
+      "batch": "C1",
+      "digest": "9313f912f24fd5519e7bebab59371e4b7a8924257969b12d841490dfcaf93fdc",
+      "code": "053fd37ea31d5ef2f444759ff7cf39a3a550a38ae41cd32db876f29870deb41b"
+    },
+    "blind74c2": {
+      "n": 12,
+      "gains": 2,
+      "losses": 1,
+      "delta": 1,
+      "p": 1.0,
+      "before": {
+        "success": 3,
+        "completed": 15,
+        "turns": 69,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "after": {
+        "success": 4,
+        "completed": 14,
+        "turns": 63,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "version": "7.4",
+      "batch": "C2",
+      "digest": "fc481992482697a61ce86128487b5af6bdb27dd62d58aea178ad38241cbbabc2",
+      "code": "053fd37ea31d5ef2f444759ff7cf39a3a550a38ae41cd32db876f29870deb41b"
+    },
+    "blind75d1": {
+      "n": 12,
+      "gains": 0,
+      "losses": 3,
+      "delta": -3,
+      "p": 0.25,
+      "before": {
+        "success": 4,
+        "completed": 12,
+        "turns": 67,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "after": {
+        "success": 1,
+        "completed": 2,
+        "turns": 80,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "version": "7.5",
+      "batch": "D1",
+      "digest": "4094430c4da225b39f1fd9ab24deafa99a6fbf281c72415257e1f965a60c2837",
+      "code": "053fd37ea31d5ef2f444759ff7cf39a3a550a38ae41cd32db876f29870deb41b"
+    },
+    "blind75d2": {
+      "n": 12,
+      "gains": 1,
+      "losses": 6,
+      "delta": -5,
+      "p": 0.125,
+      "before": {
+        "success": 6,
+        "completed": 15,
+        "turns": 55,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "after": {
+        "success": 1,
+        "completed": 4,
+        "turns": 77,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "version": "7.5",
+      "batch": "D2",
+      "digest": "0f45403399b9144b357deba2766767357e52fc8d1467a5d860f723bf66f73059",
+      "code": "053fd37ea31d5ef2f444759ff7cf39a3a550a38ae41cd32db876f29870deb41b"
+    },
+    "replay76d1": {
+      "n": 12,
+      "gains": 2,
+      "losses": 2,
+      "delta": 0,
+      "p": 1.0,
+      "before": {
+        "success": 4,
+        "completed": 12,
+        "turns": 67,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "after": {
+        "success": 4,
+        "completed": 12,
+        "turns": 65,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "version": "7.6",
+      "batch": "D1",
+      "digest": "4094430c4da225b39f1fd9ab24deafa99a6fbf281c72415257e1f965a60c2837",
+      "code": "053fd37ea31d5ef2f444759ff7cf39a3a550a38ae41cd32db876f29870deb41b"
+    },
+    "replay76d2": {
+      "n": 12,
+      "gains": 1,
+      "losses": 0,
+      "delta": 1,
+      "p": 1.0,
+      "before": {
+        "success": 6,
+        "completed": 15,
+        "turns": 55,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "after": {
+        "success": 7,
+        "completed": 18,
+        "turns": 54,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "version": "7.6",
+      "batch": "D2",
+      "digest": "0f45403399b9144b357deba2766767357e52fc8d1467a5d860f723bf66f73059",
+      "code": "053fd37ea31d5ef2f444759ff7cf39a3a550a38ae41cd32db876f29870deb41b"
+    },
+    "blind76e": {
+      "n": 12,
+      "gains": 1,
+      "losses": 1,
+      "delta": 0,
+      "p": 1.0,
+      "before": {
+        "success": 2,
+        "completed": 9,
+        "turns": 71,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "after": {
+        "success": 2,
+        "completed": 6,
+        "turns": 72,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "version": "7.6",
+      "batch": "E",
+      "digest": "f170578fc0c58a4642ee7743292915d3abfcb6928ed69c22d1af1f8746257ce3",
+      "code": "053fd37ea31d5ef2f444759ff7cf39a3a550a38ae41cd32db876f29870deb41b"
+    },
+    "blind74c": {
+      "n": 24,
+      "gains": 4,
+      "losses": 4,
+      "delta": 0,
+      "p": 1.0,
+      "before": {
+        "success": 6,
+        "completed": 27,
+        "turns": 133,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "after": {
+        "success": 6,
+        "completed": 22,
+        "turns": 132,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "batch": "C",
+      "version": "7.4"
+    },
+    "blind75d": {
+      "n": 24,
+      "gains": 1,
+      "losses": 9,
+      "delta": -8,
+      "p": 0.021484375,
+      "before": {
+        "success": 10,
+        "completed": 27,
+        "turns": 122,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "after": {
+        "success": 2,
+        "completed": 6,
+        "turns": 157,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "batch": "D",
+      "version": "7.5"
+    },
+    "replay76d": {
+      "n": 24,
+      "gains": 3,
+      "losses": 2,
+      "delta": 1,
+      "p": 1.0,
+      "before": {
+        "success": 10,
+        "completed": 27,
+        "turns": 122,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "after": {
+        "success": 11,
+        "completed": 30,
+        "turns": 119,
+        "flagged": 0,
+        "unexpected": 0
+      },
+      "batch": "D",
+      "version": "7.6",
+      "vs75": {
+        "n": 24,
+        "gains": 9,
+        "losses": 0,
+        "delta": 9,
+        "p": 0.00390625,
+        "before": {
+          "success": 2,
+          "completed": 6,
+          "turns": 157,
+          "flagged": 0,
+          "unexpected": 0
+        },
+        "after": {
+          "success": 11,
+          "completed": 30,
+          "turns": 119,
+          "flagged": 0,
+          "unexpected": 0
+        }
+      }
+    }
+  }
+}

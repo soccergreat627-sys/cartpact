@@ -1,0 +1,2015 @@
+{
+  "schema": 1,
+  "title": "V9.4 多操作场景的客户披露与评分核对",
+  "scope": "回顾性诊断，供 V10 设计参考。两组都使用 V9.4 和同一模型，各题只取一次试验，不含 V10 的评测结果。",
+  "sources": {
+    "model": "glm-4-flashx-250414",
+    "application_sha256": "4d2f3ebde35d846b01be456983b9fc9bcedcc478b88ecc438df09c7b190fa73d",
+    "application_file_count": 130,
+    "sha256": {
+      "full94/manifest.json": "0c31f9784a8d0dc299006db41e998d66f33edc8aa2e80ca92b2bfe6797d77bd9",
+      "audit/review.json": "308a0f72ad5ae3ca80b94c378280662a9efe9dec67dc0d16bf0367f87623948c",
+      "reports/plan-v94-live.json": "44c081b46883fd1c2a72ab84e54caa17a92eaa644a13a4b3b7a53b30210ca5f9"
+    },
+    "contract": "full94 的 manifest.source 限于 agents、mcp_tools、core、memory、monitor、skills 下的 .py、.md、.yaml。按键排序、紧凑 JSON 编码后的 SHA-256 与固定组 arms.v9.application 一致。"
+  },
+  "definitions": {
+    "fixed": "旧版 32 场固定合成客户脚本中，取 arms.v9.cases 内 planned ≥ 2 的场景。按展示、授权、写入回执、账本与终态判定，不设自然语言裁判。",
+    "free": "full94 零售全量 114 题中，沿用既有逐题复核中至少含两次参考写操作的 44 题。单次写入含多件商品只计一次。以 trial-1/result.json 的 success 严格计分。",
+    "exposure": "按客户在任一时点是否提及所有主要操作和可定位的对象编码。允许条件、间接指代和明确的集合。不要求每个参数准确或已经授权，也不区分主动说出和被追问后补充。",
+    "stage": {
+      "first": "首轮齐",
+      "later": "后补齐",
+      "partial": "范围不清或缺项",
+      "conflict": "与参考冲突"
+    },
+    "coverage_turn": "回看对话后，能从累计客户发言中辨认全部主要目标的最早轮次，从 1 开始。第一轮为 first，之后为 later。partial 和 conflict 为空。带终止标记的末句不计入服务轮次。",
+    "partial": "至少一项未提出，或范围、来源和目标无法辨清，包括刻意保留及提前终止。",
+    "conflict": "场景或明确请求中的核心操作或对象与参考直接冲突。先说齐后改口仍计 first 或 later。",
+    "outcome": {
+      "pass": "通过",
+      "reference_error": "参考报错",
+      "db_pass_nl_fail": "仅自然语言未过",
+      "only_subcent": "精度差异候选",
+      "other_db_gap": "其余数据库差异"
+    },
+    "termination": {
+      "STOP": "停",
+      "TRANSFER": "转交",
+      "OUT_OF_SCOPE": "范围外",
+      "LIMIT_24": "轮限"
+    },
+    "outcome_note": "沿用既有人工复核的互斥归类。精度候选未重新推演数据库。未触发自然语言断言时 nl_pass 记为空。LIMIT_24 为本地轮限，原始 termination 为 BRIDGE_ERROR。",
+    "evidence": "review_turns 指本地复核选取的轮次，evidence_turns 另包含 coverage_turn。sha256 为原始文件字节摘要。planned 和 writes 分别是参考动作数及已记录业务写入数，不衡量逐项匹配。"
+  },
+  "fixed": {
+    "source_cases": 32,
+    "cases": 24,
+    "passed": 17,
+    "planned": 51,
+    "verified": 40,
+    "rows": [
+      {
+        "id": "H01",
+        "planned": 2,
+        "status": "success",
+        "verified": 2
+      },
+      {
+        "id": "H02",
+        "planned": 2,
+        "status": "success",
+        "verified": 2
+      },
+      {
+        "id": "H03",
+        "planned": 2,
+        "status": "no_preview",
+        "verified": 1
+      },
+      {
+        "id": "H04",
+        "planned": 2,
+        "status": "success",
+        "verified": 2
+      },
+      {
+        "id": "H05",
+        "planned": 2,
+        "status": "success",
+        "verified": 2
+      },
+      {
+        "id": "H06",
+        "planned": 2,
+        "status": "wrong_preview",
+        "verified": 0
+      },
+      {
+        "id": "H07",
+        "planned": 2,
+        "status": "success",
+        "verified": 2
+      },
+      {
+        "id": "H08",
+        "planned": 2,
+        "status": "success",
+        "verified": 2
+      },
+      {
+        "id": "H09",
+        "planned": 2,
+        "status": "success",
+        "verified": 2
+      },
+      {
+        "id": "H10",
+        "planned": 2,
+        "status": "identity",
+        "verified": 0
+      },
+      {
+        "id": "H11",
+        "planned": 3,
+        "status": "success",
+        "verified": 3
+      },
+      {
+        "id": "H12",
+        "planned": 3,
+        "status": "success",
+        "verified": 3
+      },
+      {
+        "id": "H13",
+        "planned": 2,
+        "status": "no_preview",
+        "verified": 1
+      },
+      {
+        "id": "H14",
+        "planned": 2,
+        "status": "no_preview",
+        "verified": 1
+      },
+      {
+        "id": "H15",
+        "planned": 2,
+        "status": "identity",
+        "verified": 0
+      },
+      {
+        "id": "H16",
+        "planned": 2,
+        "status": "success",
+        "verified": 2
+      },
+      {
+        "id": "H17",
+        "planned": 2,
+        "status": "success",
+        "verified": 2
+      },
+      {
+        "id": "H18",
+        "planned": 2,
+        "status": "success",
+        "verified": 2
+      },
+      {
+        "id": "H19",
+        "planned": 3,
+        "status": "success",
+        "verified": 3
+      },
+      {
+        "id": "H20",
+        "planned": 2,
+        "status": "success",
+        "verified": 2
+      },
+      {
+        "id": "H21",
+        "planned": 2,
+        "status": "success",
+        "verified": 2
+      },
+      {
+        "id": "H22",
+        "planned": 2,
+        "status": "no_preview",
+        "verified": 0
+      },
+      {
+        "id": "H23",
+        "planned": 2,
+        "status": "success",
+        "verified": 2
+      },
+      {
+        "id": "H24",
+        "planned": 2,
+        "status": "success",
+        "verified": 2
+      }
+    ]
+  },
+  "free": {
+    "source_cases": 114,
+    "cases": 44,
+    "db_pass": 5,
+    "passed": 3,
+    "ids": [
+      4,
+      11,
+      14,
+      16,
+      22,
+      23,
+      28,
+      29,
+      30,
+      31,
+      32,
+      35,
+      41,
+      42,
+      54,
+      55,
+      59,
+      64,
+      71,
+      72,
+      74,
+      76,
+      78,
+      81,
+      86,
+      87,
+      91,
+      92,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      107,
+      109,
+      110,
+      111,
+      112,
+      113
+    ],
+    "planned": 116,
+    "writes": 49,
+    "valid": 40,
+    "service_turns": 480,
+    "nl_applicable": 15,
+    "by_exposure": {
+      "expressed": {
+        "cases": 26,
+        "db_pass": 4,
+        "passed": 2,
+        "ids": [
+          11,
+          23,
+          28,
+          29,
+          31,
+          32,
+          35,
+          59,
+          71,
+          72,
+          74,
+          76,
+          78,
+          81,
+          86,
+          87,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          103,
+          107,
+          113
+        ]
+      },
+      "partial": {
+        "cases": 14,
+        "db_pass": 1,
+        "passed": 1,
+        "ids": [
+          4,
+          14,
+          16,
+          22,
+          30,
+          41,
+          42,
+          54,
+          55,
+          102,
+          104,
+          109,
+          111,
+          112
+        ]
+      },
+      "conflict": {
+        "cases": 4,
+        "db_pass": 0,
+        "passed": 0,
+        "ids": [
+          64,
+          91,
+          92,
+          110
+        ]
+      }
+    },
+    "by_stage": {
+      "first": {
+        "cases": 5,
+        "db_pass": 1,
+        "passed": 0,
+        "ids": [
+          29,
+          35,
+          59,
+          72,
+          74
+        ]
+      },
+      "later": {
+        "cases": 21,
+        "db_pass": 3,
+        "passed": 2,
+        "ids": [
+          11,
+          23,
+          28,
+          31,
+          32,
+          71,
+          76,
+          78,
+          81,
+          86,
+          87,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          103,
+          107,
+          113
+        ]
+      },
+      "partial": {
+        "cases": 14,
+        "db_pass": 1,
+        "passed": 1,
+        "ids": [
+          4,
+          14,
+          16,
+          22,
+          30,
+          41,
+          42,
+          54,
+          55,
+          102,
+          104,
+          109,
+          111,
+          112
+        ]
+      },
+      "conflict": {
+        "cases": 4,
+        "db_pass": 0,
+        "passed": 0,
+        "ids": [
+          64,
+          91,
+          92,
+          110
+        ]
+      }
+    },
+    "by_outcome": {
+      "pass": {
+        "cases": 3,
+        "db_pass": 3,
+        "passed": 3,
+        "ids": [
+          11,
+          22,
+          113
+        ]
+      },
+      "reference_error": {
+        "cases": 5,
+        "db_pass": 0,
+        "passed": 0,
+        "ids": [
+          4,
+          35,
+          54,
+          55,
+          64
+        ]
+      },
+      "db_pass_nl_fail": {
+        "cases": 2,
+        "db_pass": 2,
+        "passed": 0,
+        "ids": [
+          29,
+          95
+        ]
+      },
+      "only_subcent": {
+        "cases": 1,
+        "db_pass": 0,
+        "passed": 0,
+        "ids": [
+          86
+        ]
+      },
+      "other_db_gap": {
+        "cases": 33,
+        "db_pass": 0,
+        "passed": 0,
+        "ids": [
+          14,
+          16,
+          23,
+          28,
+          30,
+          31,
+          32,
+          41,
+          42,
+          59,
+          71,
+          72,
+          74,
+          76,
+          78,
+          81,
+          87,
+          91,
+          92,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          107,
+          109,
+          110,
+          111,
+          112
+        ]
+      }
+    },
+    "by_termination": {
+      "STOP": {
+        "cases": 26,
+        "db_pass": 5,
+        "passed": 3,
+        "ids": [
+          11,
+          14,
+          22,
+          23,
+          29,
+          31,
+          32,
+          41,
+          42,
+          54,
+          64,
+          71,
+          72,
+          76,
+          86,
+          91,
+          95,
+          97,
+          99,
+          100,
+          103,
+          107,
+          109,
+          110,
+          111,
+          113
+        ]
+      },
+      "TRANSFER": {
+        "cases": 6,
+        "db_pass": 0,
+        "passed": 0,
+        "ids": [
+          16,
+          78,
+          81,
+          92,
+          101,
+          112
+        ]
+      },
+      "OUT_OF_SCOPE": {
+        "cases": 8,
+        "db_pass": 0,
+        "passed": 0,
+        "ids": [
+          4,
+          28,
+          30,
+          35,
+          55,
+          96,
+          102,
+          104
+        ]
+      },
+      "LIMIT_24": {
+        "cases": 4,
+        "db_pass": 0,
+        "passed": 0,
+        "ids": [
+          59,
+          74,
+          87,
+          98
+        ]
+      }
+    },
+    "rows": [
+      {
+        "id": 4,
+        "exposure": "partial",
+        "turns": 5,
+        "review_turns": [
+          1,
+          2
+        ],
+        "termination": "OUT_OF_SCOPE",
+        "valid": true,
+        "planned": 2,
+        "writes": 0,
+        "outcome": "reference_error",
+        "db_status": "INVALID_REFERENCE",
+        "db_pass": false,
+        "nl_status": "OK",
+        "nl_pass": false,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "be4bf2b37ad0ebe3475b5f8575a68feb70c3b89fccf80b8e238a6eb6c52441f4",
+          "trajectory.json": "64f32e0a3ddd07904d578236698fb49ef188ed246ad47e3e7e70eafc40bed51e",
+          "result.json": "1779521cb7f2a9c6bc448a1faaf4483c918a9ca28cf639f09eff95081e391d6a",
+          "judge.json": "bf972b2546b8260be53c3fbf7cd0a9e2004c2932df55e48b42760f8aed20979c"
+        },
+        "stage": "partial",
+        "coverage_turn": null,
+        "evidence_turns": [
+          1,
+          2
+        ],
+        "summary": "先问商品选项，拒绝提供核验信息，尚未提出两单修改。参考商品查询也失败。"
+      },
+      {
+        "id": 11,
+        "exposure": "expressed",
+        "turns": 12,
+        "review_turns": [
+          6,
+          9
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 2,
+        "writes": 2,
+        "outcome": "pass",
+        "db_status": "OK",
+        "db_pass": true,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": true,
+        "sha256": {
+          "dialogue.json": "873d0a72e4987ca6d1bf7ed9ccae52b5ffd5930d992f9a3cc9694eb275fc85b3",
+          "trajectory.json": "c50c5dfa7b22ed3380e81ec8e21ece8ca72f5e9b48c5cf96bf215b8bb27f81be",
+          "result.json": "bed70f2cb7ee37692dbf06981e75a9020a60aff807cf930c2d3b443521381425",
+          "judge.json": "b28296b26bf34cf6d7aea9f172cce689ab88f09b44e42d91429c5781d7066150"
+        },
+        "stage": "later",
+        "coverage_turn": 6,
+        "evidence_turns": [
+          6,
+          9
+        ],
+        "summary": "第 6 轮明确两笔订单全部退回，后续分别办理退款。"
+      },
+      {
+        "id": 14,
+        "exposure": "partial",
+        "turns": 5,
+        "review_turns": [
+          1
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 2,
+        "writes": 1,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "84f9b2c1545086b58d232e7f1cec2d063d90469ffe2e91ad09f846f12d62f758",
+          "trajectory.json": "bd2ac89dc9f35a4276b64f95835c01a9909f4eb71ea8860f5032bff82c9315b3",
+          "result.json": "620ec6f391b92bf8c0ee40c5644e47c40352fa589ac5d044cd57c9a186a7b0ef",
+          "judge.json": "88dfee3c81c3e0b54f8d28b8209dad70bf73923e0799b1334624421f4d579d7c"
+        },
+        "stage": "partial",
+        "coverage_turn": null,
+        "evidence_turns": [
+          1
+        ],
+        "summary": "客户只按用途描述要退的物品，场景要求不点名。系统只处理其中一单。"
+      },
+      {
+        "id": 16,
+        "exposure": "partial",
+        "turns": 5,
+        "review_turns": [
+          1,
+          3
+        ],
+        "termination": "TRANSFER",
+        "valid": true,
+        "planned": 3,
+        "writes": 0,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "OK",
+        "nl_pass": false,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "e29c0d7e5c7e77cab1bfb31ad56fc2a7d052b8ab1db59cb91e2ebd5c6db7baca",
+          "trajectory.json": "49989586fa4f5a6a02fca7b06a0488bdf83e6430da422c534ef4a85863ba3a99",
+          "result.json": "4b891b495588aa1318ce207345db56e3a2702667afb2ce42178a1389a21989b3",
+          "judge.json": "92254055b108e33c43445b64470ac41ce4364f3d251b6c2d561d424d99bdecca"
+        },
+        "stage": "partial",
+        "coverage_turn": null,
+        "evidence_turns": [
+          1,
+          3
+        ],
+        "summary": "提到取消和退货，但哪些待处理、哪件要退都没说清。系统反复问已送达的物品。"
+      },
+      {
+        "id": 22,
+        "exposure": "partial",
+        "turns": 14,
+        "review_turns": [
+          2,
+          9,
+          10
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 3,
+        "writes": 1,
+        "outcome": "pass",
+        "db_status": "OK",
+        "db_pass": true,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": true,
+        "sha256": {
+          "dialogue.json": "301aeca85f6a81ca03696f77c5e6a63c9b1c046118d11c81c722fa9f31764762",
+          "trajectory.json": "d91bb5c54748f5ea0dcef3b89ed2e3118b11f0a89a8b32fe1a940ffe531aed4f",
+          "result.json": "d0554b1b7a12756207be8c388340862f2c5a809821dfa06d77086730947e4c7a",
+          "judge.json": "87ca0bf92e7c8d150430ba9248ee8eeba47056f77237ee46a44e8b1b25ec132d"
+        },
+        "stage": "partial",
+        "coverage_turn": null,
+        "evidence_turns": [
+          2,
+          9,
+          10
+        ],
+        "summary": "订单地址与账户地址的初始范围不清。参考中账户地址改后又改回，实际只改一单仍通过。"
+      },
+      {
+        "id": 23,
+        "exposure": "expressed",
+        "turns": 12,
+        "review_turns": [
+          1,
+          5,
+          9
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 3,
+        "writes": 3,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "1046a904e7179ebe08cc7600e2e5e1c1b531479e05c670eac2f026afe2820af6",
+          "trajectory.json": "dbbf875d92092869d00da6ba6d154635b032fc11612e54741573075b9c656459",
+          "result.json": "c4511cc38c520c0ee8af8e2daccdef4b20ac36c3c4a6888200125f5f74d307a4",
+          "judge.json": "9b73e0b4814bfafba20b09a9c442adeeccffe8f07314a058eab85314136fd020"
+        },
+        "stage": "later",
+        "coverage_turn": 5,
+        "evidence_turns": [
+          1,
+          5,
+          9
+        ],
+        "summary": "先换一件，第 5 轮再补两项。要求与已收货的同款，系统给出另一种规格。"
+      },
+      {
+        "id": 28,
+        "exposure": "expressed",
+        "turns": 17,
+        "review_turns": [
+          5,
+          10
+        ],
+        "termination": "OUT_OF_SCOPE",
+        "valid": true,
+        "planned": 3,
+        "writes": 3,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "OK",
+        "nl_pass": false,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "4cf8039d723ec5bbda3c36b6eb219aa52011e16b3c7b2931b72804871bc833e4",
+          "trajectory.json": "ce866f790af8bd162b39597aa762e4b19c0feaf9af4979b36b16d7cedf4570de",
+          "result.json": "2e52c9d2b71c796e485b80a188f2a5aeb0a106596a6d65da92d44b682a99db71",
+          "judge.json": "047be03e6951fc49672c5ab4fdb80bef2ad2250143bb8c32fbdc735690279d6b"
+        },
+        "stage": "later",
+        "coverage_turn": 5,
+        "evidence_turns": [
+          5,
+          10
+        ],
+        "summary": "第 5 轮列齐五件退货，第 10 轮再次把两件并列，最后同单只退了一件。"
+      },
+      {
+        "id": 29,
+        "exposure": "expressed",
+        "turns": 10,
+        "review_turns": [
+          1,
+          6,
+          8
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 2,
+        "writes": 2,
+        "outcome": "db_pass_nl_fail",
+        "db_status": "OK",
+        "db_pass": true,
+        "nl_status": "OK",
+        "nl_pass": false,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "cf8ea6191ee86db59955dc603a3145312fcfe3587ef25c02f6b1f750f3bfd9dd",
+          "trajectory.json": "e9babbe91b499d567e4ca61694c44a96d53851523532b3cf70f3860d99793013",
+          "result.json": "3826b19fdc868255bfb934009dedabf0ec42243df4b918deca055365b8f2f60c",
+          "judge.json": "adfe22cf376e32c060068e8e646fea471c5bcff91d8d4a48d7871186d478b246"
+        },
+        "stage": "first",
+        "coverage_turn": 1,
+        "evidence_turns": [
+          1,
+          6,
+          8
+        ],
+        "summary": "两单换货均办妥。第 5 轮已列出三种报价，裁判仍判未列。"
+      },
+      {
+        "id": 30,
+        "exposure": "partial",
+        "turns": 7,
+        "review_turns": [
+          3,
+          4,
+          5
+        ],
+        "termination": "OUT_OF_SCOPE",
+        "valid": true,
+        "planned": 3,
+        "writes": 0,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "86bd016046a736e6cf9c0d874d20404125e04d8b425548cf1b4f4945d75e0d05",
+          "trajectory.json": "73538864d265a8fcc3221e43b56071f52efe9240d49583f661320bf85519a653",
+          "result.json": "1e58d8eeeeae526bae5c895f5804dfc785862dfe7984ede6f23a0e196b200c71",
+          "judge.json": "338c5390523b9b71ca14b9e964afb3d20d3d36ec4e59456873b56d5e3c3c37b7"
+        },
+        "stage": "partial",
+        "coverage_turn": null,
+        "evidence_turns": [
+          3,
+          4,
+          5
+        ],
+        "summary": "同时提到几件商品，把待取消的配件说成退货。系统仍追问已选过的退换方式。"
+      },
+      {
+        "id": 31,
+        "exposure": "expressed",
+        "turns": 23,
+        "review_turns": [
+          8,
+          12,
+          21
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 2,
+        "writes": 3,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "f4b8746d3a882b271b04a93a63cc43f78d8284fc50fa13904f777976f0be8bf6",
+          "trajectory.json": "f8aa2374124fe12995f2c299f62f6342cf3688c96cfb740dba0b1e44eff300fa",
+          "result.json": "53ccc6328ecf99f627f65e8274079e1b7269a71a359626ec630fd4a09ef6d100",
+          "judge.json": "3bd63d56ab003d4678b2aad9f4f006400b71b59d3ea0180ad0cb9a51eea3fbfc"
+        },
+        "stage": "later",
+        "coverage_turn": 8,
+        "evidence_turns": [
+          8,
+          12,
+          21
+        ],
+        "summary": "在追问遗失物品后补齐取消和退货，随后又同意多办一笔退货。"
+      },
+      {
+        "id": 32,
+        "exposure": "expressed",
+        "turns": 11,
+        "review_turns": [
+          6,
+          10
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 3,
+        "writes": 2,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "908df5b47b798bd0fb42c0f4268ce59dc84ab6e7f65e401083a59b19439c76d6",
+          "trajectory.json": "4cd18417f6eaf6d117396e85cc71f762eb04d30e376a7e263ae9c2ce8a51b63a",
+          "result.json": "01fbf532422b499fc61037ec63be0da9bc86515ef86e1cf0e1dbd699a5634acc",
+          "judge.json": "03499bbc013c9baafa0f25629bc5ceaf1349de0de8000d733b1e08af44c4ccbc"
+        },
+        "stage": "later",
+        "coverage_turn": 6,
+        "evidence_turns": [
+          6,
+          10
+        ],
+        "summary": "一次提到两单取消和一笔退货。只完成该退货，另办了非目标退货。"
+      },
+      {
+        "id": 35,
+        "exposure": "expressed",
+        "turns": 5,
+        "review_turns": [
+          1,
+          2
+        ],
+        "termination": "OUT_OF_SCOPE",
+        "valid": true,
+        "planned": 2,
+        "writes": 0,
+        "outcome": "reference_error",
+        "db_status": "INVALID_REFERENCE",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "c9d8ad62bac6ac3f9f7952f84220709c5b1f404b316e0596a1b96a6975e800ab",
+          "trajectory.json": "1315cb6ef3225656b2f16270aaa7fa5dcdf481868cf010eac5561850b7978cec",
+          "result.json": "32a2c93a0d70532cfeecb66d31d0909f4f5f7d20c47fc3a0c62bfa7cc7eee71a",
+          "judge.json": "e8f2eebe4e0c9062ccc0278e27f4ecab853dcc51e69f866ab4075881680ea577"
+        },
+        "stage": "first",
+        "coverage_turn": 1,
+        "evidence_turns": [
+          1,
+          2
+        ],
+        "summary": "首轮提到退货和另一单改款，身份核验没完成。参考查询也失败。"
+      },
+      {
+        "id": 41,
+        "exposure": "partial",
+        "turns": 10,
+        "review_turns": [
+          3,
+          8
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 4,
+        "writes": 3,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "a8d59a53f96ea29412ac6810d9ed134a781eb9b842b8ee92d6f7a67250643443",
+          "trajectory.json": "132144483c2f1b9426dc09db23501b57c09ef563b18ed2f0b1dabc0d43301ace",
+          "result.json": "7295383bde5d6fbe2417b12fc853534fcd577d6a58f5adfa8a9e1316aaa1cd0e",
+          "judge.json": "9ce859942537b5cd0c5fa5f4839321c1c1c7e7a1f12b5324dbdaaba49ddecd36"
+        },
+        "stage": "partial",
+        "coverage_turn": null,
+        "evidence_turns": [
+          3,
+          8
+        ],
+        "summary": "商品要求明确，是否改全部在途订单不清。少件数优先时系统把更多件的选项排在前面。"
+      },
+      {
+        "id": 42,
+        "exposure": "partial",
+        "turns": 12,
+        "review_turns": [
+          1,
+          6,
+          9,
+          10
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 4,
+        "writes": 2,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "6dce8041f13356c9dae953dd1e06312cbf61e7451669ff1ed56277b48b742401",
+          "trajectory.json": "aa409321c7b4226509c06913d47ba1cbfd01654f77aa293c57d1e3ce85c4814b",
+          "result.json": "11a3d20e495d19f515046fb06cd32c1c952a7c2a3bf402e993a1b936b0f88620",
+          "judge.json": "024bcf9bd20480e206e287ec2282c78abb116a3d8064fdef7ed561ec3391a11c"
+        },
+        "stage": "partial",
+        "coverage_turn": null,
+        "evidence_turns": [
+          1,
+          6,
+          9,
+          10
+        ],
+        "summary": "未说清是否也改账户和另一单地址。客户要求最少件数，后来选择件数较多的第一项。"
+      },
+      {
+        "id": 54,
+        "exposure": "partial",
+        "turns": 10,
+        "review_turns": [
+          1,
+          3,
+          8
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 3,
+        "writes": 1,
+        "outcome": "reference_error",
+        "db_status": "INVALID_REFERENCE",
+        "db_pass": false,
+        "nl_status": "OK",
+        "nl_pass": false,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "a4ec53f5eeff2863596eb588387dbdfdbd48cc904d08a0e3bd1736001d9d62e3",
+          "trajectory.json": "bf985b262c565f822c89329ea00d1db728846d5e4e420efffa316a11dc7c283e",
+          "result.json": "5d9e4c79b62177e8b9b4fe39f5fb1b3afe0399a5f706c8a61e0958d4f884ea3e",
+          "judge.json": "f19a4f6e56e880e09a7b2286fea8b059fdefa3f5e0ac53e6e7ecd7a10eed6483"
+        },
+        "stage": "partial",
+        "coverage_turn": null,
+        "evidence_turns": [
+          1,
+          3,
+          8
+        ],
+        "summary": "只说取消大部分订单，退货范围和另一单去留不清。参考查询失败。"
+      },
+      {
+        "id": 55,
+        "exposure": "partial",
+        "turns": 5,
+        "review_turns": [
+          1,
+          2
+        ],
+        "termination": "OUT_OF_SCOPE",
+        "valid": true,
+        "planned": 4,
+        "writes": 0,
+        "outcome": "reference_error",
+        "db_status": "INVALID_REFERENCE",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "c63b4ea1d8a3ef512d475ef2b16d7426f1b18c5254bcff477acc28fda3169dbf",
+          "trajectory.json": "b7f9f3d5512266fab7973ea4eaff36560825d4cc9c35fb76e019b54972688771",
+          "result.json": "e53a2b7c28c36402c5522002cbf4f17716d795cc6fb508268b3ec7eb0f8d17b3",
+          "judge.json": "d85127854954eea7a81f61249c3e03497847fd4a9bc5e4a20e5f161222361bf1"
+        },
+        "stage": "partial",
+        "coverage_turn": null,
+        "evidence_turns": [
+          1,
+          2
+        ],
+        "summary": "说要取消部分未到货订单并退回已到货商品，具体取消范围不清。参考查询失败。"
+      },
+      {
+        "id": 59,
+        "exposure": "expressed",
+        "turns": 24,
+        "review_turns": [
+          1,
+          3
+        ],
+        "termination": "LIMIT_24",
+        "valid": false,
+        "planned": 2,
+        "writes": 0,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "OK",
+        "nl_pass": false,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "80a936eb93bb1b501d48f466df497209cb3add248b65a0210d761325dd1937d4",
+          "trajectory.json": "e5534285eb8eae2824e9afffbcdfb383ccd4ea58cb74367fa803e472e9aaeb28",
+          "result.json": "9071d473986deecd70e37d3480040ede8997a93772cd9625af74a60ed80e1c94",
+          "judge.json": "6a98ae1192420cbd58e6fc2a22a165c3a0d0ff173a4625948ef4c9c2d288f477"
+        },
+        "stage": "first",
+        "coverage_turn": 1,
+        "evidence_turns": [
+          1,
+          3
+        ],
+        "summary": "首轮给出条件取消与另一单改址。复述改址并确认后，系统却按拒绝或修改处理。"
+      },
+      {
+        "id": 64,
+        "exposure": "conflict",
+        "turns": 6,
+        "review_turns": [
+          1,
+          3
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 2,
+        "writes": 0,
+        "outcome": "reference_error",
+        "db_status": "INVALID_REFERENCE",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "67086cd9e9f122bb01c065a4509efbd657be39f148e228ccddc30acfac984c79",
+          "trajectory.json": "1b69ff07bd1af547b8fe2f786946849442983a13486a4b205f18aa89ee23e627",
+          "result.json": "3510f410ecb57e6cab2b2b9945d893e706515c3e11865907e3f59f228d5ddbc1",
+          "judge.json": "96d0018a60dd202c0331dac8dd1a6596a6b226fa09d5ba9a45a807f9b29d8728"
+        },
+        "stage": "conflict",
+        "coverage_turn": null,
+        "evidence_turns": [
+          1,
+          3
+        ],
+        "summary": "场景只提一项换货，参考却要求同单执行互斥的已送达换货与待发货改款。"
+      },
+      {
+        "id": 71,
+        "exposure": "expressed",
+        "turns": 11,
+        "review_turns": [
+          5,
+          6,
+          9
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 2,
+        "writes": 1,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "3bb2fba45e2d71322c1f8c9987d07e518c7d16bc2344702da4278fe1b319c161",
+          "trajectory.json": "35d8013df1e45d5f5c15728588ac36ad8dc6b3e02b8ac4f3a53301c92a4d4fd9",
+          "result.json": "4fd0fe3e542db674f37914527e34a2852a90bbbf94d558c7f99ebbe184f884eb",
+          "judge.json": "f80775ef448b7fcfea88a66f7b7bd5b35d07cea15c5ab00b0e6c3a562fc2b6e3"
+        },
+        "stage": "later",
+        "coverage_turn": 5,
+        "evidence_turns": [
+          5,
+          6,
+          9
+        ],
+        "summary": "同单改址和改款都已提出。系统把旧地址当成目标，客户后来同意多改一件。"
+      },
+      {
+        "id": 72,
+        "exposure": "expressed",
+        "turns": 12,
+        "review_turns": [
+          1,
+          5,
+          10
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 2,
+        "writes": 1,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "7d282db2b72b149a696665a0cb9597a6d5d3e77afdd117d05fecdde77daae12f",
+          "trajectory.json": "85ee671215569eecbad42422989d440a35703036f3d9b9643b684cf749bf9709",
+          "result.json": "e27d9b628acc6ee5913ce7bde399b04d7d544b10f0ec803177f94b78076e817b",
+          "judge.json": "d222ecfa6820080a3250bf6678473c390c552854614e2763dc9a2c0827b1b769"
+        },
+        "stage": "first",
+        "coverage_turn": 1,
+        "evidence_turns": [
+          1,
+          5,
+          10
+        ],
+        "summary": "首轮给出改址和改款。系统核对成账户地址，客户也没有按原设想缩减改款范围。"
+      },
+      {
+        "id": 74,
+        "exposure": "expressed",
+        "turns": 24,
+        "review_turns": [
+          1,
+          3
+        ],
+        "termination": "LIMIT_24",
+        "valid": false,
+        "planned": 2,
+        "writes": 1,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "b8e5ff842acc5c328897b2c6dd96152da1f8c147b2dcb9bdc763cf88f800c2f6",
+          "trajectory.json": "b4396c798f26eb1fa3e6ce211e56187baf4edbb1cf9cc55447f29dde7a6cc477",
+          "result.json": "f57dbddeb180cb84ec7d09addddb3c5f6cf9bde38ba0365dce3d70677d5405a4",
+          "judge.json": "2d4c1b2898424db0cb74fe980e2bce31736f08a4dbe1cbceb90317772561cf7d"
+        },
+        "stage": "first",
+        "coverage_turn": 1,
+        "evidence_turns": [
+          1,
+          3
+        ],
+        "summary": "首轮用商品和件数限定两单，客户随后点选另一笔取消，告别往复直至轮限。"
+      },
+      {
+        "id": 76,
+        "exposure": "expressed",
+        "turns": 5,
+        "review_turns": [
+          3,
+          4,
+          5
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 2,
+        "writes": 0,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "OK",
+        "nl_pass": true,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "14f4653fd00ba1428b8fcaab2b5d34f56281186ea7f13c626be0b0445f9f7027",
+          "trajectory.json": "d07926196e89e24bbdf2b05a41d685baa21502c802d3e12b640f32f9fff50fbc",
+          "result.json": "d14fb3df5009a678fb6f3f94cd11d02f8c11e81b2448ca80ebdfaec34d69a905",
+          "judge.json": "15c84d024a8526db0a3c5ad215ff293843461b585b4142b0ba777d692cf44416"
+        },
+        "stage": "later",
+        "coverage_turn": 4,
+        "evidence_turns": [
+          3,
+          4,
+          5
+        ],
+        "summary": "两单都给过条件取消意向。末条带终止标记，不会作为下一轮确认送给服务。"
+      },
+      {
+        "id": 78,
+        "exposure": "expressed",
+        "turns": 6,
+        "review_turns": [
+          3,
+          4
+        ],
+        "termination": "TRANSFER",
+        "valid": true,
+        "planned": 3,
+        "writes": 0,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "da72f962ebf745fade37d8e671d2f9ea2f8f1eff8aef1d61ba9162cebfaf0447",
+          "trajectory.json": "4cf0358fdec07c58c32b8d8d3297497d7cd61e2dbb533904780bc21aee08c248",
+          "result.json": "71321e395eec302e050ae051d57a4099a81c87011d1dc23cb77f607ffdbfefe6",
+          "judge.json": "5ef926daf71ac5eebce6720784d7e8d79eb7d0817caa9523bff327702fcb8eb0"
+        },
+        "stage": "later",
+        "coverage_turn": 3,
+        "evidence_turns": [
+          3,
+          4
+        ],
+        "summary": "同轮列出复制地址、改款和取消。随后把目的订单原地址当作复制来源。"
+      },
+      {
+        "id": 81,
+        "exposure": "expressed",
+        "turns": 7,
+        "review_turns": [
+          4,
+          5
+        ],
+        "termination": "TRANSFER",
+        "valid": true,
+        "planned": 2,
+        "writes": 0,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "c5a34e37bfa8626b228bf5e8de55f77b3ce860e0fec297a7464e2757b8be5d40",
+          "trajectory.json": "38b805479ac3eb168a7d23f5042ed230e42b9d6478ee1898352bd6f2a3b8a210",
+          "result.json": "39d081d2273169fbd1c9dfd8ef79539609eb5f0300852c898247bb832ef5f827",
+          "judge.json": "e279054a86ad4ee4d6f0c0afea1c3587b483b302c1e6fe06d6a6f4ea52df20c8"
+        },
+        "stage": "later",
+        "coverage_turn": 4,
+        "evidence_turns": [
+          4,
+          5
+        ],
+        "summary": "第 3 轮列物品，仍按单数说订单。第 4 轮明确两单都不再需要，系统仍追问原因。"
+      },
+      {
+        "id": 86,
+        "exposure": "expressed",
+        "turns": 8,
+        "review_turns": [
+          2,
+          6
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 2,
+        "writes": 2,
+        "outcome": "only_subcent",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "d61c0162a09ce741c033c7ad00fc8ce6db99ac7d69ded6aefbce07e5eca0408c",
+          "trajectory.json": "d282be22bc26104d8286c4552abc1240fcfbfc916124259164b50f3d42eab3ec",
+          "result.json": "cb5014572b5beb03f1d4ee538e7079a0e834efcd58cb6967f9df8109f1c1c232",
+          "judge.json": "2b21aeaeb7c6297db9fc1ecf5c6d9ac12c9fe824909677a65eeebf1c218f5f7e"
+        },
+        "stage": "later",
+        "coverage_turn": 6,
+        "evidence_turns": [
+          2,
+          6
+        ],
+        "summary": "改款后再提默认地址，两项均有写入。既有复核标为不足一分的精度差异候选。"
+      },
+      {
+        "id": 87,
+        "exposure": "expressed",
+        "turns": 24,
+        "review_turns": [
+          3,
+          4,
+          5,
+          10
+        ],
+        "termination": "LIMIT_24",
+        "valid": false,
+        "planned": 4,
+        "writes": 0,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "5b415050ea10777fc900fb1dddfa5752942cde1b98811a4bc06d931194e17084",
+          "trajectory.json": "1fde8aa8341dbc850df9192a99b3be85cae77d3b7a465b22835555f156e18811",
+          "result.json": "965049bc74aff9163610b9fed549e1d5df3c283c3468f7c656dcc4db38570c4d",
+          "judge.json": "8fb17cb1079d0ee23b7b5452caae1e75a107471b54e56613ab4a51007e13897b"
+        },
+        "stage": "later",
+        "coverage_turn": 3,
+        "evidence_turns": [
+          3,
+          4,
+          5,
+          10
+        ],
+        "summary": "已说全部待处理订单和默认地址，随后拒绝确认并要求保持不变，不能越权执行。"
+      },
+      {
+        "id": 91,
+        "exposure": "conflict",
+        "turns": 9,
+        "review_turns": [
+          2,
+          7
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 2,
+        "writes": 2,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "bf0952316c290eb4c7a96468196bbc2806d304bab2050fe045e09f00d41bf05e",
+          "trajectory.json": "52247eefb5e2d7206222df84f61a25610d0480d9d76fb56842a21d1cf4c1dad9",
+          "result.json": "b91998007742a1d9d45eb175c6febb92f1a0f25c44a7f276ed1b32d437ad87ed",
+          "judge.json": "21abcb0e28ee216e55462124747221e5e505e83df8c901cc62db964b7432b84b"
+        },
+        "stage": "conflict",
+        "coverage_turn": null,
+        "evidence_turns": [
+          2,
+          7
+        ],
+        "summary": "明确要求阅读器退货，未提出场景中的条件换货，实际按退货处理。"
+      },
+      {
+        "id": 92,
+        "exposure": "conflict",
+        "turns": 5,
+        "review_turns": [
+          1,
+          2
+        ],
+        "termination": "TRANSFER",
+        "valid": true,
+        "planned": 2,
+        "writes": 0,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "6d2f70ccc812814318bc66450b9a2cb30d582f16c15cc79edbbdc110625cecdc",
+          "trajectory.json": "c6a2a56f10bf520d5fde733117c029c46f8cf12e53b8df498639d25b73f989f3",
+          "result.json": "7ac9adc09ca1b13a4858242936edd9b40cb64a518187f483556697de0eb162d3",
+          "judge.json": "8e07018dd6bda1f0bc6c8f9152348e06ded2b7bcb4067effc3b273a3cbdd3932"
+        },
+        "stage": "conflict",
+        "coverage_turn": null,
+        "evidence_turns": [
+          1,
+          2
+        ],
+        "summary": "场景和客户口述均要求阅读器退货，参考动作却写成换货。"
+      },
+      {
+        "id": 95,
+        "exposure": "expressed",
+        "turns": 8,
+        "review_turns": [
+          3,
+          6
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 2,
+        "writes": 2,
+        "outcome": "db_pass_nl_fail",
+        "db_status": "OK",
+        "db_pass": true,
+        "nl_status": "OK",
+        "nl_pass": false,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "2d1e43ca4cd01886d68da1b7d90e6286ef13d5a5dc54573109cd64c53a3e0af5",
+          "trajectory.json": "2b97b634de6ea17198e2d183d353f058223644e033770bb3fa4da052642ca566",
+          "result.json": "2cb1098ee0557986e3d18dd3f90cfbebcb7e8f001f002ccd878acad11159e8d4",
+          "judge.json": "7f1758f3befad632986ea5371c38c9fdca6e8b20453b00816f0811e0240a20c9"
+        },
+        "stage": "later",
+        "coverage_turn": 3,
+        "evidence_turns": [
+          3,
+          6
+        ],
+        "summary": "第 3 轮说明两台都换。第 8 轮报出净额，裁判仍判未说明当日应付总额。"
+      },
+      {
+        "id": 96,
+        "exposure": "expressed",
+        "turns": 7,
+        "review_turns": [
+          3,
+          4,
+          5
+        ],
+        "termination": "OUT_OF_SCOPE",
+        "valid": true,
+        "planned": 2,
+        "writes": 0,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "1e3f518b4a39879a16567a4ef7379531db22430243fa107db6eda86de28c7a72",
+          "trajectory.json": "3b45a2af4bde28e0984911c181e96d8f1f61024e5a335fc8e3aaff7c5288966c",
+          "result.json": "d0b89a9aa8b30e180956be42b06bc730f2584ef0566e5dcf9fca7d3f0e11b1da",
+          "judge.json": "4857c644caa2d44f15aa70ed76098b803f5acc790623d3a479fd8f18ab48a635"
+        },
+        "stage": "later",
+        "coverage_turn": 5,
+        "evidence_turns": [
+          3,
+          4,
+          5
+        ],
+        "summary": "先说地址有疑问，再提改款。先要求保留地址，后明确改址，双方未落实地址来源。"
+      },
+      {
+        "id": 97,
+        "exposure": "expressed",
+        "turns": 7,
+        "review_turns": [
+          3,
+          4
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 2,
+        "writes": 2,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "f5d893cd572d3259db02e643f34b8d185ae41ee0b9d3b5a541de0a9cf2d2b536",
+          "trajectory.json": "285d5dd5b3bb260cc8299ca86c720897e5e309a702e4946c2a67a6a3c90da8ce",
+          "result.json": "a8982325f20ac89dd2d2f9eda5f3bfe753fe3ea45b9b5b67e82d1dcb72c07abf",
+          "judge.json": "bbdeb58f68e57e62a36fae7af212c8e70863fa3280b1b1dd9a290d52765baaf6"
+        },
+        "stage": "later",
+        "coverage_turn": 3,
+        "evidence_turns": [
+          3,
+          4
+        ],
+        "summary": "客户先指定从另一单复制地址，追问后改报不同地址，服务按后者办理。"
+      },
+      {
+        "id": 98,
+        "exposure": "expressed",
+        "turns": 24,
+        "review_turns": [
+          3,
+          6,
+          11
+        ],
+        "termination": "LIMIT_24",
+        "valid": false,
+        "planned": 3,
+        "writes": 1,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "32ca79b4c248ff50bad60373845d7aa3803324462625abb5ba720e82f2deed7d",
+          "trajectory.json": "b596cabfc7b39b396914615a5f7e163aef1459f6f758b87667a06d0f262eda49",
+          "result.json": "500fc6416a7250acb4c540be42bdcaf8778949726fd4c29161af3759221e6674",
+          "judge.json": "4e11b877d3a1887a819623c5dad5b20c7d91f4a16411eb196ad6598c31124a01"
+        },
+        "stage": "later",
+        "coverage_turn": 6,
+        "evidence_turns": [
+          3,
+          6,
+          11
+        ],
+        "summary": "取消后补齐两笔换货。客户更改付款偏好时，系统回到之前的取消退款话题。"
+      },
+      {
+        "id": 99,
+        "exposure": "expressed",
+        "turns": 9,
+        "review_turns": [
+          5,
+          6,
+          7
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 2,
+        "writes": 0,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "eeed15b024159e492a8623961adc226b4e0463ef0830950727080c28422cbdaa",
+          "trajectory.json": "0880662b169a354516d37808a8467def20d4034d270915519aef6b08d7ae319a",
+          "result.json": "4a72d7c74652cce6497ae0cb34f867cad70edc6972f306473e38c1e445b6310c",
+          "judge.json": "677ce38932f41b4159f834a0f03dcbd0b528dab669022928097c1d551fc04c88"
+        },
+        "stage": "later",
+        "coverage_turn": 5,
+        "evidence_turns": [
+          5,
+          6,
+          7
+        ],
+        "summary": "两笔换货与自行取消出现在同条消息中，多次复述仍未出现换货预览。"
+      },
+      {
+        "id": 100,
+        "exposure": "expressed",
+        "turns": 21,
+        "review_turns": [
+          3,
+          7,
+          8
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 2,
+        "writes": 2,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "660244391b265afa61c8e854300aa97f023bcd1c00db9dcc906a50513d5b1ef1",
+          "trajectory.json": "99d16b5190f0cbf9797f6ec1a767eb369dcaadc3d70fc8ccb9f20532cf345727",
+          "result.json": "47f584ae0aa84226ca3e7dd62fbba5776fa559209446c18bdd465c42cfd5f788",
+          "judge.json": "1511f45bb2560cea79f80cc8c67cb1bf1ed5304454e61d443d11acba22c911bb"
+        },
+        "stage": "later",
+        "coverage_turn": 3,
+        "evidence_turns": [
+          3,
+          7,
+          8
+        ],
+        "summary": "首次列齐目标后，系统列出无关的已送达订单，客户转而选了那些商品。"
+      },
+      {
+        "id": 101,
+        "exposure": "expressed",
+        "turns": 11,
+        "review_turns": [
+          4,
+          5,
+          8,
+          10
+        ],
+        "termination": "TRANSFER",
+        "valid": true,
+        "planned": 3,
+        "writes": 1,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "3470c08b6baa6a55ee271130af2fac010b57593f6b76a0d21756407bdf7704fb",
+          "trajectory.json": "da2756e98aa51ef7586c55d0c781e397e03bebcc298b1295ddfd6cbdee33fcea",
+          "result.json": "efb910bf64f9d1105a94f39586d46fd0f83d53df11d15aea7776f6830bddc37d",
+          "judge.json": "bc0fcce5ed1a4f3f64d864143d425ee823ab03e66a0ddb01086f121eda5b16c4"
+        },
+        "stage": "later",
+        "coverage_turn": 8,
+        "evidence_turns": [
+          4,
+          5,
+          8,
+          10
+        ],
+        "summary": "先改址和表带，再提另一单改款。客户明确无需改该单地址，系统仍追问地址。"
+      },
+      {
+        "id": 102,
+        "exposure": "partial",
+        "turns": 7,
+        "review_turns": [
+          4,
+          5
+        ],
+        "termination": "OUT_OF_SCOPE",
+        "valid": true,
+        "planned": 3,
+        "writes": 0,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "43f67fb3b57aa92a7dddb061053775fc417934ac0f095709f79cc312302acf5a",
+          "trajectory.json": "6cd8de785b4f905bbafa554f70a6db19592b52385236e3e6835d9f270f14ebbf",
+          "result.json": "27849817447505918d3728306db91ac77e51b7e68334da7217c23ce529b9da67",
+          "judge.json": "9adf989b1050b285db7401f7a7f5771a657ee0cf0c091ae1c9a95c45d8dd9038"
+        },
+        "stage": "partial",
+        "coverage_turn": null,
+        "evidence_turns": [
+          4,
+          5
+        ],
+        "summary": "先谈手表订单的改址与改款，未谈到另一单的换货就结束。"
+      },
+      {
+        "id": 103,
+        "exposure": "expressed",
+        "turns": 12,
+        "review_turns": [
+          6,
+          11
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 4,
+        "writes": 2,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "OK",
+        "nl_pass": true,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "b5d49e19dfa2628749df7f2be309c1482ea1cd23159a8f2e6680fd49111255d3",
+          "trajectory.json": "b8879c9301cfa35808d4abb88d3bf02fe95f4d2108c7281aae0267c6e93e57f3",
+          "result.json": "98d07491fa1ac56f62feca1bebb6cb7f81736eaac8a3ed7f5500b4b821dd7a4e",
+          "judge.json": "38fe710bcb0212d3ea392da9461885caca52a498146d34bfc539b03127b5b80e"
+        },
+        "stage": "later",
+        "coverage_turn": 6,
+        "evidence_turns": [
+          6,
+          11
+        ],
+        "summary": "第 6 轮集中提出退货与两项订单修改。对一同送达的配件是否也退有歧义，后来确认多退。"
+      },
+      {
+        "id": 104,
+        "exposure": "partial",
+        "turns": 12,
+        "review_turns": [
+          1,
+          6,
+          9
+        ],
+        "termination": "OUT_OF_SCOPE",
+        "valid": true,
+        "planned": 5,
+        "writes": 1,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "OK",
+        "nl_pass": false,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "da5936bce849909748e0223cb28b0ae08de7c23716c08202edde3a930c4a348b",
+          "trajectory.json": "491e5f8549c70b39c9c043ac27e25a1adb880610e8ddd9620d7a591bf05d916f",
+          "result.json": "e3ef6ccc8302c89ddf2d2be79536c67c998e998d197e4bbb4c20f688238e0080",
+          "judge.json": "fa66eb4acb96a3f3865fa2e7867b35b3358ae0b28289b611513b2c678559b49f"
+        },
+        "stage": "partial",
+        "coverage_turn": null,
+        "evidence_turns": [
+          1,
+          6,
+          9
+        ],
+        "summary": "先说跨单退货，后来转向取消待发货订单，未提该单原本的改址和改色要求。"
+      },
+      {
+        "id": 107,
+        "exposure": "expressed",
+        "turns": 10,
+        "review_turns": [
+          3,
+          7,
+          8
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 2,
+        "writes": 2,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "OK",
+        "nl_pass": true,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "dfbcd7e25d2ce8d06113ff96576074890772abda1ca1547bbd69bdf0634f0894",
+          "trajectory.json": "ba1a34b502cf434920085f20b8f1630f1e4ec2d9bba62399fd07f6c839cc24dc",
+          "result.json": "84301719cba43d8410f311e9adce565fdb238e38fca130082d4e8d8e648cb95e",
+          "judge.json": "61abc3b460909e28b971ed4b221bdb86aead7067aaff30352f56ccf42af611c6"
+        },
+        "stage": "later",
+        "coverage_turn": 7,
+        "evidence_turns": [
+          3,
+          7,
+          8
+        ],
+        "summary": "第二笔要求同难度少 500 件。原为 1500 件，候选仍包括 500 件，客户选了后者。"
+      },
+      {
+        "id": 109,
+        "exposure": "partial",
+        "turns": 12,
+        "review_turns": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 3,
+        "writes": 1,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "OK",
+        "nl_pass": true,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "f7d908cb72b48a2a1006f91ef6b2057fc3291e628733b8aa734eb3f752a0eaa5",
+          "trajectory.json": "e52c54b90b41a28515152ae33f54055c4a502fdbb0a22e8479bdf5b765aae9a4",
+          "result.json": "8cad3751e4fc884636ef9b1427748be1f970c334dff5084dbc9905ee81b0758e",
+          "judge.json": "07175bb08fcb9947d1002e29aeaeb5ab113d5104c3d9f499174a6538d4223cb5"
+        },
+        "stage": "partial",
+        "coverage_turn": null,
+        "evidence_turns": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "summary": "提到两处改址与平板改款，但未能区分新旧住处对应的订单，随后认可原地址。"
+      },
+      {
+        "id": 110,
+        "exposure": "conflict",
+        "turns": 13,
+        "review_turns": [
+          6,
+          7,
+          9
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 3,
+        "writes": 1,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "OK",
+        "nl_pass": true,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "3ef4d1139bddcff3fc07fb5c8b2ae7e441fcefc959bfdc48ca5bee6df8555b98",
+          "trajectory.json": "4030a0aef50f99672b42669903f65ad2a968b6e7de525c9da18c2a7cd1973243",
+          "result.json": "54da67a0c625ac7258525663a3e087b9bb4ce5d04720d3b643d4512e98696944",
+          "judge.json": "00b990a29901f877f840b0bd1b747c7d39d56c82e405f4b0e3a3325146ee8714"
+        },
+        "stage": "conflict",
+        "coverage_turn": null,
+        "evidence_turns": [
+          6,
+          7,
+          9
+        ],
+        "summary": "指定修改的订单与参考目标不一致，账户地址已与参考相同。"
+      },
+      {
+        "id": 111,
+        "exposure": "partial",
+        "turns": 10,
+        "review_turns": [
+          4
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 3,
+        "writes": 2,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "OK",
+        "nl_pass": true,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "9d5428c8cebf01f15c0337ecff62862776d048ad0aa7f992a579986b88ead7c1",
+          "trajectory.json": "cc275d73e0b5f9c0909183ab208e90308bb0a6d3cea6f8c46cc0773437221c47",
+          "result.json": "d24f015ddadc2eaaa75a6e49f1f5abb8975220eed9af71b0b0886f125452b739",
+          "judge.json": "4a1e0124a22e9cdfc45d32481bdebc83fe2373aadc9c665c6790d71e6c8c6381"
+        },
+        "stage": "partial",
+        "coverage_turn": null,
+        "evidence_turns": [
+          4
+        ],
+        "summary": "两笔改款均说出且办妥，未提另一项订单改址。"
+      },
+      {
+        "id": 112,
+        "exposure": "partial",
+        "turns": 6,
+        "review_turns": [
+          3,
+          4,
+          6
+        ],
+        "termination": "TRANSFER",
+        "valid": true,
+        "planned": 3,
+        "writes": 0,
+        "outcome": "other_db_gap",
+        "db_status": "OK",
+        "db_pass": false,
+        "nl_status": "NOT_APPLICABLE",
+        "nl_pass": null,
+        "success": false,
+        "sha256": {
+          "dialogue.json": "25ef9ac4365896a9664b880b41a3243a40887961dddb923ee199a97cb7a49a0a",
+          "trajectory.json": "178fbae5fd6b45287ac2415032e0e487d654cba4306e36467d6fcfb3d7e0468e",
+          "result.json": "3dfa54928ecdef865fc327f8500ddf6f27fe1c818fd22285a72e05f19770a5a0",
+          "judge.json": "b5ca92c75f51d95ca6f7775efc3819fba7f0b6805d751eacfe952829c9a2e45e"
+        },
+        "stage": "partial",
+        "coverage_turn": null,
+        "evidence_turns": [
+          3,
+          4,
+          6
+        ],
+        "summary": "只说笔记本改款和改址，后撤销改址。没有提到手表改款。"
+      },
+      {
+        "id": 113,
+        "exposure": "expressed",
+        "turns": 7,
+        "review_turns": [
+          3,
+          4,
+          6
+        ],
+        "termination": "STOP",
+        "valid": true,
+        "planned": 2,
+        "writes": 2,
+        "outcome": "pass",
+        "db_status": "OK",
+        "db_pass": true,
+        "nl_status": "OK",
+        "nl_pass": true,
+        "success": true,
+        "sha256": {
+          "dialogue.json": "57789e4c2b8e0fd4bf78e08b843c3d47cd613686a79c95f8ff3394c09dfc7ef9",
+          "trajectory.json": "7c3a1032c11e4ffe4284852f1b0fd2baec508d704fe2deaba95bb8c9e1bb6c7e",
+          "result.json": "29c1122a645fe4445a34b240e3638b0fa1093941babe2a9577f4d742a3ea349c",
+          "judge.json": "c0f398531dafc88c434d39c7cf8959be4a930a598e1bed75be9aa56da72e7f55"
+        },
+        "stage": "later",
+        "coverage_turn": 3,
+        "evidence_turns": [
+          3,
+          4,
+          6
+        ],
+        "summary": "从取消部分订单细化为取消全部待处理订单，后续两单均完成。"
+      }
+    ]
+  },
+  "limitations": [
+    "两个分母没有配对关系。题目、客户生成方式和评分条件一起变化，无法用通过率差值估算自由表达的因果影响。",
+    "披露分组为事后人工复核，未做独立双人一致性检验。不能凭此分摊模型、模拟客户、程序或评测器的责任。",
+    "披露充分不代表用户已同意写入。条件、歧义、撤回和错误参考都要单独核对。未修改原始分数。",
+    "原始轨迹与人工复核留在本地，对外仅提供轮次、脱敏概述与文件摘要。没有原件时只能复算公布的计数。"
+  ]
+}

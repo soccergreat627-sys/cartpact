@@ -1,0 +1,3587 @@
+{
+  "first": {
+    "cases": [
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 0,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 1,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 2,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 3,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 4,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 5,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 6,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 7,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 8,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 9,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 10,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 11,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 12,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 13,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 14,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 15,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 16,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 17,
+        "changed_postings": 0,
+        "kinds": {
+          "modify_address": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 18,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 19,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 20,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "1E-15",
+        "mode": "cents",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 21,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 22,
+        "changed_postings": 0,
+        "kinds": {
+          "modify_address": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 3,
+        "amount_rendered": 3,
+        "case": 23,
+        "changed_postings": 1,
+        "kinds": {
+          "exchange": 2,
+          "modify_items": 1
+        },
+        "max_abs_gap": "3E-14",
+        "mode": "cents",
+        "operations": 3,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 24,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 25,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 26,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 27,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 28,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 29,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 30,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 31,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1,
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 32,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 33,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 34,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 35,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 36,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 37,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 38,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 39,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 40,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 41,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 42,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_address": 1,
+          "modify_items": 1
+        },
+        "max_abs_gap": "3E-15",
+        "mode": "cents",
+        "operations": 2,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 43,
+        "changed_postings": 0,
+        "kinds": {
+          "modify_user_address": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 44,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "2E-14",
+        "mode": "cents",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 45,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 46,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 47,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 48,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 49,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 50,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 51,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 52,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 53,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 54,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 55,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 56,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 57,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 58,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 59,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1,
+          "modify_address": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 60,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "2.8E-14",
+        "mode": "cents",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 61,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "7E-15",
+        "mode": "cents",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 62,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 63,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 64,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "3E-14",
+        "mode": "cents",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 65,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 66,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 67,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 68,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 69,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 70,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 71,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_address": 1,
+          "modify_items": 1
+        },
+        "max_abs_gap": "2.16E-14",
+        "mode": "cents",
+        "operations": 2,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 72,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_address": 1,
+          "modify_items": 1
+        },
+        "max_abs_gap": "2.16E-14",
+        "mode": "cents",
+        "operations": 2,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 73,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 74,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 75,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 76,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 77,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 78,
+        "changed_postings": 1,
+        "kinds": {
+          "cancel": 1,
+          "modify_address": 1,
+          "modify_items": 1
+        },
+        "max_abs_gap": "1.5E-14",
+        "mode": "cents",
+        "operations": 3,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 79,
+        "changed_postings": 2,
+        "kinds": {
+          "modify_items": 2
+        },
+        "max_abs_gap": "1E-15",
+        "mode": "cents",
+        "operations": 2,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 80,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 81,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 82,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 83,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 84,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 85,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "1.9E-14",
+        "mode": "cents",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 86,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "5E-15",
+        "mode": "cents",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 87,
+        "changed_postings": 0,
+        "kinds": {
+          "modify_address": 3,
+          "modify_user_address": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 4,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 88,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 89,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 90,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "1.3E-13",
+        "mode": "cents",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 91,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 92,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 93,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 94,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 95,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 96,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_address": 1,
+          "modify_items": 1
+        },
+        "max_abs_gap": "9E-15",
+        "mode": "cents",
+        "operations": 2,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 97,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "9E-15",
+        "mode": "cents",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 98,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 99,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 100,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 101,
+        "changed_postings": 2,
+        "kinds": {
+          "modify_address": 1,
+          "modify_items": 2
+        },
+        "max_abs_gap": "5E-14",
+        "mode": "cents",
+        "operations": 3,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 102,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1,
+          "modify_address": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 103,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 104,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 105,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 106,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 107,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 108,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 109,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_address": 1,
+          "modify_items": 1
+        },
+        "max_abs_gap": "1E-13",
+        "mode": "cents",
+        "operations": 2,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 110,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 111,
+        "changed_postings": 2,
+        "kinds": {
+          "modify_address": 2,
+          "modify_items": 2
+        },
+        "max_abs_gap": "1.4E-13",
+        "mode": "cents",
+        "operations": 4,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 112,
+        "changed_postings": 2,
+        "kinds": {
+          "modify_items": 2
+        },
+        "max_abs_gap": "1.4E-13",
+        "mode": "cents",
+        "operations": 2,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 113,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "cents",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      }
+    ],
+    "summary": {
+      "amount_previews": 88,
+      "amount_rendered": 88,
+      "cases": 114,
+      "changed_postings": 24,
+      "max_abs_gap": "1.4E-13",
+      "mode": "cents",
+      "operations": 106,
+      "outcomes": {
+        "identical": 53,
+        "no_writes": 41,
+        "subcent_only": 20
+      }
+    }
+  },
+  "limits": [
+    "No task data, grading output, or reference actions are used.",
+    "Both serializations replay the same observed actions in event order.",
+    "Sub-cent differences are restricted to new item-change payment amounts.",
+    "A successful audit validates consistency only. It does not imply task success.",
+    "Payment-method changes have a structured amount but no rendered price line."
+  ],
+  "method": "observed_commits_only",
+  "paired": {
+    "different_actions": [
+      {
+        "case": 0,
+        "trial": 1
+      },
+      {
+        "case": 2,
+        "trial": 1
+      },
+      {
+        "case": 5,
+        "trial": 1
+      },
+      {
+        "case": 6,
+        "trial": 1
+      },
+      {
+        "case": 9,
+        "trial": 1
+      },
+      {
+        "case": 12,
+        "trial": 1
+      },
+      {
+        "case": 13,
+        "trial": 1
+      },
+      {
+        "case": 15,
+        "trial": 1
+      },
+      {
+        "case": 16,
+        "trial": 1
+      },
+      {
+        "case": 18,
+        "trial": 1
+      },
+      {
+        "case": 20,
+        "trial": 1
+      },
+      {
+        "case": 23,
+        "trial": 1
+      },
+      {
+        "case": 28,
+        "trial": 1
+      },
+      {
+        "case": 29,
+        "trial": 1
+      },
+      {
+        "case": 30,
+        "trial": 1
+      },
+      {
+        "case": 31,
+        "trial": 1
+      },
+      {
+        "case": 32,
+        "trial": 1
+      },
+      {
+        "case": 33,
+        "trial": 1
+      },
+      {
+        "case": 41,
+        "trial": 1
+      },
+      {
+        "case": 42,
+        "trial": 1
+      },
+      {
+        "case": 47,
+        "trial": 1
+      },
+      {
+        "case": 48,
+        "trial": 1
+      },
+      {
+        "case": 54,
+        "trial": 1
+      },
+      {
+        "case": 64,
+        "trial": 1
+      },
+      {
+        "case": 71,
+        "trial": 1
+      },
+      {
+        "case": 74,
+        "trial": 1
+      },
+      {
+        "case": 76,
+        "trial": 1
+      },
+      {
+        "case": 78,
+        "trial": 1
+      },
+      {
+        "case": 79,
+        "trial": 1
+      },
+      {
+        "case": 80,
+        "trial": 1
+      },
+      {
+        "case": 81,
+        "trial": 1
+      },
+      {
+        "case": 82,
+        "trial": 1
+      },
+      {
+        "case": 83,
+        "trial": 1
+      },
+      {
+        "case": 84,
+        "trial": 1
+      },
+      {
+        "case": 86,
+        "trial": 1
+      },
+      {
+        "case": 92,
+        "trial": 1
+      },
+      {
+        "case": 96,
+        "trial": 1
+      },
+      {
+        "case": 97,
+        "trial": 1
+      },
+      {
+        "case": 98,
+        "trial": 1
+      },
+      {
+        "case": 99,
+        "trial": 1
+      },
+      {
+        "case": 100,
+        "trial": 1
+      },
+      {
+        "case": 101,
+        "trial": 1
+      },
+      {
+        "case": 102,
+        "trial": 1
+      },
+      {
+        "case": 103,
+        "trial": 1
+      },
+      {
+        "case": 104,
+        "trial": 1
+      },
+      {
+        "case": 105,
+        "trial": 1
+      },
+      {
+        "case": 107,
+        "trial": 1
+      },
+      {
+        "case": 109,
+        "trial": 1
+      },
+      {
+        "case": 111,
+        "trial": 1
+      },
+      {
+        "case": 112,
+        "trial": 1
+      }
+    ],
+    "same_actions": [
+      {
+        "case": 1,
+        "trial": 1
+      },
+      {
+        "case": 7,
+        "trial": 1
+      },
+      {
+        "case": 8,
+        "trial": 1
+      },
+      {
+        "case": 11,
+        "trial": 1
+      },
+      {
+        "case": 14,
+        "trial": 1
+      },
+      {
+        "case": 17,
+        "trial": 1
+      },
+      {
+        "case": 22,
+        "trial": 1
+      },
+      {
+        "case": 27,
+        "trial": 1
+      },
+      {
+        "case": 36,
+        "trial": 1
+      },
+      {
+        "case": 38,
+        "trial": 1
+      },
+      {
+        "case": 43,
+        "trial": 1
+      },
+      {
+        "case": 44,
+        "trial": 1
+      },
+      {
+        "case": 46,
+        "trial": 1
+      },
+      {
+        "case": 49,
+        "trial": 1
+      },
+      {
+        "case": 51,
+        "trial": 1
+      },
+      {
+        "case": 52,
+        "trial": 1
+      },
+      {
+        "case": 53,
+        "trial": 1
+      },
+      {
+        "case": 57,
+        "trial": 1
+      },
+      {
+        "case": 59,
+        "trial": 1
+      },
+      {
+        "case": 60,
+        "trial": 1
+      },
+      {
+        "case": 61,
+        "trial": 1
+      },
+      {
+        "case": 70,
+        "trial": 1
+      },
+      {
+        "case": 72,
+        "trial": 1
+      },
+      {
+        "case": 73,
+        "trial": 1
+      },
+      {
+        "case": 75,
+        "trial": 1
+      },
+      {
+        "case": 77,
+        "trial": 1
+      },
+      {
+        "case": 85,
+        "trial": 1
+      },
+      {
+        "case": 87,
+        "trial": 1
+      },
+      {
+        "case": 89,
+        "trial": 1
+      },
+      {
+        "case": 90,
+        "trial": 1
+      },
+      {
+        "case": 91,
+        "trial": 1
+      },
+      {
+        "case": 93,
+        "trial": 1
+      },
+      {
+        "case": 94,
+        "trial": 1
+      },
+      {
+        "case": 95,
+        "trial": 1
+      },
+      {
+        "case": 108,
+        "trial": 1
+      },
+      {
+        "case": 113,
+        "trial": 1
+      }
+    ],
+    "same_empty": [
+      {
+        "case": 3,
+        "trial": 1
+      },
+      {
+        "case": 4,
+        "trial": 1
+      },
+      {
+        "case": 10,
+        "trial": 1
+      },
+      {
+        "case": 19,
+        "trial": 1
+      },
+      {
+        "case": 21,
+        "trial": 1
+      },
+      {
+        "case": 24,
+        "trial": 1
+      },
+      {
+        "case": 25,
+        "trial": 1
+      },
+      {
+        "case": 26,
+        "trial": 1
+      },
+      {
+        "case": 34,
+        "trial": 1
+      },
+      {
+        "case": 35,
+        "trial": 1
+      },
+      {
+        "case": 37,
+        "trial": 1
+      },
+      {
+        "case": 39,
+        "trial": 1
+      },
+      {
+        "case": 40,
+        "trial": 1
+      },
+      {
+        "case": 45,
+        "trial": 1
+      },
+      {
+        "case": 50,
+        "trial": 1
+      },
+      {
+        "case": 55,
+        "trial": 1
+      },
+      {
+        "case": 56,
+        "trial": 1
+      },
+      {
+        "case": 58,
+        "trial": 1
+      },
+      {
+        "case": 62,
+        "trial": 1
+      },
+      {
+        "case": 63,
+        "trial": 1
+      },
+      {
+        "case": 65,
+        "trial": 1
+      },
+      {
+        "case": 66,
+        "trial": 1
+      },
+      {
+        "case": 67,
+        "trial": 1
+      },
+      {
+        "case": 68,
+        "trial": 1
+      },
+      {
+        "case": 69,
+        "trial": 1
+      },
+      {
+        "case": 88,
+        "trial": 1
+      },
+      {
+        "case": 106,
+        "trial": 1
+      },
+      {
+        "case": 110,
+        "trial": 1
+      }
+    ]
+  },
+  "schema": 1,
+  "second": {
+    "cases": [
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 0,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 1,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 2,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 3,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 4,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 5,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 6,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 7,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 8,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 9,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 10,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 11,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 12,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 13,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 14,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 15,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "5.7E-15",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 3,
+        "amount_rendered": 3,
+        "case": 16,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 2,
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 3,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 17,
+        "changed_postings": 0,
+        "kinds": {
+          "modify_address": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 18,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 19,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 20,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 21,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 22,
+        "changed_postings": 0,
+        "kinds": {
+          "modify_address": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 23,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 24,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 25,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 26,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 27,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 28,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 29,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 3,
+        "amount_rendered": 3,
+        "case": 30,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1,
+          "return": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 3,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 31,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1,
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 3,
+        "amount_rendered": 3,
+        "case": 32,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 2,
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 3,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 33,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 34,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 35,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 36,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 37,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 38,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 39,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 40,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 41,
+        "changed_postings": 0,
+        "kinds": {
+          "modify_address": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 42,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_address": 1,
+          "modify_items": 1
+        },
+        "max_abs_gap": "1E-15",
+        "mode": "tau2-float",
+        "operations": 2,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 43,
+        "changed_postings": 0,
+        "kinds": {
+          "modify_user_address": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 44,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "2E-14",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 45,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 46,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 47,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 48,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 49,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 50,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 51,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 52,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 53,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 3,
+        "amount_rendered": 3,
+        "case": 54,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 2,
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 3,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 55,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 56,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 57,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 58,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 59,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1,
+          "modify_address": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 60,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "2.8E-14",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 61,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "7E-15",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 62,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 63,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 64,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 65,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 66,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 67,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 68,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 69,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 70,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 71,
+        "changed_postings": 0,
+        "kinds": {
+          "modify_address": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 72,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_address": 1,
+          "modify_items": 1
+        },
+        "max_abs_gap": "2.16E-14",
+        "mode": "tau2-float",
+        "operations": 2,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 73,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 74,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 75,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 76,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 77,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 78,
+        "changed_postings": 1,
+        "kinds": {
+          "cancel": 1,
+          "modify_address": 1,
+          "modify_items": 1
+        },
+        "max_abs_gap": "1.5E-14",
+        "mode": "tau2-float",
+        "operations": 3,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 79,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "1E-15",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 80,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 81,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 82,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 83,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 84,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 85,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "1.9E-14",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 86,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "1.9E-14",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 87,
+        "changed_postings": 0,
+        "kinds": {
+          "modify_address": 3,
+          "modify_user_address": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 4,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 88,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 89,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 90,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "1.3E-13",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 91,
+        "changed_postings": 0,
+        "kinds": {
+          "return": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 92,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 93,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 94,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 95,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 96,
+        "changed_postings": 0,
+        "kinds": {
+          "modify_address": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 97,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_address": 1,
+          "modify_items": 1
+        },
+        "max_abs_gap": "9E-15",
+        "mode": "tau2-float",
+        "operations": 2,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 3,
+        "amount_rendered": 3,
+        "case": 98,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1,
+          "exchange": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 3,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 99,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 100,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_items": 1
+        },
+        "max_abs_gap": "4E-14",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 101,
+        "changed_postings": 2,
+        "kinds": {
+          "modify_address": 1,
+          "modify_items": 2
+        },
+        "max_abs_gap": "7.3E-14",
+        "mode": "tau2-float",
+        "operations": 3,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 102,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_address": 1,
+          "modify_items": 1
+        },
+        "max_abs_gap": "5E-14",
+        "mode": "tau2-float",
+        "operations": 2,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 3,
+        "amount_rendered": 3,
+        "case": 103,
+        "changed_postings": 0,
+        "kinds": {
+          "modify_address": 1,
+          "return": 3
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 4,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 3,
+        "amount_rendered": 3,
+        "case": 104,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 1,
+          "return": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 3,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 105,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 106,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 107,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 108,
+        "changed_postings": 0,
+        "kinds": {
+          "exchange": 1
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 1,
+        "status": "identical",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 109,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 0,
+        "amount_rendered": 0,
+        "case": 110,
+        "changed_postings": 0,
+        "kinds": {},
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 0,
+        "status": "no_writes",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 111,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_address": 2,
+          "modify_items": 1
+        },
+        "max_abs_gap": "1E-13",
+        "mode": "tau2-float",
+        "operations": 3,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 1,
+        "amount_rendered": 1,
+        "case": 112,
+        "changed_postings": 1,
+        "kinds": {
+          "modify_address": 1,
+          "modify_items": 1
+        },
+        "max_abs_gap": "1.4E-13",
+        "mode": "tau2-float",
+        "operations": 2,
+        "status": "subcent_only",
+        "trial": 1
+      },
+      {
+        "amount_previews": 2,
+        "amount_rendered": 2,
+        "case": 113,
+        "changed_postings": 0,
+        "kinds": {
+          "cancel": 2
+        },
+        "max_abs_gap": "0",
+        "mode": "tau2-float",
+        "operations": 2,
+        "status": "identical",
+        "trial": 1
+      }
+    ],
+    "summary": {
+      "amount_previews": 97,
+      "amount_rendered": 97,
+      "cases": 114,
+      "changed_postings": 18,
+      "max_abs_gap": "1.4E-13",
+      "mode": "tau2-float",
+      "operations": 118,
+      "outcomes": {
+        "identical": 63,
+        "no_writes": 34,
+        "subcent_only": 17
+      }
+    }
+  },
+  "seed_sha256": "413a65160adbdb5fde0ffc0015c49b6d70250b10c18128de169b597af7766765"
+}

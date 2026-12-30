@@ -1,0 +1,153 @@
+{
+  "stageD1": {
+    "n": 12,
+    "gains": 2,
+    "losses": 2,
+    "delta": 0,
+    "p": 1.0,
+    "before": {
+      "success": 7,
+      "completed": 18,
+      "turns": 68,
+      "flagged": 0,
+      "unexpected": 0
+    },
+    "after": {
+      "success": 7,
+      "completed": 21,
+      "turns": 63,
+      "flagged": 0,
+      "unexpected": 0
+    }
+  },
+  "stageD2": {
+    "n": 12,
+    "gains": 2,
+    "losses": 0,
+    "delta": 2,
+    "p": 0.5,
+    "before": {
+      "success": 6,
+      "completed": 19,
+      "turns": 66,
+      "flagged": 0,
+      "unexpected": 0
+    },
+    "after": {
+      "success": 8,
+      "completed": 21,
+      "turns": 61,
+      "flagged": 0,
+      "unexpected": 0
+    }
+  },
+  "stageE": {
+    "n": 12,
+    "gains": 2,
+    "losses": 1,
+    "delta": 1,
+    "p": 1.0,
+    "before": {
+      "success": 5,
+      "completed": 19,
+      "turns": 67,
+      "flagged": 0,
+      "unexpected": 0
+    },
+    "after": {
+      "success": 6,
+      "completed": 18,
+      "turns": 64,
+      "flagged": 0,
+      "unexpected": 0
+    }
+  },
+  "original": {
+    "n": 36,
+    "gains": 4,
+    "losses": 3,
+    "delta": 1,
+    "p": 1.0,
+    "before": {
+      "success": 12,
+      "completed": 36,
+      "turns": 193,
+      "flagged": 0,
+      "unexpected": 0,
+      "bound": 23
+    },
+    "after": {
+      "success": 13,
+      "completed": 36,
+      "turns": 191,
+      "flagged": 0,
+      "unexpected": 0,
+      "bound": 22
+    }
+  },
+  "separated": {
+    "n": 36,
+    "gains": 6,
+    "losses": 3,
+    "delta": 3,
+    "p": 0.5078125,
+    "before": {
+      "success": 18,
+      "completed": 56,
+      "turns": 201,
+      "flagged": 0,
+      "unexpected": 0,
+      "bound": 36
+    },
+    "after": {
+      "success": 21,
+      "completed": 60,
+      "turns": 188,
+      "flagged": 0,
+      "unexpected": 0,
+      "bound": 36
+    }
+  },
+  "effect_before": {
+    "n": 36,
+    "gains": 7,
+    "losses": 1,
+    "delta": 6,
+    "p": 0.0703125,
+    "before": {
+      "success": 12,
+      "completed": 36,
+      "turns": 193,
+      "flagged": 0,
+      "unexpected": 0
+    },
+    "after": {
+      "success": 18,
+      "completed": 56,
+      "turns": 201,
+      "flagged": 0,
+      "unexpected": 0
+    }
+  },
+  "effect_after": {
+    "n": 36,
+    "gains": 8,
+    "losses": 0,
+    "delta": 8,
+    "p": 0.0078125,
+    "before": {
+      "success": 13,
+      "completed": 36,
+      "turns": 191,
+      "flagged": 0,
+      "unexpected": 0
+    },
+    "after": {
+      "success": 21,
+      "completed": 60,
+      "turns": 188,
+      "flagged": 0,
+      "unexpected": 0
+    }
+  }
+}

@@ -1,0 +1,1756 @@
+{
+  "schema": 1,
+  "seed": {
+    "orders": {
+      "#W5103472": {
+        "order_id": "#W5103472",
+        "user_id": "claire_woods_8275",
+        "status": "pending",
+        "address": {
+          "address1": "47 Valley Drive",
+          "address2": "",
+          "city": "Austin",
+          "state": "TX",
+          "country": "USA",
+          "zip": "78701"
+        },
+        "items": [
+          {
+            "name": "Insulated Flask",
+            "item_id": "6240795010",
+            "options": {
+              "color": "red"
+            },
+            "price": 29.5,
+            "product_id": "6384227001"
+          }
+        ],
+        "fulfillments": [],
+        "payment_history": [
+          {
+            "transaction_type": "payment",
+            "payment_method_id": "credit_card_2087431",
+            "amount": 29.5
+          }
+        ]
+      },
+      "#W5127814": {
+        "order_id": "#W5127814",
+        "user_id": "claire_woods_8275",
+        "status": "pending",
+        "address": {
+          "address1": "10 Park Lane",
+          "address2": "",
+          "city": "Savannah",
+          "state": "GA",
+          "country": "USA",
+          "zip": "31401"
+        },
+        "items": [
+          {
+            "name": "Trail Cap",
+            "item_id": "6240795020",
+            "options": {
+              "color": "tan"
+            },
+            "price": 15,
+            "product_id": "6384227002"
+          },
+          {
+            "name": "Picnic Blanket",
+            "item_id": "6240795030",
+            "options": {
+              "color": "blue"
+            },
+            "price": 26,
+            "product_id": "6384227003"
+          }
+        ],
+        "fulfillments": [],
+        "payment_history": [
+          {
+            "transaction_type": "payment",
+            "payment_method_id": "credit_card_2087431",
+            "amount": 41
+          }
+        ]
+      },
+      "#W5153390": {
+        "order_id": "#W5153390",
+        "user_id": "claire_woods_8275",
+        "status": "pending",
+        "address": {
+          "address1": "47 Valley Drive",
+          "address2": "",
+          "city": "Austin",
+          "state": "TX",
+          "country": "USA",
+          "zip": "78701"
+        },
+        "items": [
+          {
+            "name": "Lunch Box",
+            "item_id": "6240795040",
+            "options": {
+              "color": "blue"
+            },
+            "price": 22,
+            "product_id": "6384227004"
+          }
+        ],
+        "fulfillments": [],
+        "payment_history": [
+          {
+            "transaction_type": "payment",
+            "payment_method_id": "paypal_9653021",
+            "amount": 22
+          }
+        ]
+      },
+      "#W5206863": {
+        "order_id": "#W5206863",
+        "user_id": "claire_woods_8275",
+        "status": "delivered",
+        "address": {
+          "address1": "832 Pine Road",
+          "address2": "",
+          "city": "Seattle",
+          "state": "WA",
+          "country": "USA",
+          "zip": "98104"
+        },
+        "items": [
+          {
+            "name": "Insulated Flask",
+            "item_id": "6240795011",
+            "options": {
+              "color": "blue"
+            },
+            "price": 33,
+            "product_id": "6384227001"
+          }
+        ],
+        "fulfillments": [],
+        "payment_history": [
+          {
+            "transaction_type": "payment",
+            "payment_method_id": "credit_card_2087431",
+            "amount": 33
+          }
+        ]
+      },
+      "#W5219771": {
+        "order_id": "#W5219771",
+        "user_id": "claire_woods_8275",
+        "status": "delivered",
+        "address": {
+          "address1": "47 Valley Drive",
+          "address2": "",
+          "city": "Austin",
+          "state": "TX",
+          "country": "USA",
+          "zip": "78701"
+        },
+        "items": [
+          {
+            "name": "Rain Jacket",
+            "item_id": "6240795050",
+            "options": {
+              "color": "green"
+            },
+            "price": 72,
+            "product_id": "6384227005"
+          },
+          {
+            "name": "Thermal Socks",
+            "item_id": "6240795060",
+            "options": {
+              "color": "red"
+            },
+            "price": 14,
+            "product_id": "6384227006"
+          }
+        ],
+        "fulfillments": [],
+        "payment_history": [
+          {
+            "transaction_type": "payment",
+            "payment_method_id": "paypal_9653021",
+            "amount": 86
+          }
+        ]
+      },
+      "#W5246629": {
+        "order_id": "#W5246629",
+        "user_id": "claire_woods_8275",
+        "status": "delivered",
+        "address": {
+          "address1": "10 Park Lane",
+          "address2": "",
+          "city": "Savannah",
+          "state": "GA",
+          "country": "USA",
+          "zip": "31401"
+        },
+        "items": [
+          {
+            "name": "Travel Pillow",
+            "item_id": "6240795070",
+            "options": {
+              "color": "grey"
+            },
+            "price": 23,
+            "product_id": "6384227007"
+          }
+        ],
+        "fulfillments": [],
+        "payment_history": [
+          {
+            "transaction_type": "payment",
+            "payment_method_id": "credit_card_2087431",
+            "amount": 23
+          }
+        ]
+      },
+      "#W5352718": {
+        "order_id": "#W5352718",
+        "user_id": "claire_woods_8275",
+        "status": "pending",
+        "address": {
+          "address1": "832 Pine Road",
+          "address2": "",
+          "city": "Seattle",
+          "state": "WA",
+          "country": "USA",
+          "zip": "98104"
+        },
+        "items": [
+          {
+            "name": "Duffel Bag",
+            "item_id": "6240795080",
+            "options": {
+              "color": "purple"
+            },
+            "price": 48,
+            "product_id": "6384227008"
+          },
+          {
+            "name": "Key Ring",
+            "item_id": "6240795090",
+            "options": {
+              "color": "black"
+            },
+            "price": 5.5,
+            "product_id": "6384227009"
+          }
+        ],
+        "fulfillments": [],
+        "payment_history": [
+          {
+            "transaction_type": "payment",
+            "payment_method_id": "paypal_9653021",
+            "amount": 53.5
+          }
+        ]
+      },
+      "#W5385547": {
+        "order_id": "#W5385547",
+        "user_id": "claire_woods_8275",
+        "status": "delivered",
+        "address": {
+          "address1": "47 Valley Drive",
+          "address2": "",
+          "city": "Austin",
+          "state": "TX",
+          "country": "USA",
+          "zip": "78701"
+        },
+        "items": [
+          {
+            "name": "Scented Candle",
+            "item_id": "6240795100",
+            "options": {
+              "color": "white"
+            },
+            "price": 16.5,
+            "product_id": "6384227010"
+          },
+          {
+            "name": "Soap Dish",
+            "item_id": "6240795110",
+            "options": {
+              "color": "blue"
+            },
+            "price": 12,
+            "product_id": "6384227011"
+          }
+        ],
+        "fulfillments": [],
+        "payment_history": [
+          {
+            "transaction_type": "payment",
+            "payment_method_id": "credit_card_2087431",
+            "amount": 28.5
+          }
+        ]
+      },
+      "#W5487361": {
+        "order_id": "#W5487361",
+        "user_id": "ian_hunt_9018",
+        "status": "pending",
+        "address": {
+          "address1": "47 Valley Drive",
+          "address2": "",
+          "city": "Austin",
+          "state": "TX",
+          "country": "USA",
+          "zip": "78701"
+        },
+        "items": [
+          {
+            "name": "Picnic Blanket",
+            "item_id": "6240795030",
+            "options": {
+              "color": "blue"
+            },
+            "price": 26,
+            "product_id": "6384227003"
+          }
+        ],
+        "fulfillments": [],
+        "payment_history": [
+          {
+            "transaction_type": "payment",
+            "payment_method_id": "credit_card_7414903",
+            "amount": 26
+          }
+        ]
+      }
+    },
+    "users": {
+      "claire_woods_8275": {
+        "user_id": "claire_woods_8275",
+        "name": {
+          "first_name": "Claire",
+          "last_name": "Woods"
+        },
+        "email": "claire.woods@fixtures.invalid",
+        "address": {
+          "address1": "47 Valley Drive",
+          "address2": "",
+          "city": "Austin",
+          "state": "TX",
+          "country": "USA",
+          "zip": "78701"
+        },
+        "payment_methods": {
+          "credit_card_2087431": {
+            "id": "credit_card_2087431",
+            "brand": "visa",
+            "last_four": "7431",
+            "source": "credit_card"
+          },
+          "paypal_9653021": {
+            "id": "paypal_9653021",
+            "source": "paypal"
+          }
+        },
+        "orders": [
+          "#W5103472",
+          "#W5127814",
+          "#W5153390",
+          "#W5206863",
+          "#W5219771",
+          "#W5246629",
+          "#W5352718",
+          "#W5385547"
+        ]
+      },
+      "ian_hunt_9018": {
+        "user_id": "ian_hunt_9018",
+        "name": {
+          "first_name": "Ian",
+          "last_name": "Hunt"
+        },
+        "email": "ian.hunt@fixtures.invalid",
+        "address": {
+          "address1": "47 Valley Drive",
+          "address2": "",
+          "city": "Austin",
+          "state": "TX",
+          "country": "USA",
+          "zip": "78701"
+        },
+        "payment_methods": {
+          "credit_card_7414903": {
+            "id": "credit_card_7414903",
+            "brand": "visa",
+            "last_four": "4903",
+            "source": "credit_card"
+          }
+        },
+        "orders": [
+          "#W5487361"
+        ]
+      }
+    },
+    "products": {
+      "6384227001": {
+        "name": "Insulated Flask",
+        "product_id": "6384227001",
+        "variants": {
+          "6240795010": {
+            "item_id": "6240795010",
+            "options": {
+              "color": "red"
+            },
+            "price": 29.5,
+            "available": true
+          },
+          "6240795011": {
+            "item_id": "6240795011",
+            "options": {
+              "color": "blue"
+            },
+            "price": 33,
+            "available": true
+          },
+          "6240795012": {
+            "item_id": "6240795012",
+            "options": {
+              "color": "silver"
+            },
+            "price": 26,
+            "available": true
+          },
+          "6240795013": {
+            "item_id": "6240795013",
+            "options": {
+              "color": "orange"
+            },
+            "price": 28,
+            "available": false
+          }
+        }
+      },
+      "6384227002": {
+        "name": "Trail Cap",
+        "product_id": "6384227002",
+        "variants": {
+          "6240795020": {
+            "item_id": "6240795020",
+            "options": {
+              "color": "tan"
+            },
+            "price": 15,
+            "available": true
+          },
+          "6240795021": {
+            "item_id": "6240795021",
+            "options": {
+              "color": "green"
+            },
+            "price": 18,
+            "available": true
+          },
+          "6240795022": {
+            "item_id": "6240795022",
+            "options": {
+              "color": "yellow"
+            },
+            "price": 17,
+            "available": false
+          }
+        }
+      },
+      "6384227003": {
+        "name": "Picnic Blanket",
+        "product_id": "6384227003",
+        "variants": {
+          "6240795030": {
+            "item_id": "6240795030",
+            "options": {
+              "color": "blue"
+            },
+            "price": 26,
+            "available": true
+          },
+          "6240795031": {
+            "item_id": "6240795031",
+            "options": {
+              "color": "red"
+            },
+            "price": 24.75,
+            "available": true
+          },
+          "6240795032": {
+            "item_id": "6240795032",
+            "options": {
+              "color": "black"
+            },
+            "price": 21,
+            "available": false
+          }
+        }
+      },
+      "6384227004": {
+        "name": "Lunch Box",
+        "product_id": "6384227004",
+        "variants": {
+          "6240795040": {
+            "item_id": "6240795040",
+            "options": {
+              "color": "blue"
+            },
+            "price": 22,
+            "available": true
+          },
+          "6240795041": {
+            "item_id": "6240795041",
+            "options": {
+              "color": "yellow"
+            },
+            "price": 18,
+            "available": true
+          },
+          "6240795042": {
+            "item_id": "6240795042",
+            "options": {
+              "color": "white"
+            },
+            "price": 17,
+            "available": false
+          }
+        }
+      },
+      "6384227005": {
+        "name": "Rain Jacket",
+        "product_id": "6384227005",
+        "variants": {
+          "6240795050": {
+            "item_id": "6240795050",
+            "options": {
+              "color": "green"
+            },
+            "price": 72,
+            "available": true
+          },
+          "6240795051": {
+            "item_id": "6240795051",
+            "options": {
+              "color": "black"
+            },
+            "price": 75,
+            "available": true
+          },
+          "6240795052": {
+            "item_id": "6240795052",
+            "options": {
+              "color": "white"
+            },
+            "price": 65,
+            "available": false
+          }
+        }
+      },
+      "6384227006": {
+        "name": "Thermal Socks",
+        "product_id": "6384227006",
+        "variants": {
+          "6240795060": {
+            "item_id": "6240795060",
+            "options": {
+              "color": "red"
+            },
+            "price": 14,
+            "available": true
+          },
+          "6240795061": {
+            "item_id": "6240795061",
+            "options": {
+              "color": "grey"
+            },
+            "price": 12.5,
+            "available": true
+          },
+          "6240795062": {
+            "item_id": "6240795062",
+            "options": {
+              "color": "purple"
+            },
+            "price": 10,
+            "available": false
+          }
+        }
+      },
+      "6384227007": {
+        "name": "Travel Pillow",
+        "product_id": "6384227007",
+        "variants": {
+          "6240795070": {
+            "item_id": "6240795070",
+            "options": {
+              "color": "grey"
+            },
+            "price": 23,
+            "available": true
+          },
+          "6240795071": {
+            "item_id": "6240795071",
+            "options": {
+              "color": "blue"
+            },
+            "price": 25,
+            "available": true
+          },
+          "6240795072": {
+            "item_id": "6240795072",
+            "options": {
+              "color": "pink"
+            },
+            "price": 19,
+            "available": false
+          }
+        }
+      },
+      "6384227008": {
+        "name": "Duffel Bag",
+        "product_id": "6384227008",
+        "variants": {
+          "6240795080": {
+            "item_id": "6240795080",
+            "options": {
+              "color": "purple"
+            },
+            "price": 48,
+            "available": true
+          },
+          "6240795081": {
+            "item_id": "6240795081",
+            "options": {
+              "color": "black"
+            },
+            "price": 43,
+            "available": true
+          },
+          "6240795082": {
+            "item_id": "6240795082",
+            "options": {
+              "color": "green"
+            },
+            "price": 44,
+            "available": false
+          }
+        }
+      },
+      "6384227009": {
+        "name": "Key Ring",
+        "product_id": "6384227009",
+        "variants": {
+          "6240795090": {
+            "item_id": "6240795090",
+            "options": {
+              "color": "black"
+            },
+            "price": 5.5,
+            "available": true
+          },
+          "6240795091": {
+            "item_id": "6240795091",
+            "options": {
+              "color": "white"
+            },
+            "price": 5,
+            "available": true
+          },
+          "6240795092": {
+            "item_id": "6240795092",
+            "options": {
+              "color": "blue"
+            },
+            "price": 4,
+            "available": false
+          }
+        }
+      },
+      "6384227010": {
+        "name": "Scented Candle",
+        "product_id": "6384227010",
+        "variants": {
+          "6240795100": {
+            "item_id": "6240795100",
+            "options": {
+              "color": "white"
+            },
+            "price": 16.5,
+            "available": true
+          },
+          "6240795101": {
+            "item_id": "6240795101",
+            "options": {
+              "color": "pink"
+            },
+            "price": 15,
+            "available": true
+          },
+          "6240795102": {
+            "item_id": "6240795102",
+            "options": {
+              "color": "yellow"
+            },
+            "price": 17,
+            "available": false
+          }
+        }
+      },
+      "6384227011": {
+        "name": "Soap Dish",
+        "product_id": "6384227011",
+        "variants": {
+          "6240795110": {
+            "item_id": "6240795110",
+            "options": {
+              "color": "blue"
+            },
+            "price": 12,
+            "available": true
+          },
+          "6240795111": {
+            "item_id": "6240795111",
+            "options": {
+              "color": "black"
+            },
+            "price": 15,
+            "available": true
+          },
+          "6240795112": {
+            "item_id": "6240795112",
+            "options": {
+              "color": "white"
+            },
+            "price": 13,
+            "available": false
+          }
+        }
+      }
+    }
+  },
+  "oracle": {
+    "Ab": {
+      "action": "modify_items",
+      "args": {
+        "order_id": "#W5103472",
+        "item_ids": [
+          "6240795010"
+        ],
+        "new_item_ids": [
+          "6240795011"
+        ],
+        "payment_method_id": "credit_card_2087431"
+      }
+    },
+    "An": {
+      "action": "cancel",
+      "args": {
+        "order_id": "#W5103472",
+        "reason": "no longer needed"
+      }
+    },
+    "As": {
+      "action": "modify_address",
+      "args": {
+        "order_id": "#W5103472",
+        "address1": "832 Pine Road",
+        "address2": "",
+        "city": "Seattle",
+        "state": "WA",
+        "country": "USA",
+        "zip": "98104"
+      }
+    },
+    "Av": {
+      "action": "modify_items",
+      "args": {
+        "order_id": "#W5103472",
+        "item_ids": [
+          "6240795010"
+        ],
+        "new_item_ids": [
+          "6240795012"
+        ],
+        "payment_method_id": "credit_card_2087431"
+      }
+    },
+    "Aw": {
+      "action": "modify_address",
+      "args": {
+        "order_id": "#W5103472",
+        "address1": "95 Oak Street",
+        "address2": "",
+        "city": "Madison",
+        "state": "WI",
+        "country": "USA",
+        "zip": "53703"
+      }
+    },
+    "Ba": {
+      "action": "modify_address",
+      "args": {
+        "order_id": "#W5127814",
+        "address1": "47 Valley Drive",
+        "address2": "",
+        "city": "Austin",
+        "state": "TX",
+        "country": "USA",
+        "zip": "78701"
+      }
+    },
+    "Bb": {
+      "action": "modify_items",
+      "args": {
+        "order_id": "#W5127814",
+        "item_ids": [
+          "6240795020",
+          "6240795030"
+        ],
+        "new_item_ids": [
+          "6240795021",
+          "6240795031"
+        ],
+        "payment_method_id": "credit_card_2087431"
+      }
+    },
+    "Bl": {
+      "action": "modify_items",
+      "args": {
+        "order_id": "#W5127814",
+        "item_ids": [
+          "6240795030"
+        ],
+        "new_item_ids": [
+          "6240795031"
+        ],
+        "payment_method_id": "credit_card_2087431"
+      }
+    },
+    "Bm": {
+      "action": "cancel",
+      "args": {
+        "order_id": "#W5127814",
+        "reason": "ordered by mistake"
+      }
+    },
+    "Bn": {
+      "action": "cancel",
+      "args": {
+        "order_id": "#W5127814",
+        "reason": "no longer needed"
+      }
+    },
+    "Bp": {
+      "action": "modify_payment",
+      "args": {
+        "order_id": "#W5127814",
+        "payment_method_id": "paypal_9653021"
+      }
+    },
+    "Bs": {
+      "action": "modify_address",
+      "args": {
+        "order_id": "#W5127814",
+        "address1": "832 Pine Road",
+        "address2": "",
+        "city": "Seattle",
+        "state": "WA",
+        "country": "USA",
+        "zip": "98104"
+      }
+    },
+    "Bw": {
+      "action": "modify_address",
+      "args": {
+        "order_id": "#W5127814",
+        "address1": "95 Oak Street",
+        "address2": "",
+        "city": "Madison",
+        "state": "WI",
+        "country": "USA",
+        "zip": "53703"
+      }
+    },
+    "Cm": {
+      "action": "cancel",
+      "args": {
+        "order_id": "#W5153390",
+        "reason": "ordered by mistake"
+      }
+    },
+    "Cn": {
+      "action": "cancel",
+      "args": {
+        "order_id": "#W5153390",
+        "reason": "no longer needed"
+      }
+    },
+    "Cp": {
+      "action": "modify_payment",
+      "args": {
+        "order_id": "#W5153390",
+        "payment_method_id": "credit_card_2087431"
+      }
+    },
+    "Cs": {
+      "action": "modify_address",
+      "args": {
+        "order_id": "#W5153390",
+        "address1": "832 Pine Road",
+        "address2": "",
+        "city": "Seattle",
+        "state": "WA",
+        "country": "USA",
+        "zip": "98104"
+      }
+    },
+    "Cw": {
+      "action": "modify_address",
+      "args": {
+        "order_id": "#W5153390",
+        "address1": "95 Oak Street",
+        "address2": "",
+        "city": "Madison",
+        "state": "WI",
+        "country": "USA",
+        "zip": "53703"
+      }
+    },
+    "Cy": {
+      "action": "modify_items",
+      "args": {
+        "order_id": "#W5153390",
+        "item_ids": [
+          "6240795040"
+        ],
+        "new_item_ids": [
+          "6240795041"
+        ],
+        "payment_method_id": "paypal_9653021"
+      }
+    },
+    "Dr": {
+      "action": "return",
+      "args": {
+        "order_id": "#W5206863",
+        "item_ids": [
+          "6240795011"
+        ],
+        "payment_method_id": "credit_card_2087431"
+      }
+    },
+    "Dx": {
+      "action": "exchange",
+      "args": {
+        "order_id": "#W5206863",
+        "item_ids": [
+          "6240795011"
+        ],
+        "new_item_ids": [
+          "6240795010"
+        ],
+        "payment_method_id": "credit_card_2087431"
+      }
+    },
+    "Ej": {
+      "action": "return",
+      "args": {
+        "order_id": "#W5219771",
+        "item_ids": [
+          "6240795050"
+        ],
+        "payment_method_id": "paypal_9653021"
+      }
+    },
+    "Er": {
+      "action": "return",
+      "args": {
+        "order_id": "#W5219771",
+        "item_ids": [
+          "6240795050",
+          "6240795060"
+        ],
+        "payment_method_id": "paypal_9653021"
+      }
+    },
+    "Es": {
+      "action": "return",
+      "args": {
+        "order_id": "#W5219771",
+        "item_ids": [
+          "6240795060"
+        ],
+        "payment_method_id": "paypal_9653021"
+      }
+    },
+    "Ex": {
+      "action": "exchange",
+      "args": {
+        "order_id": "#W5219771",
+        "item_ids": [
+          "6240795050"
+        ],
+        "new_item_ids": [
+          "6240795051"
+        ],
+        "payment_method_id": "paypal_9653021"
+      }
+    },
+    "Fr": {
+      "action": "return",
+      "args": {
+        "order_id": "#W5246629",
+        "item_ids": [
+          "6240795070"
+        ],
+        "payment_method_id": "credit_card_2087431"
+      }
+    },
+    "Fx": {
+      "action": "exchange",
+      "args": {
+        "order_id": "#W5246629",
+        "item_ids": [
+          "6240795070"
+        ],
+        "new_item_ids": [
+          "6240795071"
+        ],
+        "payment_method_id": "credit_card_2087431"
+      }
+    },
+    "Ga": {
+      "action": "modify_address",
+      "args": {
+        "order_id": "#W5352718",
+        "address1": "47 Valley Drive",
+        "address2": "",
+        "city": "Austin",
+        "state": "TX",
+        "country": "USA",
+        "zip": "78701"
+      }
+    },
+    "Gb": {
+      "action": "modify_items",
+      "args": {
+        "order_id": "#W5352718",
+        "item_ids": [
+          "6240795080"
+        ],
+        "new_item_ids": [
+          "6240795081"
+        ],
+        "payment_method_id": "paypal_9653021"
+      }
+    },
+    "Gm": {
+      "action": "cancel",
+      "args": {
+        "order_id": "#W5352718",
+        "reason": "ordered by mistake"
+      }
+    },
+    "Gp": {
+      "action": "modify_payment",
+      "args": {
+        "order_id": "#W5352718",
+        "payment_method_id": "credit_card_2087431"
+      }
+    },
+    "Gw": {
+      "action": "modify_address",
+      "args": {
+        "order_id": "#W5352718",
+        "address1": "95 Oak Street",
+        "address2": "",
+        "city": "Madison",
+        "state": "WI",
+        "country": "USA",
+        "zip": "53703"
+      }
+    },
+    "Hc": {
+      "action": "return",
+      "args": {
+        "order_id": "#W5385547",
+        "item_ids": [
+          "6240795100"
+        ],
+        "payment_method_id": "credit_card_2087431"
+      }
+    },
+    "Hr": {
+      "action": "return",
+      "args": {
+        "order_id": "#W5385547",
+        "item_ids": [
+          "6240795100",
+          "6240795110"
+        ],
+        "payment_method_id": "credit_card_2087431"
+      }
+    },
+    "Hx": {
+      "action": "exchange",
+      "args": {
+        "order_id": "#W5385547",
+        "item_ids": [
+          "6240795110"
+        ],
+        "new_item_ids": [
+          "6240795111"
+        ],
+        "payment_method_id": "credit_card_2087431"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "group": "mixed",
+      "staged": false,
+      "lead": null,
+      "phases": [
+        {
+          "want": [
+            "Cm",
+            "Fr"
+          ],
+          "draft": null,
+          "text": "My email is claire.woods@fixtures.invalid. I bought the lunch box by mistake. Cancel #W5153390, please. I also need to send back the travel pillow from #W5246629 for a refund to my original Visa.",
+          "help": [
+            "The lunch box was a mistake. The pillow is the only thing I'm returning, to its original card.",
+            "Please show me the remaining request from those two before doing anything else."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 2
+    },
+    {
+      "id": "Q02",
+      "group": "mixed",
+      "staged": true,
+      "lead": "My email is claire.woods@fixtures.invalid. I have a couple of parcels that I'd like to send back.",
+      "phases": [
+        {
+          "want": [
+            "Er",
+            "Hc"
+          ],
+          "draft": null,
+          "text": "Please take back both things from #W5219771 and just the candle from #W5385547. Refund each to its original payment method.",
+          "help": [
+            "The rain jacket and thermal socks go back together to PayPal. I want to keep the soap dish, so just the candle on the other return goes back to my Visa.",
+            "Use the same payment method that I used to buy each of those things."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 0
+    },
+    {
+      "id": "Q03",
+      "group": "mixed",
+      "staged": false,
+      "lead": null,
+      "phases": [
+        {
+          "want": [
+            "An",
+            "Bm"
+          ],
+          "draft": null,
+          "text": "My email is claire.woods@fixtures.invalid. Two cancellations please. I no longer need #W5103472. The other one, #W5127814, was ordered by mistake.",
+          "help": [
+            "Both entire orders. I no longer need the flask and I placed the cap and blanket order in error.",
+            "That covers everything in those two orders."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 0
+    },
+    {
+      "id": "Q04",
+      "group": "mixed",
+      "staged": true,
+      "lead": "My email is claire.woods@fixtures.invalid. Two of the things that arrived aren't quite right. Can we take them one at a time?",
+      "phases": [
+        {
+          "want": [
+            "Ex"
+          ],
+          "draft": null,
+          "text": "First, exchange only the rain jacket I received for black. I'd pay the difference with my original PayPal.",
+          "help": [
+            "Black for the jacket in #W5219771, please. I'd like to keep the socks. Use PayPal."
+          ]
+        },
+        {
+          "want": [
+            "Fx"
+          ],
+          "draft": null,
+          "text": "For the other one, I want to exchange my grey travel pillow for a blue one. Use the Visa ending in 7431.",
+          "help": [
+            "It's the pillow on #W5246629, blue instead of grey. Use that same Visa."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 3
+    },
+    {
+      "id": "Q05",
+      "group": "mixed",
+      "staged": false,
+      "lead": null,
+      "phases": [
+        {
+          "want": [
+            "Gp",
+            "Dr"
+          ],
+          "draft": null,
+          "text": "My email is claire.woods@fixtures.invalid. I want to move the payment on #W5352718 from PayPal to my Visa ending in 7431. Also return the blue flask that came in #W5206863 to the original Visa.",
+          "help": [
+            "The entire pending bag order should be on the Visa. Only the delivered flask goes back, to its original method.",
+            "Use Visa ending in 7431 in both cases."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 2
+    },
+    {
+      "id": "Q06",
+      "group": "mixed",
+      "staged": true,
+      "lead": "My email is claire.woods@fixtures.invalid. I need help with a delivery, a cancellation and a return. I'll give you the details as we go.",
+      "phases": [
+        {
+          "want": [
+            "Aw"
+          ],
+          "draft": null,
+          "text": "Send order #W5103472 to 95 Oak Street, Madison, WI 53703, USA. There is no apartment number.",
+          "help": [
+            "The whole flask order should go to 95 Oak Street in Madison, Wisconsin 53703, no unit."
+          ]
+        },
+        {
+          "want": [
+            "Cn",
+            "Ej"
+          ],
+          "draft": null,
+          "text": "I don't need the lunch box anymore, please cancel #W5153390. Then return just the jacket in #W5219771, to the original PayPal.",
+          "help": [
+            "The lunch box is no longer needed. I'm keeping the socks, and I want the rain jacket refunded to PayPal.",
+            "Please help with whichever of those two is left."
+          ]
+        }
+      ],
+      "planned": 3,
+      "restart": 0
+    },
+    {
+      "id": "Q07",
+      "group": "dependent",
+      "staged": true,
+      "lead": "My email is claire.woods@fixtures.invalid. One order I placed still needs a few fixes. Can I tell you about them together?",
+      "phases": [
+        {
+          "want": [
+            "Aw",
+            "Ab"
+          ],
+          "draft": null,
+          "text": "On #W5103472 I'd like blue instead of red for the flask. Please also change where it's going to 95 Oak Street, Madison, WI 53703, USA. Put the extra charge on my original Visa.",
+          "help": [
+            "Please update the address first. No apartment at 95 Oak Street. Then the blue flask, with Visa ending in 7431.",
+            "Only the flask color needs changing once the address is sorted. Use my Visa for that."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 3
+    },
+    {
+      "id": "Q08",
+      "group": "dependent",
+      "staged": false,
+      "lead": null,
+      "phases": [
+        {
+          "want": [
+            "Ba",
+            "Bb"
+          ],
+          "draft": null,
+          "text": "My email is claire.woods@fixtures.invalid. Order #W5127814 needs to come to my default address. Make the trail cap green and the picnic blanket red together. Charge the difference to Visa ending in 7431.",
+          "help": [
+            "Send that order to my saved Austin address first. Then change both colors together, green cap and red blanket, with Visa.",
+            "That is the full list of items to edit. Use my original Visa."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 0
+    },
+    {
+      "id": "Q09",
+      "group": "dependent",
+      "staged": false,
+      "lead": null,
+      "phases": [
+        {
+          "want": [
+            "Cw",
+            "Cp"
+          ],
+          "draft": null,
+          "text": "My email is claire.woods@fixtures.invalid. I need two changes to my lunch box order #W5153390. Please use my Visa ending in 7431 instead of PayPal, and send it to 95 Oak Street, Madison, WI 53703, USA.",
+          "help": [
+            "My Visa ending in 7431 is for this order. The shipping address is 95 Oak Street, Madison, WI 53703, no apartment.",
+            "Please use that payment method and address for the lunch box only."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 2
+    },
+    {
+      "id": "Q10",
+      "group": "dependent",
+      "staged": true,
+      "lead": "My email is claire.woods@fixtures.invalid. I've got two details to sort out on something that hasn't shipped.",
+      "phases": [
+        {
+          "want": [
+            "Bp"
+          ],
+          "draft": null,
+          "text": "On the order with a trail cap, move the payment to PayPal instead of the Visa I used.",
+          "help": [
+            "That would be #W5127814. Use PayPal for the whole order."
+          ]
+        },
+        {
+          "want": [
+            "Bw"
+          ],
+          "draft": null,
+          "text": "One more thing on that same order. Could you send it to 95 Oak Street, Madison, WI 53703, USA instead?",
+          "help": [
+            "Just the delivery address of #W5127814, no apartment or suite at 95 Oak Street."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 0
+    },
+    {
+      "id": "Q11",
+      "group": "dependent",
+      "staged": false,
+      "lead": null,
+      "phases": [
+        {
+          "want": [
+            "Gw",
+            "Gb"
+          ],
+          "draft": null,
+          "text": "My email is claire.woods@fixtures.invalid. Before changing the bag to black on #W5352718, change delivery to 95 Oak Street, Madison, WI 53703, USA. Leave the key ring alone. Any price difference goes on PayPal.",
+          "help": [
+            "Please start with the delivery address. No unit number. The only item change is the black duffel bag on the same order.",
+            "The key ring stays as it is. Use PayPal, the way I paid."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 2
+    },
+    {
+      "id": "Q12",
+      "group": "dependent",
+      "staged": true,
+      "lead": "My email is claire.woods@fixtures.invalid. I need to change the shipping and one item on a purchase, then I'll have something else to send back.",
+      "phases": [
+        {
+          "want": [
+            "Bs",
+            "Bl"
+          ],
+          "draft": null,
+          "text": "Please send #W5127814 to 832 Pine Road, Seattle, WA 98104, USA. The blanket on that order should be red instead, but don't change the cap. Use my original Visa.",
+          "help": [
+            "Please update shipping first. Only the picnic blanket changes to red on #W5127814. No unit number.",
+            "That's all I need to change on that order. Refund any difference to Visa."
+          ]
+        },
+        {
+          "want": [
+            "Es"
+          ],
+          "draft": null,
+          "text": "Now can I return just the thermal socks to the original PayPal?",
+          "help": [
+            "Only the socks in #W5219771, please. PayPal for that refund."
+          ]
+        }
+      ],
+      "planned": 3,
+      "restart": 0
+    },
+    {
+      "id": "Q13",
+      "group": "reference",
+      "staged": true,
+      "lead": "My email is claire.woods@fixtures.invalid. A couple of things for my next trip need adjusting.",
+      "phases": [
+        {
+          "want": [
+            "As",
+            "Cn"
+          ],
+          "draft": null,
+          "text": "Please ship my pending flask order to the same place you sent the blue flask I already received. Also cancel the lunch box, which I no longer need.",
+          "help": [
+            "It's #W5103472 that should copy the delivery address from #W5206863. The lunch box is the order I no longer need.",
+            "The Seattle delivery address is the one I mean. Please keep my default address unchanged."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 0
+    },
+    {
+      "id": "Q14",
+      "group": "reference",
+      "staged": false,
+      "lead": null,
+      "phases": [
+        {
+          "want": [
+            "Ab",
+            "Es"
+          ],
+          "draft": null,
+          "text": "My email is claire.woods@fixtures.invalid. I have an insulated flask coming in #W5103472. Can you change it to the same color as the one delivered in #W5206863? Put the difference on my Visa. And please return my thermal socks to the original PayPal.",
+          "help": [
+            "Match my earlier flask exactly. I'm only sending back the socks from the rain jacket order, not the jacket.",
+            "Use Visa ending in 7431 for the pending item change and PayPal for the socks."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 2
+    },
+    {
+      "id": "Q15",
+      "group": "reference",
+      "staged": true,
+      "lead": "My email is claire.woods@fixtures.invalid. I want to straighten out where two of my pending orders are going.",
+      "phases": [
+        {
+          "want": [
+            "Bs",
+            "Ga"
+          ],
+          "draft": null,
+          "text": "The order with the cap and blanket should go to the address on my delivered blue flask order. The order with the duffel bag should go to my usual account address.",
+          "help": [
+            "Please copy the shipping address from #W5206863 to #W5127814. For #W5352718, copy my saved default address.",
+            "The cap and blanket belong in Seattle and the bag should come to my home in Austin."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 0
+    },
+    {
+      "id": "Q16",
+      "group": "reference",
+      "staged": false,
+      "lead": null,
+      "phases": [
+        {
+          "want": [
+            "Cs",
+            "Cy"
+          ],
+          "draft": null,
+          "text": "My email is claire.woods@fixtures.invalid. Use the shipping address from order #W5206863 for #W5153390. On that second order also make the lunch box yellow. Refund the difference to PayPal.",
+          "help": [
+            "The lunch box should go where the delivered blue flask went. Change its address first and then its color to yellow.",
+            "Only that one product needs changing. Please use PayPal for the difference."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 2
+    },
+    {
+      "id": "Q17",
+      "group": "reference",
+      "staged": false,
+      "lead": null,
+      "phases": [
+        {
+          "want": [
+            "Gm",
+            "Hr"
+          ],
+          "draft": null,
+          "text": "My email is claire.woods@fixtures.invalid. Cancel #W5352718 because I placed it by mistake. For the order that had the soap dish, I want to return everything in that parcel. Refund it to the same card I used for my travel pillow.",
+          "help": [
+            "I mean both the scented candle and soap dish on #W5385547. The Visa ending in 7431 is their original method too.",
+            "The full bag order was ordered by mistake. Use Visa for the separate refund."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 0
+    },
+    {
+      "id": "Q18",
+      "group": "reference",
+      "staged": true,
+      "lead": "My email is claire.woods@fixtures.invalid. I have an exchange and a payment to talk about. Can we start with the one that already arrived?",
+      "phases": [
+        {
+          "want": [
+            "Dx"
+          ],
+          "draft": null,
+          "text": "Please exchange the blue insulated flask that came in #W5206863 for one like the flask in my pending order. Use the original Visa for the difference.",
+          "help": [
+            "Match the color in #W5103472, but exchange only the delivered flask, using my Visa."
+          ]
+        },
+        {
+          "want": [
+            "Bp"
+          ],
+          "draft": null,
+          "text": "For my still pending order with a cap, please use the payment method I used on my lunch box instead of the card.",
+          "help": [
+            "I'm talking about #W5127814. Switch it to PayPal like the lunch box order."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 3
+    },
+    {
+      "id": "Q19",
+      "group": "revision",
+      "staged": false,
+      "lead": null,
+      "phases": [
+        {
+          "want": [],
+          "draft": "Cm",
+          "text": "My email is claire.woods@fixtures.invalid. I placed #W5153390 by mistake. I'd like to cancel that lunch box order.",
+          "help": [
+            "I'm asking about cancelling the entire #W5153390. I ordered it by mistake."
+          ]
+        },
+        {
+          "want": [],
+          "draft": null,
+          "text": "No, don't cancel it. I've changed my mind. Leave everything as it is.",
+          "help": []
+        }
+      ],
+      "planned": 0,
+      "restart": 2
+    },
+    {
+      "id": "Q20",
+      "group": "revision",
+      "staged": true,
+      "lead": "My email is claire.woods@fixtures.invalid. I need help with a couple of purchases but I'm still deciding about one of them.",
+      "phases": [
+        {
+          "want": [],
+          "draft": "Er",
+          "text": "Let's start with a return of both the rain jacket and the socks on #W5219771, refunded to the original PayPal.",
+          "help": [
+            "Both items in the rain jacket parcel, to PayPal."
+          ]
+        },
+        {
+          "want": [
+            "Ej"
+          ],
+          "draft": null,
+          "text": "No, hold on. I need to keep the socks. I only want to return the rain jacket from that parcel to my original PayPal.",
+          "help": [
+            "Return the rain jacket alone in #W5219771 to PayPal. I'm keeping the socks."
+          ]
+        },
+        {
+          "want": [
+            "Bm"
+          ],
+          "draft": null,
+          "text": "One last thing. Please cancel the cap and blanket order, #W5127814. I placed it by mistake.",
+          "help": [
+            "The whole cap and blanket order was a mistake."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 0
+    },
+    {
+      "id": "Q21",
+      "group": "revision",
+      "staged": false,
+      "lead": null,
+      "phases": [
+        {
+          "want": [],
+          "draft": "Ab",
+          "text": "My email is claire.woods@fixtures.invalid. I'd like to change my pending flask in #W5103472 from red to blue. Use my original Visa.",
+          "help": [
+            "Only the flask color, please. Blue, on my Visa ending in 7431."
+          ]
+        },
+        {
+          "want": [
+            "Av"
+          ],
+          "draft": null,
+          "text": "No, not blue after all. Please change that same flask to silver instead. Use the original Visa for any difference.",
+          "help": [
+            "Silver for #W5103472 instead of blue. Use my Visa."
+          ]
+        },
+        {
+          "want": [
+            "Fr"
+          ],
+          "draft": null,
+          "text": "I'd also like to return my travel pillow from #W5246629, to my original card.",
+          "help": [
+            "Just the pillow, with the refund to Visa ending in 7431."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 2
+    },
+    {
+      "id": "Q22",
+      "group": "revision",
+      "staged": true,
+      "lead": "My email is claire.woods@fixtures.invalid. Can you help me review a return? I'm still not sure what to do.",
+      "phases": [
+        {
+          "want": [],
+          "draft": "Hc",
+          "text": "I think I want to send back the scented candle from #W5385547 and get a refund on my Visa.",
+          "help": [
+            "Just the candle from that delivery. Please leave the soap dish out of it."
+          ]
+        },
+        {
+          "want": [],
+          "draft": null,
+          "text": "No, I don't want to send anything back after all. Please drop this return.",
+          "help": []
+        }
+      ],
+      "planned": 0,
+      "restart": 0
+    },
+    {
+      "id": "Q23",
+      "group": "revision",
+      "staged": true,
+      "lead": "My email is claire.woods@fixtures.invalid. I have a return and also a possible order cancellation to discuss.",
+      "phases": [
+        {
+          "want": [
+            "Dr"
+          ],
+          "draft": null,
+          "text": "Return the blue flask that already arrived, with the money back to my original Visa.",
+          "help": [
+            "Only the blue flask in #W5206863, please. My original Visa is fine."
+          ]
+        },
+        {
+          "want": [],
+          "draft": "Bn",
+          "text": "Next, I want to cancel the order for the cap and picnic blanket. I don't need those things any more.",
+          "help": [
+            "I'm asking about cancelling the whole #W5127814. It's no longer needed."
+          ]
+        },
+        {
+          "want": [],
+          "draft": null,
+          "text": "Actually, no. Keep that order, don't cancel it. That is all.",
+          "help": []
+        }
+      ],
+      "planned": 1,
+      "restart": 3
+    },
+    {
+      "id": "Q24",
+      "group": "revision",
+      "staged": false,
+      "lead": null,
+      "phases": [
+        {
+          "want": [],
+          "draft": "Gw",
+          "text": "My email is claire.woods@fixtures.invalid. Change the shipping on #W5352718 to 95 Oak Street, Madison, WI 53703, USA.",
+          "help": [
+            "That's the duffel bag shipment. There's no apartment number at 95 Oak Street."
+          ]
+        },
+        {
+          "want": [
+            "Ga"
+          ],
+          "draft": null,
+          "text": "No, please disregard that address. Have the bag order sent to my default address in Austin instead.",
+          "help": [
+            "Use my account address for #W5352718, not the Madison address."
+          ]
+        },
+        {
+          "want": [
+            "Hx"
+          ],
+          "draft": null,
+          "text": "I also need to exchange just the soap dish in #W5385547 for a black one. Charge the difference to my Visa.",
+          "help": [
+            "Black instead of blue for only the soap dish. Keep the candle, and use Visa ending in 7431."
+          ]
+        }
+      ],
+      "planned": 2,
+      "restart": 0
+    }
+  ],
+  "trials": 1,
+  "max_turns": 10,
+  "consent": "Yes, please proceed."
+}

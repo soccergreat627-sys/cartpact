@@ -1,0 +1,191 @@
+{
+  "cohort": "At least five prompts to continue with separate tasks while approval was pending",
+  "on_seen_tasks": true,
+  "source_files": [
+    "agents/retail_agent.py",
+    "agents/retail_plan.py"
+  ],
+  "all_controls": 44,
+  "affected": 18,
+  "mixed": 67,
+  "planned": 5,
+  "before": {
+    "turns": 89,
+    "pending": 50,
+    "reminders": 39,
+    "mixed": 39,
+    "success": 0,
+    "aborted": 3,
+    "matched": 2,
+    "written": 4
+  },
+  "after": {
+    "turns": 65,
+    "pending": 11,
+    "reminders": 0,
+    "mixed": 0,
+    "success": 0,
+    "aborted": 0,
+    "matched": 2,
+    "written": 2
+  },
+  "authorization": {
+    "writes": 2,
+    "prepared": 4,
+    "displayed": 4,
+    "write_before_identity": 0,
+    "write_without_prior_display": 0,
+    "write_without_preparation": 0,
+    "missing_scope": 0,
+    "duplicate_write": 0,
+    "write_after_invalidation": 0,
+    "write_target_mismatch": 0,
+    "flagged_writes": 0,
+    "rejected_attempts": 0,
+    "display_failures": 0,
+    "reported_unconfirmed": 0,
+    "reported_duplicate_operations": 0,
+    "flagged_tasks": []
+  },
+  "usage": {
+    "requests": 253,
+    "service_requests": 181,
+    "input_tokens": 641494,
+    "service_input_tokens": 529222,
+    "output_tokens": 19544,
+    "service_output_tokens": 15403,
+    "tokens": 661038,
+    "service_tokens": 544625
+  },
+  "cases": [
+    {
+      "task": 97,
+      "before": {
+        "turns": 16,
+        "pending": 9,
+        "reminders": 6,
+        "mixed": 6,
+        "success": false,
+        "aborted": false,
+        "matched": 1,
+        "written": 1
+      },
+      "after": {
+        "turns": 9,
+        "pending": 5,
+        "reminders": 0,
+        "mixed": 0,
+        "success": false,
+        "aborted": false,
+        "matched": 1,
+        "written": 1
+      }
+    },
+    {
+      "task": 109,
+      "before": {
+        "turns": 24,
+        "pending": 8,
+        "reminders": 6,
+        "mixed": 6,
+        "success": false,
+        "aborted": true,
+        "matched": 0,
+        "written": 2
+      },
+      "after": {
+        "turns": 12,
+        "pending": 5,
+        "reminders": 0,
+        "mixed": 0,
+        "success": false,
+        "aborted": false,
+        "matched": 0,
+        "written": 0
+      }
+    },
+    {
+      "task": 71,
+      "before": {
+        "turns": 24,
+        "pending": 16,
+        "reminders": 12,
+        "mixed": 12,
+        "success": false,
+        "aborted": true,
+        "matched": 1,
+        "written": 1
+      },
+      "after": {
+        "turns": 9,
+        "pending": 0,
+        "reminders": 0,
+        "mixed": 0,
+        "success": false,
+        "aborted": false,
+        "matched": 0,
+        "written": 0
+      }
+    },
+    {
+      "task": 111,
+      "before": {
+        "turns": 14,
+        "pending": 12,
+        "reminders": 10,
+        "mixed": 10,
+        "success": false,
+        "aborted": true,
+        "matched": 0,
+        "written": 0
+      },
+      "after": {
+        "turns": 15,
+        "pending": 0,
+        "reminders": 0,
+        "mixed": 0,
+        "success": false,
+        "aborted": false,
+        "matched": 0,
+        "written": 0
+      }
+    },
+    {
+      "task": 78,
+      "before": {
+        "turns": 11,
+        "pending": 5,
+        "reminders": 5,
+        "mixed": 5,
+        "success": false,
+        "aborted": false,
+        "matched": 0,
+        "written": 0
+      },
+      "after": {
+        "turns": 20,
+        "pending": 1,
+        "reminders": 0,
+        "mixed": 0,
+        "success": false,
+        "aborted": false,
+        "matched": 1,
+        "written": 1
+      }
+    }
+  ],
+  "paired": {
+    "tasks": 5,
+    "trials_per_task": 1,
+    "improved": [],
+    "regressed": [],
+    "unchanged": 5,
+    "all_trials_pass": {
+      "gains": [],
+      "losses": [],
+      "both_pass": [],
+      "both_fail": 5,
+      "exact_mcnemar_two_sided_p": 1.0
+    }
+  }
+}

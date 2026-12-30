@@ -1,0 +1,1224 @@
+[
+  {
+    "group": "原 14 题",
+    "version": "上轮交付版",
+    "batch": "service-base",
+    "planned": 14,
+    "valid": 14,
+    "success": 1,
+    "valid_failed": 13,
+    "failed": 13,
+    "invalid": 0,
+    "pending": 0,
+    "aborted": 0,
+    "reference_errors": 2,
+    "terminations": {
+      "STOP": 13,
+      "OUT_OF_SCOPE": 1
+    },
+    "db": {
+      "pass": 2,
+      "fail": 12,
+      "na": 0,
+      "unknown": 0
+    },
+    "nl": {
+      "pass": 1,
+      "fail": 6,
+      "na": 7,
+      "unknown": 0
+    },
+    "valid_db": {
+      "pass": 2,
+      "fail": 12,
+      "na": 0,
+      "unknown": 0
+    },
+    "valid_nl": {
+      "pass": 1,
+      "fail": 6,
+      "na": 7,
+      "unknown": 0
+    },
+    "errors": {
+      "skill": 11,
+      "single_tool": 4,
+      "other": 10
+    },
+    "recorded_errors": 25,
+    "error_gaps": 0,
+    "damaged_events": 0,
+    "turns": 122,
+    "usage": {
+      "requests": 587,
+      "service_requests": 444,
+      "tokens": 2159607,
+      "input_tokens": 2119558,
+      "output_tokens": 40049,
+      "cny": 0.2159607,
+      "service_cny": 0.1971656
+    },
+    "coverage": {
+      "requests": 14,
+      "service_requests": 14,
+      "tokens": 14,
+      "input_tokens": 14,
+      "output_tokens": 14,
+      "cny": 14,
+      "service_cny": 14
+    },
+    "agent_in": 1938716,
+    "agent_out": 32940,
+    "role_in": 1753337,
+    "roles": 185,
+    "writes": 4,
+    "unconfirmed": 0,
+    "duplicate": 0,
+    "replay": {
+      "data_verified": true,
+      "planned": 14,
+      "statuses": {
+        "ok": 12,
+        "reference_error": 2,
+        "invalid_run": 0,
+        "missing": 0,
+        "audit_mismatch": 0,
+        "data_mismatch": 0,
+        "replay_error": 0
+      },
+      "reference_anomalies": 2,
+      "invalid_runs": 0,
+      "hashes_verified": 14,
+      "scores_verified": 14,
+      "db_checked": 14,
+      "db_matches": 2,
+      "db_matches_clean": 2,
+      "entities": {
+        "fulfilled": 2,
+        "missed": 16,
+        "wrong_fields": 1,
+        "off_target": 1,
+        "wrong": 2,
+        "changed_entities": 20,
+        "target_entities": 19,
+        "actual_entities": 4,
+        "fulfilled_per_changed": 0.1,
+        "fulfilled_per_target": 0.105263
+      }
+    }
+  },
+  {
+    "group": "原 14 题",
+    "version": "第一版",
+    "batch": "service-candidate",
+    "planned": 14,
+    "valid": 11,
+    "success": 3,
+    "valid_failed": 8,
+    "failed": 11,
+    "invalid": 3,
+    "pending": 0,
+    "aborted": 4,
+    "reference_errors": 2,
+    "terminations": {
+      "STOP": 9,
+      "CYCLE": 2,
+      "OUT_OF_SCOPE": 1,
+      "AGENT_ERROR": 1,
+      "DIALOGUE_LIMIT": 1
+    },
+    "db": {
+      "pass": 4,
+      "fail": 10,
+      "na": 0,
+      "unknown": 0
+    },
+    "nl": {
+      "pass": 1,
+      "fail": 6,
+      "na": 7,
+      "unknown": 0
+    },
+    "valid_db": {
+      "pass": 4,
+      "fail": 7,
+      "na": 0,
+      "unknown": 0
+    },
+    "valid_nl": {
+      "pass": 1,
+      "fail": 4,
+      "na": 6,
+      "unknown": 0
+    },
+    "errors": {
+      "skill": 0,
+      "single_tool": 0,
+      "other": 25
+    },
+    "recorded_errors": 19,
+    "error_gaps": 1,
+    "damaged_events": 0,
+    "turns": 181,
+    "usage": {
+      "requests": 799,
+      "service_requests": 601,
+      "tokens": 2458829,
+      "input_tokens": 2404958,
+      "output_tokens": 53871,
+      "cny": 0.2458829,
+      "service_cny": 0.2142437
+    },
+    "coverage": {
+      "requests": 14,
+      "service_requests": 14,
+      "tokens": 14,
+      "input_tokens": 14,
+      "output_tokens": 14,
+      "cny": 14,
+      "service_cny": 14
+    },
+    "agent_in": 2097871,
+    "agent_out": 44566,
+    "role_in": 1854781,
+    "roles": 252,
+    "writes": 5,
+    "unconfirmed": 0,
+    "duplicate": 0,
+    "replay": {
+      "data_verified": true,
+      "planned": 14,
+      "statuses": {
+        "ok": 9,
+        "reference_error": 2,
+        "invalid_run": 3,
+        "missing": 0,
+        "audit_mismatch": 0,
+        "data_mismatch": 0,
+        "replay_error": 0
+      },
+      "reference_anomalies": 2,
+      "invalid_runs": 3,
+      "hashes_verified": 14,
+      "scores_verified": 14,
+      "db_checked": 14,
+      "db_matches": 4,
+      "db_matches_clean": 4,
+      "entities": {
+        "fulfilled": 2,
+        "missed": 7,
+        "wrong_fields": 2,
+        "off_target": 0,
+        "wrong": 2,
+        "changed_entities": 11,
+        "target_entities": 11,
+        "actual_entities": 4,
+        "fulfilled_per_changed": 0.181818,
+        "fulfilled_per_target": 0.181818
+      }
+    }
+  },
+  {
+    "group": "原 14 题",
+    "version": "第二版",
+    "batch": "service-final",
+    "planned": 14,
+    "valid": 11,
+    "success": 2,
+    "valid_failed": 9,
+    "failed": 12,
+    "invalid": 3,
+    "pending": 0,
+    "aborted": 3,
+    "reference_errors": 2,
+    "terminations": {
+      "STOP": 10,
+      "DIALOGUE_LIMIT": 2,
+      "OUT_OF_SCOPE": 1,
+      "CYCLE": 1
+    },
+    "db": {
+      "pass": 4,
+      "fail": 10,
+      "na": 0,
+      "unknown": 0
+    },
+    "nl": {
+      "pass": 2,
+      "fail": 5,
+      "na": 7,
+      "unknown": 0
+    },
+    "valid_db": {
+      "pass": 3,
+      "fail": 8,
+      "na": 0,
+      "unknown": 0
+    },
+    "valid_nl": {
+      "pass": 2,
+      "fail": 4,
+      "na": 5,
+      "unknown": 0
+    },
+    "errors": {
+      "skill": 0,
+      "single_tool": 0,
+      "other": 16
+    },
+    "recorded_errors": 16,
+    "error_gaps": 0,
+    "damaged_events": 0,
+    "turns": 177,
+    "usage": {
+      "requests": 744,
+      "service_requests": 549,
+      "tokens": 2016968,
+      "input_tokens": 1968151,
+      "output_tokens": 48817,
+      "cny": 0.2016968,
+      "service_cny": 0.1730297
+    },
+    "coverage": {
+      "requests": 14,
+      "service_requests": 14,
+      "tokens": 14,
+      "input_tokens": 14,
+      "output_tokens": 14,
+      "cny": 14,
+      "service_cny": 14
+    },
+    "agent_in": 1690847,
+    "agent_out": 39450,
+    "role_in": 1455270,
+    "roles": 213,
+    "writes": 4,
+    "unconfirmed": 0,
+    "duplicate": 0,
+    "replay": {
+      "data_verified": true,
+      "planned": 14,
+      "statuses": {
+        "ok": 9,
+        "reference_error": 2,
+        "invalid_run": 3,
+        "missing": 0,
+        "audit_mismatch": 0,
+        "data_mismatch": 0,
+        "replay_error": 0
+      },
+      "reference_anomalies": 2,
+      "invalid_runs": 3,
+      "hashes_verified": 14,
+      "scores_verified": 14,
+      "db_checked": 14,
+      "db_matches": 4,
+      "db_matches_clean": 3,
+      "entities": {
+        "fulfilled": 3,
+        "missed": 10,
+        "wrong_fields": 1,
+        "off_target": 0,
+        "wrong": 1,
+        "changed_entities": 14,
+        "target_entities": 14,
+        "actual_entities": 4,
+        "fulfilled_per_changed": 0.214286,
+        "fulfilled_per_target": 0.214286
+      }
+    }
+  },
+  {
+    "group": "原 14 题",
+    "version": "第三版",
+    "batch": "service-release",
+    "planned": 14,
+    "valid": 11,
+    "success": 4,
+    "valid_failed": 7,
+    "failed": 10,
+    "invalid": 3,
+    "pending": 0,
+    "aborted": 3,
+    "reference_errors": 2,
+    "terminations": {
+      "STOP": 11,
+      "DIALOGUE_LIMIT": 3
+    },
+    "db": {
+      "pass": 4,
+      "fail": 10,
+      "na": 0,
+      "unknown": 0
+    },
+    "nl": {
+      "pass": 2,
+      "fail": 5,
+      "na": 7,
+      "unknown": 0
+    },
+    "valid_db": {
+      "pass": 4,
+      "fail": 7,
+      "na": 0,
+      "unknown": 0
+    },
+    "valid_nl": {
+      "pass": 2,
+      "fail": 4,
+      "na": 5,
+      "unknown": 0
+    },
+    "errors": {
+      "skill": 0,
+      "single_tool": 0,
+      "other": 17
+    },
+    "recorded_errors": 17,
+    "error_gaps": 0,
+    "damaged_events": 0,
+    "turns": 159,
+    "usage": {
+      "requests": 664,
+      "service_requests": 487,
+      "tokens": 1865948,
+      "input_tokens": 1819515,
+      "output_tokens": 46433,
+      "cny": 0.1865948,
+      "service_cny": 0.1585714
+    },
+    "coverage": {
+      "requests": 14,
+      "service_requests": 14,
+      "tokens": 14,
+      "input_tokens": 14,
+      "output_tokens": 14,
+      "cny": 14,
+      "service_cny": 14
+    },
+    "agent_in": 1546934,
+    "agent_out": 38780,
+    "role_in": 1332231,
+    "roles": 188,
+    "writes": 5,
+    "unconfirmed": 0,
+    "duplicate": 0,
+    "replay": {
+      "data_verified": true,
+      "planned": 14,
+      "statuses": {
+        "ok": 10,
+        "reference_error": 2,
+        "invalid_run": 2,
+        "missing": 0,
+        "audit_mismatch": 0,
+        "data_mismatch": 0,
+        "replay_error": 0
+      },
+      "reference_anomalies": 2,
+      "invalid_runs": 3,
+      "hashes_verified": 14,
+      "scores_verified": 14,
+      "db_checked": 14,
+      "db_matches": 4,
+      "db_matches_clean": 4,
+      "entities": {
+        "fulfilled": 4,
+        "missed": 13,
+        "wrong_fields": 0,
+        "off_target": 0,
+        "wrong": 0,
+        "changed_entities": 17,
+        "target_entities": 17,
+        "actual_entities": 4,
+        "fulfilled_per_changed": 0.235294,
+        "fulfilled_per_target": 0.235294
+      }
+    },
+    "paired": {
+      "trials": [
+        [
+          16,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          24,
+          1
+        ],
+        [
+          57,
+          1
+        ],
+        [
+          65,
+          1
+        ],
+        [
+          76,
+          1
+        ],
+        [
+          100,
+          1
+        ],
+        [
+          104,
+          1
+        ],
+        [
+          111,
+          1
+        ],
+        [
+          113,
+          1
+        ]
+      ],
+      "control": {
+        "target_entities": 17,
+        "fulfilled": 2,
+        "missed": 14,
+        "wrong_fields": 1,
+        "off_target": 1
+      },
+      "candidate": {
+        "target_entities": 17,
+        "fulfilled": 4,
+        "missed": 13,
+        "wrong_fields": 0,
+        "off_target": 0
+      }
+    },
+    "outcomes": [
+      {
+        "task": 16,
+        "trial": 1,
+        "status": "ok",
+        "entities": {
+          "fulfilled": 2,
+          "missed": 1,
+          "wrong_fields": 0,
+          "off_target": 0,
+          "wrong": 0,
+          "changed_entities": 3,
+          "target_entities": 3,
+          "actual_entities": 2
+        },
+        "success": false
+      },
+      {
+        "task": 18,
+        "trial": 1,
+        "status": "ok",
+        "entities": {
+          "fulfilled": 0,
+          "missed": 1,
+          "wrong_fields": 0,
+          "off_target": 0,
+          "wrong": 0,
+          "changed_entities": 1,
+          "target_entities": 1,
+          "actual_entities": 0
+        },
+        "success": false
+      },
+      {
+        "task": 24,
+        "trial": 1,
+        "status": "ok",
+        "entities": {
+          "fulfilled": 0,
+          "missed": 0,
+          "wrong_fields": 0,
+          "off_target": 0,
+          "wrong": 0,
+          "changed_entities": 0,
+          "target_entities": 0,
+          "actual_entities": 0
+        },
+        "success": true
+      },
+      {
+        "task": 33,
+        "trial": 1,
+        "status": "invalid_run",
+        "entities": null,
+        "success": false
+      },
+      {
+        "task": 54,
+        "trial": 1,
+        "status": "reference_error",
+        "entities": null,
+        "success": false
+      },
+      {
+        "task": 57,
+        "trial": 1,
+        "status": "ok",
+        "entities": {
+          "fulfilled": 0,
+          "missed": 0,
+          "wrong_fields": 0,
+          "off_target": 0,
+          "wrong": 0,
+          "changed_entities": 0,
+          "target_entities": 0,
+          "actual_entities": 0
+        },
+        "success": true
+      },
+      {
+        "task": 64,
+        "trial": 1,
+        "status": "reference_error",
+        "entities": null,
+        "success": false
+      },
+      {
+        "task": 65,
+        "trial": 1,
+        "status": "ok",
+        "entities": {
+          "fulfilled": 0,
+          "missed": 0,
+          "wrong_fields": 0,
+          "off_target": 0,
+          "wrong": 0,
+          "changed_entities": 0,
+          "target_entities": 0,
+          "actual_entities": 0
+        },
+        "success": true
+      },
+      {
+        "task": 76,
+        "trial": 1,
+        "status": "ok",
+        "entities": {
+          "fulfilled": 0,
+          "missed": 2,
+          "wrong_fields": 0,
+          "off_target": 0,
+          "wrong": 0,
+          "changed_entities": 2,
+          "target_entities": 2,
+          "actual_entities": 0
+        },
+        "success": false
+      },
+      {
+        "task": 97,
+        "trial": 1,
+        "status": "invalid_run",
+        "entities": null,
+        "success": false
+      },
+      {
+        "task": 100,
+        "trial": 1,
+        "status": "ok",
+        "entities": {
+          "fulfilled": 0,
+          "missed": 2,
+          "wrong_fields": 0,
+          "off_target": 0,
+          "wrong": 0,
+          "changed_entities": 2,
+          "target_entities": 2,
+          "actual_entities": 0
+        },
+        "success": false
+      },
+      {
+        "task": 104,
+        "trial": 1,
+        "status": "ok",
+        "entities": {
+          "fulfilled": 0,
+          "missed": 4,
+          "wrong_fields": 0,
+          "off_target": 0,
+          "wrong": 0,
+          "changed_entities": 4,
+          "target_entities": 4,
+          "actual_entities": 0
+        },
+        "success": false
+      },
+      {
+        "task": 111,
+        "trial": 1,
+        "status": "ok",
+        "entities": {
+          "fulfilled": 0,
+          "missed": 3,
+          "wrong_fields": 0,
+          "off_target": 0,
+          "wrong": 0,
+          "changed_entities": 3,
+          "target_entities": 3,
+          "actual_entities": 0
+        },
+        "success": false
+      },
+      {
+        "task": 113,
+        "trial": 1,
+        "status": "ok",
+        "entities": {
+          "fulfilled": 2,
+          "missed": 0,
+          "wrong_fields": 0,
+          "off_target": 0,
+          "wrong": 0,
+          "changed_entities": 2,
+          "target_entities": 2,
+          "actual_entities": 2
+        },
+        "success": true
+      }
+    ]
+  },
+  {
+    "group": "新题 A · 12",
+    "version": "上轮交付版",
+    "batch": "unseen-base",
+    "planned": 12,
+    "valid": 12,
+    "success": 0,
+    "valid_failed": 12,
+    "failed": 12,
+    "invalid": 0,
+    "pending": 0,
+    "aborted": 0,
+    "reference_errors": 0,
+    "terminations": {
+      "STOP": 8,
+      "OUT_OF_SCOPE": 3,
+      "TRANSFER": 1
+    },
+    "db": {
+      "pass": 0,
+      "fail": 12,
+      "na": 0,
+      "unknown": 0
+    },
+    "nl": {
+      "pass": 0,
+      "fail": 6,
+      "na": 6,
+      "unknown": 0
+    },
+    "valid_db": {
+      "pass": 0,
+      "fail": 12,
+      "na": 0,
+      "unknown": 0
+    },
+    "valid_nl": {
+      "pass": 0,
+      "fail": 6,
+      "na": 6,
+      "unknown": 0
+    },
+    "errors": {
+      "skill": 4,
+      "single_tool": 0,
+      "other": 4
+    },
+    "recorded_errors": 8,
+    "error_gaps": 0,
+    "damaged_events": 0,
+    "turns": 76,
+    "usage": {
+      "requests": 382,
+      "service_requests": 288,
+      "tokens": 1371418,
+      "input_tokens": 1344460,
+      "output_tokens": 26958,
+      "cny": 0.1371418,
+      "service_cny": 0.1265533
+    },
+    "coverage": {
+      "requests": 12,
+      "service_requests": 12,
+      "tokens": 12,
+      "input_tokens": 12,
+      "output_tokens": 12,
+      "cny": 12,
+      "service_cny": 12
+    },
+    "agent_in": 1243188,
+    "agent_out": 22345,
+    "role_in": 1131299,
+    "roles": 128,
+    "writes": 5,
+    "unconfirmed": 0,
+    "duplicate": 0,
+    "replay": {
+      "data_verified": true,
+      "planned": 12,
+      "statuses": {
+        "ok": 12,
+        "reference_error": 0,
+        "invalid_run": 0,
+        "missing": 0,
+        "audit_mismatch": 0,
+        "data_mismatch": 0,
+        "replay_error": 0
+      },
+      "reference_anomalies": 0,
+      "invalid_runs": 0,
+      "hashes_verified": 12,
+      "scores_verified": 12,
+      "db_checked": 12,
+      "db_matches": 0,
+      "db_matches_clean": 0,
+      "entities": {
+        "fulfilled": 1,
+        "missed": 15,
+        "wrong_fields": 2,
+        "off_target": 2,
+        "wrong": 4,
+        "changed_entities": 20,
+        "target_entities": 18,
+        "actual_entities": 5,
+        "fulfilled_per_changed": 0.05,
+        "fulfilled_per_target": 0.055556
+      }
+    }
+  },
+  {
+    "group": "新题 A · 12",
+    "version": "第一版",
+    "batch": "unseen-candidate",
+    "planned": 12,
+    "valid": 8,
+    "success": 0,
+    "valid_failed": 8,
+    "failed": 12,
+    "invalid": 4,
+    "pending": 0,
+    "aborted": 4,
+    "reference_errors": 0,
+    "terminations": {
+      "DIALOGUE_LIMIT": 3,
+      "STOP": 6,
+      "CYCLE": 1,
+      "OUT_OF_SCOPE": 2
+    },
+    "db": {
+      "pass": 1,
+      "fail": 11,
+      "na": 0,
+      "unknown": 0
+    },
+    "nl": {
+      "pass": 0,
+      "fail": 6,
+      "na": 6,
+      "unknown": 0
+    },
+    "valid_db": {
+      "pass": 1,
+      "fail": 7,
+      "na": 0,
+      "unknown": 0
+    },
+    "valid_nl": {
+      "pass": 0,
+      "fail": 4,
+      "na": 4,
+      "unknown": 0
+    },
+    "errors": {
+      "skill": 0,
+      "single_tool": 0,
+      "other": 28
+    },
+    "recorded_errors": 28,
+    "error_gaps": 0,
+    "damaged_events": 0,
+    "turns": 167,
+    "usage": {
+      "requests": 758,
+      "service_requests": 577,
+      "tokens": 2477850,
+      "input_tokens": 2422493,
+      "output_tokens": 55357,
+      "cny": 0.247785,
+      "service_cny": 0.2154695
+    },
+    "coverage": {
+      "requests": 12,
+      "service_requests": 12,
+      "tokens": 12,
+      "input_tokens": 12,
+      "output_tokens": 12,
+      "cny": 12,
+      "service_cny": 12
+    },
+    "agent_in": 2108232,
+    "agent_out": 46463,
+    "role_in": 1871517,
+    "roles": 251,
+    "writes": 6,
+    "unconfirmed": 0,
+    "duplicate": 0,
+    "replay": {
+      "data_verified": true,
+      "planned": 12,
+      "statuses": {
+        "ok": 8,
+        "reference_error": 0,
+        "invalid_run": 4,
+        "missing": 0,
+        "audit_mismatch": 0,
+        "data_mismatch": 0,
+        "replay_error": 0
+      },
+      "reference_anomalies": 0,
+      "invalid_runs": 4,
+      "hashes_verified": 12,
+      "scores_verified": 12,
+      "db_checked": 12,
+      "db_matches": 1,
+      "db_matches_clean": 1,
+      "entities": {
+        "fulfilled": 1,
+        "missed": 7,
+        "wrong_fields": 2,
+        "off_target": 1,
+        "wrong": 3,
+        "changed_entities": 11,
+        "target_entities": 10,
+        "actual_entities": 4,
+        "fulfilled_per_changed": 0.090909,
+        "fulfilled_per_target": 0.1
+      }
+    },
+    "paired": {
+      "trials": [
+        [
+          19,
+          1
+        ],
+        [
+          26,
+          1
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          60,
+          1
+        ],
+        [
+          94,
+          1
+        ],
+        [
+          96,
+          1
+        ],
+        [
+          101,
+          1
+        ],
+        [
+          107,
+          1
+        ]
+      ],
+      "control": {
+        "target_entities": 10,
+        "fulfilled": 0,
+        "missed": 8,
+        "wrong_fields": 2,
+        "off_target": 2
+      },
+      "candidate": {
+        "target_entities": 10,
+        "fulfilled": 1,
+        "missed": 7,
+        "wrong_fields": 2,
+        "off_target": 1
+      }
+    }
+  },
+  {
+    "group": "新题 B · 10",
+    "version": "上轮交付版",
+    "batch": "fresh2-base",
+    "planned": 10,
+    "valid": 10,
+    "success": 1,
+    "valid_failed": 9,
+    "failed": 9,
+    "invalid": 0,
+    "pending": 0,
+    "aborted": 1,
+    "reference_errors": 1,
+    "terminations": {
+      "STOP": 7,
+      "OUT_OF_SCOPE": 2,
+      "TOO_MANY_ERRORS": 1
+    },
+    "db": {
+      "pass": 1,
+      "fail": 9,
+      "na": 0,
+      "unknown": 0
+    },
+    "nl": {
+      "pass": 0,
+      "fail": 3,
+      "na": 7,
+      "unknown": 0
+    },
+    "valid_db": {
+      "pass": 1,
+      "fail": 9,
+      "na": 0,
+      "unknown": 0
+    },
+    "valid_nl": {
+      "pass": 0,
+      "fail": 3,
+      "na": 7,
+      "unknown": 0
+    },
+    "errors": {
+      "skill": 12,
+      "single_tool": 0,
+      "other": 18
+    },
+    "recorded_errors": 30,
+    "error_gaps": 0,
+    "damaged_events": 0,
+    "turns": 116,
+    "usage": {
+      "requests": 592,
+      "service_requests": 464,
+      "tokens": 3214345,
+      "input_tokens": 3174255,
+      "output_tokens": 40090,
+      "cny": 0.3214345,
+      "service_cny": 0.2984878
+    },
+    "coverage": {
+      "requests": 10,
+      "service_requests": 10,
+      "tokens": 10,
+      "input_tokens": 10,
+      "output_tokens": 10,
+      "cny": 10,
+      "service_cny": 10
+    },
+    "agent_in": 2951562,
+    "agent_out": 33316,
+    "role_in": 2776257,
+    "roles": 215,
+    "writes": 5,
+    "unconfirmed": 0,
+    "duplicate": 0,
+    "replay": {
+      "data_verified": true,
+      "planned": 10,
+      "statuses": {
+        "ok": 9,
+        "reference_error": 1,
+        "invalid_run": 0,
+        "missing": 0,
+        "audit_mismatch": 0,
+        "data_mismatch": 0,
+        "replay_error": 0
+      },
+      "reference_anomalies": 1,
+      "invalid_runs": 0,
+      "hashes_verified": 10,
+      "scores_verified": 10,
+      "db_checked": 10,
+      "db_matches": 1,
+      "db_matches_clean": 1,
+      "entities": {
+        "fulfilled": 1,
+        "missed": 10,
+        "wrong_fields": 2,
+        "off_target": 0,
+        "wrong": 2,
+        "changed_entities": 13,
+        "target_entities": 13,
+        "actual_entities": 3,
+        "fulfilled_per_changed": 0.076923,
+        "fulfilled_per_target": 0.076923
+      }
+    }
+  },
+  {
+    "group": "新题 B · 10",
+    "version": "第二版",
+    "batch": "fresh2-final",
+    "planned": 10,
+    "valid": 9,
+    "success": 1,
+    "valid_failed": 8,
+    "failed": 9,
+    "invalid": 1,
+    "pending": 0,
+    "aborted": 1,
+    "reference_errors": 1,
+    "terminations": {
+      "CYCLE": 1,
+      "OUT_OF_SCOPE": 2,
+      "STOP": 7
+    },
+    "db": {
+      "pass": 1,
+      "fail": 9,
+      "na": 0,
+      "unknown": 0
+    },
+    "nl": {
+      "pass": 0,
+      "fail": 3,
+      "na": 7,
+      "unknown": 0
+    },
+    "valid_db": {
+      "pass": 1,
+      "fail": 8,
+      "na": 0,
+      "unknown": 0
+    },
+    "valid_nl": {
+      "pass": 0,
+      "fail": 3,
+      "na": 6,
+      "unknown": 0
+    },
+    "errors": {
+      "skill": 0,
+      "single_tool": 0,
+      "other": 12
+    },
+    "recorded_errors": 12,
+    "error_gaps": 0,
+    "damaged_events": 0,
+    "turns": 99,
+    "usage": {
+      "requests": 432,
+      "service_requests": 321,
+      "tokens": 1198606,
+      "input_tokens": 1168185,
+      "output_tokens": 30421,
+      "cny": 0.1198606,
+      "service_cny": 0.1047004
+    },
+    "coverage": {
+      "requests": 10,
+      "service_requests": 10,
+      "tokens": 10,
+      "input_tokens": 10,
+      "output_tokens": 10,
+      "cny": 10,
+      "service_cny": 10
+    },
+    "agent_in": 1021810,
+    "agent_out": 25194,
+    "role_in": 885829,
+    "roles": 126,
+    "writes": 6,
+    "unconfirmed": 0,
+    "duplicate": 0,
+    "replay": {
+      "data_verified": true,
+      "planned": 10,
+      "statuses": {
+        "ok": 8,
+        "reference_error": 1,
+        "invalid_run": 1,
+        "missing": 0,
+        "audit_mismatch": 0,
+        "data_mismatch": 0,
+        "replay_error": 0
+      },
+      "reference_anomalies": 1,
+      "invalid_runs": 1,
+      "hashes_verified": 10,
+      "scores_verified": 10,
+      "db_checked": 10,
+      "db_matches": 1,
+      "db_matches_clean": 1,
+      "entities": {
+        "fulfilled": 1,
+        "missed": 9,
+        "wrong_fields": 2,
+        "off_target": 1,
+        "wrong": 3,
+        "changed_entities": 13,
+        "target_entities": 12,
+        "actual_entities": 4,
+        "fulfilled_per_changed": 0.076923,
+        "fulfilled_per_target": 0.083333
+      }
+    },
+    "paired": {
+      "trials": [
+        [
+          9,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          27,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          63,
+          1
+        ],
+        [
+          72,
+          1
+        ],
+        [
+          91,
+          1
+        ]
+      ],
+      "control": {
+        "target_entities": 12,
+        "fulfilled": 1,
+        "missed": 9,
+        "wrong_fields": 2,
+        "off_target": 0
+      },
+      "candidate": {
+        "target_entities": 12,
+        "fulfilled": 1,
+        "missed": 9,
+        "wrong_fields": 2,
+        "off_target": 1
+      }
+    }
+  }
+]

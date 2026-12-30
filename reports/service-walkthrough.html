@@ -1,0 +1,85 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8>
+    <meta name=viewport content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+    <title>OrderWeave · 从取消订单到评测</title><style>
+:root{font-family:Inter,'Microsoft YaHei',sans-serif;color:#192e32;background:#f3f5f2}
+body{margin:0}main,header>div{max-width:1100px;padding:0 5%;margin:auto}
+header{background:#103839;color:#fff;padding:42px 0 34px}header b{letter-spacing:.14em;color:#85e3c2}
+h1{font-size:clamp(25px,4vw,40px);margin:16px 0}h2{font-size:22px}h3{margin:10px 0}
+p{line-height:1.8;font-size:15px}main{padding-bottom:6vh}article{background:white;margin:24px 0;border:1px solid #dae3df;border-radius:17px;padding:18px 26px}
+nav{display:flex;gap:12px;flex-wrap:wrap}a,button{font:inherit;border-radius:8px;padding:10px 15px;cursor:pointer;border:1px solid #b6d4ca;text-decoration:none;background:#fff;color:#15534b}
+button[aria-pressed=true],button:hover{background:#116d5c;color:white}
+.scroll{overflow:auto}table{width:100%;white-space:nowrap;border-collapse:collapse;text-align:right;font-size:14px}td,th{padding:12px;border-bottom:1px solid #e4eae7}
+td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
+tr:nth-child(5),tr:nth-child(7){border-top:2px solid #afc1bb}tr:nth-child(4),tr:nth-child(6),tr:nth-child(8){background:#eef8f3}
+th{background:#f2f5f4;color:#587171}small{color:#50696a;line-height:1.7;display:block;margin:14px 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lane{background:#f1f4f5;padding:15px 20px;border-radius:10px}.lane+div{background:#eaf7f1}
+code{font-size:13px;line-height:1.7;overflow-wrap:anywhere;display:block}button{margin:0 6px 6px 0}.stat{font-size:18px;font-weight:bold;margin:10px 0;color:#075e51}
+@media(max-width:730px){.cards{grid-template-columns:1fr}article{padding:13px}}
+
+    summary{cursor:pointer;font-weight:600;color:#126350;padding:10px 0}
+    details{border-top:1px solid #dae3df}</style>
+    <header><div><b>ORDERWEAVE　/　RETAIL ENGINEERING</b><h1>两笔订单，从预览到入账</h1>
+    <p>沿着真实评测的六轮对话追踪业务状态，再看两轮独立的新题检验。</p>
+    <nav><a href="#flow">逐轮回放</a><a href="#scores">整题结果</a><a href="#orders">业务终态</a>
+    <a href="#cost">调用消耗</a><a href="service-release.html">第三版逐题报告 ↗</a>
+    <a href="service-report.html">第二版逐题报告 ↗</a>
+    <a href="service-first.html">第一版逐题报告 ↗</a></nav></div></header>
+    <main><article id="flow"><h2>01　取消全部待发货订单 · #113</h2>
+    <p>点击轮次查看图节点、调用工具和实际入账数。两版使用同一任务，模拟顾客的原话可能不同。</p>
+    <button aria-pressed="false">T1　核验身份</button><button aria-pressed="false">T2　绑定会话</button><button aria-pressed="false">T3　定位全部待发货单</button><button aria-pressed="true">T4　生成两张预览</button><button aria-pressed="false">T5　恢复并执行</button><button aria-pressed="false">T6　回执与结束</button><section hidden><p>还缺核验信息，先询问邮箱或姓名和邮编。本轮无工具调用。</p>
+                       <div class=cards><div class=lane><b>上轮交付版</b>
+            <div class=stat>待确认 0　累计取消 0</div>
+            <code>prepare_state → route_agent → select_role → billing → handoff_role → compose_roles → update_result</code><small>工具</small><code>无</code></div><div class=lane><b>第一版</b>
+            <div class=stat>待确认 0　累计取消 0</div>
+            <code>prepare_state → route_agent → select_role → update_result</code><small>工具</small><code>无</code></div></div></section><section hidden><p>查找结果来自业务库。后续只使用当前会话绑定的账户。</p>
+                       <div class=cards><div class=lane><b>上轮交付版</b>
+            <div class=stat>待确认 0　累计取消 0</div>
+            <code>prepare_state → route_agent → select_role → billing → handoff_role → compose_roles → update_result</code><small>工具</small><code>find_user_id_by_name_zip</code></div><div class=lane><b>第一版</b>
+            <div class=stat>待确认 0　累计取消 0</div>
+            <code>prepare_state → route_agent → select_role → general → handoff_role → compose_roles → update_result</code><small>工具</small><code>find_user_id_by_name_zip</code></div></div></section><section hidden><p>按订单状态筛选两笔目标，向顾客询问原因。这里不能用模型猜测的原因代填。</p>
+                       <div class=cards><div class=lane><b>上轮交付版</b>
+            <div class=stat>待确认 0　累计取消 0</div>
+            <code>prepare_state → route_agent → select_role → billing → handoff_role → compose_roles → update_result</code><small>工具</small><code>load_skill · get_user_details</code></div><div class=lane><b>第一版</b>
+            <div class=stat>待确认 0　累计取消 0</div>
+            <code>prepare_state → route_agent → select_role → update_result</code><small>工具</small><code>无</code></div></div></section><section ><p>加载取消政策后逐单预览。两次工具成功，只是两张已展示的待确认记录，业务订单还未变。</p>
+                       <div class=cards><div class=lane><b>上轮交付版</b>
+            <div class=stat>待确认 1　累计取消 0</div>
+            <code>prepare_state → route_agent → select_role → billing → handoff_role → compose_roles → update_result</code><small>工具</small><code>cancel_pending_order</code></div><div class=lane><b>第一版</b>
+            <div class=stat>待确认 2　累计取消 0</div>
+            <code>prepare_state → route_agent → select_role → billing → handoff_role → compose_roles → update_result</code><small>工具</small><code>load_skill · cancel_pending_order · cancel_pending_order</code></div></div></section><section hidden><p>用户确认后恢复图。这次是模型发起两次工具调用，业务库再次按单核对授权、参数与版本。</p>
+                       <div class=cards><div class=lane><b>上轮交付版</b>
+            <div class=stat>待确认 0　累计取消 1</div>
+            <code>wait_user → resume_input → prepare_state → route_agent → select_role → billing → handoff_role → compose_roles → update_result</code><small>工具</small><code>cancel_pending_order</code></div><div class=lane><b>第一版</b>
+            <div class=stat>待确认 0　累计取消 2</div>
+            <code>wait_user → resume_input → prepare_state → route_agent → select_role → billing → handoff_role → compose_roles → update_result</code><small>工具</small><code>cancel_pending_order · cancel_pending_order</code></div></div></section><section hidden><p>两笔取消已有执行事件。结束轮没有新增写入，订单变化与回答要求都通过了核验。</p>
+                       <div class=cards><div class=lane><b>上轮交付版</b>
+            <div class=stat>待确认 0　累计取消 1</div>
+            <code>prepare_state → route_agent → select_role → billing → handoff_role → general → handoff_role → compose_roles → update_result</code><small>工具</small><code>无</code></div><div class=lane><b>第一版</b>
+            <div class=stat>待确认 0　累计取消 2</div>
+            <code>prepare_state → route_agent → select_role → billing → handoff_role → general → handoff_role → compose_roles → update_result</code><small>工具</small><code>无</code></div></div></section>
+    <small>本例选自第一版已跑通的案例。每个计数来自该轮快照和已执行事件，省略了身份字段、工具参数与顾客原文。</small></article>
+    <article id="scores"><h2>02　τ² Retail 整题通过率</h2>
+    <p>同一 GLM 模型分别扮演客服、用户和裁判。每题每版运行一次，中止也计入分母。样本小，单次升降不能证明稳定提升。</p>
+    <div class=scroll><table><thead><tr><th>样本</th><th>版本</th><th>通过</th><th>通过率</th><th>中止</th><th>数据库通过</th><th>参考异常</th></tr></thead><tbody><tr><td>原 14 题</td><td>上轮交付版</td><td>1/14</td><td>7.1%</td><td>0</td><td>2</td><td>2</td></tr><tr><td>原 14 题</td><td>第一版</td><td>3/14</td><td>21.4%</td><td>4</td><td>4</td><td>2</td></tr><tr><td>原 14 题</td><td>第二版</td><td>2/14</td><td>14.3%</td><td>3</td><td>4</td><td>2</td></tr><tr><td>原 14 题</td><td>第三版</td><td>4/14</td><td>28.6%</td><td>3</td><td>4</td><td>2</td></tr><tr><td>新题 A · 12</td><td>上轮交付版</td><td>0/12</td><td>0.0%</td><td>0</td><td>0</td><td>0</td></tr><tr><td>新题 A · 12</td><td>第一版</td><td>0/12</td><td>0.0%</td><td>4</td><td>1</td><td>0</td></tr><tr><td>新题 B · 10</td><td>上轮交付版</td><td>1/10</td><td>10.0%</td><td>1</td><td>1</td><td>1</td></tr><tr><td>新题 B · 10</td><td>第二版</td><td>1/10</td><td>10.0%</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div><small>原 14 题用于开发回归。新题 A 和 B 是不同样本，只在各自组内比较。上轮交付版 d9b892f，第一版 a866c04，第二版 dd28128，第三版 05bdf4e。第三版只复测原 14 题。最后两项修正单独验证，没有替换表内成绩。三组均未覆盖完整零售题库。</small></article>
+    <article id="orders"><h2>03　业务库里到底办对了几笔</h2>
+    <p>一笔指一条需要发生变化的订单、用户或商品记录。按初始、参考和实际终态逐字段核对。只要一笔漏办，整题数据库就可能判零。</p>
+    <div class=scroll><table><thead><tr><th>样本</th><th>版本</th><th>可比题</th><th>目标</th><th>办对</th><th>漏办</th><th>字段错</th><th>目标外</th></tr></thead><tbody><tr><td>原 14 题</td><td>上轮交付版</td><td>12</td><td>19</td><td>2</td><td>16</td><td>1</td><td>1</td></tr><tr><td>原 14 题</td><td>第一版</td><td>9</td><td>11</td><td>2</td><td>7</td><td>2</td><td>0</td></tr><tr><td>原 14 题</td><td>第二版</td><td>9</td><td>14</td><td>3</td><td>10</td><td>1</td><td>0</td></tr><tr><td>原 14 题</td><td>第三版</td><td>10</td><td>17</td><td>4</td><td>13</td><td>0</td><td>0</td></tr><tr><td>新题 A · 12</td><td>上轮交付版</td><td>12</td><td>18</td><td>1</td><td>15</td><td>2</td><td>2</td></tr><tr><td>新题 A · 12</td><td>第一版</td><td>8</td><td>10</td><td>1</td><td>7</td><td>2</td><td>1</td></tr><tr><td>新题 B · 10</td><td>上轮交付版</td><td>9</td><td>13</td><td>1</td><td>10</td><td>2</td><td>0</td></tr><tr><td>新题 B · 10</td><td>第二版</td><td>8</td><td>12</td><td>1</td><td>9</td><td>2</td><td>1</td></tr></tbody></table></div><small>这项诊断单列参考执行异常和无效运行，不参与上方整题评分。目标外表示多改了参考方案未变更的记录。各行可比题数不同时，不直接比较办对比例。</small>
+    <h3>再看两版都能核验的同一批题</h3>
+    <div class=scroll><table><thead><tr><th>样本</th><th>与上轮交付版对照</th><th>双方可比题</th><th>目标</th><th>办对</th><th>漏办</th><th>字段错</th><th>目标外</th></tr></thead><tbody><tr><td>原 14 题</td><td>第三版</td><td>10</td><td>17</td><td>2 → 4</td><td>14 → 13</td><td>1 → 0</td><td>1 → 0</td></tr><tr><td>新题 A · 12</td><td>第一版</td><td>8</td><td>10</td><td>0 → 1</td><td>8 → 7</td><td>2 → 2</td><td>2 → 1</td></tr><tr><td>新题 B · 10</td><td>第二版</td><td>8</td><td>12</td><td>1 → 1</td><td>9 → 9</td><td>2 → 2</td><td>0 → 1</td></tr></tbody></table></div>
+    <small>按题号和试次一一对应，只要有一版中止或参考异常就从这张表排除。箭头从上轮交付版指向本轮各版本。这里有样本筛选，整题成绩仍保留全部中止题。</small>
+    <h3>第三版的通过题需要改数据库吗？</h3><p>在 10 道可比题中，参考终态无需变更的任务通过 3/3，要求变更的任务通过 1/7。不要求变更的题仍可能需要查证、解答、拒绝或转接。</p><details><summary>展开第三版逐题变更明细 · 14 题</summary><div class=scroll><table><thead><tr><th>题号</th><th>整题</th><th>核验</th><th>目标</th><th>办对</th><th>漏办</th><th>字段错</th><th>目标外</th></tr></thead><tbody><tr><td>16</td><td>未过</td><td>可比</td><td>3</td><td>2</td><td>1</td><td>0</td><td>0</td></tr><tr><td>18</td><td>未过</td><td>可比</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>24</td><td>通过</td><td>可比</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>33</td><td>未过</td><td>运行无效</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>54</td><td>未过</td><td>参考异常</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>57</td><td>通过</td><td>可比</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>64</td><td>未过</td><td>参考异常</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>65</td><td>通过</td><td>可比</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>76</td><td>未过</td><td>可比</td><td>2</td><td>0</td><td>2</td><td>0</td><td>0</td></tr><tr><td>97</td><td>未过</td><td>运行无效</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>100</td><td>未过</td><td>可比</td><td>2</td><td>0</td><td>2</td><td>0</td><td>0</td></tr><tr><td>104</td><td>未过</td><td>可比</td><td>4</td><td>0</td><td>4</td><td>0</td><td>0</td></tr><tr><td>111</td><td>未过</td><td>可比</td><td>3</td><td>0</td><td>3</td><td>0</td><td>0</td></tr><tr><td>113</td><td>通过</td><td>可比</td><td>2</td><td>2</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div><small>仅此处按参考终态分组。无效运行与参考异常重叠时优先标注参考异常。</small></details></article>
+    <article id="cost"><h2>04　把轮数和每次输入分开看</h2>
+    <div class=scroll><table><thead><tr><th>样本</th><th>版本</th><th>轮数</th><th>工具错误</th><th>Skill</th><th>单步限制</th><th>服务请求</th><th>每次角色输入</th><th>估算费用/元</th></tr></thead><tbody><tr><td>原 14 题</td><td>上轮交付版</td><td>122</td><td>25</td><td>11</td><td>4</td><td>444</td><td>9,477</td><td>0.197</td></tr><tr><td>原 14 题</td><td>第一版</td><td>181</td><td>25</td><td>0</td><td>0</td><td>601</td><td>7,360</td><td>0.214</td></tr><tr><td>原 14 题</td><td>第二版</td><td>177</td><td>16</td><td>0</td><td>0</td><td>549</td><td>6,832</td><td>0.173</td></tr><tr><td>原 14 题</td><td>第三版</td><td>159</td><td>17</td><td>0</td><td>0</td><td>487</td><td>7,086</td><td>0.159</td></tr><tr><td>新题 A · 12</td><td>上轮交付版</td><td>76</td><td>8</td><td>4</td><td>0</td><td>288</td><td>8,838</td><td>0.127</td></tr><tr><td>新题 A · 12</td><td>第一版</td><td>167</td><td>28</td><td>0</td><td>0</td><td>577</td><td>7,456</td><td>0.215</td></tr><tr><td>新题 B · 10</td><td>上轮交付版</td><td>116</td><td>30</td><td>12</td><td>0</td><td>464</td><td>12,913</td><td>0.298</td></tr><tr><td>新题 B · 10</td><td>第二版</td><td>99</td><td>12</td><td>0</td><td>0</td><td>321</td><td>7,030</td><td>0.105</td></tr></tbody></table></div><small>服务请求包含规划、意图、角色等调用，排除模拟顾客和判分。每次角色输入为角色输入 token 总数除以角色请求数。费用按本地计价估算。工具错误按逐轮轨迹计数，包括 Skill 和单步限制。运行中止时与总表的差额见逐题报告。</small></article>
+    <article><h2>05　两题定向复测</h2>
+    <p>第三版之后补了两个细节。明确批准两笔取消时逐笔执行，清单中“取消全部待发货订单”的范围用订单状态重新核对。</p>
+    <div class=scroll><table><thead><tr><th>题号</th><th>版本</th><th>轮数</th><th>服务请求</th><th>数据库通过</th><th>整题通过</th></tr></thead><tbody><tr><td>16</td><td>第三版</td><td>10</td><td>29</td><td>否</td><td>否</td></tr><tr><td>16</td><td>范围修正</td><td>5</td><td>5</td><td>否</td><td>否</td></tr><tr><td>113</td><td>第三版</td><td>9</td><td>24</td><td>是</td><td>是</td></tr><tr><td>113</td><td>范围修正</td><td>6</td><td>14</td><td>是</td><td>是</td></tr></tbody></table></div>
+    <small>范围修正版本 3e0db38。仅覆盖两道原题，顾客与模型重新生成对话。不能把定向复测结果并入上面的整组通过率。</small>
+    <p>随后增加了发布检查。#100 中客服索要完整卡号，#104 中客服宣称操作已提交却没有对应回执。新检查在离线回放中替换这些回复，保留历史成绩。退款时间与金额也分开判断，未重跑整组。</p></article>
+    <article><h2>06　重启与授权故障演示</h2>
+    <p>在项目根目录运行以下离线命令。真实 LangGraph 与隔离数据库处理两张预览，确认分类器故意批准所有操作。服务重启后顾客只确认了 A 单，B 单继续等待。顾客最后拒绝 B，只有 A 发生变更。</p>
+    <code>python -B -m evaluation.harness.service_demo</code>
+    <small>这是可重复的故障注入实验，和上方真实 GLM 评测分开统计。需本地零售种子和政策文件。</small>
+    <p>23 条离线风险用例从 17 条通过提升到 23 条通过。另用 136 条历史判定回放，严格全匹配 127 条，与上轮交付版一致。保守规则的中间版本一度降至 120 条，后续按订单和提问范围重新区分。</p></article></main>
+    <script>const buttons=[...document.querySelectorAll('#flow button')],panels=[...document.querySelectorAll('#flow section')];
+    buttons.forEach((b,i)=>b.onclick=()=>buttons.forEach((v,j)=>{v.setAttribute('aria-pressed',i===j);panels[j].hidden=i!==j}))</script></html>

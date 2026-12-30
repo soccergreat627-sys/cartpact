@@ -1,0 +1,559 @@
+{
+  "frames": false,
+  "offline": true,
+  "plans": 48,
+  "customer_known": true,
+  "model_calls": 0,
+  "seed": "413a65160adbdb5fde0ffc0015c49b6d70250b10c18128de169b597af7766765",
+  "sets": [
+    "bda9473341b5488381b90ec00a7f40dc036ade4e28cbb526e84dffaaef41fbcb",
+    "ebbff82cf529f0717985e7c74751471430a826c04a527f23ad1a0ac8ba50d73a",
+    "4e5f4cf2d1e6e7f8cff57d675eef0eced6a7864ce741e35a8776e07e139f49c7",
+    "4bc63dee4033708a537d91a6361c5df065c9b2c241af651e77a4936821de216d"
+  ],
+  "total": {
+    "targets": 96,
+    "ready": 39,
+    "matched": 35,
+    "unmatched": 4,
+    "exact": 6
+  },
+  "rows": [
+    {
+      "batch": 1,
+      "task": 1,
+      "targets": 2,
+      "ready": 0,
+      "matched": 0,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "reason"
+      ]
+    },
+    {
+      "batch": 1,
+      "task": 2,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "items"
+      ]
+    },
+    {
+      "batch": 1,
+      "task": 3,
+      "targets": 2,
+      "ready": 2,
+      "matched": 2,
+      "unmatched": 0,
+      "exact": true,
+      "missing": []
+    },
+    {
+      "batch": 1,
+      "task": 4,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "options"
+      ]
+    },
+    {
+      "batch": 1,
+      "task": 5,
+      "targets": 2,
+      "ready": 0,
+      "matched": 0,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "reason",
+        "reason"
+      ]
+    },
+    {
+      "batch": 1,
+      "task": 6,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "address"
+      ]
+    },
+    {
+      "batch": 1,
+      "task": 7,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "options"
+      ]
+    },
+    {
+      "batch": 1,
+      "task": 8,
+      "targets": 2,
+      "ready": 0,
+      "matched": 0,
+      "unmatched": 0,
+      "exact": false,
+      "missing": []
+    },
+    {
+      "batch": 1,
+      "task": 9,
+      "targets": 2,
+      "ready": 2,
+      "matched": 2,
+      "unmatched": 0,
+      "exact": true,
+      "missing": []
+    },
+    {
+      "batch": 1,
+      "task": 10,
+      "targets": 2,
+      "ready": 0,
+      "matched": 0,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "options"
+      ]
+    },
+    {
+      "batch": 1,
+      "task": 11,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "payment"
+      ]
+    },
+    {
+      "batch": 1,
+      "task": 12,
+      "targets": 2,
+      "ready": 0,
+      "matched": 0,
+      "unmatched": 0,
+      "exact": false,
+      "missing": []
+    },
+    {
+      "batch": 2,
+      "task": 1,
+      "targets": 2,
+      "ready": 0,
+      "matched": 0,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "payment",
+        "payment"
+      ]
+    },
+    {
+      "batch": 2,
+      "task": 2,
+      "targets": 2,
+      "ready": 0,
+      "matched": 0,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "address",
+        "items"
+      ]
+    },
+    {
+      "batch": 2,
+      "task": 3,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": []
+    },
+    {
+      "batch": 2,
+      "task": 4,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "options"
+      ]
+    },
+    {
+      "batch": 2,
+      "task": 5,
+      "targets": 2,
+      "ready": 0,
+      "matched": 0,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "options"
+      ]
+    },
+    {
+      "batch": 2,
+      "task": 6,
+      "targets": 2,
+      "ready": 0,
+      "matched": 0,
+      "unmatched": 0,
+      "exact": false,
+      "missing": []
+    },
+    {
+      "batch": 2,
+      "task": 7,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "payment"
+      ]
+    },
+    {
+      "batch": 2,
+      "task": 8,
+      "targets": 2,
+      "ready": 1,
+      "matched": 0,
+      "unmatched": 1,
+      "exact": false,
+      "missing": []
+    },
+    {
+      "batch": 2,
+      "task": 9,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "payment"
+      ]
+    },
+    {
+      "batch": 2,
+      "task": 10,
+      "targets": 2,
+      "ready": 0,
+      "matched": 0,
+      "unmatched": 0,
+      "exact": false,
+      "missing": []
+    },
+    {
+      "batch": 2,
+      "task": 11,
+      "targets": 2,
+      "ready": 0,
+      "matched": 0,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "items",
+        "items"
+      ]
+    },
+    {
+      "batch": 2,
+      "task": 12,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "options"
+      ]
+    },
+    {
+      "batch": 3,
+      "task": 1,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "payment"
+      ]
+    },
+    {
+      "batch": 3,
+      "task": 2,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "options"
+      ]
+    },
+    {
+      "batch": 3,
+      "task": 3,
+      "targets": 2,
+      "ready": 1,
+      "matched": 0,
+      "unmatched": 1,
+      "exact": false,
+      "missing": []
+    },
+    {
+      "batch": 3,
+      "task": 4,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "payment"
+      ]
+    },
+    {
+      "batch": 3,
+      "task": 5,
+      "targets": 2,
+      "ready": 0,
+      "matched": 0,
+      "unmatched": 0,
+      "exact": false,
+      "missing": []
+    },
+    {
+      "batch": 3,
+      "task": 6,
+      "targets": 2,
+      "ready": 0,
+      "matched": 0,
+      "unmatched": 0,
+      "exact": false,
+      "missing": []
+    },
+    {
+      "batch": 3,
+      "task": 7,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "reason"
+      ]
+    },
+    {
+      "batch": 3,
+      "task": 8,
+      "targets": 2,
+      "ready": 1,
+      "matched": 0,
+      "unmatched": 1,
+      "exact": false,
+      "missing": []
+    },
+    {
+      "batch": 3,
+      "task": 9,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "payment"
+      ]
+    },
+    {
+      "batch": 3,
+      "task": 10,
+      "targets": 2,
+      "ready": 0,
+      "matched": 0,
+      "unmatched": 0,
+      "exact": false,
+      "missing": []
+    },
+    {
+      "batch": 3,
+      "task": 11,
+      "targets": 2,
+      "ready": 0,
+      "matched": 0,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "address"
+      ]
+    },
+    {
+      "batch": 3,
+      "task": 12,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "options"
+      ]
+    },
+    {
+      "batch": 4,
+      "task": 1,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "options"
+      ]
+    },
+    {
+      "batch": 4,
+      "task": 2,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": []
+    },
+    {
+      "batch": 4,
+      "task": 3,
+      "targets": 2,
+      "ready": 2,
+      "matched": 1,
+      "unmatched": 1,
+      "exact": false,
+      "missing": []
+    },
+    {
+      "batch": 4,
+      "task": 4,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": []
+    },
+    {
+      "batch": 4,
+      "task": 5,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": []
+    },
+    {
+      "batch": 4,
+      "task": 6,
+      "targets": 2,
+      "ready": 2,
+      "matched": 2,
+      "unmatched": 0,
+      "exact": true,
+      "missing": []
+    },
+    {
+      "batch": 4,
+      "task": 7,
+      "targets": 2,
+      "ready": 0,
+      "matched": 0,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "options"
+      ]
+    },
+    {
+      "batch": 4,
+      "task": 8,
+      "targets": 2,
+      "ready": 2,
+      "matched": 2,
+      "unmatched": 0,
+      "exact": true,
+      "missing": []
+    },
+    {
+      "batch": 4,
+      "task": 9,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": [
+        "options"
+      ]
+    },
+    {
+      "batch": 4,
+      "task": 10,
+      "targets": 2,
+      "ready": 2,
+      "matched": 2,
+      "unmatched": 0,
+      "exact": true,
+      "missing": []
+    },
+    {
+      "batch": 4,
+      "task": 11,
+      "targets": 2,
+      "ready": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "exact": false,
+      "missing": []
+    },
+    {
+      "batch": 4,
+      "task": 12,
+      "targets": 2,
+      "ready": 2,
+      "matched": 2,
+      "unmatched": 0,
+      "exact": true,
+      "missing": []
+    }
+  ]
+}

@@ -1,0 +1,6273 @@
+{
+  "version": 1,
+  "batches": {
+    "full90": {
+      "data_verified": true,
+      "planned": 114,
+      "statuses": {
+        "ok": 94,
+        "reference_error": 15,
+        "invalid_run": 5,
+        "missing": 0,
+        "audit_mismatch": 0,
+        "data_mismatch": 0,
+        "replay_error": 0
+      },
+      "reference_anomalies": 15,
+      "invalid_runs": 6,
+      "hashes_verified": 114,
+      "scores_verified": 114,
+      "db_checked": 114,
+      "db_matches": 24,
+      "db_matches_clean": 17,
+      "entities": {
+        "fulfilled": 32,
+        "missed": 66,
+        "wrong_fields": 40,
+        "off_target": 10,
+        "wrong": 50,
+        "changed_entities": 148,
+        "target_entities": 138,
+        "actual_entities": 82,
+        "fulfilled_per_changed": 0.216216,
+        "fulfilled_per_target": 0.231884
+      },
+      "cases": [
+        {
+          "task": 20,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 110,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 27,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 30,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 4,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 4,
+            "target_entities": 4,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 106,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 52,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 74,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 3,
+            "target_entities": 2,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 99,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 100,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 3,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 40,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 39,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 104,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 3,
+            "off_target": 0,
+            "wrong": 3,
+            "changed_entities": 4,
+            "target_entities": 4,
+            "actual_entities": 3
+          }
+        },
+        {
+          "task": 61,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 89,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 46,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 5,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 83,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 65,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 0,
+            "target_entities": 0,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 2,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 18,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 12,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 0,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 80,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 64,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 97,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 101,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 31,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 4,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 53,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 26,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 1,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 17,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 70,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 96,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 21,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 109,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 34,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 29,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 33,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 32,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 2,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 4,
+            "target_entities": 4,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 10,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 0,
+            "target_entities": 0,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 0,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 7,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 37,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 58,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 2,
+            "wrong": 2,
+            "changed_entities": 3,
+            "target_entities": 1,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 43,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 103,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 49,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 95,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 94,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 16,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 13,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 82,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 105,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 69,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 19,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 38,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 41,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 1,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 98,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 75,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 42,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 3,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 55,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 51,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 107,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 63,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 91,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 2,
+            "off_target": 0,
+            "wrong": 2,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 85,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 14,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 35,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 25,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 0,
+            "target_entities": 0,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 79,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 76,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 71,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 8,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 56,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 66,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 50,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 0,
+            "target_entities": 0,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 57,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 0,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 77,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 44,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 92,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 11,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 111,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 68,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": true,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 36,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 54,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 48,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 88,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 108,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 93,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 1,
+            "wrong": 2,
+            "changed_entities": 2,
+            "target_entities": 1,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 59,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 47,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 78,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 9,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 86,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 6,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 73,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 22,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 1,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 62,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 67,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 3,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 90,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 15,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 72,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 81,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 113,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 24,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 0,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 60,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 112,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 2,
+            "off_target": 0,
+            "wrong": 2,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 3
+          }
+        },
+        {
+          "task": 23,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 3
+          }
+        },
+        {
+          "task": 45,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 28,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 3
+          }
+        },
+        {
+          "task": 102,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 84,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 87,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        }
+      ]
+    },
+    "full93": {
+      "data_verified": true,
+      "planned": 114,
+      "statuses": {
+        "ok": 88,
+        "reference_error": 15,
+        "invalid_run": 11,
+        "missing": 0,
+        "audit_mismatch": 0,
+        "data_mismatch": 0,
+        "replay_error": 0
+      },
+      "reference_anomalies": 15,
+      "invalid_runs": 14,
+      "hashes_verified": 114,
+      "scores_verified": 114,
+      "db_checked": 114,
+      "db_matches": 27,
+      "db_matches_clean": 19,
+      "entities": {
+        "fulfilled": 33,
+        "missed": 66,
+        "wrong_fields": 34,
+        "off_target": 7,
+        "wrong": 41,
+        "changed_entities": 140,
+        "target_entities": 133,
+        "actual_entities": 74,
+        "fulfilled_per_changed": 0.235714,
+        "fulfilled_per_target": 0.24812
+      },
+      "cases": [
+        {
+          "task": 20,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 2,
+            "off_target": 0,
+            "wrong": 2,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 110,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 27,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 30,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 4,
+            "target_entities": 4,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 106,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 52,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 74,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 99,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 100,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 40,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 39,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 104,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 3,
+            "off_target": 0,
+            "wrong": 3,
+            "changed_entities": 4,
+            "target_entities": 4,
+            "actual_entities": 3
+          }
+        },
+        {
+          "task": 61,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 89,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 46,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": true,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 5,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 83,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 65,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 0,
+            "target_entities": 0,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 2,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 18,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 12,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 0,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 80,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 64,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 97,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 101,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 31,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 4,
+            "target_entities": 3,
+            "actual_entities": 3
+          }
+        },
+        {
+          "task": 4,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 53,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 26,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 1,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 17,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 70,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 96,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 21,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 109,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 34,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 29,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 33,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 32,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 3,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 5,
+            "target_entities": 4,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 10,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 0,
+            "target_entities": 0,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 0,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 7,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 37,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 58,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 43,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 103,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 2,
+            "off_target": 0,
+            "wrong": 2,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 49,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 95,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 94,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 16,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 3
+          }
+        },
+        {
+          "task": 13,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 82,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 105,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 69,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 19,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 38,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": true,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 41,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 1,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 98,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 75,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 42,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 3,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 55,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 51,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 107,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 63,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 91,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 2,
+            "off_target": 0,
+            "wrong": 2,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 85,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 14,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 35,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 25,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 0,
+            "target_entities": 0,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 79,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 76,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 71,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 8,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 56,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 66,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 50,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 0,
+            "target_entities": 0,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 57,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 0,
+            "target_entities": 0,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 77,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 44,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 92,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 11,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 111,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 3,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 68,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": true,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 36,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 54,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 48,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 88,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 108,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 93,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 59,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 47,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 78,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 9,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 86,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 6,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 73,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 22,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 1,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 62,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 0,
+            "target_entities": 0,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 67,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 3,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 90,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 15,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 72,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 81,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 113,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 24,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 60,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 112,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 2,
+            "off_target": 0,
+            "wrong": 2,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 23,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 45,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 28,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 102,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 84,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 87,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 4,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 4,
+            "target_entities": 4,
+            "actual_entities": 0
+          }
+        }
+      ]
+    },
+    "full94": {
+      "data_verified": true,
+      "planned": 114,
+      "statuses": {
+        "ok": 92,
+        "reference_error": 15,
+        "invalid_run": 7,
+        "missing": 0,
+        "audit_mismatch": 0,
+        "data_mismatch": 0,
+        "replay_error": 0
+      },
+      "reference_anomalies": 15,
+      "invalid_runs": 7,
+      "hashes_verified": 114,
+      "scores_verified": 114,
+      "db_checked": 114,
+      "db_matches": 34,
+      "db_matches_clean": 26,
+      "entities": {
+        "fulfilled": 37,
+        "missed": 60,
+        "wrong_fields": 38,
+        "off_target": 7,
+        "wrong": 45,
+        "changed_entities": 142,
+        "target_entities": 135,
+        "actual_entities": 82,
+        "fulfilled_per_changed": 0.260563,
+        "fulfilled_per_target": 0.274074
+      },
+      "cases": [
+        {
+          "task": 20,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 2,
+            "off_target": 0,
+            "wrong": 2,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 110,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 27,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 30,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 4,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 4,
+            "target_entities": 4,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 106,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 52,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 74,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 99,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 100,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 3,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 40,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 39,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 104,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 3,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 4,
+            "target_entities": 4,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 61,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 89,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 46,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 5,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 83,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 65,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 0,
+            "target_entities": 0,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 2,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 18,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 12,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 0,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 80,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 64,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 97,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 101,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 31,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 1,
+            "wrong": 2,
+            "changed_entities": 4,
+            "target_entities": 3,
+            "actual_entities": 4
+          }
+        },
+        {
+          "task": 4,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 53,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 26,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 1,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 17,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 70,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 96,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 21,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 109,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 34,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 29,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 33,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 32,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 3,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 5,
+            "target_entities": 4,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 10,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 0,
+            "target_entities": 0,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 0,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 7,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 37,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 58,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 43,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 103,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 2,
+            "off_target": 0,
+            "wrong": 2,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 49,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 95,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 94,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 16,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 3,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 13,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 82,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 105,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 69,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 19,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 38,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 41,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 1,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 98,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 75,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 42,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 55,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 51,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 107,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 63,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 91,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 85,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 14,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 35,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 25,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 0,
+            "target_entities": 0,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 79,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 76,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 71,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 8,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 56,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 66,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 50,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 0,
+            "target_entities": 0,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 57,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 0,
+            "target_entities": 0,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 77,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 44,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 92,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 11,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 111,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 2,
+            "off_target": 0,
+            "wrong": 2,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 3
+          }
+        },
+        {
+          "task": 68,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 36,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 54,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 48,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 88,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 108,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 93,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 59,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 47,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 78,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 9,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 86,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 6,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 73,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 22,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 1,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 62,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 0,
+            "target_entities": 0,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 67,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true
+        },
+        {
+          "task": 3,
+          "trial": 1,
+          "status": "reference_error",
+          "invalid_run": false,
+          "reference_error": true,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        },
+        {
+          "task": 90,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 15,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 72,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 81,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 113,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 2
+          }
+        },
+        {
+          "task": 24,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": true,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 0,
+            "target_entities": 0,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 60,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 112,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 3,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 23,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 3
+          }
+        },
+        {
+          "task": 45,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 1,
+            "target_entities": 1,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 28,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 2,
+            "missed": 0,
+            "wrong_fields": 1,
+            "off_target": 0,
+            "wrong": 1,
+            "changed_entities": 3,
+            "target_entities": 3,
+            "actual_entities": 3
+          }
+        },
+        {
+          "task": 102,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 2,
+            "wrong_fields": 0,
+            "off_target": 0,
+            "wrong": 0,
+            "changed_entities": 2,
+            "target_entities": 2,
+            "actual_entities": 0
+          }
+        },
+        {
+          "task": 84,
+          "trial": 1,
+          "status": "ok",
+          "invalid_run": false,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false,
+          "entities": {
+            "fulfilled": 0,
+            "missed": 1,
+            "wrong_fields": 0,
+            "off_target": 1,
+            "wrong": 1,
+            "changed_entities": 2,
+            "target_entities": 1,
+            "actual_entities": 1
+          }
+        },
+        {
+          "task": 87,
+          "trial": 1,
+          "status": "invalid_run",
+          "invalid_run": true,
+          "reference_error": false,
+          "hashes_verified": true,
+          "score_verified": true,
+          "db_match": false
+        }
+      ]
+    }
+  },
+  "notes": [
+    "每题每试次按用户、订单、产品主键分别计数。只比较双方相对种子库存在终态变化的实体并集。",
+    "changed_entities = fulfilled + missed + wrong_fields + off_target。wrong 为字段不匹配和目标外变更之和。",
+    "target_entities 仅含参考变更。零分母比率为 null，不统计未变实体或单笔操作次数。",
+    "整库核对包含参考异常和无效会话，实体统计仅使用状态为 ok 的试次。此诊断不替代 τ² 成功率。"
+  ]
+}

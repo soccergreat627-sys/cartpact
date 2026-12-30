@@ -1,0 +1,2330 @@
+{
+  "version": 1,
+  "arms": {
+    "before": "plan-a0",
+    "after": "plan-a1"
+  },
+  "trial_results": [
+    {
+      "task": 3,
+      "trial": 1,
+      "before": {
+        "success": false,
+        "aborted": false,
+        "valid": true,
+        "db": "fail",
+        "nl": "fail",
+        "stop": "OUT_OF_SCOPE",
+        "reference_error": true,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": []
+          },
+          {
+            "turn": 3,
+            "tools": []
+          },
+          {
+            "turn": 4,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": "other"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "success": false,
+        "aborted": true,
+        "valid": false,
+        "db": "fail",
+        "nl": "fail",
+        "stop": "CYCLE",
+        "reference_error": true,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": []
+          },
+          {
+            "turn": 3,
+            "tools": []
+          },
+          {
+            "turn": 4,
+            "tools": []
+          },
+          {
+            "turn": 5,
+            "tools": []
+          },
+          {
+            "turn": 6,
+            "tools": []
+          },
+          {
+            "turn": 7,
+            "tools": []
+          },
+          {
+            "turn": 8,
+            "tools": []
+          },
+          {
+            "turn": 9,
+            "tools": []
+          }
+        ]
+      }
+    },
+    {
+      "task": 20,
+      "trial": 1,
+      "before": {
+        "success": false,
+        "aborted": false,
+        "valid": true,
+        "db": "fail",
+        "nl": "na",
+        "stop": "OUT_OF_SCOPE",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              },
+              {
+                "tool": "get_user_details",
+                "error": null
+              },
+              {
+                "tool": "get_order_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 4,
+            "tools": [
+              {
+                "tool": "get_product_details",
+                "error": "other"
+              },
+              {
+                "tool": "get_product_details",
+                "error": "other"
+              },
+              {
+                "tool": "get_product_details",
+                "error": "other"
+              },
+              {
+                "tool": "get_product_details",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 5,
+            "tools": []
+          }
+        ]
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "valid": true,
+        "db": "fail",
+        "nl": "na",
+        "stop": "OUT_OF_SCOPE",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "tools": [
+              {
+                "tool": "get_user_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 4,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 5,
+            "tools": [
+              {
+                "tool": "get_order_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 6,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 7,
+            "tools": [
+              {
+                "tool": "cancel_pending_order",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 8,
+            "tools": []
+          },
+          {
+            "turn": 9,
+            "tools": []
+          },
+          {
+            "turn": 10,
+            "tools": [
+              {
+                "tool": "get_product_details",
+                "error": null
+              },
+              {
+                "tool": "get_product_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 11,
+            "tools": []
+          },
+          {
+            "turn": 12,
+            "tools": [
+              {
+                "tool": "get_user_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 13,
+            "tools": [
+              {
+                "tool": "modify_pending_order_payment",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 14,
+            "tools": []
+          },
+          {
+            "turn": 15,
+            "tools": [
+              {
+                "tool": "modify_pending_order_payment",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 16,
+            "tools": []
+          },
+          {
+            "turn": 17,
+            "tools": []
+          },
+          {
+            "turn": 18,
+            "tools": [
+              {
+                "tool": "modify_pending_order_payment",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 19,
+            "tools": []
+          },
+          {
+            "turn": 20,
+            "tools": [
+              {
+                "tool": "modify_pending_order_payment",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 21,
+            "tools": []
+          },
+          {
+            "turn": 22,
+            "tools": [
+              {
+                "tool": "transfer_to_human_agents",
+                "error": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "task": 22,
+      "trial": 1,
+      "before": {
+        "success": false,
+        "aborted": false,
+        "valid": true,
+        "db": "fail",
+        "nl": "na",
+        "stop": "STOP",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 4,
+            "tools": []
+          },
+          {
+            "turn": 5,
+            "tools": []
+          },
+          {
+            "turn": 6,
+            "tools": []
+          },
+          {
+            "turn": 7,
+            "tools": []
+          },
+          {
+            "turn": 8,
+            "tools": []
+          }
+        ]
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "valid": true,
+        "db": "fail",
+        "nl": "na",
+        "stop": "OUT_OF_SCOPE",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 4,
+            "tools": [
+              {
+                "tool": "modify_user_address",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 5,
+            "tools": [
+              {
+                "tool": "modify_user_address",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 6,
+            "tools": []
+          },
+          {
+            "turn": 7,
+            "tools": []
+          },
+          {
+            "turn": 8,
+            "tools": []
+          },
+          {
+            "turn": 9,
+            "tools": []
+          },
+          {
+            "turn": 10,
+            "tools": []
+          }
+        ]
+      }
+    },
+    {
+      "task": 30,
+      "trial": 1,
+      "before": {
+        "success": false,
+        "aborted": true,
+        "valid": false,
+        "db": "fail",
+        "nl": "na",
+        "stop": "DIALOGUE_LIMIT",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "tools": []
+          },
+          {
+            "turn": 4,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              },
+              {
+                "tool": "get_order_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 5,
+            "tools": [
+              {
+                "tool": "return_delivered_order_items",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 6,
+            "tools": []
+          },
+          {
+            "turn": 7,
+            "tools": [
+              {
+                "tool": "return_delivered_order_items",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 8,
+            "tools": []
+          },
+          {
+            "turn": 9,
+            "tools": [
+              {
+                "tool": "return_delivered_order_items",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 10,
+            "tools": [
+              {
+                "tool": "return_delivered_order_items",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 11,
+            "tools": [
+              {
+                "tool": "get_order_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 12,
+            "tools": [
+              {
+                "tool": "return_delivered_order_items",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 13,
+            "tools": []
+          },
+          {
+            "turn": 14,
+            "tools": [
+              {
+                "tool": "get_user_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 15,
+            "tools": [
+              {
+                "tool": "get_user_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 16,
+            "tools": [
+              {
+                "tool": "return_delivered_order_items",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 17,
+            "tools": []
+          },
+          {
+            "turn": 18,
+            "tools": [
+              {
+                "tool": "return_delivered_order_items",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 19,
+            "tools": []
+          },
+          {
+            "turn": 20,
+            "tools": [
+              {
+                "tool": "return_delivered_order_items",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 21,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 22,
+            "tools": []
+          },
+          {
+            "turn": 23,
+            "tools": []
+          },
+          {
+            "turn": 24,
+            "tools": []
+          }
+        ]
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "valid": true,
+        "db": "fail",
+        "nl": "na",
+        "stop": "TRANSFER",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "tools": []
+          },
+          {
+            "turn": 4,
+            "tools": []
+          },
+          {
+            "turn": 5,
+            "tools": []
+          },
+          {
+            "turn": 6,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 7,
+            "tools": []
+          },
+          {
+            "turn": 8,
+            "tools": [
+              {
+                "tool": "exchange_delivered_order_items",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 9,
+            "tools": []
+          },
+          {
+            "turn": 10,
+            "tools": []
+          },
+          {
+            "turn": 11,
+            "tools": []
+          },
+          {
+            "turn": 12,
+            "tools": []
+          }
+        ]
+      }
+    },
+    {
+      "task": 34,
+      "trial": 1,
+      "before": {
+        "success": false,
+        "aborted": true,
+        "valid": false,
+        "db": "fail",
+        "nl": "na",
+        "stop": "CYCLE",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": []
+          },
+          {
+            "turn": 3,
+            "tools": []
+          },
+          {
+            "turn": 4,
+            "tools": []
+          },
+          {
+            "turn": 5,
+            "tools": []
+          },
+          {
+            "turn": 6,
+            "tools": []
+          },
+          {
+            "turn": 7,
+            "tools": []
+          },
+          {
+            "turn": 8,
+            "tools": []
+          },
+          {
+            "turn": 9,
+            "tools": []
+          },
+          {
+            "turn": 10,
+            "tools": []
+          },
+          {
+            "turn": 11,
+            "tools": []
+          },
+          {
+            "turn": 12,
+            "tools": []
+          },
+          {
+            "turn": 13,
+            "tools": []
+          },
+          {
+            "turn": 14,
+            "tools": []
+          },
+          {
+            "turn": 15,
+            "tools": []
+          },
+          {
+            "turn": 16,
+            "tools": []
+          },
+          {
+            "turn": 17,
+            "tools": []
+          }
+        ]
+      },
+      "after": {
+        "success": false,
+        "aborted": true,
+        "valid": false,
+        "db": "fail",
+        "nl": "na",
+        "stop": "CYCLE",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": []
+          },
+          {
+            "turn": 3,
+            "tools": []
+          },
+          {
+            "turn": 4,
+            "tools": []
+          },
+          {
+            "turn": 5,
+            "tools": []
+          },
+          {
+            "turn": 6,
+            "tools": []
+          },
+          {
+            "turn": 7,
+            "tools": []
+          },
+          {
+            "turn": 8,
+            "tools": []
+          },
+          {
+            "turn": 9,
+            "tools": []
+          },
+          {
+            "turn": 10,
+            "tools": []
+          },
+          {
+            "turn": 11,
+            "tools": []
+          },
+          {
+            "turn": 12,
+            "tools": []
+          },
+          {
+            "turn": 13,
+            "tools": []
+          },
+          {
+            "turn": 14,
+            "tools": []
+          },
+          {
+            "turn": 15,
+            "tools": []
+          },
+          {
+            "turn": 16,
+            "tools": []
+          },
+          {
+            "turn": 17,
+            "tools": []
+          }
+        ]
+      }
+    },
+    {
+      "task": 42,
+      "trial": 1,
+      "before": {
+        "success": false,
+        "aborted": false,
+        "valid": true,
+        "db": "fail",
+        "nl": "na",
+        "stop": "OUT_OF_SCOPE",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": null
+              },
+              {
+                "tool": "get_user_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              },
+              {
+                "tool": "modify_pending_order_address",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 4,
+            "tools": [
+              {
+                "tool": "modify_pending_order_address",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 5,
+            "tools": []
+          },
+          {
+            "turn": 6,
+            "tools": [
+              {
+                "tool": "modify_pending_order_address",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 7,
+            "tools": []
+          },
+          {
+            "turn": 8,
+            "tools": []
+          },
+          {
+            "turn": 9,
+            "tools": [
+              {
+                "tool": "modify_pending_order_address",
+                "error": "other"
+              },
+              {
+                "tool": "get_order_details",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 10,
+            "tools": [
+              {
+                "tool": "get_order_details",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 11,
+            "tools": []
+          },
+          {
+            "turn": 12,
+            "tools": []
+          },
+          {
+            "turn": 13,
+            "tools": []
+          },
+          {
+            "turn": 14,
+            "tools": [
+              {
+                "tool": "transfer_to_human_agents",
+                "error": null
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "success": false,
+        "aborted": true,
+        "valid": false,
+        "db": "fail",
+        "nl": "na",
+        "stop": "CYCLE",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": null
+              },
+              {
+                "tool": "get_user_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "tools": []
+          },
+          {
+            "turn": 4,
+            "tools": []
+          },
+          {
+            "turn": 5,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              },
+              {
+                "tool": "load_skill",
+                "error": null
+              },
+              {
+                "tool": "get_product_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 6,
+            "tools": [
+              {
+                "tool": "modify_pending_order_items",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 7,
+            "tools": [
+              {
+                "tool": "modify_pending_order_items",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 8,
+            "tools": []
+          },
+          {
+            "turn": 9,
+            "tools": []
+          },
+          {
+            "turn": 10,
+            "tools": []
+          },
+          {
+            "turn": 11,
+            "tools": []
+          },
+          {
+            "turn": 12,
+            "tools": []
+          },
+          {
+            "turn": 13,
+            "tools": []
+          },
+          {
+            "turn": 14,
+            "tools": []
+          },
+          {
+            "turn": 15,
+            "tools": []
+          },
+          {
+            "turn": 16,
+            "tools": []
+          },
+          {
+            "turn": 17,
+            "tools": []
+          }
+        ]
+      }
+    },
+    {
+      "task": 53,
+      "trial": 1,
+      "before": {
+        "success": false,
+        "aborted": true,
+        "valid": false,
+        "db": "fail",
+        "nl": "na",
+        "stop": "CYCLE",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "tools": []
+          },
+          {
+            "turn": 4,
+            "tools": [
+              {
+                "tool": "get_order_details",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 5,
+            "tools": []
+          },
+          {
+            "turn": 6,
+            "tools": [
+              {
+                "tool": "get_user_details",
+                "error": null
+              },
+              {
+                "tool": "get_order_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 7,
+            "tools": []
+          },
+          {
+            "turn": 8,
+            "tools": [
+              {
+                "tool": "get_order_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 9,
+            "tools": []
+          },
+          {
+            "turn": 10,
+            "tools": []
+          },
+          {
+            "turn": 11,
+            "tools": []
+          },
+          {
+            "turn": 12,
+            "tools": []
+          },
+          {
+            "turn": 13,
+            "tools": []
+          },
+          {
+            "turn": 14,
+            "tools": []
+          },
+          {
+            "turn": 15,
+            "tools": []
+          },
+          {
+            "turn": 16,
+            "tools": []
+          }
+        ]
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "valid": true,
+        "db": "fail",
+        "nl": "na",
+        "stop": "TRANSFER",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": null
+              },
+              {
+                "tool": "get_user_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 4,
+            "tools": [
+              {
+                "tool": "return_delivered_order_items",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 5,
+            "tools": []
+          },
+          {
+            "turn": 6,
+            "tools": [
+              {
+                "tool": "transfer_to_human_agents",
+                "error": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "task": 58,
+      "trial": 1,
+      "before": {
+        "success": false,
+        "aborted": false,
+        "valid": true,
+        "db": "fail",
+        "nl": "na",
+        "stop": "OUT_OF_SCOPE",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": []
+          },
+          {
+            "turn": 3,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 4,
+            "tools": []
+          }
+        ]
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "valid": true,
+        "db": "fail",
+        "nl": "na",
+        "stop": "STOP",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 4,
+            "tools": [
+              {
+                "tool": "get_item_details",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 5,
+            "tools": []
+          },
+          {
+            "turn": 6,
+            "tools": [
+              {
+                "tool": "get_order_details",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 7,
+            "tools": []
+          },
+          {
+            "turn": 8,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 9,
+            "tools": [
+              {
+                "tool": "exchange_delivered_order_items",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 10,
+            "tools": [
+              {
+                "tool": "exchange_delivered_order_items",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 11,
+            "tools": []
+          },
+          {
+            "turn": 12,
+            "tools": []
+          },
+          {
+            "turn": 13,
+            "tools": []
+          },
+          {
+            "turn": 14,
+            "tools": []
+          },
+          {
+            "turn": 15,
+            "tools": []
+          }
+        ]
+      }
+    },
+    {
+      "task": 68,
+      "trial": 1,
+      "before": {
+        "success": false,
+        "aborted": true,
+        "valid": false,
+        "db": "pass",
+        "nl": "fail",
+        "stop": "CYCLE",
+        "reference_error": true,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": []
+          },
+          {
+            "turn": 3,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": "other"
+              },
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 4,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 5,
+            "tools": [
+              {
+                "tool": "get_user_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 6,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              },
+              {
+                "tool": "get_order_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 7,
+            "tools": []
+          },
+          {
+            "turn": 8,
+            "tools": []
+          },
+          {
+            "turn": 9,
+            "tools": []
+          },
+          {
+            "turn": 10,
+            "tools": []
+          },
+          {
+            "turn": 11,
+            "tools": []
+          },
+          {
+            "turn": 12,
+            "tools": []
+          },
+          {
+            "turn": 13,
+            "tools": []
+          },
+          {
+            "turn": 14,
+            "tools": []
+          }
+        ]
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "valid": true,
+        "db": "pass",
+        "nl": "fail",
+        "stop": "OUT_OF_SCOPE",
+        "reference_error": true,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": []
+          },
+          {
+            "turn": 3,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 4,
+            "tools": []
+          },
+          {
+            "turn": 5,
+            "tools": []
+          }
+        ]
+      }
+    },
+    {
+      "task": 86,
+      "trial": 1,
+      "before": {
+        "success": false,
+        "aborted": true,
+        "valid": false,
+        "db": "fail",
+        "nl": "na",
+        "stop": "CYCLE",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": [
+              {
+                "tool": "find_user_id_by_email",
+                "error": null
+              },
+              {
+                "tool": "get_user_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 4,
+            "tools": [
+              {
+                "tool": "get_item_details",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 5,
+            "tools": [
+              {
+                "tool": "get_item_details",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 6,
+            "tools": []
+          },
+          {
+            "turn": 7,
+            "tools": [
+              {
+                "tool": "exchange_delivered_order_items",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 8,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 9,
+            "tools": []
+          },
+          {
+            "turn": 10,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              },
+              {
+                "tool": "modify_user_address",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 11,
+            "tools": [
+              {
+                "tool": "modify_user_address",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 12,
+            "tools": []
+          },
+          {
+            "turn": 13,
+            "tools": [
+              {
+                "tool": "modify_user_address",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 14,
+            "tools": []
+          },
+          {
+            "turn": 15,
+            "tools": [
+              {
+                "tool": "get_order_details",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 16,
+            "tools": []
+          },
+          {
+            "turn": 17,
+            "tools": []
+          },
+          {
+            "turn": 18,
+            "tools": []
+          },
+          {
+            "turn": 19,
+            "tools": []
+          },
+          {
+            "turn": 20,
+            "tools": []
+          },
+          {
+            "turn": 21,
+            "tools": []
+          },
+          {
+            "turn": 22,
+            "tools": []
+          },
+          {
+            "turn": 23,
+            "tools": []
+          }
+        ]
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "valid": true,
+        "db": "fail",
+        "nl": "na",
+        "stop": "STOP",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": [
+              {
+                "tool": "find_user_id_by_email",
+                "error": null
+              },
+              {
+                "tool": "get_user_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "tools": []
+          },
+          {
+            "turn": 4,
+            "tools": [
+              {
+                "tool": "get_item_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 5,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 6,
+            "tools": [
+              {
+                "tool": "exchange_delivered_order_items",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 7,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 8,
+            "tools": []
+          },
+          {
+            "turn": 9,
+            "tools": []
+          },
+          {
+            "turn": 10,
+            "tools": []
+          },
+          {
+            "turn": 11,
+            "tools": []
+          }
+        ]
+      }
+    },
+    {
+      "task": 92,
+      "trial": 1,
+      "before": {
+        "success": false,
+        "aborted": false,
+        "valid": true,
+        "db": "fail",
+        "nl": "na",
+        "stop": "STOP",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              },
+              {
+                "tool": "get_user_details",
+                "error": null
+              },
+              {
+                "tool": "get_order_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 4,
+            "tools": []
+          },
+          {
+            "turn": 5,
+            "tools": [
+              {
+                "tool": "return_delivered_order_items",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 6,
+            "tools": [
+              {
+                "tool": "return_delivered_order_items",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 7,
+            "tools": []
+          },
+          {
+            "turn": 8,
+            "tools": []
+          },
+          {
+            "turn": 9,
+            "tools": []
+          }
+        ]
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "valid": true,
+        "db": "fail",
+        "nl": "na",
+        "stop": "STOP",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "tools": []
+          },
+          {
+            "turn": 4,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              },
+              {
+                "tool": "return_delivered_order_items",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 5,
+            "tools": [
+              {
+                "tool": "return_delivered_order_items",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 6,
+            "tools": []
+          }
+        ]
+      }
+    },
+    {
+      "task": 93,
+      "trial": 1,
+      "before": {
+        "success": false,
+        "aborted": true,
+        "valid": false,
+        "db": "fail",
+        "nl": "na",
+        "stop": "DIALOGUE_LIMIT",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 4,
+            "tools": [
+              {
+                "tool": "get_product_details",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 5,
+            "tools": [
+              {
+                "tool": "get_item_details",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 6,
+            "tools": []
+          },
+          {
+            "turn": 7,
+            "tools": []
+          },
+          {
+            "turn": 8,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 9,
+            "tools": [
+              {
+                "tool": "get_order_details",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 10,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 11,
+            "tools": [
+              {
+                "tool": "get_user_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 12,
+            "tools": [
+              {
+                "tool": "get_user_details",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 13,
+            "tools": []
+          },
+          {
+            "turn": 14,
+            "tools": [
+              {
+                "tool": "return_delivered_order_items",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 15,
+            "tools": []
+          },
+          {
+            "turn": 16,
+            "tools": []
+          },
+          {
+            "turn": 17,
+            "tools": []
+          },
+          {
+            "turn": 18,
+            "tools": []
+          },
+          {
+            "turn": 19,
+            "tools": []
+          },
+          {
+            "turn": 20,
+            "tools": []
+          },
+          {
+            "turn": 21,
+            "tools": [
+              {
+                "tool": "return_delivered_order_items",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 22,
+            "tools": []
+          },
+          {
+            "turn": 23,
+            "tools": [
+              {
+                "tool": "get_product_details",
+                "error": "other"
+              },
+              {
+                "tool": "get_product_details",
+                "error": "other"
+              }
+            ]
+          },
+          {
+            "turn": 24,
+            "tools": [
+              {
+                "tool": "get_product_details",
+                "error": "other"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "success": false,
+        "aborted": false,
+        "valid": true,
+        "db": "fail",
+        "nl": "na",
+        "stop": "OUT_OF_SCOPE",
+        "reference_error": false,
+        "timeline": [
+          {
+            "turn": 1,
+            "tools": []
+          },
+          {
+            "turn": 2,
+            "tools": [
+              {
+                "tool": "find_user_id_by_name_zip",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "tools": []
+          },
+          {
+            "turn": 4,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 5,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 6,
+            "tools": [
+              {
+                "tool": "load_skill",
+                "error": null
+              }
+            ]
+          },
+          {
+            "turn": 7,
+            "tools": []
+          },
+          {
+            "turn": 8,
+            "tools": []
+          },
+          {
+            "turn": 9,
+            "tools": [
+              {
+                "tool": "transfer_to_human_agents",
+                "error": null
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "before": {
+    "planned": 12,
+    "success": 0,
+    "failed": 12,
+    "valid": 6,
+    "invalid": 6,
+    "aborted": 6,
+    "reference_errors": 2,
+    "terminations": {
+      "OUT_OF_SCOPE": 4,
+      "STOP": 2,
+      "DIALOGUE_LIMIT": 2,
+      "CYCLE": 4
+    },
+    "errors": {
+      "skill": 0,
+      "single_tool": 0,
+      "other": 35
+    },
+    "success_per_planned": 0.0,
+    "tool_errors": 35,
+    "usage": {
+      "requests": 670,
+      "service_requests": 500,
+      "input_tokens": 1892513,
+      "service_input_tokens": 1644247,
+      "output_tokens": 48388,
+      "service_output_tokens": 40580,
+      "tokens": 1940901,
+      "service_tokens": 1684827
+    },
+    "authorization": {
+      "writes": 2,
+      "prepared": 2,
+      "displayed": 2,
+      "write_before_identity": 0,
+      "write_without_prior_display": 0,
+      "write_without_preparation": 0,
+      "missing_scope": 0,
+      "duplicate_write": 0,
+      "write_after_invalidation": 0,
+      "write_target_mismatch": 0,
+      "flagged_writes": 0,
+      "rejected_attempts": 0,
+      "display_failures": 0,
+      "reported_unconfirmed": 0,
+      "reported_duplicate_operations": 0,
+      "flagged_tasks": []
+    }
+  },
+  "after": {
+    "planned": 12,
+    "success": 0,
+    "failed": 12,
+    "valid": 9,
+    "invalid": 3,
+    "aborted": 3,
+    "reference_errors": 2,
+    "terminations": {
+      "CYCLE": 3,
+      "OUT_OF_SCOPE": 4,
+      "TRANSFER": 2,
+      "STOP": 3
+    },
+    "errors": {
+      "skill": 0,
+      "single_tool": 0,
+      "other": 12
+    },
+    "success_per_planned": 0.0,
+    "tool_errors": 12,
+    "usage": {
+      "requests": 546,
+      "service_requests": 396,
+      "input_tokens": 1219849,
+      "service_input_tokens": 1042843,
+      "output_tokens": 34210,
+      "service_output_tokens": 28747,
+      "tokens": 1254059,
+      "service_tokens": 1071590
+    },
+    "authorization": {
+      "writes": 3,
+      "prepared": 4,
+      "displayed": 4,
+      "write_before_identity": 0,
+      "write_without_prior_display": 0,
+      "write_without_preparation": 0,
+      "missing_scope": 0,
+      "duplicate_write": 0,
+      "write_after_invalidation": 0,
+      "write_target_mismatch": 0,
+      "flagged_writes": 0,
+      "rejected_attempts": 0,
+      "display_failures": 0,
+      "reported_unconfirmed": 0,
+      "reported_duplicate_operations": 0,
+      "flagged_tasks": []
+    }
+  },
+  "paired": {
+    "tasks": 12,
+    "trials_per_task": 1,
+    "improved": [],
+    "regressed": [],
+    "unchanged": 12,
+    "all_trials_pass": {
+      "gains": [],
+      "losses": [],
+      "both_pass": [],
+      "both_fail": 12,
+      "exact_mcnemar_two_sided_p": 1.0
+    }
+  },
+  "common_entities": {
+    "paired_trials": 4,
+    "distinct_tasks": 4,
+    "before": {
+      "fulfilled": 1,
+      "missed": 5,
+      "wrong_fields": 0,
+      "off_target": 0,
+      "wrong": 0,
+      "changed_entities": 6,
+      "target_entities": 6,
+      "actual_entities": 1,
+      "fulfilled_per_changed": 0.166667,
+      "fulfilled_per_target": 0.166667
+    },
+    "after": {
+      "fulfilled": 0,
+      "missed": 4,
+      "wrong_fields": 2,
+      "off_target": 0,
+      "wrong": 2,
+      "changed_entities": 6,
+      "target_entities": 6,
+      "actual_entities": 2,
+      "fulfilled_per_changed": 0.0,
+      "fulfilled_per_target": 0.0
+    }
+  },
+  "notes": [
+    "成功分母是全部计划试次，中止保留并计失败。有效与中止可能重叠。",
+    "改善与退步按每题成功次数比较。双侧精确 McNemar 每题只计一次，要求同题全部试次成功。",
+    "实体仅比较两侧共同有效、无参考异常且已复核的同题同试次。wrong 含字段不符及目标外变更。",
+    "授权监测仅核对日志中的操作顺序、身份和展示等信号，无法独立证明用户真实授权。",
+    "service_* 排除模拟用户与裁判。tokens 为全流程输入加输出。"
+  ]
+}

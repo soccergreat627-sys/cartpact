@@ -1,0 +1,183 @@
+{
+  "offline": true,
+  "tasks": "ebbff82cf529f0717985e7c74751471430a826c04a527f23ad1a0ac8ba50d73a",
+  "eligible": 22,
+  "rows": [
+    {
+      "task": 1,
+      "side": "before",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 1,
+      "side": "after",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 2,
+      "side": "before",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 2,
+      "side": "after",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 3,
+      "side": "before",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 4,
+      "side": "before",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 4,
+      "side": "after",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 5,
+      "side": "before",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 5,
+      "side": "after",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 6,
+      "side": "before",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 6,
+      "side": "after",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 7,
+      "side": "before",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 7,
+      "side": "after",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 8,
+      "side": "before",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 9,
+      "side": "before",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 9,
+      "side": "after",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 10,
+      "side": "before",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 10,
+      "side": "after",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 11,
+      "side": "before",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 11,
+      "side": "after",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 12,
+      "side": "before",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    },
+    {
+      "task": 12,
+      "side": "after",
+      "observed": true,
+      "difference": "none",
+      "cents": true,
+      "tau2-float": true
+    }
+  ]
+}

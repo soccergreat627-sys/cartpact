@@ -1,0 +1,26 @@
+name: Offline replay
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify recorded trials without credentials
+        run: |
+          python3 -B -m unittest discover -s tests -p test_demo.py
+          python3 -B -m unittest discover -s tests -p test_local_settings.py
+          python3 -B demo.py --task 30
+          python3 -B demo.py --task 30 --pair native
+          python3 -B demo.py --task 30 --pair iteration
+      - name: Rebuild the published dashboard
+        run: |
+          python3 -B -m evaluation.harness.v10_progress
+          python3 -B -m evaluation.harness.v10_report
+          git diff --exit-code -- reports/plan-v10-progress.json reports/plan-v10.html
+          cmp docs/index.html reports/plan-v10.html
