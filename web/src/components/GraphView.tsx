@@ -64,10 +64,10 @@ export function GraphView({ graph, turn }: { graph: GraphSpec; turn?: Turn }) {
       <svg viewBox="0 0 720 200">
         <defs>
           <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M0 0L8 4L0 8z" fill="#c9c5b8" />
+            <path d="M0 0L8 4L0 8z" fill="var(--edge)" />
           </marker>
           <marker id="arg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M0 0L8 4L0 8z" fill="#059669" />
+            <path d="M0 0L8 4L0 8z" fill="var(--brand)" />
           </marker>
         </defs>
         {graph.mode !== "single" && <text className="lane" x="14" y="112">ROLES</text>}

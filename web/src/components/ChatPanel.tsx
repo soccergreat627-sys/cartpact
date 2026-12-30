@@ -56,7 +56,7 @@ export function ChatPanel(props: {
   return (
     <section className="col">
       <div className="col-h">
-        <h2>{t("conversation")}</h2>
+        <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-6 4v-5a3 3 0 0 1-1-2V6a3 3 0 0 1 3-3zM8 9h8m-8 4h5"/></svg>{t("conversation")}</h2>
         {props.scenario && <small>{props.scenario.title[lang]}</small>}
       </div>
       <div className="col-b" ref={body}>
@@ -101,9 +101,9 @@ export function ChatPanel(props: {
                   )}
                   <div className="meta">
                     <span className="chip plain">{lang === "zh" ? `第 ${turn.n} 轮` : `T${turn.n}`}</span>
-                    {kinds.model ? <span className="chip model">{kinds.model} model</span> : null}
-                    {kinds.tool ? <span className="chip tool">{kinds.tool} tool</span> : null}
-                    {turn.changes.some((c) => c.group === "business") && <span className="chip write">DB write</span>}
+                    {kinds.model ? <span className="chip model">{t("legendModel")} ×{kinds.model}</span> : null}
+                    {kinds.tool ? <span className="chip tool">{t("legendTool")} ×{kinds.tool}</span> : null}
+                    {turn.changes.some((c) => c.group === "business") && <span className="chip write">{t("dbWrite")}</span>}
                     {waiting && <span className="chip wait">{t("awaiting")}</span>}
                     {turn.cost != null && <span className="chip plain mono">¥{turn.cost.toFixed(4)}</span>}
                   </div>

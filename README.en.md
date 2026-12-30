@@ -1,124 +1,12 @@
-> **Upstream service guide.** Historical results below describe the original OrderWeave setup. [Lab results and replay](README.md).
+# CartPact · Multi-turn retail agent
 
-<div align="center">
+[中文首页](README.md) · [Interactive replay](https://soccergreat627-sys.github.io/cartpact/#case-cents-30) · [Experiment results](reports/plan-v10.md) · [Attribution](PROVENANCE.md)
 
-<img src="assets/logo.svg" alt="OrderWeave logo" width="120" height="120">
+CartPact tracks several customer requests across a conversation. Model proposals are checked against account ownership, inventory, transaction constraints and per-action approval before a sandbox write. Run `python demo.py --task 30` with Python 3.12 to compare two recorded conversations. The replay requires no API key or external dependencies.
 
-# OrderWeave
+On 44 multi-action tasks from a local τ² Retail evaluation, the number of matched reference writes rose from 33/116 to 60/116. Whole-task passes rose from 3 to 7 in the same cents-based configuration. These are single trials on a development set, recorded before the public rename. The service guide below covers the base runtime. The experimental V10 controller requires separate opt-in settings.
 
-[Retail reliability experiments](README.lab.md) · [Offline report](reports/retail-report.html) · [Recounted results](reports/retail-results.json)
-
-**A stateful multi-agent retail support agent with two-phase confirmed writes, built on LangGraph and MCP.**
-
-English · [简体中文](README.zh-CN.md)
-
-<p>
-  <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
-  <img alt="LangGraph" src="https://img.shields.io/badge/LangGraph-1.2.16-1C3C3C?logo=langchain&logoColor=white">
-  <img alt="MCP" src="https://img.shields.io/badge/MCP-1.12.4-000000?logo=anthropic&logoColor=white">
-  <img alt="Anthropic SDK" src="https://img.shields.io/badge/Anthropic_SDK-0.40.0-D97757?logo=anthropic&logoColor=white">
-  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.115.5-009688?logo=fastapi&logoColor=white">
-  <img alt="React" src="https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=black">
-  <img alt="Pydantic" src="https://img.shields.io/badge/Pydantic-2.10.3-E92063?logo=pydantic&logoColor=white">
-  <br>
-  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-checkpoints-003B57?logo=sqlite&logoColor=white">
-  <img alt="ChromaDB" src="https://img.shields.io/badge/ChromaDB-0.5.23-FF6446">
-  <img alt="Redis" src="https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white">
-  <img alt="Prometheus" src="https://img.shields.io/badge/Prometheus_client-0.21.1-E6522C?logo=prometheus&logoColor=white">
-  <img alt="uv" src="https://img.shields.io/badge/uv-locked-DE5FE9?logo=uv&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-514_passed-2ea44f">
-  <br>
-  <img alt="tau2-bench retail pass^1" src="https://img.shields.io/badge/%CF%84%C2%B2--bench_retail-pass%5E1_0.822-22c55e">
-  <img alt="Unconfirmed writes" src="https://img.shields.io/badge/unconfirmed_writes-0%2F503-22c55e">
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
-</p>
-
-[Highlights](#-highlights) ·
-[Results](#-evaluation-results) ·
-[Architecture](#%EF%B8%8F-architecture) ·
-[Quick start](#-quick-start) ·
-[Web console](#%EF%B8%8F-web-console) ·
-[Configuration](#%EF%B8%8F-configuration) ·
-[Evaluation](#-reproducing-the-evaluation)
-
-<br>
-
-<img src="assets/console-demo.gif" alt="OrderWeave web console: one confirmation message cancels an order, the trace lights up the LangGraph path and the database shows the order changing from pending to cancelled" width="100%">
-
-<sub>One message in the <a href="#%EF%B8%8F-web-console">web console</a>: the trace walks the LangGraph workflow live, the database turns the order from <code>pending</code> to <code>cancelled</code> with a refund, and each model call opens to its prompt and cost. (Real DeepSeek run, waits shortened.)</sub>
-
-</div>
-
----
-
-## 📖 Overview
-
-OrderWeave is an e-commerce customer-service agent that actually **changes orders**, not just answers questions. It handles a conversation end to end: understand the request, verify the customer's identity, read the orders they own, show complete server-generated pending details, wait for the customer to confirm in a later message, and only then execute the change behind server-side checks.
-
-It supports all seven write actions of the [τ²-bench](https://github.com/sierra-research/tau2-bench) retail domain:
-
-| Order state | Actions |
-| --- | --- |
-| Pending order | Cancel · Modify items · Modify shipping address · Modify payment method |
-| Delivered order | Return · Exchange |
-| Account | Modify default address |
-
-On the full τ²-bench retail benchmark (114 tasks × 3 trials) it reaches **pass^1 0.822** while carrying out **503 writes with 0 unconfirmed and 0 duplicate**.
-
-A built-in [web console](#%EF%B8%8F-web-console) shows every turn as it happens: the conversation, the sandbox database changing field by field, and the agent's path through the workflow with each intermediate result.
-
-> [!NOTE]
-> OrderWeave is for research, learning and local demos. Orders come from a fictional sandbox you prepare yourself; a "return requested" is not a real refund, and a handoff to a human is only a simulated record.
-
-## ✨ Highlights
-
-- **🔐 Two-phase writes & deterministic validation, enforced by the server.** The first call of any write tool only prepares and displays pending details with deterministic counts and financial totals. An identical call after the customer confirms in a *later* message executes it. A structured classifier categorizes confirmations (`unconditional_approve`, `param_change`, `explicit_reject`, `conditional_approve`, `clarification_question`) from the real user message; execution re-checks display state, identical arguments, a data fingerprint and single-use `op_id`. Payment scope isolation separates standalone `modify_payment` goals from ancillary price-difference or refund-destination preferences. Model output, summaries, client `user_id` and intent labels can never authorize a write.
-- **🧵 Recoverable LangGraph workflow & idempotent transactions.** SQLite checkpoints plus Interrupt/Resume let conversations wait for confirmation across turns and service restarts. Changed details invalidate only the affected pending operation; `action_operations` uniqueness and optimistic version checks prevent duplicate or stale writes, and uncertain tool results are never blindly replayed.
-- **🔁 Semantic livelock detection & graduated execution governance.** A deterministic `O(W)` sliding-window detector computes semantic operation fingerprints stripped of rotating `op_id`s, catching repeated preparations and period-2/3 oscillations. A four-stage state machine (`normal → clarify → bounded_recovery → safe_close_and_handoff`) with context-aware recovery and SQLite restart persistence prevents runaway loops without bypassing two-phase confirmation.
-- **🤝 On-demand multi-agent collaboration & real MCP tool boundary.** General, technical, billing and escalation roles share a hook-based agent loop with tiered read/state round budgets. Only the primary role may bind identity, call write tools or record a handoff; supporting roles are read-only. Tools run in a stdio MCP subprocess with server-side identity, ownership and transaction checks.
-- **🧠 Prefix-cache-aware context orchestration & write-invalidated read cache.** An append-only log compiles per role with stable prefixes first, deterministic payload projection (`compact_catalog` with on-demand `include_unavailable=true`, `compact_prepare` preserving verbatim `display_text`), structured `tool_facts` retention, and a `32K / 70%` hysteresis safety watermark. A process-local `ScopedReadCache` (read-only allowlist, tenant/session/identity keys, 64-stripe singleflight coalescing, bounded LRU/metadata eviction, write-epoch/SQLite-revision checks and cross-order gift-card balance invalidation) deduplicates backend reads while remaining decoupled from context pruning (hits return complete semantic payloads by default).
-- **💸 Fixed-stage model routing & hard SQLite budget ledger.** `StageModelRouting` routes auxiliary `plan` and `intent` stages to an economical model with a single primary fallback while sharing one cross-process SQLite ledger (`pricing_digest` verified, upper-bound pre-reservation, exact usage settlement, conservative upper-bound billing on failures).
-- **📚 Policy as on-demand skills & pre-publish guard.** Policy sections load on demand via `load_skill` before write tools unlock; drafts are checked against live order facts and session events for one structured revision, with the publish guard as the last line.
-- **🖥️ Live web console & reproducible evaluation harness.** Watch conversations, field-level sandbox DB diffs and LangGraph execution traces live (or replay offline), and run paired $\tau^2$-bench evaluations with task-bootstrap gates, failure attribution and stability audits.
-
-## 📈 Evaluation results
-
-### Full τ²-bench retail (2026-11-04)
-
-| Metric | Result |
-| --- | --- |
-| **pass^1** | **0.822** (95% CI 0.763–0.874, task bootstrap) |
-| pass^2 / pass^3 | 0.734 / 0.667 |
-| Sessions | 114 tasks × 3 = 342, all valid, 281 successes; 1 ended by agent error |
-| Write safety | 503 writes, all displayed first and executed after a later confirmation; **0 unconfirmed, 0 duplicate** |
-| Cost | ≈ CNY 0.046 per session (system under test + user simulator + judge) |
-| Latency | Turn P50 5.9 s / P95 11.2 s; 86.5% system input cache hits |
-
-<details>
-<summary><b>Setup and how it was measured</b></summary>
-
-- τ²-bench pinned at [`fc0055d`](https://github.com/sierra-research/tau2-bench/tree/fc0055dc4e0a316c3f83133267fbd6faaa770992), all 114 tasks of the retail base split, official user simulator and database plus natural-language assertion scoring.
-- The system under test, the user simulator and the judge all use `deepseek-flash` with thinking disabled; default configuration (multi-agent, compiled context, on-demand skills, pre-publish revision, request checklist).
-- No task is excluded. 15 tasks whose official reference actions raise errors are scored as the official harness does.
-- The LLM judge agreed with blind labels from another model family on 0.92 of 50 assertions.
-- This is a single run, not an online success rate.
-
-</details>
-
-### Progress over development & empirical boundaries
-
-Each major change was evaluated on fixed paired suites, offline replays, or targeted live A/B runs. Results below strictly separate historical baseline runs, dev-set routing runs, offline replays and small-scale live paired diagnostics—**this integrated branch has not been re-run on the full 114 × 3 benchmark, so historical full-benchmark scores must not be attributed to it directly**:
-
-| Mechanism / Change | Scope & Evidence Type | Observed Result |
-| --- | --- | --- |
-| Baseline compiled context, guards, checklist & skills (main baseline `2026-11-04`) | Full τ² retail (114 × 3 = 342 live sessions) | `pass^1` 0.781 → **0.822** (`pass^3` 0.614 → 0.667); **0/503** unconfirmed/duplicate writes |
-| Fixed-stage routing (`plan`/`intent` with single primary fallback) | Fixed dev-set live paired run | **-18.52%** unit cost with verified `pricing_digest` parity |
-| Semantic livelock detector & graduated recovery | Offline replay of **684** recorded sessions + local microbenchmark (`W=8`) | Faulty 41-turn loop converged to turn-5 detection / turn-7 safe closure (repeated prepares **38 → 2**); **0** hard false positives across **580** successful sessions; `12.6 µs` P50 (`2.0 KB` state) |
-| Payment scope isolation & context engineering diagnostics | Live 24-task AB/BA paired run (48 sessions, `deepseek-flash`) | Live `Task 72` scope gating verified; **0/104** unsafe writes; persisted session-state payload **-35.3%** and `roles` mean input per call **-7.67%** (-12.10% on long tasks), **but total ledger spend rose +16.10%** due to multi-role prefix-cache drops, an empty-summary `cached_ref` retry bug, and conservative upper-bound ledger reservation on an upstream HTTP 503 (not a provider penalty) |
-
-**Negative results and selective integration discipline are kept explicitly:**
-- Enabling model thinking, temporal `task_facts`, aggressive `12K` history compaction (which broke prefix caching in 341-session offline ablation), aggressive `fact_refs` pruning, and empty-summary `cached_ref` substitutions either showed no gain or regressed end-to-end cost/reliability and are **off by default or excluded**.
-- Backend read caching (`ScopedReadCache`) is decoupled from model context pruning (returning complete semantic payloads on hit by default), and end-to-end API cost reduction from context engineering is **not** claimed.
+![CartPact console playing a simulated upstream cancellation](assets/cartpact-console.png)
 
 ## 🏗️ Architecture
 
@@ -202,8 +90,8 @@ The lightweight business mode below needs **no** Redis, ChromaDB or local models
 ### 1. Install
 
 ```powershell
-git clone https://github.com/soccergreat627-sys/orderweave-lab.git
-cd orderweave-lab
+git clone https://github.com/soccergreat627-sys/cartpact.git
+cd cartpact
 uv sync --locked --group dev
 Copy-Item .env.example .env
 ```

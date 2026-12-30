@@ -36,7 +36,7 @@ set ORDERWEAVE_COMPOSE_V5=1
 set ORDERWEAVE_STATE_V6=1
 set ORDERWEAVE_SEQUENCE_V62=1
 set ORDERWEAVE_V7=1
-..\OrderWeave\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8027
+python -m uvicorn api.main:app --host 127.0.0.1 --port 8027
 ```
 
 [FastAPI 本地调试页](http://127.0.0.1:8027/docs) 在本地服务运行时可用。以下是合成测试库使用的演示字段。
@@ -60,7 +60,7 @@ set ORDERWEAVE_V7=1
 该订单只存在于测试夹具。可用以下离线测试完整复现两种输入、拒绝回填旧会话、展示预览和再次确认。测试以真实 SQLite 与脚本模型运行，不需要线上凭据。
 
 ```bat
-..\OrderWeave\.venv\Scripts\python.exe -m pytest tests/test_v7_controller.py -k intake -q
+python -m pytest tests/test_v7_controller.py -k intake -q
 ```
 
 [HTTP 入口](../api/retail_intake.py) · [服务集成测试](../tests/test_v7_controller.py) · [分轮顾客模拟与计分](../evaluation/harness/plan_challenge.py)

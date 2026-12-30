@@ -1,4 +1,4 @@
-# OrderWeave V8.1 语义规划与执行链路
+# CartPact V8.1 语义规划与执行链路
 
 [完整结果](plan-v8.md) · [逐题筛选](plan-v8.html) · [V7 原有确认链路](plan-v7-design.md)
 
@@ -30,7 +30,7 @@
 以下命令在实验仓库根目录的 Windows CMD 中执行，沿用本机已有的 Python 环境和零售资源。用例使用合成账户、真实 SQLite 存储和可控的模型输出，不消耗在线额度。
 
 ```bat
-..\OrderWeave\.venv\Scripts\python.exe -B -m pytest -q tests/test_v8_controller.py tests/test_v8_navigation.py
+python -B -m pytest -q tests/test_v8_controller.py tests/test_v8_navigation.py
 ```
 
 建议先读 [跨单确认和撤销测试](../tests/test_v8_controller.py)，再读 [报价、订单状态和规格测试](../tests/test_v8_navigation.py)。先看提交前业务快照是否变化，再看确认后新增了哪些事件。控制器实验继承 V7 的英文零售入口。按 [原有本地启动配置](plan-v7-design.md) 在启动命令前再加入 `set ORDERWEAVE_V8=1` 即可启用。停用 V8 后仍可走 V7。原始项目和实验仓库的默认路由保持原样。

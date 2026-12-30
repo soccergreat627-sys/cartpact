@@ -1,24 +1,26 @@
-# OrderWeave Lab · 多轮电商客服 Agent
+<img src="assets/logo.svg" width="64" height="64" alt="CartPact">
 
-[**在线交互报告**](https://soccergreat627-sys.github.io/orderweave-lab/)　·　[第 30 题源码走读](reports/plan-v10-guide.md)　·　[完整实验结果](reports/plan-v10.md)　·　[离线回放](demo.py)
+# CartPact · 多轮电商客服 Agent
 
-[![Offline replay](https://github.com/soccergreat627-sys/orderweave-lab/actions/workflows/replay.yml/badge.svg)](https://github.com/soccergreat627-sys/orderweave-lab/actions/workflows/replay.yml)
+[**在线评测报告**](https://soccergreat627-sys.github.io/cartpact/)　·　[**直接看第 30 题**](https://soccergreat627-sys.github.io/cartpact/#case-cents-30)　·　[架构与源码](reports/plan-v10-guide.md)　·　[实验结果](reports/plan-v10.md)　·　[English](README.en.md)
+
+[![Offline replay](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml/badge.svg)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-346a99)
 [![MIT](https://img.shields.io/badge/license-MIT-13775f)](LICENSE)
 
 一次对话里，顾客想取消一笔订单、退一双鞋，还想把平板换成完全相同的版本。商城只允许换不同规格。**当第三件事卡住时，前两件事还能办完吗？**
 
-项目基于 [OrderWeave](https://github.com/zaughterCoding/OrderWeave/tree/f8437c73f624a3968f2ccb049db22f708edec397)，重构了跨轮任务规划、参数收集和交易调度。模型提出用户意图，程序将它绑定到订单和商品，检查业务限制，逐笔展示预览，再根据用户授权提交。每笔提交都能追溯到本地 SQLite 账本。
+CartPact 让模型理解顾客的多项诉求，由程序校验对应的订单、商品、库存和支付方式。每笔交易单独展示预览，顾客确认后才能提交，提交结果可以按操作 ID 回查。
 
-[![第 30 题的两次实际运行。左侧反复澄清后转交，右侧分别在第 5、9、12 轮提交](assets/task-30.png)](https://soccergreat627-sys.github.io/orderweave-lab/#case-cents-30)
+[![第 30 题的两次实际运行。左侧反复澄清后转交，右侧分别在第 5、9、12 轮提交](assets/task-30.png)](https://soccergreat627-sys.github.io/cartpact/#case-cents-30)
 
 ## 先跑一个例子
 
 用 Python 3.12 标准库即可回放，无需 API Key、Docker 或下载数据集。
 
 ```bash
-git clone https://github.com/soccergreat627-sys/orderweave-lab.git
-cd orderweave-lab
+git clone https://github.com/soccergreat627-sys/cartpact.git
+cd cartpact
 python demo.py --task 30
 ```
 
@@ -38,11 +40,11 @@ python demo.py --task 30
 | 用户确认时复述了地址，或顺便换了地址 | [授权检查](agents/v10_consent.py) 核对当前账户、待办、订单和完整地址，旧批准不能代替新交易的确认。 |
 | 模型回复成功，数据库里到底改了什么 | [审计器](evaluation/harness/v10_audit.py) 核对提案、审批、事件、操作账本和提交参数。[终态复核](evaluation/harness/retail_outcomes.py) 独立重建参考数据库。 |
 
-上游提供 LangGraph 编排、MCP 工具、FastAPI 服务、订单预览和两阶段确认。这个实验分支聚焦**单个会话中多笔交易的串行调度**。实验控制器需要显式开启，启动原 Web 控制台默认仍走上游服务配置。
+系统使用 Python、FastAPI、LangGraph、MCP 和 SQLite。实验控制器在同一会话里维护多个待办，逐笔调度交易。V10 路径需要[显式开启](reports/plan-v10-guide.md)，Web 控制台默认使用基础服务配置。
 
 ## 评测结果
 
-在本地 τ² Retail 的 114 道题中，44 道至少有两笔参考操作。客户、客服和适用的语言裁判均使用 `glm-4-flashx-250414`。下表取同样按分记账、每题最多 24 轮的两次完整运行。
+下面列出更名前记录的两次完整运行。τ² Retail 共 114 题，其中 44 题至少有两笔参考操作。客户、客服和适用的语言裁判均用 `glm-4-flashx-250414`，按分记账，每题最多 24 轮。
 
 | 指标 | V9.4 | V10.2 |
 | --- | ---: | ---: |
@@ -69,8 +71,8 @@ uv run python -I -B evaluation/harness/v10_regress.py multi --root . --out repla
 uv run python -m pytest -q tests/test_v10_flows.py tests/test_v10_catalog.py
 ```
 
-回归输出文件必须使用新名字。完整在线复评需要单独准备运行资产和模型凭据，会产生费用。详见 [运行条件与开关](reports/plan-v10-guide.md)、[服务与 Web 控制台](README.zh-CN.md)、[历史实验索引](README.lab.md) 和 [上游英文使用指南](README.en.md)。
+回归输出文件必须使用新名字。完整在线复评需要单独准备运行资产和模型凭据，会产生费用。详见 [运行条件与开关](reports/plan-v10-guide.md)、[服务与 Web 控制台](README.zh-CN.md)、[历史实验索引](README.lab.md) 和 [英文服务指南](README.en.md)。
 
-## 来源与许可
+## 项目来源与许可
 
-本仓库是基于 OrderWeave 的独立开发快照。公开代码使用 [MIT 许可](LICENSE)，保留上游版权与 [第三方声明](THIRD_PARTY_NOTICES.md)。历史报告中的提交号来自原实验工作区。仅使用模拟零售环境，未接入真实支付、物流或邮件服务。
+CartPact 基于 [OrderWeave](https://github.com/zaughterCoding/OrderWeave/tree/f8437c73f624a3968f2ccb049db22f708edec397) 开发，沿用服务框架、工具与两阶段确认机制。此项目的扩展集中在跨轮任务管理、逐笔授权、执行调度和评测复核。详见 [来源与改动说明](PROVENANCE.md)、[MIT 许可](LICENSE) 和 [第三方声明](THIRD_PARTY_NOTICES.md)。

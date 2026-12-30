@@ -176,7 +176,7 @@ function Card({ id, turn, open, toggle, onJump }: { id: string; turn: Turn; open
         {node.dbChanges > 0 && (
           <button className="jump" onClick={(ev) => { ev.stopPropagation(); onJump(); }}>→ {node.dbChanges} {t("dbChanges")}</button>
         )}
-        {kids.length > 0 && !isOpen && <span className="chip plain">{kids.length} {t("children")}</span>}
+        {kids.length > 0 && !isOpen && <span className="chip plain">{kids.length} {t(kids.length === 1 ? "child" : "children")}</span>}
         <span className="ms mono">{node.status === "running" ? <span className="spinner" /> : node.ms != null ? fmtMs(node.ms) : ""}</span>
         <span className="caret">›</span>
       </div>
@@ -215,7 +215,7 @@ export function TraceTree({ turn, onJump }: { turn: Turn; onJump: () => void }) 
       <div className="turn-h">
         <span className="q">“{turn.message}”</span>
         <span className="stat mono">
-          {kinds.model || 0} model · {kinds.tool || 0} tool
+          {t("legendModel")} ×{kinds.model || 0} · {t("legendTool")} ×{kinds.tool || 0}
           {turn.latency != null && ` · ${fmtMs(turn.latency)}`}
           {turn.cost != null && ` · ¥${turn.cost.toFixed(4)}`}
         </span>

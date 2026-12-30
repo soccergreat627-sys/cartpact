@@ -74,7 +74,7 @@
 
 ## 离线复现
 
-已准备好零售种子、政策与虚拟环境时，在工作区根目录运行以下命令。也可从笔记目录直接运行 OrderWeave-Service-Demo.cmd。
+已准备好零售种子、政策与虚拟环境时，在工作区根目录运行以下命令。
 
 ```bat
 set HARNESS_SEED_PATH=data\retail-assets\db.json

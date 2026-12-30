@@ -41,7 +41,7 @@
 
 ## 本地复现
 
-在 OrderWeave-Lab 仓库根目录用原项目 Python 环境运行。以下演示不需要 API 密钥，运行时禁止联网。输出路径必须是新文件。
+在 CartPact 仓库根目录用原项目 Python 环境运行。以下演示不需要 API 密钥，运行时禁止联网。输出路径必须是新文件。
 
 ```powershell
 python -B -m evaluation.harness.v93_walkthrough --out reports/replay-local.html

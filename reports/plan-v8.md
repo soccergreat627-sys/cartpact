@@ -1,4 +1,4 @@
-# OrderWeave V8.2 零售评测复盘
+# CartPact V8.2 零售评测复盘
 
 [交互报告](plan-v8.html) · [源码导读](plan-v8-design.md) · [逐题统计](plan-v8-full.json) · [V7 复盘](plan-v7.md)
 
@@ -74,7 +74,7 @@ V8.2 的 183 个紧邻回复轮中，177 轮触发重新规划，只有 20 轮�
 ### 在实验仓库根目录离线重建
 
 ```bat
-..\OrderWeave\.venv\Scripts\python.exe -B -m evaluation.harness.v8_report --report reports/plan-v8-full.json --progress reports/plan-v8-progress-80.json reports/plan-v8-progress-81.json reports/plan-v8-progress-82.json --funnel reports/plan-v8-funnel.json --out reports/rebuilt.html
+python -B -m evaluation.harness.v8_report --report reports/plan-v8-full.json --progress reports/plan-v8-progress-80.json reports/plan-v8-progress-81.json reports/plan-v8-progress-82.json --funnel reports/plan-v8-funnel.json --out reports/rebuilt.html
 ```
 
 报告工具要求输出路径尚未使用。后续优先在冻结的新场景中测同款多规格、跨订单漏项和条件分支。保留程序侧权限校验、真实回执和独立确认。上线前还需在未参与开发的交互样本上验证。

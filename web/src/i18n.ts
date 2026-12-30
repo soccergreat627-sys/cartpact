@@ -5,9 +5,9 @@ export type Lang = "en" | "zh";
 const dict = {
   en: {
     console: "Console", live: "Live", replay: "Replay", single: "Single agent", multi: "Multi-agent",
-    newSession: "New session", turns: "Turns", modelCalls: "Model calls", cost: "Cost",
-    conversation: "Conversation", database: "Database", trace: "Trace",
-    business: "Business", sessionState: "Session state", snapshot: "Snapshot", liveTag: "live",
+    newSession: "New session", turns: "Turns", modelCalls: "Model calls", cost: "Cost", recordedCost: "Recorded cost",
+    conversation: "Conversation", database: "Database", trace: "Execution trace",
+    business: "Business", sessionState: "Session state", snapshot: "Snapshot", liveTag: "latest",
     searchAll: "Search all data…", changesThisTurn: "Changes in this turn", noChanges: "No data changed in this turn.",
     noEntities: "Nothing bound yet. Once the agent authenticates a customer, their profile and orders appear here.",
     placeholder: "Message the agent…", startHint: "Pick a scenario to start, or type your own message.",
@@ -21,13 +21,13 @@ const dict = {
     users: "Users", orders: "Orders", products: "Products", raw: "Raw JSON", entered: "in view",
     bound: "bound this session", results: "Search results", clear: "Clear", draft: "Draft", final: "Published",
     findings: "Findings", accepted: "Accepted", rejected: "Rejected", decisions: "Decisions", ops: "Proposed ops",
-    tools: "Tools", children: "steps", greeting: "Greeting", replayHint: "Recorded sessions replay the exact event stream — no model calls.",
+    tools: "Tools", child: "step", children: "steps", dbWrite: "DB write", greeting: "Greeting", replayHint: "Recorded sessions replay the exact event stream — no model calls.",
   },
   zh: {
     console: "控制台", live: "实时", replay: "回放", single: "单智能体", multi: "多智能体",
-    newSession: "新建会话", turns: "轮次", modelCalls: "模型调用", cost: "费用",
-    conversation: "对话", database: "数据库", trace: "链路",
-    business: "业务数据", sessionState: "会话状态", snapshot: "快照", liveTag: "实时",
+    newSession: "新建会话", turns: "轮次", modelCalls: "模型调用", cost: "费用", recordedCost: "原始费用",
+    conversation: "对话", database: "数据库", trace: "执行链路",
+    business: "业务数据", sessionState: "会话状态", snapshot: "快照", liveTag: "最新",
     searchAll: "搜索全库…", changesThisTurn: "本轮变更", noChanges: "本轮没有数据变化。",
     noEntities: "尚未绑定用户。Agent 完成身份核验后，这里会出现该用户的资料与订单。",
     placeholder: "给客服 Agent 发消息…", startHint: "选择一个场景开始，或直接输入。",
@@ -41,7 +41,7 @@ const dict = {
     users: "用户", orders: "订单", products: "商品", raw: "原始 JSON", entered: "进入视图",
     bound: "本会话已绑定", results: "搜索结果", clear: "清除", draft: "草稿", final: "发布",
     findings: "发现", accepted: "接受", rejected: "拒绝", decisions: "判定", ops: "提议操作",
-    tools: "工具", children: "步", greeting: "问候", replayHint: "回放会原样重放录制的事件流，不调用模型。",
+    tools: "工具", child: "步", children: "步", dbWrite: "写入数据库", greeting: "问候", replayHint: "回放会原样重放录制的事件流，不调用模型。",
   },
 };
 

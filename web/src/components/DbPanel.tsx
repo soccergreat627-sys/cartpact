@@ -198,7 +198,7 @@ export function DbPanel({ snapshot, changes, turns, viewTurn, onViewTurn, liveTu
   return (
     <section className="col">
       <div className="col-h">
-        <h2>{t("database")}</h2>
+        <h2><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8.5" ry="3.5"/><path d="M3.5 6v12c0 4.7 17 4.7 17 0V6m-17 6c0 4.7 17 4.7 17 0"/></svg>{t("database")}</h2>
         <div className="tabs">
           <button className={tab === "business" ? "on" : ""} onClick={() => setTab("business")}>{t("business")}</button>
           <button className={tab === "state" ? "on" : ""} onClick={() => setTab("state")}>

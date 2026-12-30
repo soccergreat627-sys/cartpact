@@ -41,7 +41,11 @@ python -B -m evaluation.harness.v10_report
 
 同一个回归脚本也接受 `fixed`、`safety` 和 `revocation`。旧驱动只识别 v9 路径，适配层先逐轮断言实际命中 v10，再仅转写驱动读取的路径标签。合成输入、数据库期望、评分和模型输出保持不变。可查 [回归适配层](../evaluation/harness/v10_regress.py#L29)。
 
-## 复跑真实 GLM 需要的条件
+## 配置兼容性
+
+启动当前零售服务时，功能开关使用 `CARTPACT_` 前缀，例如 `CARTPACT_V10=1`。完整开关列表见下文。新名称优先，缺失时兼容旧名称。历史评测驱动和冻结清单仍使用下文列出的原环境变量，复核时使用单独环境，避免与当前服务配置混用。见 [配置读取](../core/cartpact_config.py)。
+
+## 复跑历史 GLM 评测的条件
 
 - [glm_batch](../evaluation/harness/glm_batch.py) 负责冻结配置和代码指纹。需要本地 τ² 源码、零售数据及其 Python 环境、项目环境、公开数据许可和本机解密的凭据。运行会计费。每个对照使用独立目录和新会话，不要把已确认的旧会话切换控制器后继续操作。
 - 英文零售服务需配置规划与确认客户端、Skill 库并关闭支持模式，详见 [enabled](../agents/v7_planner.py#L51)。下列开关均加前缀 `ORDERWEAVE_` 并设为 1。依次为 `GUIDED_TOOLS`、`SERVICE_V2`、`TASKS_V3`、`FLOW_V4`、`COMPOSE_V5`、`STATE_V6`、`SEQUENCE_V62`、`V7`、`V8`、`V9`、`V10`。核对日志里的 `response_guard.v7.path` 为 `v10`。V9.4 对照使用原快照并关闭 V10。

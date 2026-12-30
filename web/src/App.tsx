@@ -43,10 +43,11 @@ function useReplay(dispatch: (e: LiveEvent) => void, reset: () => void) {
 }
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>(() => readPref("ow.lang", "en"));
+  const [lang, setLang] = useState<Lang>(() => readPref("cartpact.lang", "en"));
+  useEffect(() => { document.documentElement.lang = lang === "zh" ? "zh-CN" : "en"; }, [lang]);
   return (
     <LangContext.Provider value={lang}>
-      <Console lang={lang} setLang={(l) => { setLang(l); writePref("ow.lang", l); }} />
+      <Console lang={lang} setLang={(l) => { setLang(l); writePref("cartpact.lang", l); }} />
     </LangContext.Provider>
   );
 }
@@ -56,8 +57,8 @@ function Console({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) 
   const [state, rawDispatch] = useReducer(reducer, emptyState);
   const dispatch = useCallback((event: LiveEvent) => rawDispatch({ type: "event", event }), []);
   const reset = useCallback(() => rawDispatch({ type: "reset" }), []);
-  const [source, setSource] = useState<Source>(() => readPref("ow.source", "replay"));
-  const [agentMode, setAgentMode] = useState<string>(() => readPref<string>("ow.mode", "multi"));
+  const [source, setSource] = useState<Source>(() => readPref("cartpact.source", "replay"));
+  const [agentMode, setAgentMode] = useState<string>(() => readPref<string>("cartpact.mode", "multi"));
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [greeting, setGreeting] = useState("Hi! How can I help you today?");
   const [scenario, setScenario] = useState<Scenario | null>(null);
@@ -140,12 +141,12 @@ function Console({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) 
     replay.setPlaying(false);
     reset(); setScenario(null); setPinnedTurn(null); setPinnedSnap(null);
     if (next === "replay") { closeLive(); setReplayKey(""); api.replays().then((r) => setReplays(r.items)).catch(() => undefined); }
-    setSource(next); writePref("ow.source", next);
+    setSource(next); writePref("cartpact.source", next);
   }
 
   function newSession(mode: string = agentMode) {
     closeLive(); reset(); setScenario(null); setPinnedTurn(null); setPinnedSnap(null);
-    setAgentMode(mode); writePref("ow.mode", mode);
+    setAgentMode(mode); writePref("cartpact.mode", mode);
   }
 
   const turns = state.turns;
@@ -161,10 +162,24 @@ function Console({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) 
   const running = !!last?.running;
   const mode = state.session?.mode || agentMode;
 
+  function restartReplay() {
+    setPinnedTurn(null);
+    setPinnedSnap(null);
+    replay.restart();
+  }
+
   const replayBar = (
     <div className="replay-bar">
-      <button className="btn" onClick={() => replay.setPlaying(!replay.playing)}>{replay.playing ? `❚❚ ${t("pause")}` : `▶ ${t("play")}`}</button>
-      <button className="btn" onClick={replay.restart}>↺</button>
+      <button className="btn" disabled={!replay.events.length}
+        onClick={() => replay.index === replay.events.length ? restartReplay() : replay.setPlaying(!replay.playing)}>
+        <svg aria-hidden="true" viewBox="0 0 20 20"><path d={replay.playing ? "M4 3h4v14H4zm8 0h4v14h-4z" : "M5 3v14l12-7z"} /></svg>
+        {replay.playing ? t("pause") : t("play")}
+      </button>
+      <button className="btn" disabled={!replay.events.length} onClick={restartReplay} aria-label={t("restart")} title={t("restart")}>
+        <svg aria-hidden="true" viewBox="0 0 20 20">
+          <path d="M3 3v5h5M3 8A7 7 0 1 1 4 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
       <div className="progress"><i style={{ width: `${replay.events.length ? (replay.index / replay.events.length) * 100 : 0}%` }} /></div>
       <div className="seg">
         {[1, 2, 4].map((s) => <button key={s} className={replay.speed === s ? "on" : ""} onClick={() => replay.setSpeed(s)}>{s}×</button>)}
@@ -175,7 +190,7 @@ function Console({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) 
   return (
     <div className="app">
       <header className="topbar">
-        <div className="brand"><img src="/logo.svg" alt="" /><b>OrderWeave</b><span>{t("console")}</span></div>
+        <div className="brand"><img src="/logo.svg" alt="" /><b>CartPact</b><span>{t("console")}</span></div>
         <div className="seg">
           <button className={source === "live" ? "on" : ""} onClick={() => switchSource("live")}>{t("live")}</button>
           <button className={source === "replay" ? "on" : ""} onClick={() => switchSource("replay")}>{t("replay")}</button>
@@ -197,10 +212,10 @@ function Console({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) 
         )}
         <div className="spacer" />
         <div className={"status-dot" + (running ? "" : " idle")}><i />{running ? `${t("turn") === "第" ? `第 ${last.n} 轮` : `Turn ${last.n}`} · ${t("running")}` : mode === "single" ? t("single") : t("multi")}</div>
-        <div className="meter">
+        <div className="meter" title={source === "replay" ? t("replayHint") : undefined}>
           <span>{t("turns")} <b>{turns.length}</b></span>
           <span>{t("modelCalls")} <b>{modelCalls}</b></span>
-          <span>{t("cost")} <b className="mono">¥{state.cost.toFixed(3)}</b></span>
+          <span>{source === "replay" ? t("recordedCost") : t("cost")} <b className="mono">¥{state.cost.toFixed(3)}</b></span>
         </div>
         <div className="seg">
           <button className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>EN</button>
@@ -220,7 +235,7 @@ function Console({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) 
           sessionId={source === "live" ? state.session?.id : undefined} flashSeq={flashSeq} />
 
         <section className="col">
-          <div className="col-h"><h2>{t("trace")}</h2><small>LangGraph · {mode === "single" ? t("single") : t("multi")}</small></div>
+          <div className="col-h"><h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8v8m0-4h9q3 0 3-3V8"/><circle cx="6" cy="5" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="6" cy="19" r="3"/></svg>{t("trace")}</h2><small>LangGraph · {mode === "single" ? t("single") : t("multi")}</small></div>
           <GraphView graph={graph} turn={traceTurn} />
           {turns.length > 0 && (
             <div className="turn-tabs">
