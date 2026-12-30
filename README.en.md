@@ -153,8 +153,8 @@ Keep `user_id` and `conv_id` unchanged across turns. Take sandbox identities fro
 
 [Open the interactive workspace](https://soccergreat627-sys.github.io/cartpact/console/). The interface is in Chinese. Live sessions and recorded retail messages use English.
 
-- **Task timeline** compares four pairs of recorded V9.4 and V10.2 runs. Select a turn or version to inspect each order and its final score.
-- **Approval experiment** lets you choose between two recorded outcomes. Compare order IDs, authorization and sandbox refunds after a cancellation is approved or withdrawn.
+- **Order workflow** compares four pairs of recorded V9.4 and V10.2 runs. Select a turn or version to inspect each order and its final score.
+- **Confirm or withdraw** lets you choose between two recorded outcomes. Compare order IDs, authorization and sandbox refunds after a cancellation is approved or withdrawn.
 - **Replay** includes one V10 session and five upstream recordings. Select a turn to inspect transaction changes, snapshots, model calls and tool events.
 - **Live sandbox** runs locally with a separate SQLite database per session. Edit a suggested English request and send it. Recordings default to `data/web-sessions/<id>/events.jsonl`. Keep personal sessions private.
 

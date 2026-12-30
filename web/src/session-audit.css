@@ -1,0 +1,208 @@
+/* Session review uses the same numbered sequence before and after the first request. */
+.session-page .ledger,
+.session-page .chat-card {
+  min-width: 0;
+}
+
+.ledger .round {
+  color: var(--sub);
+  background: none;
+  font-size: 13px;
+  padding: 0;
+}
+
+.ledger .outcome {
+  display: block;
+  background: none;
+  padding: 16px 0;
+  margin: 14px 0 0;
+  border-radius: 0;
+  border-block: 1px solid var(--line);
+}
+
+.ledger .outcome h3 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.ledger .outcome p,
+.ledger .outcome code {
+  color: var(--sub);
+  opacity: 1;
+}
+
+.ledger .audit {
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ledger .audit-step {
+  min-height: 0;
+  padding-bottom: 18px;
+}
+
+.ledger .audit-step:last-child {
+  padding-bottom: 0;
+}
+
+.ledger .audit-step:not(:last-child)::before {
+  background: var(--line);
+}
+
+.ledger .step-number {
+  flex: 0 0 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #cbd4e2;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub);
+}
+
+.ledger .audit-step p,
+.ledger .audit-next {
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ledger .audit-next {
+  margin: -4px 0 18px;
+}
+
+.ledger .turn-meter {
+  gap: 6px 14px;
+  margin-top: 18px;
+  font-size: 12px;
+}
+
+.ledger .inspect-links {
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+}
+
+.ledger .inspect-links button {
+  border-color: var(--line);
+  background: white;
+  border-radius: 6px;
+  color: var(--ink);
+}
+
+.ledger .inspect-links button:hover {
+  background: var(--soft);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.ledger.standby {
+  display: block;
+  justify-items: stretch;
+  min-height: 0;
+  text-align: left;
+}
+
+.ledger.standby h2 {
+  font-size: 17px;
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ledger.standby .audit {
+  margin-bottom: 0;
+}
+
+.session-page .local-guide h1 {
+  margin-top: 0;
+}
+
+.chat-card .user-body {
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 8px;
+}
+
+.chat-card .dialogue > section + section {
+  border-top-style: solid;
+}
+
+.chat-card .kickoff {
+  padding-top: 10px;
+}
+
+.chat-card .quick-pick,
+.chat-card .presets button {
+  border-radius: 7px;
+}
+
+.chat-card .quick-pick {
+  background: var(--soft);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.chat-card .quick-pick:hover,
+.chat-card .presets button:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.chat-card .suggestions button {
+  padding-block: 5px;
+}
+
+@media (max-width: 740px) {
+  .chat-card:has(.player) > .between:first-child {
+    order: -2;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .chat-card .player {
+    order: -1;
+    margin-top: 0;
+    min-height: 56px;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 520px) {
+  .ledger .audit-step p,
+  .ledger .outcome p,
+  .ledger .audit-next,
+  .session-page .dialogue .conversation,
+  .chat-card .user-body {
+    font-size: 14px;
+  }
+
+  .ledger .inspect-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .ledger .inspect-links:has(button:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ledger .inspect-links button {
+    padding-inline: 3px;
+    min-height: 42px;
+  }
+
+  .chat-card .presets {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-card .presets b,
+  .chat-card .quick-pick b {
+    font-size: 14px;
+  }
+
+  .chat-card .presets small,
+  .chat-card .quick-pick small {
+    font-size: 12px;
+  }
+}

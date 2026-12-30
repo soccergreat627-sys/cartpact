@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api, isPages, replayTitle } from "./api";
-import { Icon, type IconName } from "./Art";
+import { Icon } from "./Art";
 import { Player, Source, JsonBlock, Drawer, repo, pad } from "./Shared";
 import { evidence } from "./evidence";
 import { countKinds, formatCost, type Turn, type State } from "./model";
 import { useSessions } from "./useSessions";
+import "./session-audit.css";
 
 type SessionTools = ReturnType<typeof useSessions>;
 type InspectorTab = "changes" | "snapshot" | "trace" | "search";
@@ -13,12 +14,6 @@ const titles: Record<InspectorTab, string> = {
   snapshot: "数据快照",
   trace: "模型与工具",
   search: "搜索沙箱",
-};
-const icons: Record<InspectorTab, IconName> = {
-  changes: "list",
-  snapshot: "db",
-  trace: "code",
-  search: "search",
 };
 const groupNames: Record<string, string> = {
   orders: "订单",
@@ -195,85 +190,73 @@ function Inspector({
 
 function Ledger({ state, t, live }: { state: State; t: Turn; live: boolean }) {
   const [tab, open] = useState<InspectorTab | null>(null);
-  const proof = evidence(state, t.n, "zh"),
-    counts = countKinds(t);
+  const proof = evidence(state, t.n, "zh");
+  const counts = countKinds(t);
+  const latest = t.n === state.turns.at(-1)?.n;
+  // Keep full references for mixed transactions, where the same turn may contain
+  // both a committed order and a different pending proposal.
+  const single = proof.tasks.length <= 1 && proof.pending.length + proof.writes.length <= 1;
+  const repeated = new Set(single ? proof.detail.split(" · ") : []);
+  const steps = proof.audit.map((step) => {
+    const details = step.detail.split(" · ").filter((part) => !repeated.has(part));
+    if (single && details.includes(proof.opId)) repeated.add(proof.opId);
+    const label = proof.writes.length === 1 && step.label === proof.title ? "已写入沙箱" : step.label;
+    return { ...step, label, detail: details.join(" · ") };
+  });
+  const showOperation = proof.opId && !steps.some((step) => step.detail.includes(proof.opId));
+  const next = !live && !latest
+    ? "切到下一轮，查看客户的回复。"
+    : live && latest && !t.running && !t.error && proof.pending.length
+      ? "核对预览后，可确认、修改或撤回请求。"
+      : "";
+
   return (
     <aside className="card ledger">
       <div className="between">
         <h2>交易核对</h2>
         <span className="round">第 {pad(t.n)} 轮</span>
       </div>
-      <div className={"outcome " + proof.phase}>
-        <Icon
-          name={
-            proof.phase === "written"
-              ? "done"
-              : proof.phase === "pending"
-                ? "clock"
-                : proof.phase === "error"
-                  ? "warn"
-                  : "layers"
-          }
-          size={21}
-        />
-        <div>
-          <h3>{proof.title}</h3>
-          <p>{proof.detail}</p>
-          {proof.opId && <code>{proof.opId}</code>}
-        </div>
+      <div className={"outcome " + proof.phase} aria-live="polite">
+        <h3>{proof.title}</h3>
+        {proof.detail && <p>{proof.detail}</p>}
+        {showOperation && <code>{proof.opId}</code>}
       </div>
-      <div className="audit">
-        {proof.audit.map((a) => (
-          <div key={a.id} className={"audit-step " + a.tone}>
-            <i>
-              <Icon
-                name={
-                  a.tone === "ok"
-                    ? "check"
-                    : a.tone === "pending"
-                      ? "clock"
-                      : a.tone === "error"
-                        ? "warn"
-                        : "layers"
-                }
-                size={13}
-              />
-            </i>
-            <div>
-              <b>{a.label}</b>
-              <p>{a.detail}</p>
-            </div>
-          </div>
-        ))}
-      </div>
+      {steps.length > 0 && (
+        <ol className="audit" aria-label="本轮处理步骤">
+          {steps.map((step, i) => (
+            <li key={step.id} className={"audit-step " + step.tone}>
+              <span className="step-number" aria-hidden="true">{i + 1}</span>
+              <div>
+                <b>{step.label}</b>
+                {step.detail && <p>{step.detail}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+      {next && <p className="audit-next">{next}</p>}
       {proof.tasks.length > 1 && (
         <details className="fold">
           <summary>关联任务 · {proof.tasks.length}</summary>
           {proof.tasks.map((r, i) => (
             <p key={i}>
-              {r.orderId} · {r.label} · {r.statusLabel}
+              {[r.orderId, r.label, r.statusLabel].filter(Boolean).join(" · ")}
             </p>
           ))}
         </details>
       )}
       <div className="turn-meter">
-        <span>
-          模型 <b>{counts.model || 0}</b>
-        </span>
-        <span>
-          工具 <b>{counts.tool || 0}</b>
-        </span>
-        {t.latency != null && <span>{(t.latency / 1000).toFixed(1)} s</span>}
+        <span>模型调用 {counts.model || 0} 次</span>
+        <span>工具调用 {counts.tool || 0} 次</span>
+        {t.latency != null && <span>{(t.latency / 1000).toFixed(1)} 秒</span>}
         {t.cost != null && <span title="原始运行估算费用">¥{formatCost(t.cost)}</span>}
       </div>
       <div className="inspect-links">
         {(Object.keys(titles) as InspectorTab[])
           .filter((k) => live || k !== "search")
           .map((k) => (
-            <button key={k} onClick={() => open(k)}>
-              <Icon name={icons[k]} size={16} />
+            <button key={k} aria-haspopup="dialog" onClick={() => open(k)}>
               {titles[k]}
-              <Icon name="next" size={14} />
             </button>
           ))}
       </div>
@@ -312,9 +295,7 @@ function Dialogue({
             <span>客户</span>
           </div>
           <div className="user-body">{row.message}</div>
-          <div className="agent-title">
-            <img src={import.meta.env.BASE_URL + "logo.svg"} alt="" width="21" /> CartPact
-          </div>
+          <div className="agent-title">CartPact</div>
           <p className="conversation">
             {row.error || row.response || (row.running ? "正在处理…" : "本轮未返回文本。")}
           </p>
@@ -334,7 +315,6 @@ function Replay({ store, enabled }: { store: SessionTools; enabled: boolean }) {
     <>
       <div className="page-title">
         <div>
-          <div className="eyebrow">运行记录 · 只读</div>
           <h1>对话回放</h1>
         </div>
         <select
@@ -366,7 +346,7 @@ function Replay({ store, enabled }: { store: SessionTools; enabled: boolean }) {
             <section className="card chat-card">
               <div className="between">
                 <h2>对话原文</h2>
-                <span className="hint">回放不调用模型</span>
+                <span className="hint">只读回放，不调用模型</span>
               </div>
               <Dialogue rows={s.turns.slice(0, i + 1)} index={i} select={seek} pending="" />
               <Player key={replayKey} go={seek} index={i} count={s.turns.length} enabled={enabled}>
@@ -387,7 +367,7 @@ function Replay({ store, enabled }: { store: SessionTools; enabled: boolean }) {
             <Ledger state={s} t={turn} live={false} key={replayKey + ":" + turn.n} />
           </div>
           <p className="hint">
-            费用和耗时来自对应录制。模型、工具按已记录的调用计数，程序内的业务读写会单独显示在写入明细中。
+            费用和耗时来自原始录制。业务数据的变更可在「写入明细」中查看。
           </p>
         </>
       ) : (
@@ -441,13 +421,13 @@ function Live({ store }: { store: SessionTools }) {
     field.current?.focus();
   }
   const preview = proof?.pending[0];
+  const prompts = suggestions.filter((message) => !/^yes/i.test(message));
   const confirmable =
     preview && proof?.pending.length === 1 && i === s.turns.length - 1 && !busy && !active?.error;
   return (
     <>
       <div className="page-title">
         <div>
-          <div className="eyebrow">本地 · 独立订单库</div>
           <h1>实时沙箱</h1>
         </div>
         <div className="actions">
@@ -466,7 +446,6 @@ function Live({ store }: { store: SessionTools }) {
             ))}
           </div>
           <button className="btn white" onClick={() => reset()} disabled={busy}>
-            <Icon name="plus" />
             新建会话
           </button>
         </div>
@@ -483,8 +462,7 @@ function Live({ store }: { store: SessionTools }) {
             <Dialogue rows={s.turns} index={i} select={seek} pending={pendingMessage} />
           ) : (
             <div className="kickoff">
-              <h3>从哪笔请求开始？</h3>
-              <p>选一个示例填入输入框。你可以直接编辑，按 Enter 发送。</p>
+              <p>选择示例或输入英文请求，按 Enter 发送。</p>
               <button
                 className="quick-pick"
                 onClick={() => {
@@ -492,12 +470,10 @@ function Live({ store }: { store: SessionTools }) {
                   fill(dual);
                 }}
               >
-                <Icon name="fork" />
                 <span>
                   <b>一次取消两笔订单</b>
-                  <small>分别确认，试着在第二笔改口</small>
+                  <small>逐笔确认，第二笔可撤回</small>
                 </span>
-                <Icon name="arrow" />
               </button>
               <div className="presets">
                 {scenarios.map((r) => (
@@ -541,23 +517,22 @@ function Live({ store }: { store: SessionTools }) {
           ) : scenario &&
             s.turns.length &&
             !busy &&
-            suggestions.length &&
+            prompts.length &&
             !active?.error &&
             !proof?.writes.length ? (
             <div className="suggestions">
-              {suggestions
-                .filter((m) => !/^yes/i.test(m))
-                .map((m) => (
-                  <button key={m} onClick={() => fill(m)}>
-                    {m}
-                  </button>
-                ))}
+              {prompts.map((message) => (
+                <button key={message} onClick={() => fill(message)}>
+                  {message}
+                </button>
+              ))}
             </div>
           ) : null}
           <div className="compose">
             <textarea
               ref={field}
-              placeholder="用英文输入请求，可随时补充或改口…"
+              aria-label="发送给客服的消息"
+              placeholder="用英文输入请求…"
               rows={3}
               maxLength={4000}
               value={draft}
@@ -582,27 +557,28 @@ function Live({ store }: { store: SessionTools }) {
         {t ? (
           <Ledger key={t.n} t={t} state={s} live />
         ) : (
-          <aside className="card standby">
-            <div className="symbol">
-              <Icon name="done" size={32} />
-            </div>
-            <h2>逐笔核对交易</h2>
-            <p>
-              请求发出后，查看订单预览、用户授权和沙箱写入的先后顺序。点选任意一轮，检查当时的数据和模型输入输出。
-            </p>
-            <div className="guide-steps">
-              {["发送请求，检查预览", "确认或改口，观察状态", "对比快照，核对写入"].map((x, n) => (
-                <span key={x}>
-                  <b>{pad(n + 1)}</b>
-                  {x}
-                </span>
+          <aside className="card ledger standby">
+            <h2>交易核对</h2>
+            <ol className="audit" aria-label="沙箱操作步骤">
+              {[
+                ["发送请求", "按订单说明提出请求，等待客服回复。"],
+                ["核对预览", "检查订单和金额，决定确认、修改还是撤回。"],
+                ["查看结果", "点选对话轮次，核对当时的数据变更。"],
+              ].map(([title, detail], i) => (
+                <li key={title} className="audit-step">
+                  <span className="step-number" aria-hidden="true">{i + 1}</span>
+                  <div>
+                    <b>{title}</b>
+                    <p>{detail}</p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </aside>
         )}
       </div>
       <p className="hint">
-        使用英文沙箱场景。消息会发送给配置的模型并产生费用，录制保存在本机。切换智能体将新建会话。请勿填写真实个人信息。
+        发送消息会调用已配置的模型并产生费用。录制保存在本机，请勿输入真实个人信息。切换智能体会新建会话。
       </p>
     </>
   );
@@ -610,11 +586,8 @@ function Live({ store }: { store: SessionTools }) {
 function LocalGuide() {
   return (
     <div className="local-guide card">
-      <div className="symbol">
-        <Icon name="live" size={28} />
-      </div>
       <h1>在本机开启实时沙箱</h1>
-      <p>在线演示只读取脱敏记录。要自己发消息，请在本地配置模型和模拟订单，密钥仅保存在你的服务端。</p>
+      <p>在线版只展示脱敏记录。要发送消息，请先在本地配置模型和模拟订单，密钥保留在服务端。</p>
       <Source url={repo + "#local-console"}>查看安装和配置步骤</Source>
       <JsonBlock data={"uv run python -m api.web_console"} />
       <a
@@ -631,7 +604,7 @@ function LocalGuide() {
 export function Sessions({ screen }: { screen: string }) {
   const store = useSessions();
   return (
-    <main className="shell" hidden={screen !== "live" && screen !== "replay"}>
+    <main className="shell session-page" hidden={screen !== "live" && screen !== "replay"}>
       <div hidden={screen !== "replay"}>
         <Replay store={store} enabled={screen === "replay"} />
       </div>

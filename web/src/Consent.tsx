@@ -1,215 +1,188 @@
 import { useState } from "react";
-import { Icon } from "./Art";
 import { trials, type TrialTurn } from "./consentTrials";
-import { Drawer, Source, repo } from "./Shared";
+import { Drawer, repo } from "./Shared";
 import { isPages } from "./api";
+import "./consent.css";
 
-export function DeskItem({ chair }: { chair: boolean }) {
+type Branch = keyof typeof trials;
+type Order = TrialTurn["orders"][number];
+
+const products: Record<string, { name: string; price: number }> = {
+  "#W5183325": { name: "机械键盘与灯泡", price: 316.6 },
+  "#W8770097": { name: "红色办公椅", price: 544.29 },
+};
+const stages = ["提出请求", "确认第一笔", "核对结果"];
+const money = (n: number) => "$" + n.toFixed(2);
+const total = (turn: TrialTurn) => money(turn.orders.reduce((sum, item) => sum + item.refund, 0));
+
+function status(order: Order) {
+  if (order.status === "cancelled") return "已取消";
+  if (order.actionStatus === "displayed") return "取消待确认";
+  if (order.actionStatus === "cancelled") return "已撤回，待发货";
+  return "待发货";
+}
+
+function Orders({ turn, previous }: { turn: TrialTurn; previous?: TrialTurn }) {
   return (
-    <svg aria-hidden className="desk" viewBox="0 0 120 120">
-      {chair ? (
-        <g strokeLinecap="round" strokeLinejoin="round">
-          <path fill="none" d="M56 67v26M29 99l27-6 29 8M54 93l-6 13" stroke="#202e57" strokeWidth="5" />
-          {[29, 48, 85].map((x, i) => (
-            <circle key={x} cx={x} cy={[103, 109, 105][i]} r="4" fill="#263453" />
-          ))}
-          <path d="m25 23 9 39 40 8-7-44q0-6-11-8l-23-5q-11-2-8 10" fill="#a32738" />
-          <path d="m32 24 9 34 37 8-7-42q0-6-11-8l-20-5q-11-2-8 13" fill="#f45650" />
-          <path d="m38 22 7 29 28 7-6-34Z" fill="#ff8580" />
-          <path d="m29 59 33-5 33 13v8l-34 9-32-14Z" fill="#9d263c" />
-          <path d="m29 59 33-8 33 13-34 9Z" fill="#ff6455" />
-          <path fill="none" stroke="#303756" strokeWidth="4" d="M40 66 29 47l20 6M81 65l-4-20 15 5" />
-        </g>
-      ) : (
-        <g transform="rotate(-12 60 70)">
-          <path d="M84 62v9h11v-9c0-7 11-10 11-23a17 17 0 0 0-34 0c0 14 12 17 12 23" fill="#f3af20" />
-          <ellipse cx="89" cy="38" rx="11" ry="12" fill="#ffe782" />
-          <path d="M82 65h15m-14 5h13" stroke="#596485" strokeWidth="4" />
-          <rect x="9" y="54" width="96" height="49" rx="6" fill="#263457" />
-          <rect x="9" y="49" width="96" height="49" rx="6" fill="#6171a0" />
-          {[0, 1, 2, 3].map((r) =>
-            Array.from({ length: r === 3 ? 5 : 9 }, (_, n) => (
-              <rect
-                key={n}
-                x={15 + n * 9.5 + (r === 3 && n >= 3 ? 38 : 0)}
-                y={55 + r * 10}
-                width={r === 3 && n === 2 ? 45 : 7.6}
-                height="7.7"
-                rx="1.6"
-                fill={n === 0 && r === 0 ? "#fea976" : n % 8 === 0 ? "#90cfff" : "#ecf4ff"}
-              />
-            )),
-          )}
-        </g>
-      )}
-    </svg>
+    <table className="consent-orders" aria-label={`第 ${turn.turn} 轮订单变化`}>
+      <thead>
+        <tr>
+          <th scope="col">商品与订单号</th>
+          <th scope="col">订单金额</th>
+          <th scope="col">{previous ? "上轮状态" : "初始状态"}</th>
+          <th scope="col">本轮状态</th>
+          <th scope="col">累计退款记录</th>
+        </tr>
+      </thead>
+      <tbody>
+        {turn.orders.map((item) => {
+          const product = products[item.order];
+          const before = previous?.orders.find((o) => o.order === item.order);
+          const submitted = item.status === "cancelled";
+          const waiting = item.actionStatus === "displayed";
+          return (
+            <tr key={item.order}>
+              <th scope="row">
+                {product.name}
+                <code>{item.order}</code>
+              </th>
+              <td className="consent-price">{money(product.price)}</td>
+              <td className="consent-before">{before ? status(before) : "待发货"}</td>
+              <td className="consent-now">
+                <span aria-hidden="true">→</span>
+                <strong className={submitted ? "consent-written" : waiting ? "consent-waiting" : ""}>
+                  {status(item)}
+                </strong>
+              </td>
+              <td className="consent-refund">
+                <span>累计退款记录</span>
+                {money(item.refund)}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
   );
 }
 
-const heading = ["一条消息，两笔取消请求", "第一笔已取消，第二笔还要确认", "第二笔的决定已记录"];
-const money = (n: number) => "$" + n.toFixed(2);
-const chairId = "#W8770097";
-function line(turn: TrialTurn, n: number) {
-  const item = turn.orders.find((o) => o.order === chairId);
-  return n === 0
-    ? "客户误下了两笔订单。系统只展示第一笔操作，数据库中的订单均未改动。"
-    : n === 1
-      ? "客户同意取消键盘和灯泡。办公椅有独立的操作编号。请替客户决定，要不要取消办公椅？"
-      : item?.status === "cancelled"
-        ? "客户单独同意取消办公椅。第二笔写入成功，第一笔没有重复执行。"
-        : "客户临时改口，撤回办公椅的取消申请。第一笔保持已取消，办公椅仍待发货。";
-}
-export default function Consent({ live }: { live: () => void }) {
-  const [branch, choose] = useState<"yes" | "no">("no"),
-    [n, go] = useState(1),
-    [more, show] = useState(false);
-  const t = trials[branch][n],
-    orderIds = ["#W5183325", chairId];
-  const sum = (i: "yes" | "no") => trials[i][2].orders.reduce((a, b) => a + b.refund, 0);
-  const decide = (d: "yes" | "no") => {
-    choose(d);
-    go(2);
-  };
+function Transcript({ turns, close }: { turns: TrialTurn[]; close: () => void }) {
   return (
-    <main className="shell">
+    <Drawer title="原始对话与回执" close={close}>
+      {turns.map((turn) => (
+        <section className="consent-log" key={turn.turn}>
+          <div className="between">
+            <h3>第 {turn.turn} 轮</h3>
+            <span className="hint">模型调用 {turn.modelCalls} 次</span>
+          </div>
+          <b>客户</b>
+          <p lang="en">{turn.message}</p>
+          <b>客服</b>
+          <p lang="en">{turn.response}</p>
+          <b>本轮写入订单　{turn.writes.join("、") || "无"}</b>
+          {turn.orders.map((item) => (
+            <div key={item.order} className="consent-record">
+              <code>{item.order}</code>　{item.status}　累计退款记录 {money(item.refund)}
+              <br />
+              {item.operation ? <code>{item.operation}　{item.actionStatus}</code> : "尚未生成操作编号"}
+            </div>
+          ))}
+        </section>
+      ))}
+    </Drawer>
+  );
+}
+
+export default function Consent({ live }: { live: () => void }) {
+  const [branch, setBranch] = useState<Branch>("no");
+  const [index, go] = useState(1);
+  const [more, show] = useState(false);
+  const turns = trials[branch];
+  const turn = turns[index];
+  const alternative = branch === "yes" ? "no" : "yes";
+  const title = [
+    "客户想取消两笔订单",
+    "第一笔已取消，办公椅也要取消吗？",
+    branch === "yes" ? "两笔订单都已取消" : "已撤回第二笔申请，办公椅仍待发货",
+  ][index];
+  const detail = [
+    "先确认机械键盘与灯泡的取消申请。两笔订单目前都在等待发货。",
+    "第一笔的确认只对键盘和灯泡生效。请单独决定是否取消办公椅。",
+    branch === "yes" ? "本轮只取消了办公椅，第一笔没有重复提交。" : "本轮没有修改订单，第一笔仍为已取消。",
+  ][index];
+
+  function decide(next: Branch) {
+    setBranch(next);
+    go(2);
+  }
+
+  return (
+    <main className="shell consent-page">
       <div className="page-title">
         <div>
-          <div className="eyebrow">V10 · 逐笔授权</div>
-          <h1>确认一笔，会连带取消另一笔吗？</h1>
+          <h1>确认与撤回</h1>
+          <p>模拟订单演示。选择只会切换沙箱回放，不会取消真实订单或触发退款。</p>
         </div>
         <button className="btn white" onClick={live}>
-          <Icon name="live" />
           {isPages ? "在本地复现" : "自己发消息"}
         </button>
       </div>
-      <div className="trial-layout">
-        <section className="card scenario-board">
-          <div className="between">
-            <h2>两笔订单</h2>
-            <span className="pill fresh">沙箱快照 · 第 {n + 1} 轮</span>
-          </div>
-          <div className="goods-grid">
-            {orderIds.map((id, i) => {
-              const o = t.orders.find((s) => s.order === id)!;
-              const pending = o.status !== "cancelled";
-              return (
-                <article
-                  key={id}
-                  className={(n === 1 && i === 1 ? "accent " : "") + (pending ? "" : "complete")}
-                >
-                  <div className="item-visual">
-                    <DeskItem chair={!!i} />
-                    <span className={"pill " + (pending ? "hold" : "done")}>
-                      {pending ? "待发货" : "已取消"}
-                    </span>
-                  </div>
-                  <h3>{i ? "红色办公椅" : "机械键盘与灯泡"}</h3>
-                  <code>{o.order}</code>
-                  <div className="sum">
-                    <small>订单金额</small>
-                    <b>{i ? "$544.29" : "$316.60"}</b>
-                  </div>
-                  <div className="sum">
-                    <small>退款记录</small>
-                    <b>{money(o.refund)}</b>
-                  </div>
-                  <div className="op-code">{o.operation || "尚无操作编号"}</div>
-                </article>
-              );
-            })}
-          </div>
-          <div className="between transaction">
-            <span>
-              本轮写入订单 <b>{t.writes.length}</b> 笔
-            </span>
-            <button className="textlink" onClick={() => show(true)}>
-              查看原始对话与回执 <Icon name="arrow" />
+
+      <section className="card consent-panel" aria-label="逐笔确认">
+        <div className="consent-stages" role="group" aria-label="切换轮次">
+          {stages.map((stage, i) => (
+            <button
+              key={stage}
+              aria-current={i === index ? "step" : undefined}
+              disabled={i === 2 && index !== 2}
+              onClick={() => go(i)}
+            >
+              {i + 1}. {stage}
             </button>
-          </div>
-        </section>
-        <aside className="card branch">
-          <div className="steps">
-            {["提出请求", "逐笔确认", "核对结果"].map((s, i) => (
-              <button
-                className={i === n ? "on" : ""}
-                disabled={i === 2 && n !== 2}
-                key={s}
-                onClick={() => go(i)}
-              >
-                <b>{i + 1}</b>
-                {s}
-              </button>
-            ))}
-          </div>
-          <div aria-live="polite">
-            <h2>{heading[n]}</h2>
-            <p>{line(t, n)}</p>
-          </div>
-          {n === 0 ? (
-            <button className="btn primary" onClick={() => go(1)}>
-              确认取消第一笔
-              <Icon name="arrow" />
-            </button>
-          ) : n === 1 ? (
-            <div className="choices">
-              <button className="btn primary" onClick={() => decide("no")}>
-                改口，保留办公椅 <Icon name="fork" />
-              </button>
-              <button className="btn white" onClick={() => decide("yes")}>
-                确认，也取消办公椅 <Icon name="check" />
-              </button>
-            </div>
-          ) : (
-            <>
-              <div className="branch-totals">
-                {(["no", "yes"] as const).map((v) => (
-                  <button key={v} aria-pressed={branch === v} onClick={() => decide(v)}>
-                    <small>{v === "no" ? "仅取消第一笔" : "两笔都取消"}</small>
-                    <b>{money(sum(v))}</b>
-                  </button>
-                ))}
-              </div>
-              <button className="btn white" onClick={() => go(1)}>
-                <Icon name="reset" />
-                重新选择
-              </button>
-            </>
-          )}
-        </aside>
-      </div>
-      <div className="prose">
-        <h3>为什么两笔交易不会一起提交？</h3>
-        <p>
-          第一轮只生成第一笔预览。第二轮的确认只授权这笔预览，随后生成的新预览有独立的操作编号。对比两条分支，差额恰好是一把椅子的价格。
-        </p>
-        <p>
-          这里回放两次智谱 GLM
-          的真实沙箱运行。前两轮客户输入一致，第三轮选择不同。切换分支会加载对应运行的记录，编号可能不同。页面只读，金额来自模拟交易记录。
-        </p>
-        <Source url={repo + "/blob/main/agents/v10_consent.py"}>查看授权校验</Source>
-      </div>
-      {more && (
-        <Drawer title="会话记录与订单状态" close={() => show(false)}>
-          {trials[branch].slice(0, n + 1).map((row) => (
-            <section key={row.turn} className="trial-log">
-              <div className="between">
-                <h3>第 {row.turn} 轮</h3>
-                <span className="pill">{row.modelCalls} 次模型调用</span>
-              </div>
-              <p className="quoted">{row.message}</p>
-              <p className="conversation">{row.response}</p>
-              {row.orders.map((o) => (
-                <div key={o.order} className="op-code">
-                  {o.order} · {o.status} · {money(o.refund)}
-                  <br />
-                  {o.operation} {o.actionStatus}
-                </div>
-              ))}
-              <b>本轮写入　{row.writes.join("、") || "无"}</b>
-            </section>
           ))}
-        </Drawer>
-      )}
+        </div>
+        <div className="consent-body">
+          <div aria-live="polite" aria-atomic="true">
+            <h2>{title}</h2>
+            <p>{detail}</p>
+          </div>
+          <Orders turn={turn} previous={turns[index - 1]} />
+          <div className="consent-decision">
+            <div className="consent-totals">
+              <span>本轮写入 <b>{turn.writes.length} 笔</b></span>
+              <span>累计退款记录 <b>{total(turn)}</b></span>
+            </div>
+            <div className="consent-buttons">
+              {index === 0 ? (
+                <button className="btn primary" onClick={() => go(1)}>确认取消第一笔</button>
+              ) : index === 1 ? (
+                <>
+                  <button className="btn primary" onClick={() => decide("yes")}>确认取消办公椅</button>
+                  <button className="btn white" onClick={() => decide("no")}>撤回申请，保留办公椅</button>
+                </>
+              ) : (
+                <>
+                  <button className="btn primary" onClick={() => decide(alternative)}>
+                    {branch === "yes" ? "查看撤回结果" : "查看确认结果"} · {total(trials[alternative][2])}
+                  </button>
+                  <button className="btn white" onClick={() => go(1)}>重新选择</button>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="consent-notes">
+        <p className="hint">
+          两次 V10 沙箱运行使用智谱 GLM。前两轮客户输入相同，第三轮的选择不同。操作编号随运行变化，退款记录不代表到账。
+        </p>
+        <div>
+          <button className="textlink" onClick={() => show(true)}>查看原始对话与回执</button>
+          <a href={repo + "/blob/main/agents/v10_consent.py"} target="_blank" rel="noreferrer">授权校验源码</a>
+        </div>
+      </div>
+      {more && <Transcript turns={turns.slice(0, index + 1)} close={() => show(false)} />}
     </main>
   );
 }

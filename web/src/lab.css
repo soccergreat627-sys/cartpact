@@ -1,0 +1,667 @@
+/* Each step in the left column covers a contiguous range of turns. */
+.lab-header,
+.case-menu,
+.step-heading,
+.turn-bar,
+.turn-controls,
+.case-foot,
+.status-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.lab-header {
+  margin: 2px 0 26px;
+}
+.lab-header h1 {
+  font-size: clamp(24px, 2vw, 30px);
+  letter-spacing: -0.02em;
+}
+.lab-header p {
+  margin-top: 8px;
+  font-size: 15px;
+  color: #516078;
+  line-height: 1.7;
+}
+.case-menu {
+  flex-shrink: 0;
+  gap: 22px;
+}
+.case-menu select,
+.turn-bar select,
+.turn-controls button {
+  background: #fff;
+  border: 1px solid #d8dfeb;
+  border-radius: 7px;
+  padding: 8px 13px;
+  min-height: 37px;
+  color: #25334b;
+  line-height: 1.3;
+  font-size: 14px;
+}
+.case-menu select {
+  min-width: 175px;
+  padding-right: 9px;
+}
+.review-link {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.6;
+}
+.review-link:hover:not(:disabled),
+.turn-controls .autoplay:hover {
+  text-decoration: underline;
+}
+.process {
+  display: grid;
+  grid-template-columns: 25% minmax(0, 1fr);
+  background: white;
+  overflow: hidden;
+  border: 1px solid #dce2eb;
+  border-radius: 12px;
+  box-shadow: 0 2px 7px #10234004;
+}
+.step-list {
+  padding: 30px 22px 26px;
+  border-right: 1px solid var(--line);
+  background: #fbfcfe;
+}
+.step-heading {
+  padding: 2px 10px 0;
+}
+.step-heading h2,
+.status-heading h2 {
+  font-size: 16px;
+}
+.step-heading span {
+  font-size: 13px;
+  color: var(--mute);
+}
+.step-list ol {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+  display: grid;
+  gap: 12px;
+}
+.step-list li {
+  position: relative;
+}
+.step-list button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 13px 11px;
+  text-align: left;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+.step-list button:hover {
+  background: #f2f5f9;
+}
+.step-list li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(50% + 15px);
+  height: calc(100% - 18px);
+  left: 25px;
+  width: 1px;
+  background: #d7deeb;
+  z-index: 1;
+  pointer-events: none;
+}
+.step-list li.past::before {
+  background: #a5bae5;
+}
+.ordinal {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid #ccd5e4;
+  color: var(--mute);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-weight: 570;
+  font-size: 13px;
+  position: relative;
+  z-index: 2;
+}
+.node-text {
+  font-size: 15px;
+  color: #465875;
+  font-weight: 550;
+}
+.node-text small {
+  display: block;
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 420;
+  margin-top: 3px;
+}
+.past .ordinal {
+  background: #ecf1fb;
+  border-color: #c8d6ee;
+  color: #375586;
+}
+.here button,
+.here button:hover {
+  background: #eaf1ff;
+}
+.here .ordinal {
+  color: white;
+  border-color: var(--blue);
+  background: var(--blue);
+}
+.here .node-text {
+  color: #1749bd;
+  font-weight: 680;
+}
+.here small {
+  color: #3b60a5;
+}
+.turn-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px clamp(28px, 3vw, 44px) 26px;
+}
+.turn-bar {
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 21px;
+}
+.turn-bar select {
+  border: 0;
+  border-radius: 4px;
+  min-width: 148px;
+  min-height: 32px;
+  padding: 5px 4px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 580;
+  margin-left: -5px;
+}
+.turn-controls {
+  gap: 10px;
+}
+.turn-controls button:not(.autoplay) {
+  min-width: 84px;
+  font-weight: 550;
+}
+.turn-controls .autoplay {
+  border-color: transparent;
+  color: var(--sub);
+  font-size: 13px;
+}
+.turn-controls .action-next {
+  color: #fff;
+  background: #2554c8;
+  border-color: #2554c8;
+}
+.turn-controls .action-next:hover:not(:disabled) {
+  background: #153fa7;
+}
+.turn-controls .action-back:hover:not(:disabled),
+.case-menu select:hover {
+  border-color: #9eacc7;
+}
+.what-changed {
+  padding-top: 28px;
+  margin-bottom: 30px;
+}
+.what-changed h2 {
+  font-size: clamp(21px, 1.75vw, 25px);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.what-changed p {
+  font-size: 15px;
+  line-height: 1.8;
+  margin-top: 8px;
+  color: #455670;
+}
+.status-heading {
+  margin-bottom: 13px;
+  justify-content: flex-start;
+  gap: 16px;
+}
+.status-heading span {
+  font-size: 13px;
+  color: #68768e;
+}
+.orders-table,
+.compare-data {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+.orders-table thead th,
+.compare-data thead th {
+  font-weight: 500;
+  font-size: 13px;
+  background: #f5f7fa;
+  color: #5a6780;
+}
+.orders-table thead th:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.orders-table thead th:last-child {
+  border-radius: 0 6px 6px 0;
+}
+.orders-table th,
+.orders-table td,
+.compare-data td,
+.compare-data th {
+  padding: 10px 14px;
+  line-height: 1.6;
+}
+.orders-table tbody th,
+.orders-table tbody td {
+  border-bottom: 1px solid #e7ebf2;
+  height: 68px;
+  padding-block: 13px;
+}
+.orders-table tbody th {
+  font-size: 15px;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+.orders-table tr > :first-child {
+  width: 19%;
+}
+.orders-table tr > :nth-child(2) {
+  width: 19%;
+}
+.orders-table tr > :nth-child(3) {
+  width: 21%;
+}
+.orders-table small {
+  font-weight: 450;
+  display: inline-block;
+  margin-left: 9px;
+  white-space: nowrap;
+}
+.orders-table td:last-child {
+  color: #485970;
+}
+.state-label {
+  font-size: 14px;
+  color: var(--sub);
+  font-weight: 580;
+}
+.state-label.complete {
+  color: #067458;
+}
+.state-label.active {
+  color: #204fb7;
+}
+.case-foot {
+  margin-top: auto;
+  padding-top: 23px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.case-foot .review-link {
+  font-size: 13px;
+}
+.compare-data {
+  margin: 10px 0 14px;
+}
+.compare-data td {
+  border-bottom: 1px solid var(--line);
+}
+.compare-data td,
+.compare-data th {
+  font-size: 13px;
+  padding-inline: 8px;
+}
+.comparisons .review-link {
+  font-size: 13px;
+  margin-top: 12px;
+}
+.comparisons button:disabled {
+  color: var(--mute);
+  opacity: 1;
+}
+.drawer .source {
+  margin-top: 10px;
+}
+@media (max-width: 1060px) {
+  .lab-header p {
+    font-size: 14px;
+  }
+  .case-menu {
+    gap: 15px;
+  }
+  .step-list {
+    padding-inline: 12px;
+  }
+  .node-text {
+    font-size: 14px;
+  }
+  .step-list button {
+    gap: 10px;
+  }
+  .turn-content {
+    padding-inline: 24px;
+  }
+  .orders-table th,
+  .orders-table td {
+    padding-inline: 8px;
+  }
+  .orders-table small {
+    display: block;
+    margin: 0;
+  }
+  .orders-table tr > :first-child {
+    width: 16%;
+  }
+  .orders-table tr > :nth-child(2) {
+    width: 19%;
+  }
+}
+@media (max-width: 880px) {
+  .lab-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 18px;
+  }
+  .case-menu {
+    width: 100%;
+  }
+  .process {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .step-list {
+    padding: 16px 20px 18px;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .step-heading {
+    padding: 0;
+  }
+  .step-heading h2 {
+    font-size: 15px;
+  }
+  .step-list ol {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    margin-top: 14px;
+    gap: 0;
+  }
+  .step-list button {
+    flex-direction: column;
+    align-items: center;
+    padding: 0 3px;
+    text-align: center;
+    gap: 6px;
+  }
+  .step-list li:not(:last-child)::before {
+    top: 14px;
+    left: calc(50% + 15px);
+    width: calc(100% - 30px);
+    height: 1px;
+  }
+  .node-text {
+    font-size: 13px;
+  }
+  .here button,
+  .here button:hover {
+    background: none;
+  }
+  .step-list .node-text small {
+    font-size: 11px;
+  }
+  .turn-content {
+    padding: 18px 21px;
+  }
+  .what-changed {
+    padding-top: 20px;
+    margin-bottom: 22px;
+  }
+  .turn-bar {
+    padding-bottom: 14px;
+  }
+  .turn-controls .autoplay {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 620px) {
+  .lab-header {
+    margin: 0 0 16px;
+    gap: 12px;
+  }
+  .lab-header h1 {
+    font-size: 22px;
+  }
+  .lab-header p {
+    font-size: 14px;
+    line-height: 1.62;
+    margin-top: 5px;
+  }
+  .case-menu select {
+    font-size: 13px;
+    min-width: 152px;
+    min-height: 34px;
+    padding: 6px 9px;
+  }
+  .review-link {
+    font-size: 13px;
+  }
+  .step-list {
+    padding: 15px 9px 14px;
+  }
+  .step-heading {
+    display: none;
+  }
+  .step-list ol {
+    margin: 0;
+  }
+  .step-list button {
+    padding-inline: 3px;
+    gap: 5px;
+  }
+  .ordinal {
+    height: 24px;
+    width: 24px;
+    font-size: 12px;
+  }
+  .step-list li:not(:last-child)::before {
+    top: 12px;
+    left: calc(50% + 12px);
+    width: calc(100% - 24px);
+  }
+  .node-text {
+    font-size: 12px;
+    line-height: 1.42;
+    max-width: 5em;
+    text-wrap: balance;
+  }
+  .step-list .node-text small {
+    display: none;
+  }
+  .turn-content {
+    padding: 13px 15px 17px;
+  }
+  .turn-bar {
+    gap: 5px;
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .turn-bar select {
+    min-width: 0;
+    font-size: 13px;
+    padding-inline: 2px;
+    max-width: 100%;
+  }
+  .turn-controls {
+    gap: 6px;
+  }
+  .turn-controls button:not(.autoplay) {
+    padding: 6px 10px;
+    font-size: 13px;
+    min-height: 32px;
+    min-width: 58px;
+  }
+  .turn-controls .autoplay {
+    font-size: 12px;
+    min-height: 32px;
+    padding: 4px;
+  }
+  .what-changed {
+    padding: 15px 0 0;
+    margin-bottom: 21px;
+  }
+  .what-changed h2 {
+    font-size: 19px;
+  }
+  .what-changed p {
+    font-size: 14px;
+    line-height: 1.65;
+    margin-top: 6px;
+  }
+  .status-heading {
+    justify-content: space-between;
+    margin-bottom: 6px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--line);
+  }
+  .status-heading h2 {
+    font-size: 15px;
+  }
+  .status-heading span {
+    font-size: 12px;
+  }
+  .orders-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .orders-table,
+  .orders-table tbody {
+    display: block;
+  }
+  .orders-table tbody tr {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2px 11px;
+    border-bottom: 1px solid var(--line);
+    padding-block: 10px;
+    align-items: center;
+  }
+  .orders-table tbody tr > :nth-child(n) {
+    padding: 0;
+    height: auto;
+    border: 0;
+    width: auto;
+    font-size: 14px;
+  }
+  .orders-table small {
+    display: none;
+  }
+  .orders-table tr td:nth-child(2) {
+    color: var(--sub);
+    font-size: 13px;
+  }
+  .orders-table tr td:last-child {
+    grid-column: 1/-1;
+    font-size: 13px;
+    color: #5d6c83;
+  }
+  .state-label {
+    font-size: 13px;
+  }
+  .case-foot {
+    padding-top: 15px;
+    font-size: 11px;
+    gap: 7px;
+  }
+  .case-foot .review-link {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 404px) {
+  .turn-controls .autoplay {
+    padding-inline: 0;
+  }
+  .turn-controls button:not(.autoplay) {
+    padding: 6px;
+  }
+  .turn-content {
+    padding-inline: 12px;
+  }
+  .step-list {
+    padding-inline: 3px;
+  }
+  .node-text {
+    font-size: 11.5px;
+  }
+}
+
+.brief-step,
+.phone-version {
+  display: none;
+}
+.brand-note {
+  color: var(--mute);
+  font-size: 13px;
+  font-weight: 470;
+  letter-spacing: 0;
+  padding-left: 3px;
+}
+@media (max-width: 930px) {
+  .brand-note {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .brief-step,
+  .phone-version {
+    display: inline;
+  }
+  .long-step {
+    display: none;
+  }
+  .phone-version {
+    font-size: 12px;
+    color: var(--mute);
+  }
+  .case-menu {
+    gap: 4px;
+  }
+  .step-list button {
+    padding-inline: 0;
+  }
+  .turn-controls {
+    gap: 5px;
+  }
+  .turn-controls button:not(.autoplay) {
+    font-size: 12px;
+    padding-inline: 6px;
+    min-width: 52px;
+  }
+}
+@media (max-width: 360px) {
+  .turn-controls .autoplay {
+    display: none;
+  }
+  .case-menu select {
+    min-width: 135px;
+    font-size: 12px;
+  }
+  .review-link {
+    font-size: 12px;
+  }
+  .step-list .node-text {
+    font-size: 11px;
+  }
+}

@@ -4,7 +4,6 @@ export interface StoryGoal {
   key: string;
   order: string;
   title: string;
-  icon: "parcel" | "shoe" | "tablet" | "pin" | "swap" | "refund";
 }
 
 export interface StoryTurn {
@@ -91,9 +90,9 @@ export const stories: Story[] = [
     takeaway: "同规格换新不符合换货规则。客户改选退货后，两笔退货分别确认退款方式。回执只证明已提交申请。",
     refs: 3,
     goals: [
-      { key: "C", order: "C", title: "取消充电宝订单", icon: "parcel" },
-      { key: "B", order: "B", title: "运动鞋退货", icon: "shoe" },
-      { key: "A", order: "A", title: "平板换新改退货", icon: "tablet" },
+      { key: "C", order: "C", title: "取消充电宝订单" },
+      { key: "B", order: "B", title: "运动鞋退货" },
+      { key: "A", order: "A", title: "平板换新改退货" },
     ],
     baseline: {
       pass: false,
@@ -226,8 +225,8 @@ export const stories: Story[] = [
           "payment",
           2,
           "revise",
-          "平板改为退货",
-          "第 5 至 6 轮，客户把平板同规格换新改为退货。两笔退货还要分别确定退款方式。",
+          "平板从换新改为退货",
+          "同规格的平板不能换新，顾客改选退货。客服接着询问运动鞋的退款方式。",
           ["已提交", "待退款方式", "改为退货"],
         ),
         step(
@@ -309,10 +308,10 @@ export const stories: Story[] = [
     takeaway: "旧版对话中，客户拒绝了确认，客服应当停手。新版使用独立生成的对话，四次提交均有授权。",
     refs: 4,
     goals: [
-      { key: "A", order: "A", title: "修改收货地址", icon: "pin" },
-      { key: "B", order: "B", title: "修改收货地址", icon: "pin" },
-      { key: "C", order: "C", title: "修改收货地址", icon: "pin" },
-      { key: "ACCOUNT", order: "账户", title: "更新默认地址", icon: "pin" },
+      { key: "A", order: "A", title: "修改收货地址" },
+      { key: "B", order: "B", title: "修改收货地址" },
+      { key: "C", order: "C", title: "修改收货地址" },
+      { key: "ACCOUNT", order: "账户", title: "更新默认地址" },
     ],
     baseline: {
       pass: false,
@@ -613,8 +612,8 @@ export const stories: Story[] = [
       "新版只有一笔匹配，公开记录无法定位到具体操作。旧版两笔都匹配，金额精度差异仍使数据库核对失败。",
     refs: 2,
     goals: [
-      { key: "A", order: "A", title: "修改商品款式", icon: "swap" },
-      { key: "ACCOUNT", order: "账户", title: "更新默认地址", icon: "pin" },
+      { key: "A", order: "A", title: "修改商品款式" },
+      { key: "ACCOUNT", order: "账户", title: "更新默认地址" },
     ],
     baseline: {
       pass: false,
@@ -769,8 +768,8 @@ export const stories: Story[] = [
       "两次运行都通过了数据库核对。旧版给出净额，裁判仍判定未说明当天应付总额。新版也未通过语言检查。",
     refs: 2,
     goals: [
-      { key: "A", order: "A", title: "申请换货", icon: "swap" },
-      { key: "B", order: "B", title: "申请换货", icon: "swap" },
+      { key: "A", order: "A", title: "申请换货" },
+      { key: "B", order: "B", title: "申请换货" },
     ],
     baseline: {
       pass: false,

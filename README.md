@@ -1,24 +1,18 @@
-<img src="assets/logo.svg" width="64" height="64" alt="CartPact">
-
 # CartPact · 多轮电商客服 Agent
 
-[**在线体验任务推演**](https://soccergreat627-sys.github.io/cartpact/console/)　·　[**试一次中途撤回**](https://soccergreat627-sys.github.io/cartpact/console/#consent)　·　[本地实时沙箱](#local-console)　·　[评测报告](https://soccergreat627-sys.github.io/cartpact/)　·　[架构与源码](reports/plan-v10-guide.md)　·　[English](README.en.md)
+一次对话可以涉及多个订单。CartPact 分开记录每笔请求、退款方式和确认结果。顾客改变其中一项，其他订单仍可继续处理。
 
-[![Offline replay](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml/badge.svg)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml)
-![Python 3.12](https://img.shields.io/badge/Python-3.12-346a99)
-[![MIT](https://img.shields.io/badge/license-MIT-13775f)](LICENSE)
+[**在线查看订单流程**](https://soccergreat627-sys.github.io/cartpact/console/)　·　[确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent)　·　[本地实时沙箱](#local-console)　·　[评测报告](https://soccergreat627-sys.github.io/cartpact/)　·　[架构与源码](reports/plan-v10-guide.md)　·　[English](README.en.md)
 
-顾客想取消一笔订单、退回运动鞋，还想把平板换成完全相同的规格。最后一项不符合换货规则。**这时，前两项能不能继续？顾客改口后，哪一笔需要重新确认？**
+[![三笔订单的处理步骤与第 6 轮状态](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
 
-[![CartPact 多任务时间线，比较第 30 题两次运行的提交结果](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
+## 怎么看这次回放
 
-### 三个可以动手验证的问题
+[案例 30](https://soccergreat627-sys.github.io/cartpact/console/)默认停在第 6 轮。充电宝订单已取消，运动鞋等待选择退款方式，平板从换新改为退货。选择左侧步骤或切换轮次，可以看每笔订单如何变化。
 
-| 想验证什么 | 在控制台试一下 |
-| --- | --- |
-| 一个冲突会拖住其他任务吗？ | [任务推演](https://soccergreat627-sys.github.io/cartpact/console/)默认停在第 30 题第 6 轮。点第 5、6、9、12 轮，分别查看取消、改口和两次退货提交。切到 V9.4，对照另一场运行。 |
-| 确认一笔会连带取消另一笔吗？ | [授权实验](https://soccergreat627-sys.github.io/cartpact/console/#consent)中，第一笔已经取消。选择保留或取消办公椅，用两次真实沙箱运行的操作编号和退款记录核对差异。 |
-| 怎样核实客服的答复？ | [对话回放](https://soccergreat627-sys.github.io/cartpact/console/#replay)中，点「下一轮」再看「写入明细」。同一笔订单从 `pending` 变为 `cancelled`。模型输入输出和守卫事件可在「模型与工具」中展开。 |
+- **查看本轮执行记录**可核对这轮预览、提交了哪些操作。**版本对比**可查看 V9.4 和 V10.2 的两次独立运行及整体评测结果。
+- [确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent)展示第一笔已取消后，顾客对第二笔作出不同决定的结果。
+- [对话回放](https://soccergreat627-sys.github.io/cartpact/console/#replay)提供交易核对步骤、数据快照和模型调用详情。
 
 在线版读取实验记录，支持 4 组版本对照、2 条授权分支和 6 段会话回放，无需密钥。前两项使用 CartPact 本地实验。6 段会话中 1 段来自 V10，另 5 段来自上游基础服务。要输入新请求，请使用[本地实时沙箱](#local-console)。
 
@@ -108,7 +102,7 @@ CARTPACT_V9=1
 CARTPACT_V10=1
 ```
 
-[![两笔订单的确认与撤回实验](assets/approval-trial.png)](https://soccergreat627-sys.github.io/cartpact/console/#consent)
+[![确认与撤回的订单状态对照](assets/approval-trial.png)](https://soccergreat627-sys.github.io/cartpact/console/#consent)
 
 ## 复现与开发
 

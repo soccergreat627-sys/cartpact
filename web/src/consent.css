@@ -1,0 +1,269 @@
+.consent-page {
+  --blue: #2855cd;
+  --consent-padding: clamp(20px, 2.6vw, 36px);
+}
+
+.consent-page .page-title p,
+.consent-body h2 + p {
+  margin-top: 6px;
+}
+
+.consent-page .consent-panel {
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.consent-stages {
+  display: flex;
+  gap: clamp(20px, 3vw, 44px);
+  padding-inline: var(--consent-padding);
+  border-bottom: 1px solid var(--line);
+}
+
+.consent-stages button {
+  padding-block: 18px 16px;
+  border-bottom: 2px solid transparent;
+  color: var(--sub);
+  font-weight: 550;
+}
+
+.consent-stages button[aria-current] {
+  border-color: currentColor;
+  color: var(--blue);
+  font-weight: 650;
+}
+
+.consent-stages button:not(:disabled):hover,
+.consent-waiting {
+  color: var(--blue);
+}
+
+.consent-body {
+  padding: var(--consent-padding);
+}
+
+.consent-body h2 {
+  font-size: clamp(18px, 1.8vw, 23px);
+}
+
+.consent-orders {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  text-align: left;
+}
+
+.consent-orders th,
+.consent-orders td {
+  padding: 18px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.consent-orders th:first-child {
+  padding-left: 0;
+}
+
+.consent-orders tr > :last-child {
+  text-align: right;
+  padding-right: 0;
+}
+
+.consent-orders thead th {
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 500;
+  padding-block: 10px;
+}
+
+.consent-orders tbody th {
+  font-weight: 620;
+}
+
+.consent-orders code {
+  display: block;
+  color: var(--mute);
+  margin-top: 4px;
+}
+
+.consent-orders .consent-before {
+  padding-right: 42px;
+  color: var(--sub);
+}
+
+.consent-now {
+  position: relative;
+}
+
+.consent-now span {
+  color: var(--mute);
+  position: absolute;
+  left: -28px;
+}
+
+.consent-written {
+  color: #23715a;
+}
+
+.consent-refund span {
+  display: none;
+}
+
+.consent-decision,
+.consent-totals,
+.consent-buttons,
+.consent-notes,
+.consent-notes > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.consent-decision,
+.consent-notes {
+  gap: 16px 24px;
+  justify-content: space-between;
+}
+
+.consent-totals {
+  font-size: 13px;
+  gap: 10px 24px;
+  color: var(--sub);
+}
+
+.consent-totals b {
+  color: var(--ink);
+  margin-left: 5px;
+  font-size: 16px;
+}
+
+.consent-buttons {
+  gap: 10px;
+}
+
+.consent-buttons .btn {
+  min-height: 44px;
+  padding-inline: 20px;
+}
+
+.consent-notes {
+  margin-top: 18px;
+  align-items: baseline;
+}
+
+.consent-notes > div {
+  color: var(--blue);
+  font-size: 13px;
+  gap: 12px 22px;
+}
+
+.consent-notes a:hover {
+  text-decoration: underline;
+}
+
+.consent-log + .consent-log {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 24px;
+}
+
+.consent-log p {
+  margin: 6px 0 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.consent-record {
+  margin-top: 10px;
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 800px) {
+  .consent-orders,
+  .consent-orders tbody {
+    display: block;
+  }
+
+  .consent-orders thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .consent-orders tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    border-top: 1px solid var(--line);
+    padding-block: 16px;
+  }
+
+  .consent-orders tbody tr:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .consent-orders tbody th,
+  .consent-orders td,
+  .consent-orders .consent-before {
+    padding: 0;
+    border: 0;
+  }
+
+  .consent-price {
+    text-align: right;
+  }
+
+  .consent-now {
+    text-align: right;
+  }
+
+  .consent-now span {
+    position: static;
+    margin-right: 12px;
+  }
+
+  .consent-refund {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    color: var(--sub);
+    font-size: 13px;
+  }
+
+  .consent-refund span {
+    display: inline;
+  }
+
+  .consent-buttons {
+    width: 100%;
+  }
+
+  .consent-buttons .btn {
+    flex: 1;
+    padding-inline: 10px;
+  }
+}
+
+@media (max-width: 550px) {
+  .consent-page {
+    --consent-padding: 16px;
+  }
+
+  .consent-stages {
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .consent-orders {
+    margin: 16px 0;
+  }
+
+  .consent-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

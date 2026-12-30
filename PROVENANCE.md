@@ -10,7 +10,7 @@ CartPact 基于 zaughterCoding 的 [OrderWeave · f8437c73](https://github.com/z
 | 订单写入 | 上游已有预览、确认和提交。本项目扩展了逐笔授权、改口后旧预览失效、跨轮任务状态和回执复核。见 [交易入口](agents/retail_agent.py) 和 [授权校验](agents/v10_consent.py)。 |
 | 多任务处理 | 本项目增加了[增量规划](agents/v10_plan.py)、[任务调度](agents/v10_controller.py)、[商品范围修正](agents/v10_revision.py)和[冲突约束](agents/v10_constraints.py)，处理跨多轮、多订单的需求。 |
 | 评测 | 在原有零售评测基础上增加 GLM 适配、对照实验、[操作账本核对](evaluation/harness/v10_audit.py)、[固定输入消融](evaluation/harness/v10_ablation.py)和[逐题回放](demo.py)。 |
-| 控制台 | 继续使用上游服务的事件流协议、快照和五份内置会话。重新实现了前端导航、订单时间线、逐轮证据面板和实时会话界面。新增四组 V9.4 / V10.2 案例、双订单授权与撤回分支、V10 取消订单实录。[在线演示](https://soccergreat627-sys.github.io/cartpact/console/)及[评测页](https://soccergreat627-sys.github.io/cartpact/)均为静态页面。 |
+| 控制台 | 继续使用上游服务的事件流协议、快照和五份内置会话。重新实现了前端导航、订单处理步骤和状态表、逐轮证据面板和实时会话界面。新增四组 V9.4 / V10.2 案例、双订单授权与撤回分支、V10 取消订单实录。[在线演示](https://soccergreat627-sys.github.io/cartpact/console/)及[评测页](https://soccergreat627-sys.github.io/cartpact/)均为静态页面。 |
 
 ## 如何核对
 

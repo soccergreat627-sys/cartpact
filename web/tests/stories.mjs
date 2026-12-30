@@ -103,3 +103,47 @@ test("an approval applies to one order and a later refusal preserves the previou
     assert.equal(order(2, first).refund, 316.6);
   }
 });
+
+const flowSrc = ts.transpileModule(read("../src/workflow.ts"), {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
+  reportDiagnostics: true,
+});
+assert.deepEqual(flowSrc.diagnostics, []);
+const { steps, rows, examples } = await import(
+  "data:text/javascript;base64," + Buffer.from(flowSrc.outputText).toString("base64")
+);
+test("each turn is in exactly one labelled step and only committed rows look complete", () => {
+  for (const story of stories) {
+    assert.ok(story.current.turns[examples[story.id].start - 1]);
+    for (const run of [story.baseline, story.current]) {
+      const milestones = steps(story, run);
+      const written = new Set();
+      for (const turn of run.turns) {
+        const active = milestones.filter((s) => turn.turn >= s.from && turn.turn <= s.to);
+        assert.equal(active.length, 1);
+        assert.ok(active[0].name && active[0].brief);
+        for (const k of turn.commits) written.add(k);
+        const rendered = rows(story, run, turn);
+        assert.equal(rendered.length, story.goals.length);
+        for (const item of rendered) {
+          assert.ok(item.note && item.request && item.label);
+          assert.equal(item.tone === "complete", written.has(item.key));
+          if (turn.previews.includes(item.key)) assert.equal(item.label, "待确认");
+        }
+      }
+    }
+  }
+});
+test("case 30 revises only the tablet while retaining the earlier cancellation", () => {
+  const story = stories.find((s) => s.id === 30);
+  const at = (n) => rows(story, story.current, story.current.turns[n - 1]);
+  assert.equal(at(5).find((r) => r.key === "A").request, "换新");
+  assert.equal(at(6).find((r) => r.key === "A").request, "退货");
+  for (const n of [5, 6, 7, 9, 12]) assert.equal(at(n).find((r) => r.key === "C").label, "已取消");
+  assert.equal(at(6).find((r) => r.key === "B").label, "待选退款方式");
+  assert.equal(at(12).filter((r) => r.tone === "complete").length, 3);
+  assert.equal(
+    rows(story, story.baseline, story.baseline.turns.at(-1)).filter((r) => r.tone === "complete").length,
+    0,
+  );
+});

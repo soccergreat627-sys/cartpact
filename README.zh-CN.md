@@ -4,7 +4,7 @@
 
 这份指南介绍基础运行时、工具、可选记忆服务和控制台。基础控制台与 V10 评测使用不同的运行配置。快速了解多任务调度可先执行 `python demo.py`，无需启动下文的在线服务。
 
-[![CartPact 多任务推演](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
+[![CartPact 订单处理流程](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
 
 ## 🏗️ 架构
 
@@ -149,9 +149,9 @@ Invoke-RestMethod http://127.0.0.1:8000/chat -Method Post -ContentType "applicat
 
 ## 🖥️ Web 控制台
 
-[任务推演](https://soccergreat627-sys.github.io/cartpact/console/)按订单展示时间线。切换版本、案例和轮次，可对照预览、改口、提交与最终判分。
+[订单流程](https://soccergreat627-sys.github.io/cartpact/console/)按步骤展示每笔请求的状态。切换版本、案例和轮次，可对照预览、改口、提交与最终判分。
 
-- **授权实验**使用两次本地沙箱运行。第一笔已提交，第二笔可选择同意或撤回。通过原始对话和操作编号验证写入范围。
+- **确认与撤回**使用两次本地沙箱运行。第一笔已提交，第二笔可选择同意或撤回。通过原始对话和操作编号验证写入范围。
 - **对话回放**提供 6 段录制。点击交易核对区的写入明细、数据快照和模型与工具，查看原始记录。T0 是初始状态，T1 起对应每一轮结束时的状态。
 - **实时沙箱**支持英文消息。使用单笔或双订单示例填入草稿，检查后发送。点击已完成的轮次可核对授权、操作和数据变化。每个本地会话有独立的 SQLite 数据库，默认录制到 `data/web-sessions/<id>/events.jsonl`，请勿公开个人会话。
 

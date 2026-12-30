@@ -1,167 +1,117 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { stories, type Story, type StoryGoal, type StoryRun, type StoryTurn } from "./stories";
-import { Product, Icon, Orbit, type IconName } from "./Art";
-import { Drawer, Source, JsonBlock, Player, pad, repo, site } from "./Shared";
+import { useEffect, useState } from "react";
+import { stories, type Story, type StoryTurn } from "./stories";
+import { examples, rows, steps } from "./workflow";
+import { Drawer, Source, JsonBlock, repo, site } from "./Shared";
+import "./lab.css";
 
-const cases: Record<number, string> = {
-  30: "三项请求，一次改口",
-  87: "一个新地址，四次确认",
-  86: "两笔都提交，为什么只对一笔？",
-  95: "换货已提交，答复却没过关",
-};
-const context: Record<number, string> = {
-  30: "取消充电宝订单、退回运动鞋，还要把平板换成同一规格。换货规则卡住了第三项，前两项还能继续吗？",
-};
-const themes: Record<number, string> = { 30: "跨轮改口", 87: "逐笔授权", 86: "操作回退", 95: "答复校验" };
-const focusLabels = {
-  ask: "收集信息",
-  plan: "任务规划",
-  preview: "操作预览",
-  commit: "交易提交",
-  revise: "意图变更",
-  conflict: "处理冲突",
-  handoff: "转交人工",
-  finish: "结束对话",
-};
-type Mark = "commit" | "preview" | "revise" | "conflict" | "handoff" | "";
-const signs: Record<Exclude<Mark, "">, IconName> = {
-  commit: "check",
-  preview: "eye",
-  revise: "fork",
-  conflict: "warn",
-  handoff: "out",
-};
-
-function mark(t: StoryTurn, key: string): Mark {
-  if (t.commits.includes(key)) return "commit";
-  if (t.previews.includes(key)) return "preview";
-  if (t.focus === "revise" && (key === "A" || t.route === "withdraw")) return "revise";
-  if (t.focus === "conflict" && key === "A") return "conflict";
-  return "";
-}
-function Pill({ text }: { text: string }) {
-  const tone =
-    text === "已提交"
-      ? "done"
-      : /改选|改为|撤回|冲突|待确认|待退款/.test(text)
-        ? "hold"
-        : text === "已预览"
-          ? "fresh"
-          : "";
-  return <span className={"pill " + tone}>{text}</span>;
-}
-function Order({ goal, changed = false }: { goal: StoryGoal; changed?: boolean }) {
-  const name = goal.icon === "tablet" ? (changed ? "平板退货" : "平板换新") : goal.title;
-  return (
-    <span className="goods">
-      <Product kind={goal.icon} />
-      <span>
-        <strong>{name}</strong>
-        <small><span className="order-prefix">{goal.key === "ACCOUNT" ? "默认值" : "订单 "}</span>{goal.order}</small>
-      </span>
-    </span>
-  );
-}
-function RunScore({ story, run, name }: { story: Story; run: StoryRun; name: string }) {
-  return (
-    <div className="score">
-      <span>{name}</span>
-      <b>
-        {run.matched}
-        <small> / {story.refs}</small>
-      </b>
-      <div className="meter">
-        {Array.from({ length: story.refs }, (_, i) => (
-          <i key={i} className={i < run.matched ? "filled" : ""} />
-        ))}
-      </div>
-    </div>
-  );
-}
-function CasePicker({ pick, story, close }: { pick: (s: Story) => void; story: Story; close: () => void }) {
-  return (
-    <Drawer title="选择多任务案例" close={close}>
-      <p className="hint">选自 τ² Retail 的四组真实运行。每组包含两个版本，按分记账。</p>
-      {stories.map((s) => (
-        <button className={"pick " + (s === story ? "selected" : "")} key={s.id} onClick={() => pick(s)}>
-          <span className="pick-id">#{s.id}</span>
-          <span>
-            <b>{cases[s.id]}</b>
-            <small>
-              {s.tag}　·　匹配 {s.baseline.matched}/{s.refs} → {s.current.matched}/{s.refs}
-            </small>
-          </span>
-          <Icon name={s === story ? "check" : "next"} />
-        </button>
-      ))}
-    </Drawer>
-  );
-}
-function Metrics({ story }: { story: Story }) {
+function Comparison({
+  story,
+  change,
+  old,
+}: {
+  story: Story;
+  change: (previous: boolean) => void;
+  old: boolean;
+}) {
   return (
     <>
-      <div className="section-head">
-        <h2>这次运行的结果</h2>
-        <Source url={story.links[0].href}>逐轮对照</Source>
-      </div>
+      <h3>{examples[story.id].name}</h3>
+      <p>{story.takeaway}</p>
       <div className="comparisons">
-        {[story.baseline, story.current].map((r, i) => (
-          <article key={i}>
-            <div className="between">
-              <b>{i ? "V10.2" : "V9.4"}</b>
-              <span className={"pill " + (r.pass ? "done" : "hold")}>
-                {r.pass ? "整题通过" : story.id === 87 && !i ? "达到轮次上限" : "整题未通过"}
-              </span>
-            </div>
-            <p>{r.summary}</p>
-            <div className="numbers">
-              <span>
-                匹配操作{" "}
-                <b>
-                  {r.matched}/{story.refs}
-                </b>
-              </span>
-              <span>
-                未匹配提交 <b>{r.unmatched}</b>
-              </span>
-              <span>
-                轮次 <b>{r.turns.length}</b>
-              </span>
-            </div>
-          </article>
-        ))}
+        {[story.baseline, story.current].map((r, i) => {
+          const selected = old === (i === 0);
+          return (
+            <article key={i}>
+              <div className="between">
+                <b>{i ? "V10.2" : "V9.4"}</b>
+                <span className={"pill " + (r.pass ? "done" : "")}>
+                  {r.pass ? "整题通过" : story.id === 87 && !i ? "达到轮次上限" : "整题未通过"}
+                </span>
+              </div>
+              <p>{r.summary}</p>
+              <div className="numbers">
+                <span>
+                  匹配操作{" "}
+                  <b>
+                    {r.matched}/{story.refs}
+                  </b>
+                </span>
+                <span>
+                  未匹配提交 <b>{r.unmatched}</b>
+                </span>
+                <span>
+                  轮次 <b>{r.turns.length}</b>
+                </span>
+              </div>
+              <button className="review-link" disabled={selected} onClick={() => change(!i)}>
+                {selected ? "正在查看" : "查看此版本的流程"}
+              </button>
+            </article>
+          );
+        })}
       </div>
       <p className="hint">
-        两次对话由模拟客户独立生成，逐轮说明根据记录整理。订单字母是题内别名。提交表示沙箱写入，整题判分还会核对终态及适用的语言要求。
+        两个版本分别与模拟顾客对话，按分记账。操作匹配数按参考答案统计，整题判分还要核对数据库终态及适用的语言要求。
       </p>
       <div className="links">
-        {story.links.slice(1).map((link) => (
+        {story.links.map((link) => (
           <Source key={link.href} url={link.href}>
             {link.label}
           </Source>
         ))}
       </div>
+      <h3>44 道多任务题的整体表现</h3>
+      <table className="compare-data">
+        <thead>
+          <tr>
+            <th>指标</th>
+            <th>V9.4</th>
+            <th>V10.2</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>匹配的参考操作</td>
+            <td>33 / 116</td>
+            <td>60 / 116</td>
+          </tr>
+          <tr>
+            <td>整题通过</td>
+            <td>3 / 44</td>
+            <td>7 / 44</td>
+          </tr>
+          <tr>
+            <td>未匹配的提交</td>
+            <td>16</td>
+            <td>10</td>
+          </tr>
+          <tr>
+            <td>客服模型调用</td>
+            <td>352</td>
+            <td>265</td>
+          </tr>
+        </tbody>
+      </table>
+      <p className="hint">完整 114 题通过数从 27 增至 28。每题每版运行一次，部分题目参与开发。</p>
+      <Source url={site}>完整评测报告</Source>
     </>
   );
 }
+
 function Method({ story, turn, version }: { story: Story; turn: StoryTurn; version: string }) {
   return (
     <>
-      <p className="eyebrow">
-        τ² RETAIL · #{story.id} / {version} · 第 {turn.turn} 轮
+      <p className="hint">
+        案例 {story.id}　{version}　 第 {turn.turn} 轮
       </p>
       <h3>{turn.title}</h3>
       <p>{turn.detail}</p>
-      <div className="summary-list">
-        {story.goals.map((goal, i) => (
-          <div className="between" key={goal.key}>
-            <Order goal={goal} changed={story.id === 30 && version === "V10.2" && turn.turn >= 6} />
-            <Pill text={turn.states[i]} />
-          </div>
-        ))}
-      </div>
-      <h3>运行记录</h3>
-      <p className="hint">以下为评测轨迹中的路由、参数、未完成任务数和本轮事件。订单编号仅在本题内有效。</p>
+      <h3>执行记录</h3>
+      <p>
+        这一轮展示了 {turn.previews.length} 笔操作预览，提交了 {turn.commits.length} 笔操作。日志中仍有{" "}
+        {turn.active} 项正在处理、等待或受阻的任务。
+      </p>
+      <p className="hint">字母为本题内的订单代号。ACCOUNT 指账户的默认地址。</p>
       <JsonBlock
         data={{
           route: turn.route,
@@ -172,19 +122,19 @@ function Method({ story, turn, version }: { story: Story; turn: StoryTurn; versi
         }}
       />
       <div className="links">
-        <Source url={story.links[0].href}>评测记录</Source>
+        <Source url={story.links[0].href}>逐轮对照</Source>
         <Source url={repo + "/blob/main/reports/plan-v10-traces.json"}>原始轨迹</Source>
       </div>
       <h3>V10.2 相关实现</h3>
       {[
-        ["把跨轮诉求分配给各笔订单", "v10_plan"],
-        ["识别补充信息与改口", "v10_revision"],
-        ["校验互斥条件", "v10_constraints"],
+        ["关联不同轮次的请求", "v10_plan"],
+        ["区分补充信息和改口", "v10_revision"],
+        ["检查冲突", "v10_constraints"],
         ["核验本次授权", "v10_consent"],
         ["安排交易顺序", "v10_controller"],
-      ].map(([description, module]) => (
+      ].map(([name, module]) => (
         <div key={module} className="file-row">
-          <span>{description}</span>
+          <span>{name}</span>
           <Source url={repo + "/blob/main/agents/" + module + ".py"}>{module}.py</Source>
         </div>
       ))}
@@ -192,302 +142,214 @@ function Method({ story, turn, version }: { story: Story; turn: StoryTurn; versi
   );
 }
 
-function Timeline({
-  story,
-  run,
-  index,
-  go,
-  inspect,
-}: {
-  story: Story;
-  run: StoryRun;
-  index: number;
-  go: (i: number) => void;
-  inspect: () => void;
-}) {
-  const scroller = useRef<HTMLDivElement>(null);
-  const selected = run.turns[index];
-  useEffect(() => {
-    const el = scroller.current,
-      pick = el?.querySelector<HTMLButtonElement>(".column.current");
-    if (!pick || !el) return;
-    const x = pick.getBoundingClientRect().left - el.getBoundingClientRect().left;
-    const left = el.querySelector(".goals")!.getBoundingClientRect().width;
-    if (x < left || x + pick.offsetWidth > el.clientWidth)
-      el.scrollLeft += x - (el.clientWidth + left - pick.offsetWidth) / 2;
-  }, [run, index]);
+function Orders({ story, old, turn }: { story: Story; old: boolean; turn: StoryTurn }) {
+  const run = old ? story.baseline : story.current;
+  const items = rows(story, run, turn);
+  const submitted = items.filter((g) => g.tone === "complete").length;
   return (
-    <div className="chart-scroll" ref={scroller}>
-      <div
-        className="chart"
-        style={{ "--rows": story.goals.length, "--cols": run.turns.length } as CSSProperties}
-      >
-        <div className="goals">
-          <span className="col-caption">任务 / 当前状态</span>
-          {story.goals.map((goal, i) => (
-            <button key={goal.key} className="goal" onClick={inspect}>
-              <Order goal={goal} changed={story.id === 30 && run === story.current && selected.turn >= 6} />
-              <Pill text={selected.states[i]} />
-            </button>
-          ))}
-        </div>
-        <div className="columns" role="group" aria-label="点击轮次查看对应的任务状态">
-          {run.turns.map((t, i) => (
-            <button
-              key={t.turn}
-              className={"column " + (i === index ? "current" : i > index ? "future" : "past")}
-              onClick={() => go(i)}
-              aria-pressed={i === index}
-              title={"第 " + t.turn + " 轮 · " + t.title}
-              aria-label={"第 " + t.turn + " 轮 " + t.title}
-            >
-              <b>{pad(i + 1)}</b>
-              {story.goals.map((g, j) => {
-                const m = mark(t, g.key);
-                const stage = t.states[j];
-                const windowOpen = /已预览|待确认/.test(stage);
-                const prev = run.turns[i - 1];
-                const continued = prev && /已预览|待确认/.test(prev.states[j]);
-                return (
-                  <span
-                    className={
-                      "slot " +
-                      (windowOpen ? "open " : "") +
-                      (continued ? "continued " : "") +
-                      (stage === "已提交" ? " settled" : "")
-                    }
-                    key={g.key}
-                  >
-                    <span className={"point " + m}>{m ? <Icon name={signs[m]} size={13} /> : null}</span>
-                  </span>
-                );
-              })}
-            </button>
-          ))}
-        </div>
+    <section className="case-status">
+      <div className="status-heading">
+        <h2>当前状态</h2>
+        <span>
+          {story.goals.length} 项请求中，已提交 {submitted} 项
+        </span>
       </div>
-    </div>
+      <table className="orders-table" aria-label="各项请求的当前状态">
+        <thead>
+          <tr>
+            <th>{story.id === 30 ? "商品" : "对象"}</th>
+            <th>顾客请求</th>
+            <th>处理状态</th>
+            <th>处理说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((item) => (
+            <tr key={item.key}>
+              <th scope="row">
+                {item.product}
+                {story.id === 30 && <small>订单 {item.key}</small>}
+              </th>
+              <td>{item.request}</td>
+              <td>
+                <span className={"state-label " + (item.tone ?? "")}>{item.label}</span>
+              </td>
+              <td>{item.note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
   );
 }
-type Panel = "" | "cases" | "details" | "results";
+
+type Panel = "" | "compare" | "evidence";
 export function Lab({ enabled }: { enabled: boolean }) {
   const [story, select] = useState(stories[0]),
-    [old, baseline] = useState(false),
-    [index, setIndex] = useState(5);
-  const [panel, open] = useState<Panel>("");
-  const [revision, bump] = useState(0);
+    [old, baseline] = useState(false);
+  const [index, setIndex] = useState(examples[stories[0].id].start - 1);
+  const [panel, open] = useState<Panel>(""),
+    [playing, play] = useState(false);
+  const example = examples[story.id];
   const run = old ? story.baseline : story.current;
+  const version = old ? "V9.4" : "V10.2";
   const t = run.turns[index],
-    version = old ? "V9.4" : "V10.2";
-  const stop = () => bump((v) => v + 1);
+    last = run.turns.length - 1;
+  const stages = steps(story, run);
+  const current = stages.findIndex((s) => t.turn >= s.from && t.turn <= s.to);
   function go(n: number) {
-    setIndex(n);
-    stop();
+    play(false);
+    setIndex(Math.max(0, Math.min(n, last)));
   }
   function choose(s: Story) {
     select(s);
     baseline(false);
-    go(s.id === 30 ? 5 : s.current.turns.length - 1);
-    open("");
+    play(false);
+    setIndex(examples[s.id].start - 1);
   }
   function switchRun(previous: boolean) {
-    if (previous === old) return;
+    play(false);
     baseline(previous);
-    go(previous ? story.baseline.turns.length - 1 : story.id === 30 ? 5 : story.current.turns.length - 1);
-  }
-  function inspect() {
-    open("details");
+    setIndex(previous ? story.baseline.turns.length - 1 : example.start - 1);
+    open("");
   }
   function close() {
     open("");
   }
-  const legend = (["preview", "revise", "conflict", "commit"] as const).filter((m) =>
-    run.turns.some((t) => story.goals.some((g) => mark(t, g.key) === m)),
-  );
-  const submitted = run.turns.slice(0, index + 1).reduce((n, row) => n + row.commits.length, 0);
   useEffect(() => {
-    const keys = (e: KeyboardEvent) => {
+    if (!enabled || panel || index >= last) {
+      play(false);
+      return;
+    }
+    if (!playing) return;
+    const id = window.setTimeout(() => setIndex(index + 1), 3600);
+    return () => window.clearTimeout(id);
+  }, [enabled, playing, index, last, panel]);
+  useEffect(() => {
+    function handle(event: KeyboardEvent) {
       if (
         !enabled ||
         panel ||
-        e.altKey ||
-        e.ctrlKey ||
-        e.metaKey ||
-        /INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        /INPUT|TEXTAREA|SELECT/.test((event.target as HTMLElement).tagName)
       )
         return;
-      if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
-        e.preventDefault();
-        go(Math.max(0, Math.min(index + (e.key === "ArrowLeft" ? -1 : 1), run.turns.length - 1)));
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        go(index + (event.key === "ArrowLeft" ? -1 : 1));
       }
-    };
-    window.addEventListener("keydown", keys);
-    return () => window.removeEventListener("keydown", keys);
-  }, [panel, enabled, index, run]);
+    }
+    window.addEventListener("keydown", handle);
+    return () => window.removeEventListener("keydown", handle);
+  }, [enabled, index, last, panel]);
+
   return (
     <main className="shell lab">
-      <section className="hero">
-        <div className="intro">
-          <div className="case-line">
-            <button className="switch-case" onClick={() => open("cases")} aria-label="切换案例">
-              <span>案例 #{story.id}</span>
-              <Icon name="down" size={15} />
-            </button>
-            <span>τ² RETAIL</span>
-            <i /> <span>{themes[story.id]}</span>
-          </div>
-          <h1>{cases[story.id]}</h1>
-          <p>{context[story.id] || story.intro}</p>
+      <div className="lab-header">
+        <div>
+          <h1>{example.name}</h1>
+          <p>{example.request}</p>
         </div>
-        <Orbit items={story.goals.map((g) => g.icon)} />
-        <div className="result">
-          <div className="between">
-            <strong>最终匹配的操作</strong>
-            <button onClick={() => open("results")}>
-              对照详情
-              <Icon name="next" size={14} />
-            </button>
-          </div>
-          <div className="scores">
-            <RunScore story={story} run={story.baseline} name="V9.4" />
-            <Icon name="arrow" size={22} />
-            <RunScore story={story} run={story.current} name="V10.2" />
-          </div>
-        </div>
-      </section>
-      <div className="workspace">
-        <section className="card timeline">
-          <div className="title-row">
-            <h2>任务时间线</h2>
-            <div className="segments" aria-label="选择运行版本">
-              {[false, true].map((v) => (
-                <button key={String(v)} aria-pressed={old === v} onClick={() => switchRun(v)}>
-                  {v ? "V9.4" : "V10.2"}
-                </button>
-              ))}
-            </div>
-            <div className="legend">
-              {legend.map((m) => (
-                <span key={m}>
-                  <i className={"point " + m}>
-                    <Icon name={signs[m]} size={11} />
-                  </i>
-                  {{ preview: "预览", revise: "改口", conflict: "冲突", commit: "提交" }[m]}
-                </span>
-              ))}
-            </div>
-          </div>
-          <Timeline story={story} run={run} index={index} go={go} inspect={inspect} />
-          <Player
-            key={revision}
-            index={index}
-            go={setIndex}
-            count={run.turns.length}
-            enabled={enabled && !panel}
+        <div className="case-menu">
+          <select
+            aria-label="切换案例"
+            value={story.id}
+            onChange={(e) => choose(stories.find((s) => s.id === +e.target.value)!)}
           >
-            <input
-              className="seek"
-              aria-label="跳转轮次"
-              type="range"
-              min="1"
-              max={run.turns.length}
-              value={index + 1}
-              onChange={(e) => setIndex(+e.target.value - 1)}
-              style={
-                { "--progress": (100 * index) / Math.max(run.turns.length - 1, 1) + "%" } as CSSProperties
-              }
-            />
-          </Player>
-        </section>
-        <aside className="card decision">
-          <div className="between">
-            <h2>本轮决策</h2>
-            <span className="round">第 {pad(t.turn)} 轮</span>
-          </div>
-          <div className="decision-text" key={t.turn + version + story.id} aria-live="polite">
-            <span className={"category " + t.focus}>
-              <Icon
-                name={
-                  t.focus === "commit"
-                    ? "done"
-                    : t.focus === "preview"
-                      ? "eye"
-                      : t.focus === "revise"
-                        ? "fork"
-                        : "layers"
-                }
-                size={16}
-              />
-              {focusLabels[t.focus]}
-            </span>
-            <h3>{t.title}</h3>
-            <p>{t.detail}</p>
-          </div>
-          <div className="counts">
-            <span>
-              已提交 <b>{submitted}</b>
-            </span>
-            <span>
-              未完成任务 <b>{t.active}</b>
-            </span>
-            <span>
-              本轮预览 <b>{t.previews.length}</b>
-            </span>
-          </div>
-          <button className="details" onClick={inspect}>
-            <Icon name="code" /> 查看本轮证据与源码
-            <Icon name="arrow" />
+            {stories.map((s) => (
+              <option key={s.id} value={s.id}>
+                案例 {s.id} · {examples[s.id].topic}
+              </option>
+            ))}
+          </select>
+          <button aria-label="版本对比" className="review-link" onClick={() => open("compare")}>
+            <span className="phone-version">{version}　</span>版本对比
           </button>
+        </div>
+      </div>
+      <div className="process">
+        <aside className="step-list">
+          <div className="step-heading">
+            <h2>处理步骤</h2>
+            <span>{version}</span>
+          </div>
+          <ol aria-label="按步骤回放">
+            {stages.map((s, i) => (
+              <li key={s.from} className={current === i ? "here" : current > i ? "past" : ""}>
+                <button
+                  aria-label={s.name + "，第 " + s.from + " 轮起"}
+                  aria-current={i === current ? "step" : undefined}
+                  onClick={() => go(s.from - 1)}
+                >
+                  <span className="ordinal">{i + 1}</span>
+                  <span className="node-text">
+                    <span className="long-step">{s.name}</span>
+                    <span className="brief-step">{s.brief}</span>
+                    <small>
+                      第 {s.from}
+                      {s.from !== s.to ? "–" + s.to : ""} 轮
+                    </small>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
         </aside>
-      </div>
-      <div className="replay-note">
-        <span>
-          <Icon name="clock" size={15} /> 两次独立运行的记录摘要 · 点击轮次或用 ← → 键浏览
-        </span>
-        <button onClick={() => open("cases")}>
-          切换案例
-          <Icon name="next" size={14} />
-        </button>
-      </div>
-      <section className="card compare-block">
-        <div className="section-head">
-          <h2>
-            多任务评测 <em>44 题</em>
-          </h2>
-          <Source url={site}>完整评测报告</Source>
-        </div>
-        <div className="bench">
-          {[
-            ["匹配的参考操作", "33", "60", " / 116"],
-            ["整题通过", "3", "7", " / 44"],
-            ["未匹配提交", "16", "10", ""],
-            ["客服模型调用", "352", "265", ""],
-          ].map(([name, from, to, total]) => (
-            <div key={name}>
-              <small>{name}</small>
-              <div className="figure">
-                {from}
-                <Icon name="arrow" size={19} />
-                <b>{to}</b>
-                <span>{total}</span>
-              </div>
+        <div className="turn-content">
+          <div className="turn-bar">
+            <select aria-label="选择对话轮次" value={index} onChange={(e) => go(+e.target.value)}>
+              {run.turns.map((row, i) => (
+                <option value={i} key={i}>
+                  第 {row.turn} 轮 / 共 {last + 1} 轮
+                </option>
+              ))}
+            </select>
+            <div className="turn-controls">
+              <button
+                className="autoplay"
+                onClick={() => {
+                  if (index === last) setIndex(0);
+                  play(!playing);
+                }}
+              >
+                {playing ? "暂停" : index === last ? "重新播放" : "自动播放"}
+              </button>
+              <button className="action-back" disabled={index === 0} onClick={() => go(index - 1)}>
+                上一轮
+              </button>
+              <button className="action-next" disabled={index === last} onClick={() => go(index + 1)}>
+                下一轮
+              </button>
             </div>
-          ))}
+          </div>
+          <section className="what-changed" aria-live="polite" aria-atomic>
+            <h2>{t.title}</h2>
+            <p>{t.detail}</p>
+          </section>
+          <Orders story={story} old={old} turn={t} />
+          <div className="case-foot">
+            <span>
+              {index === last
+                ? run.pass
+                  ? "本次运行通过评测"
+                  : "本次运行未通过评测"
+                : "根据 τ² Retail 运行记录回放"}
+            </span>
+            <button className="review-link" onClick={() => open("evidence")}>
+              查看本轮执行记录
+            </button>
+          </div>
         </div>
-        <p className="hint">
-          V9.4 → V10.2，按分记账。完整 114 题通过数从 27 增至 28。每题每版仅运行一次，部分题目参与开发。
-        </p>
-      </section>
-      {panel === "cases" && <CasePicker story={story} pick={choose} close={close} />}
-      {panel === "results" && (
-        <Drawer title={"案例 #" + story.id + " · 版本对照"} close={close}>
-          <h3>{cases[story.id]}</h3>
-          <p>{story.takeaway}</p>
-          <Metrics story={story} />
+      </div>
+      {panel === "compare" && (
+        <Drawer title="版本对比" close={close}>
+          <Comparison story={story} old={old} change={switchRun} />
         </Drawer>
       )}
-      {panel === "details" && (
-        <Drawer title="本轮证据与源码" close={close}>
+      {panel === "evidence" && (
+        <Drawer title="本轮执行记录" close={close}>
           <Method story={story} turn={t} version={version} />
         </Drawer>
       )}

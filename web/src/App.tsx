@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Icon } from "./Art";
+
 import { isPages } from "./api";
 import { Lab } from "./Lab";
 import { Sessions } from "./Sessions";
@@ -7,10 +7,10 @@ import Consent from "./Consent";
 import { repo, site } from "./Shared";
 
 const navigation = [
-  ["lab", "lab", "任务推演"],
-  ["consent", "fork", "授权实验"],
-  ["replay", "logs", "对话回放"],
-  ["live", "live", "实时沙箱"],
+  ["lab", "订单流程"],
+  ["consent", "确认与撤回"],
+  ["replay", "对话回放"],
+  ["live", "实时沙箱"],
 ] as const;
 function locationTab() {
   const hash = window.location.hash.slice(1);
@@ -27,32 +27,28 @@ export default function App() {
     return () => window.removeEventListener("hashchange", change);
   }, []);
   useEffect(() => {
-    document.title = navigation.find(([tab]) => tab === screen)?.[2] + " · CartPact";
+    document.title = navigation.find(([tab]) => tab === screen)?.[1] + " · CartPact";
   }, [screen]);
   return (
     <>
       <header className="mast">
         <div className="shell">
           <a className="brand" href="#lab">
-            <img alt="" width="34" height="34" src={import.meta.env.BASE_URL + "logo.svg"} />
-            CartPact
+            <img alt="" width="29" height="29" src={import.meta.env.BASE_URL + "logo.svg"} />
+            CartPact <span className="brand-note">电商客服 Agent</span>
           </a>
           <nav aria-label="主导航">
-            {navigation.map(([key, icon, label]) => (
+            {navigation.map(([key, label]) => (
               <a key={key} aria-current={screen === key ? "page" : undefined} href={"#" + key}>
-                <Icon name={icon} size={17} />
                 {label}
               </a>
             ))}
           </nav>
           <div className="utilities">
             <a href={site} target="_blank" rel="noreferrer">
-              <Icon name="report" size={15} />
               评测报告
-              <Icon name="out" size={14} />
             </a>
             <a href={repo} target="_blank" rel="noreferrer">
-              <Icon name="code" size={18} />
               GitHub
             </a>
           </div>
