@@ -412,6 +412,20 @@ class RetailService:
         from agents.retail_response_guard import _ORDER_ID, _order_id
 
         started = time.monotonic()
+        if current_profile().semantic:
+            from agents.v7_planner import enabled as controller_enabled
+
+            if controller_enabled(self):
+                handoff = self.store.recorded_handoff(user, conv)
+                if handoff:
+                    # No re-entry into the graph, confirmation judge or planner after transfer.
+                    turn = self.store.begin_turn(user, conv, require_classifier=True)
+                    guard = dict(handoff_id=handoff, model_calls_skipped=True,
+                                 v7=dict(path="semantic", route="closed", turn=turn))
+                    reply = ("This session is closed after a simulated transfer. "
+                             "Start a new session for a new request." if self.language == "en"
+                             else "本次会话已模拟转交。如需继续办理，请新建会话。")
+                    return self._record_closed(user, conv, message, turn, guard, reply, started)
         previous = self.store.last_response_guard(user, conv)
         if previous.get("no_progress_action") not in {"closed_and_handoff", "already_closed_short_circuit"}:
             return None
@@ -442,6 +456,9 @@ class RetailService:
         reply = (f"This operation remains stopped. Simulated handoff {guard['handoff_id']} was recorded. "
                  "You can make a new request." if self.language == "en" else
                  f"该操作已停止，模拟交接编号 {guard['handoff_id']}。如有新需求，请告诉我。")
+        return self._record_closed(user, conv, message, turn, guard, reply, started)
+
+    def _record_closed(self, user, conv, message, turn, guard, reply, started):
         self.store.save_visible_turn(user, conv, turn, message, reply, response_guard=guard)
         latency = round((time.monotonic() - started) * 1000, 1)
         result = RetailTurnResult(reply, True, AgentType.RETAIL, turn, latency,

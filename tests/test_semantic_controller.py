@@ -197,3 +197,22 @@ def test_address_collected_city_before_street_survives_error(desk):
     result = desk.turn(text, dict(tasks=[dict(action="modify_address", order=A, quote=text, address=last)]))
     pending = desk.preview(result)
     assert pending["args"] == dict(first, **last, order_id=A, address2="")
+
+
+def test_handoff_is_terminal_after_restart_and_late_confirmations(desk):
+    row = desk.preview(desk.turn(f"{EMAIL} {A} 取消订单 no longer needed",
+                                 {"tasks": [cancel(reason="no longer needed")]}))
+    prompt = "I need to think."
+    for _ in range(3):
+        result = desk.turn(prompt, dict(intent="uncertain", quote=prompt, order_id="", address={}))
+    assert result.response_guard["v7"]["route"] == "handoff"
+    assert not desk.store.active_pending(*SESSION)
+    fresh = Desk(desk.store)
+    for text in (YES, "CONFIRM " + row["op_id"], "Try something new"):
+        answer = fresh.turn(text)
+        assert answer.response_guard["v7"]["route"] == "closed"
+        assert answer.response_guard["model_calls_skipped"]
+    assert not fresh.receipts()
+    assert sum(e["event_type"] == "handoff_requested" for e in fresh.store.list_events(*SESSION)) == 1
+    assert not fresh.store.recorded_handoff(SESSION[0], "another")
+    assert not fresh.store.recorded_handoff("another", SESSION[1])

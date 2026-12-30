@@ -1675,6 +1675,16 @@ class RetailStore:
             ),
         )
 
+    def recorded_handoff(self, client_user_id: str, conv_id: str) -> Optional[str]:
+        """Only a durable store event can close the automated part of this session."""
+        with closing(self._connect()) as connection:
+            row = connection.execute(
+                "SELECT op_id FROM retail_events WHERE client_user_id=? AND conv_id=?"
+                " AND event_type='handoff_requested' ORDER BY event_id DESC LIMIT 1",
+                (client_user_id, conv_id),
+            ).fetchone()
+        return row["op_id"] if row else None
+
     def list_events(
         self,
         client_user_id: str,

@@ -233,4 +233,3 @@ class Controller(TransactionBoundary):
                 return self.finish("Only pending orders can be cancelled. A delivered order cannot be cancelled.","policy")
         menu = summary(self.board.orders,message)
         return self.finish((menu+"\n" if menu else "")+"Which order and items would you like help with?","clarify")
-
