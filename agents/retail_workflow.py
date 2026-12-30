@@ -156,7 +156,9 @@ class RetailWorkflow:
         board = getattr(req, "service_board", None)
         if getattr(req, "v7_enabled", False):
             call["response"] = await self.service._execute_turn(call["context"])
-            live_events.emit("route", "select_role", primary="service", supporting=[], reason="v7")
+            from core.runtime_profile import current_profile
+            live_events.emit("route", "select_role", primary="service", supporting=[],
+                             reason=current_profile().controller)
             return self._step(state, "select_role", next_role="update_result")
         if board and board.reply and not call["context"]["support_blocked"]:
             call["response"] = AgentResponse(agent_type=AgentType.RETAIL, content=board.reply,

@@ -1,9 +1,8 @@
 """Bind one English payment choice to an existing method, never to consent."""
 from __future__ import annotations
 
-from core.cartpact_config import setting_key
+from core.runtime_profile import feature_enabled
 from decimal import Decimal
-import os
 import re
 
 _UNSAFE = re.compile(
@@ -177,10 +176,7 @@ def method_slot(kind, text, order, profile) -> str | None:
         return None
     switched = len(history) != 1
     if switched:
-        if kind != "modify_items" or os.getenv(setting_key("EXPLICIT_V63")) != "1":
-            return None
-        from agents.retail_sequence import enabled as sequence_enabled
-        if not sequence_enabled() or not _explicit_card(s):
+        if kind != "modify_items" or not feature_enabled("EXPLICIT_V63") or not _explicit_card(s):
             return None
         paid = _replacement_payment(order, profile, history, methods)
         if not paid:

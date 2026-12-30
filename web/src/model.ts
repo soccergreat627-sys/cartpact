@@ -53,6 +53,7 @@ export interface Turn {
   roots: string[];
   path: string[];
   running: boolean;
+  controller?: string;
   response?: string;
   error?: string;
   cost?: number;
@@ -67,7 +68,11 @@ export interface GraphSpec {
   edges: { source: string; target: string; label: string }[];
 }
 
+export type ProfileName = "semantic" | "v10" | "classic";
+
 export interface SessionInfo {
+  profile?: ProfileName | "legacy";
+  controller?: string;
   id: string;
   mode: string;
   language: string;
@@ -125,7 +130,10 @@ export function reducer(state: State, action: Action): State {
     case "session":
       return {
         ...emptyState,
-        session: { id: ev.id as string, mode: ev.mode, language: ev.language, greeting: ev.greeting, graph: ev.graph },
+        session: {
+          id: ev.id as string, mode: ev.mode, language: ev.language, greeting: ev.greeting, graph: ev.graph,
+          profile: ev.profile, controller: ev.controller,
+        },
         snapshot: ev.snapshot,
         snapshots: { 0: ev.snapshot },
       };
@@ -173,7 +181,8 @@ export function reducer(state: State, action: Action): State {
     case "turn_end":
     case "turn_error": {
       const next = updateTurn(state, ev.turn!, (turn) => ({
-        ...turn, running: false, response: ev.response, error: ev.error, cost: ev.cost_cny, latency: ev.latency_ms,
+        ...turn, running: false, controller: ev.response_guard?.v7?.path,
+        response: ev.response, error: ev.error, cost: ev.cost_cny, latency: ev.latency_ms,
       }));
       const snaps = { ...next.snapshots };
       if (!snaps[ev.turn!] && next.snapshot) snaps[ev.turn!] = next.snapshot;

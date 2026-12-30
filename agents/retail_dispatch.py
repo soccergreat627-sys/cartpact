@@ -50,7 +50,28 @@ Do not invent requests, numbers or missing details. Return {"proposals":[]} if n
 
 def approved_steps(req, decisions, previous):
     displayed = [p for p in req.initial_pending if p.get("status") == "displayed"]
-    selected = select_commits(req.message, previous, displayed, decisions, board=getattr(req, "service_board", None))
+    consent = getattr(req, "semantic_consent", None)
+    if consent is not None:
+        from agents.semantic_consent import SOURCE, authorized_operation
+
+        op = authorized_operation(req.message, previous, req.initial_pending, turn=req.turn,
+                                  owner=getattr(req, "retail_user_id", None))
+        if (not op or consent.approved_op != op or not isinstance(decisions, dict)
+                or set(decisions) != {op} or len(req.retail_pending) != 1):
+            return []
+        decision = decisions[op]
+        current = req.retail_pending[0]
+        if (not isinstance(decision, dict) or decision.get("source") != SOURCE
+                or decision.get("op_id") != op or decision.get("category") != "unconditional_approve"
+                or type(decision.get("approved")) not in (bool, int) or decision["approved"] != 1
+                or type(decision.get("turn")) is not int or decision["turn"] != req.turn
+                or current.get("confirmation_source") != SOURCE
+                or any(current.get(k) != displayed[0].get(k) for k in
+                       ("op_id", "kind", "order_id", "args", "status", "displayed_turn", "prepared_turn"))):
+            return []
+        selected = [op]
+    else:
+        selected = select_commits(req.message, previous, displayed, decisions, board=getattr(req, "service_board", None))
     by_id = {p["op_id"]: p for p in req.retail_pending}
     out = []
     for op_id in selected:
@@ -63,7 +84,9 @@ def approved_steps(req, decisions, previous):
                 or not is_execution_attempt(tool, p["args"], [p])):
             return []
         args = dict(p["args"])
-        if tool == "modify_user_address":
+        if tool == "modify_user_address" and consent is not None:
+            args["user_id"] = req.retail_user_id
+        elif tool == "modify_user_address":
             from agents.retail_flow import account_args, enabled as flow_enabled
             if flow_enabled():
                 original = next((item for item in displayed if item["op_id"] == op_id), {})

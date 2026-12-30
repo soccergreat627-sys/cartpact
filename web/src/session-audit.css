@@ -153,6 +153,23 @@
   padding-block: 5px;
 }
 
+.session-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.session-profile .record-select {
+  width: auto;
+  min-width: 0;
+  padding: 9px;
+}
+.session-profile .record-select:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
 @media (max-width: 740px) {
   .chat-card:has(.player) > .between:first-child {
     order: -2;

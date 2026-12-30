@@ -1,9 +1,8 @@
 """Authenticated work projection. It can propose a preview, never create an authorization."""
 from __future__ import annotations
 
-from core.cartpact_config import setting_key
+from core.runtime_profile import feature_enabled
 from collections import Counter, defaultdict
-import os
 import re
 
 from agents.retail_plan import open_goals
@@ -13,7 +12,7 @@ from agents.retail_catalog import catalog_choices
 
 
 def enabled():
-    return os.getenv(setting_key("TASKS_V3")) == "1"
+    return feature_enabled("TASKS_V3")
 
 
 def norm(text):

@@ -8,11 +8,10 @@
 """
 from __future__ import annotations
 
-from core.cartpact_config import setting_key
+from core.runtime_profile import feature_enabled
 import hashlib
 import json
 import logging
-import os
 import re
 from collections import Counter
 from typing import Any, Dict, List, Optional
@@ -337,7 +336,7 @@ async def extract(client: Any, model: str, plan: Dict[str, Any], previous_reply:
                "latest_customer_message": str(message or "")}
     system = _SYSTEM
     clauses = None
-    if language == "en" and os.getenv(setting_key("FLOW_V4")) == "1":
+    if language == "en" and feature_enabled("FLOW_V4"):
         from agents.retail_plan_evidence import INSTRUCTIONS, customer_clauses, resolve_evidence
 
         clauses = customer_clauses(payload["latest_customer_message"])

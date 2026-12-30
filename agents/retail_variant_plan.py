@@ -1,14 +1,12 @@
 """Resolve customer item choices for preview. Never prepare, confirm or execute a change."""
 from __future__ import annotations
 
-from core.cartpact_config import setting_key
+from core.runtime_profile import feature_enabled
 from collections import defaultdict
 from dataclasses import dataclass, field
 from decimal import InvalidOperation
-import os
 import re
 
-from agents import retail_compose
 from agents.retail_agenda import mentions
 from agents.retail_bundle import incomplete
 from agents.retail_catalog import _has, _magnitude, _norm, _price, _rank, _selectors
@@ -440,7 +438,7 @@ def _resolve(req, board, goal, utterances, profile, single):
 
 def resolve_variants(req, board, plan, utterances, profile):
     """Return only complete preview proposals or a verified selection lacking payment."""
-    if (os.getenv(setting_key("STATE_V6")) != "1" or not retail_compose.enabled()
+    if (not feature_enabled("STATE_V6")
             or req.retail_pending or getattr(req, "initial_pending", None)
             or board.route not in {"model", "item_lookup", "return_destination"}
             or not board.owner or req.retail_user_id != board.owner

@@ -4,8 +4,7 @@ This is an advisory projection only. It never authorizes or executes a write.
 """
 from __future__ import annotations
 
-from core.cartpact_config import setting_key
-import os
+from core.runtime_profile import feature_enabled
 import re
 from collections import Counter
 
@@ -15,10 +14,7 @@ from mcp_tools.retail_store import RetailStore, normalize_order_id
 
 
 def enabled():
-    if os.getenv(setting_key("STATE_V6")) != "1":
-        return False
-    from agents.retail_compose import enabled as compose_enabled
-    return compose_enabled()
+    return feature_enabled("STATE_V6")
 
 
 def _items(order, text):

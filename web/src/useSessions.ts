@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import { api, isPages, type ReplayItem, type Scenario } from "./api";
-import { emptyState, reducer, type Action, type LiveEvent, type State } from "./model";
+import { api, isPages, type ReplayItem, type Scenario, type SiteProfiles } from "./api";
+import { emptyState, reducer, type Action, type LiveEvent, type ProfileName, type State } from "./model";
 
 type Language = "zh" | "en";
 
@@ -132,6 +132,10 @@ export function useSessions(lang: Language = "zh") {
   const recordings = useReplays(lang);
   const [live, dispatch] = useReducer(sessionReducer, emptyState);
   const [agentMode, setAgentMode] = useState<string>(initialMode);
+  const [site, setSite] = useState<SiteProfiles>({});
+  const [choice, setChoice] = useState<ProfileName>();
+  const profile = live.session?.profile ?? choice ?? site.default_profile;
+  const controller = live.session?.controller ?? choice ?? site.default_controller;
   const [greeting, setGreeting] = useState("Hi! How can I help you today?");
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [scenario, setScenario] = useState<Scenario | null>(null);
@@ -152,6 +156,7 @@ export function useSessions(lang: Language = "zh") {
       .scenarios()
       .then((data) => {
         if (!active) return;
+        setSite({ default_profile: data.default_profile, default_controller: data.default_controller });
         setScenarios(data.items);
         setGreeting(data.greeting);
       })
@@ -182,6 +187,12 @@ export function useSessions(lang: Language = "zh") {
     }
   }
 
+  function setProfile(name: ProfileName | undefined) {
+    if (session.current || sending.current || isPages) return;
+    setChoice(name);
+    clearError();
+  }
+
   async function send(text: string) {
     const message = text.trim();
     if (isPages || !message || sending.current) return;
@@ -198,7 +209,7 @@ export function useSessions(lang: Language = "zh") {
     try {
       if (!session.current) {
         setStarting(true);
-        const created = await api.createSession(agentMode, "en");
+        const created = await api.createSession(controller === "classic" ? agentMode : "multi", "en", choice);
         if (!mounted.current) {
           closeSession(created.id);
           return;
@@ -249,6 +260,10 @@ export function useSessions(lang: Language = "zh") {
     setScenario,
     suggestions,
     agentMode,
+    profile,
+    controller,
+    site,
+    setProfile,
     newSession,
     send,
     busy,

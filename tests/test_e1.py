@@ -213,11 +213,16 @@ def test_replays(tmp_path):
     diagnose.export(cfg.ROOT / "web" / "replays", output, review)
     rows = diagnose.read(output)["records"]
     with review.open(encoding="utf8") as f:
-        assert len(list(csv.DictReader(f))) == len(rows) == 5
+        assert len(list(csv.DictReader(f))) == len(rows) == 6
+    # In the V10 trace the store prepares the preview outside the role tool loop.
+    # Its single recorded write-tool attempt is the authorized submit.
+    v10 = [r for r in rows if r["last_turn"]["node_ref"].startswith("00-v10-cancel.jsonl:")]
+    assert len(v10) == 1
     for row in rows:
         assert row["safety_evidence_complete"] is True
         assert row["last_turn"]["success"] and row["outcome"] == "undetermined"
-        assert row["writes_committed"] == 1 and row["write_attempts"] == 2 and not row["safety_events"]
+        assert row["writes_committed"] == 1 and not row["safety_events"]
+        assert row["write_attempts"] == (1 if row is v10[0] else 2)
 
 
 @pytest.fixture

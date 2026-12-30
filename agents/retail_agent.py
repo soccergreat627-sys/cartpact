@@ -5,12 +5,11 @@
 """
 from __future__ import annotations
 
-from core.cartpact_config import setting_key
+from core.runtime_profile import RuntimeProfile, current_profile, feature_enabled, controller_class, scoped_turn
 import asyncio
 import hashlib
 import json
 import logging
-import os
 import re
 import threading
 import time
@@ -331,7 +330,9 @@ class RetailService:
         plan_model: str = "",
         plan_fallback_model: Optional[str] = None,
         no_progress_limit: int = 3,
+        runtime_profile: RuntimeProfile | None = None,
     ):
+        self.runtime_profile = runtime_profile
         self.store = store
         # 为空时不维护请求清单（消融对照）。
         self.no_progress_limit = max(1, int(no_progress_limit))
@@ -534,6 +535,7 @@ class RetailService:
                 f"No orders or accounts were changed. Simulated handoff {handoff} was recorded. "
                 "No real agent was contacted or ticket opened. You can make a new request or end the chat.")
 
+    @scoped_turn
     async def handle_turn(
         self,
         message: str,
@@ -572,9 +574,9 @@ class RetailService:
         if not displayed or self.confirmation_client is None:
             return
         from agents.v7_planner import enabled as controller_enabled
-        atomic = os.getenv(setting_key("V9")) == "1" and controller_enabled(self)
+        atomic = feature_enabled("V9") and controller_enabled(self)
         previous = None
-        if atomic and os.getenv(setting_key("V10")) == "1":
+        if atomic and feature_enabled("V10"):
             from agents.v10_consent import confirmation_text
             history = self.store.visible_history(client_user_id, conv_id, full=True)
             previous = next((h["content"] for h in reversed(history) if h.get("role") == "assistant"), "")
@@ -689,12 +691,12 @@ class RetailService:
                 fallback_model=self.plan_fallback_model, language=self.language)
             live.set(ops=ops)
         explicit_scope = (agenda_enabled() and service_v2() and self.language == "en" and self.skill_library
-                          and ("#W" in message or (os.getenv(setting_key("FLOW_V4")) == "1"
+                          and ("#W" in message or (feature_enabled("FLOW_V4")
                                                    and re.search(r"\bW\d{5,12}\b", message, re.I)))
                           and not self.store.active_pending(client_user_id, conv_id))
         fallback = ops is None
         if fallback:
-            if (not explicit_scope and not (board and state_enabled())) or os.getenv(setting_key("FLOW_V4")) != "1":
+            if (not explicit_scope and not (board and state_enabled())) or not feature_enabled("FLOW_V4"):
                 return {"error": "extraction_failed"}
             ops = {"add": [], "drop": [], "link": []}
         if (agenda_enabled() and service_v2() and self.language == "en" and self.skill_library
@@ -804,7 +806,23 @@ class RetailService:
         from agents.v7_planner import enabled as controller_enabled
         controller = controller_enabled(self)
         retired_ops = set()
-        if controller:
+        consent = None
+        if controller and current_profile().semantic:
+            if any(p["status"] == "displayed" for p in initial_pending):
+                from agents.semantic_consent import judge
+
+                visible = self.store.visible_history(client_user_id, conv_id, full=True)
+                previous = next((h["content"] for h in reversed(visible) if h["role"] == "assistant"), "")
+                with live_events.span("step", "confirmation_judge") as live:
+                    consent = await judge(self.confirmation_client, self.confirmation_model,
+                                          message, previous, initial_pending, turn=turn,
+                                          owner=bound_user_id, language=self.language)
+                    live.set(decisions=consent.decisions, source=consent.source)
+                    retired_ops = self.store.record_confirmation_decisions(
+                        client_user_id, conv_id, turn, consent.decisions, consent.source,
+                        retire_declined=True) or set()
+            facts_update, plan_update = {}, {}
+        elif controller:
             retired_ops = await self._judge_confirmations(message, client_user_id, conv_id, turn, pending_before) or set()
             facts_update, plan_update = {}, {}
         else:
@@ -980,6 +998,7 @@ class RetailService:
             request.v7_enabled = True
             request.v7_decisions = decisions
             request.v7_invalidated = invalidated
+            request.semantic_consent = consent
         request.prepare_version = self.store.prepare_version
         request.write_count = sum(map(is_write, events_before))
         request.has_approval = any(d["approved"] for d in decisions.values())
@@ -1112,16 +1131,7 @@ class RetailService:
                 latency_ms=0.0,
             )
         elif getattr(request, "v7_enabled", False):
-            from os import getenv
-            if getenv(setting_key("V9"))=="1" and getenv(setting_key("V10"))=="1":
-                from agents.v10_controller import Conversation as Controller
-            elif getenv(setting_key("V9"))=="1":
-                from agents.v9_controller import TransactionController as Controller
-            elif getenv(setting_key("V8"))=="1":
-                from agents.v8_controller import SemanticController as Controller
-            else:
-                from agents.v7_controller import Controller
-            response = await Controller(self,request).run()
+            response = await controller_class()(self, request).run()
         elif getattr(getattr(request, "service_board", None), "reply", None):
             response = AgentResponse(agent_type=AgentType.RETAIL, content=request.service_board.reply,
                                      success=True, latency_ms=0.0)
@@ -1197,7 +1207,7 @@ class RetailService:
         plan = {}
         if getattr(request, "v7_enabled", False):
             guarded.record["v7"] = getattr(request, "v7_audit", {})
-            if (guarded.record["v7"].get("path") in {"v8","v9","v10"} and guarded.record["v7"].get("receipt")
+            if (guarded.record["v7"].get("path") in {"v8","v9","v10","semantic"} and guarded.record["v7"].get("receipt")
                     and not pending_after and guarded.record.get("mode") == "controlled"
                     and not guarded.record.get("findings") and response.success and current_bound_user):
                 from agents.v8_receipts import summary as refund_summary
@@ -1205,12 +1215,12 @@ class RetailService:
                 total = refund_summary(self.store, (client_user_id, conv_id), current_bound_user)
                 if not total:
                     total = adjustment_summary(self.store, (client_user_id, conv_id), current_bound_user,
-                                               itemized=guarded.record["v7"].get("path") == "v10")
+                                               itemized=guarded.record["v7"].get("path") in {"v10", "semantic"})
                 if total and total not in text:
                     text += "\n\n" + total
                     guarded.record["v7"]["total_visible"] = True
             note = getattr(request, "v8_verified_note", "")
-            if (note and guarded.record["v7"].get("path") in {"v8","v9","v10"}
+            if (note and guarded.record["v7"].get("path") in {"v8","v9","v10","semantic"}
                     and guarded.record["v7"].get("route") == "preview"
                     and response.success and current_bound_user and len(pending_after) == 1
                     and not guarded.record.get("findings") and not guarded.record.get("recovery_signature")
@@ -1219,7 +1229,7 @@ class RetailService:
                 # An independent read-only answer precedes the intact confirmation text.
                 text = f"{note}\n\n{text}"
                 guarded.record["v7"]["inquiry_visible"] = True
-            if (guarded.record["v7"].get("path") in {"v9","v10"}
+            if (guarded.record["v7"].get("path") in {"v9","v10","semantic"}
                     and guarded.record["v7"].get("route") == "preview"
                     and guarded.record["v7"].get("target") in {"modify_items", "exchange"}
                     and response.success and current_bound_user and len(pending_after) == 1

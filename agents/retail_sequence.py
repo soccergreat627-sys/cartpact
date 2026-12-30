@@ -1,8 +1,7 @@
 """Ordered continuation of explicit customer requests. No tool authorization is issued here."""
 from __future__ import annotations
 
-from core.cartpact_config import setting_key
-import os
+from core.runtime_profile import feature_enabled
 import re
 import sqlite3
 from decimal import Decimal, InvalidOperation
@@ -10,7 +9,6 @@ from decimal import Decimal, InvalidOperation
 from agents.retail_agenda import history, stages
 from agents.retail_compose import compile_one, units, _UNSAFE
 from agents.retail_coordinator import blocked
-from agents.retail_lifecycle import enabled as state_enabled
 from agents.retail_service_v2 import ids
 from agents.retail_turns import _NAMES
 from mcp_tools.retail_store import RetailStoreError
@@ -22,11 +20,11 @@ _YES = re.compile(
 
 
 def enabled():
-    return os.getenv(setting_key("SEQUENCE_V62")) == "1" and state_enabled()
+    return feature_enabled("SEQUENCE_V62")
 
 
 def explicit_enabled():
-    return os.getenv(setting_key("EXPLICIT_V63")) == "1" and enabled()
+    return feature_enabled("EXPLICIT_V63")
 
 
 def profile_destination(text):

@@ -5,15 +5,13 @@ The actual role loop, domain, confirmation and commit guards remain authoritativ
 """
 from __future__ import annotations
 
-from core.cartpact_config import setting_key
-import os
+from core.runtime_profile import feature_enabled
 import re
 
 from agents.retail_address_slots import _ADDRESS, address_slot
 from agents.retail_agenda import mentions
 from agents.retail_compose import Unit, _UNSAFE, _classify, compile_one, scope_issue
 from agents.retail_parameters import references, _PRIVATE
-from agents.retail_sequence import explicit_enabled
 from agents.retail_service_v2 import ids
 from agents.retail_state_guard import ACTIVE
 
@@ -29,7 +27,7 @@ _FORBID = re.compile(r"\b(?:instead of|not|unsure|cannot|cancel.{0,20}(?:return|
 
 
 def enabled():
-    return os.getenv(setting_key("FRAMES_V64")) == "1" and explicit_enabled()
+    return feature_enabled("FRAMES_V64")
 
 
 def _intent(line, oid, orders):

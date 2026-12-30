@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from core.redis_settings import redis_connection_url
+from core.runtime_profile import RuntimeProfile, current_profile
 from agents.agent_orchestrator import AgentOrchestrator, ResponseComposer
 from agents.retail_agent import RetailAgent, RetailService
 from agents.retail_support import (
@@ -440,6 +441,7 @@ class RetailRuntimeConfig:
     routing: Optional[StageModelRouting] = None
     pricing_table: Optional[Dict[str, ModelPricing]] = None
     amount_format: str = "cents"
+    runtime_profile: RuntimeProfile = field(default_factory=current_profile)
 
     @classmethod
     def from_env(cls) -> "RetailRuntimeConfig":
@@ -1007,6 +1009,7 @@ def _build_retail_runtime(config: RetailRuntimeConfig, encoder, inner_client=Non
         )
 
     service = RetailService(
+        runtime_profile=config.runtime_profile,
         store=store,
         agent=agent,
         memory=memory,

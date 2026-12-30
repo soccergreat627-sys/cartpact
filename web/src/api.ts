@@ -1,4 +1,4 @@
-import type { GraphSpec, LiveEvent, SessionInfo, Snapshot } from "./model";
+import type { GraphSpec, LiveEvent, ProfileName, SessionInfo, Snapshot } from "./model";
 
 export interface Scenario {
   id: string;
@@ -7,6 +7,11 @@ export interface Scenario {
   persona: { name: string; zip: string; email: string };
   focus: string;
   messages: string[];
+}
+
+export interface SiteProfiles {
+  default_profile?: SessionInfo["profile"];
+  default_controller?: string;
 }
 
 export interface ReplayItem {
@@ -43,7 +48,7 @@ async function json<T>(res: Response): Promise<T> {
 }
 
 const liveApi = {
-  scenarios: () => fetch("/api/web/scenarios").then((r) => json<{ greeting: string; items: Scenario[] }>(r)),
+  scenarios: () => fetch("/api/web/scenarios").then((r) => json<SiteProfiles & { greeting: string; items: Scenario[] }>(r)),
   graph: (mode: string) => fetch(`/api/web/graph?mode=${mode}`).then((r) => json<GraphSpec>(r)),
   replays: () => fetch("/api/web/replays").then((r) => json<{ items: ReplayItem[] }>(r)),
   async replay(source: string, name: string): Promise<LiveEvent[]> {
@@ -52,11 +57,11 @@ const liveApi = {
     const text = await res.text();
     return parseEvents(text);
   },
-  createSession: (mode: string, language: string) =>
+  createSession: (mode: string, language: string, profile?: ProfileName) =>
     fetch("/api/web/sessions", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mode, language }),
+      body: JSON.stringify({ mode, language, profile }),
     }).then((r) => json<SessionInfo & { snapshot: Snapshot }>(r)),
   closeSession: (id: string) => fetch(`/api/web/sessions/${id}`, { method: "DELETE" }),
   search: (id: string, q: string) =>

@@ -3,11 +3,16 @@ import { api, isPages, replayTitle } from "./api";
 import { Icon } from "./Art";
 import { Player, Source, JsonBlock, Drawer, repo, pad } from "./Shared";
 import { evidence } from "./evidence";
-import { countKinds, formatCost, type Turn, type State } from "./model";
+import { countKinds, formatCost, type ProfileName, type Turn, type State } from "./model";
 import { useSessions } from "./useSessions";
 import "./session-audit.css";
 
 type SessionTools = ReturnType<typeof useSessions>;
+const profiles: Record<ProfileName, string> = {
+  semantic: "语义规划（实验）",
+  v10: "V10 对照",
+  classic: "基础服务",
+};
 type InspectorTab = "changes" | "snapshot" | "trace" | "search";
 const titles: Record<InspectorTab, string> = {
   changes: "写入明细",
@@ -316,6 +321,9 @@ function Replay({ store, enabled }: { store: SessionTools; enabled: boolean }) {
       <div className="page-title">
         <div>
           <h1>对话回放</h1>
+          {(turn?.controller || s.session?.controller) && (
+            <span className="hint">录制路径 {turn?.controller || s.session?.controller}</span>
+          )}
         </div>
         <select
           className="record-select"
@@ -387,6 +395,10 @@ function Live({ store }: { store: SessionTools }) {
     clearError,
     starting,
     agentMode,
+    profile,
+    controller,
+    setProfile,
+    site,
     newSession,
     scenario,
     setScenario,
@@ -402,12 +414,16 @@ function Live({ store }: { store: SessionTools }) {
     t = s.turns[i];
   const active = s.turns.at(-1),
     proof = active && !active.running ? evidence(s, active.n, "zh") : null;
-  function reset(mode = agentMode) {
-    if (!busy) {
-      newSession(mode);
-      seek(-1);
-      set("");
+  const locked = busy || !!s.session;
+  function reset() {
+    if (busy) return;
+    if (s.session && (proof?.pending.length || active?.error)) {
+      const warning = active?.error ? "上一轮结果尚未核实。" : "当前有待确认的操作。";
+      if (!window.confirm(warning + "新建后，原会话只能回放，不能继续办理。确定新建会话吗？")) return;
     }
+    newSession();
+    seek(-1);
+    set("");
   }
   function submit(text: string) {
     if (!busy && text.trim()) {
@@ -429,23 +445,56 @@ function Live({ store }: { store: SessionTools }) {
       <div className="page-title">
         <div>
           <h1>实时沙箱</h1>
+          <span className="hint" aria-live="polite">
+            {s.session
+              ? `当前路径 ${active?.controller || controller || "站点默认"} · 新建会话后可切换`
+              : profile === "v10"
+                ? "历史评测中的逐笔办理流程"
+                : profile === "semantic"
+                  ? "模型解析请求，逐笔核对与提交"
+                  : controller === "classic"
+                    ? "基础服务可选择单智能体或多智能体"
+                    : "使用站点配置"}
+          </span>
         </div>
         <div className="actions">
-          <div className="segments">
-            {["multi", "single"].map((m) => (
-              <button
-                key={m}
-                disabled={busy}
-                aria-pressed={agentMode === m}
-                onClick={() => {
-                  if (agentMode !== m) reset(m);
-                }}
-              >
-                {m === "multi" ? "多智能体" : "单智能体"}
-              </button>
-            ))}
-          </div>
-          <button className="btn white" onClick={() => reset()} disabled={busy}>
+          <label className="session-profile">
+            处理方式
+            <select
+              className="record-select"
+              value={profile ?? ""}
+              disabled={locked}
+              onChange={(event) => {
+                const value = event.target.value;
+                setProfile(Object.hasOwn(profiles, value) ? value as ProfileName : undefined);
+              }}
+            >
+              {!site.default_profile && <option value="">站点默认</option>}
+              {site.default_profile === "legacy" && (
+                <option value="legacy">站点默认（{site.default_controller}）</option>
+              )}
+              {Object.entries(profiles).map(([name, label]) => (
+                <option key={name} value={name}>{label}</option>
+              ))}
+            </select>
+          </label>
+          {controller === "classic" && (
+            <div className="segments" role="group" aria-label="基础服务智能体模式">
+              {["multi", "single"].map((m) => (
+                <button
+                  key={m}
+                  disabled={locked}
+                  aria-pressed={agentMode === m}
+                  onClick={() => {
+                    if (agentMode !== m) newSession(m);
+                  }}
+                >
+                  {m === "multi" ? "多智能体" : "单智能体"}
+                </button>
+              ))}
+            </div>
+          )}
+          <button className="btn white" onClick={reset} disabled={busy}>
             新建会话
           </button>
         </div>
@@ -509,7 +558,7 @@ function Live({ store }: { store: SessionTools }) {
               </span>
               <button onClick={() => fill("Yes, please proceed.")}>填入确认</button>
               <button
-                onClick={() => fill("No. Withdraw the current proposal. Please leave everything as it is.")}
+                onClick={() => fill(controller === "semantic" && preview.opId ? `WITHDRAW ${preview.opId}` : "No.")}
               >
                 填入撤回
               </button>
@@ -578,7 +627,7 @@ function Live({ store }: { store: SessionTools }) {
         )}
       </div>
       <p className="hint">
-        发送消息会调用已配置的模型并产生费用。录制保存在本机，请勿输入真实个人信息。切换智能体会新建会话。
+        发送消息会调用已配置的模型并产生费用。录制保存在本机，请勿输入真实个人信息。
       </p>
     </>
   );

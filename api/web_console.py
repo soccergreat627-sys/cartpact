@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 from core.cartpact_config import setting_key
+from core.runtime_profile import RuntimeProfile, profile_scope, resolve_profile
 import asyncio
 import json
 import logging
@@ -23,7 +24,7 @@ import uuid
 from contextlib import asynccontextmanager, closing
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Dict, Iterable, List, Optional
+from typing import Any, Callable, Dict, Iterable, List, Literal, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -273,6 +274,22 @@ def redact_paths(text: str) -> str:
 
 # ---------------------------------------------------------------- 会话
 
+ProfileName = Literal["semantic", "v10", "classic"]
+
+
+def _web_profile(name: Optional[ProfileName] = None) -> RuntimeProfile:
+    # Only explicit presets replace the site's profile, including archived flag combinations.
+    if name is not None:
+        return resolve_profile(environ={"CARTPACT_PROFILE": name})
+    from core.glm_chat import MODEL as glm_model
+    model = os.getenv("LLM_MODEL", "").strip()
+    # With the pinned GLM, V10 retained more requested operations in free dialogue.
+    # Explicit session and deployment selections continue to take precedence.
+    if model == glm_model:
+        return resolve_profile(default="v10")
+    return resolve_profile(default="semantic" if model else "classic")
+
+
 @dataclass
 class WebSession:
     id: str
@@ -291,6 +308,13 @@ class WebSession:
     turn_snapshots: Dict[int, Dict[str, Any]] = field(default_factory=dict)
     task: Optional[asyncio.Task] = None
     template: Optional[Path] = None
+    profile: RuntimeProfile = field(default_factory=_web_profile)
+
+    @property
+    def controller(self) -> str:
+        if self.language != "en" and not self.profile.semantic:
+            return "classic"
+        return self.profile.controller
 
     @property
     def db_path(self) -> Path:
@@ -323,7 +347,7 @@ class SessionManager:
     def __init__(self, root: Path = SESSIONS_DIR, runtime_factory: Optional[Callable[..., Any]] = None):
         self.root = root
         self.sessions: Dict[str, WebSession] = {}
-        self._factory = runtime_factory or build_session_runtime
+        self._factory = runtime_factory
         self._create_lock = asyncio.Lock()
 
     def template_for(self, language: str) -> Path:
@@ -337,7 +361,8 @@ class SessionManager:
             RetailStore(path, asset_paths()[0], language=language)
         return path
 
-    async def create(self, mode: str, language: str) -> WebSession:
+    async def create(self, mode: str, language: str, profile: Optional[ProfileName] = None) -> WebSession:
+        selected = _web_profile(profile)
         async with self._create_lock:
             while len(self.sessions) >= MAX_SESSIONS:
                 oldest = min(self.sessions.values(), key=lambda s: s.created)
@@ -347,13 +372,20 @@ class SessionManager:
             folder.mkdir(parents=True)
             template = await asyncio.to_thread(self.template_for, language)
             shutil.copyfile(template, folder / "retail.sqlite")
-            runtime = await self._factory(folder, mode, language)
+            if self._factory is None:
+                runtime = await build_session_runtime(folder, mode, language, profile=selected)
+            else:
+                # Preserve the existing three-argument factory contract.
+                with profile_scope(selected):
+                    runtime = await self._factory(folder, mode, language)
             session = WebSession(id=session_id, mode=mode, language=language, folder=folder, runtime=runtime,
+                                 profile=selected,
                                  client_id=f"web-{session_id}", conv_id=f"conv-{session_id}", template=template)
             try:
                 session.snapshot = session.read_snapshot()
                 session.turn_snapshots[0] = session.snapshot
                 session.log({"type": "session", "id": session_id, "mode": mode, "language": language,
+                             "profile": selected.name, "controller": session.controller,
                              "greeting": GREETING, "graph": graph_spec(mode), "ts": time.time(),
                              "snapshot": session.snapshot})
             except Exception:
@@ -425,7 +457,8 @@ class _WebRuntime:
         await asyncio.shield(self._owner)
 
 
-async def build_session_runtime(folder: Path, mode: str, language: str) -> _WebRuntime:
+async def build_session_runtime(folder: Path, mode: str, language: str, *,
+                                profile: Optional[RuntimeProfile] = None) -> _WebRuntime:
     """与评测 plan profile 同款配置：compiled 上下文、按需 Skill、发布校验、请求清单。"""
     from agents.retail_runtime import RetailRuntimeConfig, build_retail_runtime
     from core import glm_chat
@@ -448,6 +481,7 @@ async def build_session_runtime(folder: Path, mode: str, language: str) -> _WebR
         pricing = None
     seed_path, policy_path = asset_paths()
     config = RetailRuntimeConfig(
+        runtime_profile=profile or _web_profile(),
         db_path=folder / "retail.sqlite", seed_path=seed_path, policy_path=policy_path,
         knowledge_path=folder / "unused-knowledge.jsonl", knowledge_collection="web_unused",
         ledger_path=folder / "ledger.sqlite", event_log_path=folder / "service-events.jsonl",
@@ -523,7 +557,7 @@ async def run_turn(session: WebSession, message: str) -> asyncio.Queue:
         spent_before = session.runtime.ledger.summary()["spent_cny"]
         push({"type": "turn_start", "message": message})
         try:
-            with live_events.capture(sink):
+            with profile_scope(session.profile), live_events.capture(sink):
                 result = await session.runtime.service.handle_turn(message, session.client_id, session.conv_id)
             refresh({"turn_end": True})
             session.turn_snapshots[turn] = session.snapshot
@@ -551,6 +585,7 @@ async def run_turn(session: WebSession, message: str) -> asyncio.Queue:
 # ---------------------------------------------------------------- 接口
 
 class SessionInput(BaseModel):
+    profile: Optional[ProfileName] = None
     mode: str = Field("multi", pattern="^(single|multi)$")
     language: str = Field("en", pattern="^(en|zh)$")
 
@@ -608,7 +643,9 @@ def build_router(manager: SessionManager) -> APIRouter:
 
     @router.get("/scenarios")
     async def scenarios():
-        return {"greeting": GREETING, "items": SCENARIOS}
+        default = _web_profile()
+        return {"greeting": GREETING, "items": SCENARIOS,
+                "default_profile": default.name, "default_controller": default.controller}
 
     @router.get("/graph")
     async def graph(mode: str = "multi"):
@@ -619,10 +656,11 @@ def build_router(manager: SessionManager) -> APIRouter:
     @router.post("/sessions")
     async def create_session(body: SessionInput):
         try:
-            session = await manager.create(body.mode, body.language)
+            session = await manager.create(body.mode, body.language, body.profile)
         except RuntimeError as ex:
             raise HTTPException(503, str(ex))
         return {"id": session.id, "mode": session.mode, "language": session.language, "greeting": GREETING,
+                "profile": session.profile.name, "controller": session.controller,
                 "graph": graph_spec(session.mode), "snapshot": session.snapshot}
 
     @router.delete("/sessions/{session_id}")

@@ -5,13 +5,12 @@ pass through role scope, the skill gate, validation and the store transaction.
 """
 from __future__ import annotations
 
-from core.cartpact_config import setting_key
-import os
+from core.runtime_profile import feature_enabled
 import re
 
 
 def enabled():
-    return os.getenv(setting_key("FLOW_V4")) == "1"
+    return feature_enabled("FLOW_V4")
 
 
 def _owner(req, board):

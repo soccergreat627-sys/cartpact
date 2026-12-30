@@ -5,11 +5,11 @@ turns, and join a receipt to one proposed task only by the store's operation ID.
 """
 from __future__ import annotations
 
-from core.cartpact_config import setting_key
+from core.runtime_profile import current_profile
+from agents.transaction_queue import TransactionQueue, schedule
 from dataclasses import dataclass, field, asdict
 import json
 import re
-import os
 from collections import Counter
 
 from core.llm_utils import extract_text_content
@@ -50,7 +50,10 @@ For reading only or a greeting use empty tasks. Never change another customer's 
 
 
 def enabled(service):
-    return bool(os.getenv(setting_key("V7")) == "1" and service.language == "en"
+    profile = getattr(service, "runtime_profile", None) or current_profile()
+    if profile.controller == "classic":
+        return False
+    return bool((service.language == "en" or (profile.semantic and service.language == "zh"))
                 and service.plan_client is not None and service.confirmation_client is not None
                 and service.skill_library and not service.support_enabled)
 
@@ -77,7 +80,7 @@ class Task:
 
 
 @dataclass
-class Plan:
+class Plan(TransactionQueue):
     owner: str
     tasks: list = field(default_factory=list)
     evidence: dict = field(default_factory=dict)
@@ -93,9 +96,6 @@ class Plan:
         if previous.get("owner") != owner:
             return cls(owner)
         return cls(**dict(previous, tasks=[Task(**t) for t in previous["tasks"]]))
-
-    def active(self):
-        return [x for x in self.tasks if x.state in ("open", "waiting", "blocked")]
 
     def save(self, store, session, turn):
         if store.bound_user_id(*session) != self.owner:
@@ -117,21 +117,6 @@ class Plan:
             s = s.strip()
             if s:
                 self.evidence[str(len(self.evidence)+1)] = s[:1200]
-
-    def reconcile(self, events, pending, invalidated):
-        live = {p["op_id"] for p in pending}
-        from mcp_tools.retail_store import RetailStore
-        receipts = {(e["op_id"], e["event_type"]) for e in events if e.get("op_id")}
-        retired = {i["op_id"]:i["category"] for i in invalidated}
-        for task in self.tasks:
-            if task.state != "waiting":
-                continue
-            if (task.operation, RetailStore.executed_event(task.action)) in receipts:
-                task.state = "done"
-            elif task.operation in retired:
-                task.state = "withdrawn" if retired[task.operation] == "explicit_reject" else "revised"
-            elif task.operation not in live:
-                task.state = "stale"
 
     def accept(self, proposal, orders, message):
         """Apply grounded proposals, retaining a stable identity for continuations."""
@@ -220,22 +205,6 @@ def expected(kind):
 def mentioned(item, text):
     name = re.escape(item["name"].casefold().rstrip("s")).replace(r"\ ",r"[\s-]+")
     return item["item_id"] in text or bool(re.search(r"\b"+name+r"s?\b", text.casefold()))
-
-
-def schedule(plan):
-    """One active confirmation per session. Re-evaluate dependencies after every receipt."""
-    candidates = [x for x in plan.active() if x.state != "waiting"]
-    for task in candidates:
-        task.state = "open"
-    for task in candidates:
-        siblings = {x.action for x in candidates if x.order == task.order and x is not task}
-        if ("cancel" in siblings or (task.action == "cancel" and siblings)
-                or (task.action in {"return","exchange"} and siblings & {"return","exchange"})):
-            task.state = "blocked"
-        if task.action == "modify_items" and siblings & {"modify_payment","modify_address"}:
-            task.state = "blocked"
-    rank = {"modify_address":0, "modify_payment":1, "modify_user_address":2, "modify_items":4}
-    return sorted((x for x in candidates if x.state == "open"), key=lambda x:(rank.get(x.action,3), x.source))
 
 
 async def extract(service, plan, orders, current, previous):

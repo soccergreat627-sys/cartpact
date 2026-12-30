@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict
-from copy import copy
+from agents.transaction_boundary import TransactionBoundary
 import re
 import time
 
@@ -13,12 +13,10 @@ from agents.v7_scope import resolve_conflict
 from agents.v7_information import answer as information
 from agents.v7_bind import bind
 from agents.retail_inquiry import grounded_answer
-from agents.retail_dispatch import TOOLS, approved_steps
+from agents.retail_dispatch import TOOLS
 from agents.retail_service_v2 import farewell, ids, reason_for
-from agents.retail_tools import retail_tools
 from agents.v7_planner import Plan, schedule, extract, BLOCKED, ACTION
 from agents.v7_slots import compile_task, Need
-from memory.retail_session import SessionBoard
 
 
 def followup(plan, message, prior_index, orders=None):
@@ -48,34 +46,15 @@ def summary(orders, question):
     return "\n".join(lines[:10])
 
 
-class Controller:
+class Controller(TransactionBoundary):
     planning_state = Plan
     account_lookup = staticmethod(identify)
 
-    def __init__(self, service, req):
-        self.service = service
-        self.req = req
-        self.store = service.store
-        self.session = req.user_id, req.conv_id
-        self.traces = []
-        self.tools = retail_tools(service.store, language="en")
-        self.board = SessionBoard(self.store, self.session, req.retail_user_id)
-        self.started = time.monotonic()
-        self.plan = None
-        self.audit = {"path":"v7","turn":req.turn}
-        req.v7_audit = self.audit
-
-    def call(self, name, payload, *, preview=False):
-        start = time.monotonic()
-        if preview:
-            result = self.store.write_action(*self.session,name,payload,self.req.message,allow_execute=False)
-        else:
-            result = self.tools[name].handler(self.req,payload)
-        self.traces.append(dict(agent_type="retail",tool_name=name,input=dict(payload),
-            tool_use_id=f"retail-{self.req.turn}-{len(self.traces)}", success=True,
-            result_success=result.get("success") is True, cached=False,reranked=False,
-            error="",latency_ms=round((time.monotonic()-start)*1000,2),result=result))
-        return result
+    def prepare_commit(self, scoped, previous):
+        if getattr(self, "version", "") == "v10":
+            from agents.v10_consent import confirmation_text
+            scoped.message = confirmation_text(self.req.message, previous, self.req.initial_pending, turn=self.req.turn,
+                                               owner=self.store.bound_user_id(*self.session))
 
     def finish(self, text, path):
         self.audit["route"] = path
@@ -92,50 +71,6 @@ class Controller:
         return AgentResponse(agent_type=AgentType.RETAIL,content=text,success=True,
             tools_used=[t["tool_name"] for t in self.traces],tool_traces=self.traces,
             latency_ms=(time.monotonic()-self.started)*1000)
-
-    def read(self):
-        self.board.refresh()
-        if self.board.orders is None:
-            return None
-        user = self.call("get_user_details",{}).get("user")
-        if not user or user.get("user_id")!=self.board.owner:
-            return None
-        # SessionBoard already verified ownership, completeness and freshness in
-        # one transaction. Fetch per-order tool evidence only for an actual read.
-        self.audit["snapshot_reads"] = self.board.audit["snapshot_reads"]
-        return user
-
-    def reconcile(self):
-        self.plan.reconcile(self.store.list_events(*self.session),
-                            self.store.active_pending(*self.session),self.req.v7_invalidated)
-
-    def submit(self, previous):
-        req = self.req
-        displayed = [p for p in req.initial_pending if p["status"]=="displayed"]
-        scoped = copy(req)
-        if getattr(self, "version", "") == "v10":
-            from agents.v10_consent import confirmation_text
-            scoped.message = confirmation_text(req.message, previous, req.initial_pending, turn=req.turn,
-                                               owner=self.store.bound_user_id(*self.session))
-        scoped.service_board = self.board
-        selected = approved_steps(scoped,req.v7_decisions,previous)
-        if len(displayed)!=1 or len(selected)!=1:
-            return False
-        active = displayed[0]
-        matching = [t for t in self.plan.tasks if t.state=="waiting" and t.operation==active["op_id"]
-                    and t.action==active["kind"]]
-        if len(matching)!=1 or self.store.bound_user_id(*self.session)!=self.plan.owner:
-            return False
-        name, args = selected[0]
-        if name!=TOOLS[matching[0].action] or (active.get("order_id") or "")!=matching[0].order:
-            return False
-        outcome = self.call(name,args)
-        self.reconcile()
-        if outcome.get("action_status")!="executed" or matching[0].state!="done":
-            self.audit["submit_failure"] = True
-            return False
-        self.audit["receipt"] = True
-        return True
 
     def next_step(self, user):
         plan = self.plan
@@ -299,11 +234,3 @@ class Controller:
         menu = summary(self.board.orders,message)
         return self.finish((menu+"\n" if menu else "")+"Which order and items would you like help with?","clarify")
 
-    def handoff(self):
-        if self.store.active_pending(*self.session):
-            self.store.cancel_pending(*self.session,"handoff")
-        result = self.call("transfer_to_human_agents",{"summary":"The requested issue needs human assistance.",
-                                                        "reason":"Customer request or unresolved interaction."})
-        if not result.get("success"):
-            return self.finish("I was unable to arrange a handoff. Please try again later.","handoff_failed")
-        return self.finish("YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.","handoff")
