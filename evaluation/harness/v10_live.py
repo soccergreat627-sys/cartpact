@@ -245,7 +245,7 @@ def case_lock(folder):
 
 def isolated_env(env):
     return {k: v for k, v in env.items()
-            if not k.upper().startswith(("ORDERWEAVE_", "HARNESS_", "PYTHONPATH"))
+            if not k.upper().startswith(("CARTPACT_", "ORDERWEAVE_", "HARNESS_", "PYTHONPATH"))
             and not any(s in k.upper() for s in ("TOKEN", "API_KEY", "PASSWORD", "SECRET"))}
 
 

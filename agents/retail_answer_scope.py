@@ -5,6 +5,7 @@ select existing operation IDs. Neither path supplies authority or write argument
 """
 from __future__ import annotations
 
+from core.cartpact_config import setting_key
 from collections import Counter
 from decimal import Decimal, InvalidOperation
 import json
@@ -15,7 +16,7 @@ import sqlite3
 
 def enabled():
     return all(os.getenv(key) == "1" for key in (
-        "ORDERWEAVE_FLOW_V4", "ORDERWEAVE_COMPOSE_V5", "ORDERWEAVE_STATE_V6"))
+        setting_key("FLOW_V4"), setting_key("COMPOSE_V5"), setting_key("STATE_V6")))
 
 
 def _text(value):

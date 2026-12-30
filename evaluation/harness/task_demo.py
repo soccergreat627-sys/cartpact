@@ -120,7 +120,7 @@ def statuses(store, cancel, delivered):
 
 
 async def demonstrate(seed: Path, policy: Path):
-    with task_mode(), TemporaryDirectory(prefix="orderweave-task-demo-") as tmp:
+    with task_mode(), TemporaryDirectory(prefix="cartpact-task-demo-") as tmp:
         folder = Path(tmp)
         library = RetailSkillLibrary(policy.read_text(encoding="utf-8"))
         db = folder / "retail.sqlite"

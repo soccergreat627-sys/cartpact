@@ -1,6 +1,7 @@
 """English retail experiment. Check lookup arguments against actual customer text only."""
 from __future__ import annotations
 
+from core.cartpact_config import setting_key
 import json
 import os
 import re
@@ -70,7 +71,7 @@ def _evidence(req, *, current_only=False, spellings=None):
     """Use complete values only. A newer value replaces the older value of the same field."""
     emails, names, zips = set(), set(), set()
     labels = {}
-    residence_allowed = os.getenv("ORDERWEAVE_TASKS_V3") == "1"
+    residence_allowed = os.getenv(setting_key("TASKS_V3")) == "1"
     for raw in ((req.message,) if current_only else (*_history(req), req.message)):
         msg = raw.strip().replace("’", "'")
         if _UNSAFE.search(msg):

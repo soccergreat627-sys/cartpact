@@ -1,4 +1,4 @@
-"""OrderWeave Lab: verified same-turn projection, goal identity and scope changes."""
+"""CartPact: verified same-turn projection, goal identity and scope changes."""
 import asyncio
 import json
 from types import SimpleNamespace as NS

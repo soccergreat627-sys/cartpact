@@ -167,7 +167,7 @@ HTML = """<!doctype html>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-@DIGEST@'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OrderWeave · τ² 零售评测</title>
+<title>CartPact · τ² 零售评测</title>
 <style>@CSS@</style>
 </head>
 <body>
@@ -175,7 +175,7 @@ HTML = """<!doctype html>
   <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
     <rect width="30" height="30" rx="8" fill="#114742"/>
     <path d="M6 10h8l5 10h5M6 20h5l5-10h8" stroke="#86e1b4" fill="none" stroke-width="2.6"/>
-  </svg> OrderWeave <span>τ² Retail</span></div>
+  </svg> CartPact <span>τ² Retail</span></div>
   <nav><a href="#overview">概览</a><a href="#compare">配对分析</a><a href="#trace">追问诊断</a><a href="#cases">逐题明细</a></nav>
 </div></header>
 <main class="wrap">

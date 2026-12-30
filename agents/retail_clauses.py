@@ -1,6 +1,7 @@
 """Keep independent orders separate through extraction, preview, and guarding."""
 from __future__ import annotations
 
+from core.cartpact_config import setting_key
 import os
 import re
 
@@ -38,7 +39,7 @@ _COPY_SOURCE_FIRST = re.compile(
 
 
 def _address_pair(message):
-    if os.getenv("ORDERWEAVE_FLOW_V4") != "1" or len(message) > 240:
+    if os.getenv(setting_key("FLOW_V4")) != "1" or len(message) > 240:
         return
     text = " ".join(message.strip().lower().replace("’", "'").split())
     if "address" not in text.split():

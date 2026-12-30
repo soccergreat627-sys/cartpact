@@ -6,6 +6,7 @@ Chroma 集合、仅含冻结证据的知识集合、受预算账本约束的客�
 """
 from __future__ import annotations
 
+from core.cartpact_config import setting_key
 import asyncio
 import hashlib
 import json
@@ -923,7 +924,7 @@ def _build_retail_runtime(config: RetailRuntimeConfig, encoder, inner_client=Non
         from core.retail_skills import RetailSkillLibrary
 
         # 自进化候选通过独立目录加载，评测不改动仓库内 Skill。
-        skills_dir = os.getenv("ORDERWEAVE_RETAIL_SKILLS_DIR", "").strip()
+        skills_dir = os.getenv(setting_key("RETAIL_SKILLS_DIR"), "").strip()
         skill_library = RetailSkillLibrary(policy_text, Path(skills_dir) if skills_dir else None)
         policy_text = skill_library.base_policy()
     skill_manager = None
@@ -970,12 +971,12 @@ def _build_retail_runtime(config: RetailRuntimeConfig, encoder, inner_client=Non
         )
     else:
         skills_dir = _env_text(
-            "ORDERWEAVE_SKILLS_DIR", _env_text("ECHOMIND_SKILLS_DIR", str(_PROJECT_ROOT / "skills"))
+            setting_key("SKILLS_DIR"), _env_text("ECHOMIND_SKILLS_DIR", str(_PROJECT_ROOT / "skills"))
         )
         skill_manager = SkillManager(
             root_dir=skills_dir,
             max_prompt_chars=int(
-                _env_text("ORDERWEAVE_SKILLS_MAX_PROMPT_CHARS", _env_text("ECHOMIND_SKILLS_MAX_PROMPT_CHARS", "5000"))
+                _env_text(setting_key("SKILLS_MAX_PROMPT_CHARS"), _env_text("ECHOMIND_SKILLS_MAX_PROMPT_CHARS", "5000"))
             ),
         )
         skill_manager.load()

@@ -219,7 +219,7 @@ def render(rows, lanes, scoped=()):
     return f"""<!doctype html><html lang=zh-CN><meta charset=utf-8>
     <meta name=viewport content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
-    <title>OrderWeave · 从取消订单到评测</title><style>{STYLE}
+    <title>CartPact · 从取消订单到评测</title><style>{STYLE}
     summary{{cursor:pointer;font-weight:600;color:#126350;padding:10px 0}}
     details{{border-top:1px solid #dae3df}}</style>
     <header><div><b>ORDERWEAVE　/　RETAIL ENGINEERING</b><h1>两笔订单，从预览到入账</h1>

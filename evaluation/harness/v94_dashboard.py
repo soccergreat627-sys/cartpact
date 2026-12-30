@@ -61,7 +61,7 @@ def main(argv=None):
 PAGE = r"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-@HASH@'; base-uri 'none'; form-action 'none'">
-<title>OrderWeave · 同一段话，四种结果</title>
+<title>CartPact · 同一段话，四种结果</title>
 <style>
 :root{--deep:#11362f;--ink:#193d34;--sub:#51675f;--rule:#d8e2da;--mint:#dff4e9;--good:#006747;--paper:#f5f6f2;--bad:#95421e}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.68 system-ui,"Microsoft YaHei",sans-serif}
@@ -91,7 +91,7 @@ li b{font-size:12px;color:var(--good)}li div{line-height:1.5;margin-top:3px;font
 @media(max-width:435px){#cases{grid-template-columns:repeat(3,1fr)}.res{font-size:12px;grid-template-columns:1.25fr 1.6fr .75fr .7fr}.tiles{gap:10px}.panel{padding:12px}.foot{font-size:13px}.row{gap:6px}button,select{padding:7px}}
 @media(max-width:348px){#cases{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
-<header><strong>OrderWeave　／　交易实验</strong><nav><a href="plan-v9.html">完整 τ² 评测</a><a href="plan-v93-replay.html">撤销回放</a></nav></header>
+<header><strong>CartPact　／　交易实验</strong><nav><a href="plan-v9.html">完整 τ² 评测</a><a href="plan-v93-replay.html">撤销回放</a></nav></header>
 <main><section class="hero"><div class="cap">32 段合成对话　/　56 笔预期写入</div>
 <h1>同一段话，四种结果</h1>
 <p>固定客户的每一句话，让 V8.2 和 V9.4 分别使用预设候选和真实 GLM。四组都运行零售服务、检查预览并核对 SQLite 账本。下方可按场景切换，寻找真正改变结果的那一步。</p></section>

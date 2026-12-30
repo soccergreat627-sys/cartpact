@@ -479,7 +479,7 @@ def run_worker(root, folder, arm):
             if Path(retail_agent.__file__).resolve() != (root / "agents/retail_agent.py").resolve():
                 raise ValueError("Check application root")
             for case in frozen_set["cases"]:
-                with TemporaryDirectory(prefix="orderweave-authorization-") as scratch:
+                with TemporaryDirectory(prefix="cartpact-authorization-") as scratch:
                     check = base.Check(Path(scratch), frozen_set["seed"], frozen_set["oracle"], "v9")
                     if case["mode"] == "positive":
                         result = loop.run(check.run(case))

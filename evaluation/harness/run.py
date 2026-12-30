@@ -121,7 +121,7 @@ async def execute(plan: dict, run_dir: Path, concurrency: int, max_trial: int = 
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="OrderWeave 评测 harness")
+    parser = argparse.ArgumentParser(description="CartPact 评测 harness")
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--suite")
     parser.add_argument("--trials", type=int, default=3)

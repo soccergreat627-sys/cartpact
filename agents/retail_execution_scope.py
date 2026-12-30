@@ -1,6 +1,7 @@
 """Select a conservative English fast path. This module never grants write authority."""
 from __future__ import annotations
 
+from core.cartpact_config import setting_key
 import os
 import re
 import unicodedata
@@ -316,12 +317,12 @@ def select_commits(message, previous, displayed, decisions, *, board=None) -> li
     previous = "\n".join(_normalize(line) for line in previous.strip().splitlines())
     normalized = _normalize(message)
     wanted = set(_scope(normalized, previous, displayed))
-    if not wanted and os.getenv("ORDERWEAVE_V9") == "1" and len(approved) == len(displayed) == 1:
+    if not wanted and os.getenv(setting_key("V9")) == "1" and len(approved) == len(displayed) == 1:
         from agents.v92_consent import restated_scope
         single = restated_scope(message, raw_previous, displayed)
         if single in approved:
             wanted = set(_scope("yes please proceed", previous, displayed))
-    if not wanted and os.getenv("ORDERWEAVE_FLOW_V4") == "1":
+    if not wanted and os.getenv(setting_key("FLOW_V4")) == "1":
         wanted = set(_echoed_details(message, raw_previous, displayed, by_op))
     if not wanted and board is not None and len(approved) == len(displayed):
         from agents.retail_answer_scope import confirmed_group, enabled

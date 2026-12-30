@@ -1,6 +1,6 @@
 """Offline, allowlisted τ² service report for two independent before/after comparisons.
 
-python -m evaluation.harness.service_report --runs ../OrderWeave-Runs --out reports/service-report.html
+python -m evaluation.harness.service_report --runs ../CartPact-Runs --out reports/service-report.html
 Reads completed or partial glm_batch directories without loading any application configuration.
 """
 from __future__ import annotations
@@ -554,8 +554,8 @@ def render(report):
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
-    <title>OrderWeave · 服务任务对照</title><style>{CSS}</style></head>
-    <body><header><div class="wrap"><b>OrderWeave　 /　 τ² RETAIL</b><h1>客服任务完成率与失败分析</h1>
+    <title>CartPact · 服务任务对照</title><style>{CSS}</style></head>
+    <body><header><div class="wrap"><b>CartPact　 /　 τ² RETAIL</b><h1>客服任务完成率与失败分析</h1>
     <p>主指标按全部计划计算。对话中止算失败，原始评测的有效性另列。展开逐题记录，可查看工具错误发生在哪一轮。</p>
     </div></header><nav><div class="wrap"><a href="#dev">开发题对照</a>{fresh_link}
     <a href="#guide">统计规则</a></div></nav><main>{dev}{fresh}

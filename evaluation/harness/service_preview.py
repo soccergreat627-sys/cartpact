@@ -27,7 +27,7 @@ def preview_data(root):
         '第一、二版在各自的新题组上仍是 0/12 和 1/10。演示只读取本地脱敏统计，不调用模型。</p></article>')
     main = service_walkthrough.render(rows, sample["lanes"], sample["scoped"])
     pages = {"/": main.replace("<main>", "<main>" + summary, 1).replace(
-        "OrderWeave · 从取消订单到评测", "OrderWeave · 本地验收台", 1)}
+        "CartPact · 从取消订单到评测", "CartPact · 本地验收台", 1)}
     for name in ("service-first", "service-report", "service-release"):
         page = service_report.render(load(name))
         pages[f"/{name}.html"] = page.replace('<a href="#dev">', '<a href="/">返回验收台</a><a href="#dev">', 1)
@@ -69,7 +69,7 @@ def main():
     cli.add_argument("--port", type=int, default=8416)
     args = cli.parse_args()
     with make_server(preview_data(ROOT), args.port) as server:
-        print(f"OrderWeave http://127.0.0.1:{server.server_port}/  (60 min, Ctrl+C to stop)", flush=True)
+        print(f"CartPact http://127.0.0.1:{server.server_port}/  (60 min, Ctrl+C to stop)", flush=True)
         server.timeout = 1
         end = time.monotonic() + 3600
         try:

@@ -28,7 +28,7 @@ class NoRoleTools:
 
 
 async def demonstrate(seed: Path, policy: Path):
-    with TemporaryDirectory(prefix="orderweave-service-demo-") as tmp:
+    with TemporaryDirectory(prefix="cartpact-service-demo-") as tmp:
         folder = Path(tmp)
         library = RetailSkillLibrary(policy.read_text(encoding="utf-8"))
         judge, role = ApproveEverything(), NoRoleTools()

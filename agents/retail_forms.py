@@ -5,6 +5,7 @@ The actual role loop, domain, confirmation and commit guards remain authoritativ
 """
 from __future__ import annotations
 
+from core.cartpact_config import setting_key
 import os
 import re
 
@@ -28,7 +29,7 @@ _FORBID = re.compile(r"\b(?:instead of|not|unsure|cannot|cancel.{0,20}(?:return|
 
 
 def enabled():
-    return os.getenv("ORDERWEAVE_FRAMES_V64") == "1" and explicit_enabled()
+    return os.getenv(setting_key("FRAMES_V64")) == "1" and explicit_enabled()
 
 
 def _intent(line, oid, orders):

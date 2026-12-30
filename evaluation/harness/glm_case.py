@@ -62,7 +62,7 @@ def main():
         key = win32crypt.CryptUnprotectData(opt.key_dpapi.read_bytes(), None, None, None, 1)[1].decode()
     if not key:
         parser.error("Provide ZHIPU_API_KEY or --key-dpapi")
-    for name in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ORDERWEAVE_DUMP_REQUESTS"):
+    for name in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ORDERWEAVE_DUMP_REQUESTS", "CARTPACT_DUMP_REQUESTS"):
         os.environ.pop(name, None)
     root, tau, runs = opt.root.resolve(), opt.tau.resolve(), opt.runs.resolve()
     os.environ.update(HARNESS_TAU_DATA=str(tau / "data"), HARNESS_TAU_PYTHON=str(opt.tau_python.resolve()),

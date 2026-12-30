@@ -1,5 +1,5 @@
 [project]
-name = "orderweave"
+name = "cartpact"
 version = "0.1.0"
 description = "Stateful multi-agent retail support with LangGraph, MCP, guarded transactions and hybrid retrieval."
 license = "MIT"

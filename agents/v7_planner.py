@@ -5,6 +5,7 @@ turns, and join a receipt to one proposed task only by the store's operation ID.
 """
 from __future__ import annotations
 
+from core.cartpact_config import setting_key
 from dataclasses import dataclass, field, asdict
 import json
 import re
@@ -49,7 +50,7 @@ For reading only or a greeting use empty tasks. Never change another customer's 
 
 
 def enabled(service):
-    return bool(os.getenv("ORDERWEAVE_V7") == "1" and service.language == "en"
+    return bool(os.getenv(setting_key("V7")) == "1" and service.language == "en"
                 and service.plan_client is not None and service.confirmation_client is not None
                 and service.skill_library and not service.support_enabled)
 

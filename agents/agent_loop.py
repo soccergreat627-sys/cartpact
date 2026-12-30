@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+from core.cartpact_config import setting_key
 import inspect
 import json
 import logging
@@ -99,10 +100,10 @@ def plain_blocks(content: Any) -> List[Dict[str, Any]]:
 
 
 def _dump_request(request: Dict[str, Any], agent_name: str) -> None:
-    """调试缓存命中：设置 ORDERWEAVE_DUMP_REQUESTS 目录时逐次落盘实际请求。"""
+    """调试缓存命中：设置 CARTPACT_DUMP_REQUESTS 目录时逐次落盘实际请求。"""
     import os
 
-    folder = os.getenv("ORDERWEAVE_DUMP_REQUESTS", "").strip()
+    folder = os.getenv(setting_key("DUMP_REQUESTS"), "").strip()
     if not folder:
         return
     from pathlib import Path

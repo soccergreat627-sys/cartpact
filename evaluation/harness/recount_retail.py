@@ -1,4 +1,4 @@
-"""Recount the named, frozen OrderWeave runs locally. No raw messages or credentials exported."""
+"""Recount the named, frozen CartPact runs locally. No raw messages or credentials exported."""
 from __future__ import annotations
 
 import argparse

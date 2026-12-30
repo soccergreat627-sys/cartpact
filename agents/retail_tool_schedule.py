@@ -1,6 +1,7 @@
 """Retail-only scheduling. A queued step can be a read, never a deferred mutation."""
 from __future__ import annotations
 
+from core.cartpact_config import setting_key
 from collections import deque
 import os
 from uuid import uuid4
@@ -11,7 +12,7 @@ from core.retail_skills import SKILL_TOOL
 
 
 def enabled():
-    return os.getenv("ORDERWEAVE_SERVICE_V2") == "1"
+    return os.getenv(setting_key("SERVICE_V2")) == "1"
 
 
 def loaded(ctx):

@@ -1,4 +1,4 @@
-"""Replay two recorded OrderWeave runs offline. No live evaluation or model calls."""
+"""Replay two recorded CartPact runs offline. No live evaluation or model calls."""
 
 import argparse
 import json
@@ -103,7 +103,7 @@ def replay(name, task):
     case = next(c for c in pair["cases"] if c["task"] == task)
     left, right = pair["arms"]
     amount = pair["builds"][left]["amount_format"]
-    print(f"OrderWeave | Recorded replay | Amounts: {amount} | No live evaluation\n")
+    print(f"CartPact | Recorded replay | Amounts: {amount} | No live evaluation\n")
     labels = [
         "Retail benchmark",
         "All tasks: strict passes",

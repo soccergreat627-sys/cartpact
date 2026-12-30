@@ -4,6 +4,7 @@ This is an advisory projection only. It never authorizes or executes a write.
 """
 from __future__ import annotations
 
+from core.cartpact_config import setting_key
 import os
 import re
 from collections import Counter
@@ -14,7 +15,7 @@ from mcp_tools.retail_store import RetailStore, normalize_order_id
 
 
 def enabled():
-    if os.getenv("ORDERWEAVE_STATE_V6") != "1":
+    if os.getenv(setting_key("STATE_V6")) != "1":
         return False
     from agents.retail_compose import enabled as compose_enabled
     return compose_enabled()

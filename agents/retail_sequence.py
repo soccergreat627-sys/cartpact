@@ -1,6 +1,7 @@
 """Ordered continuation of explicit customer requests. No tool authorization is issued here."""
 from __future__ import annotations
 
+from core.cartpact_config import setting_key
 import os
 import re
 import sqlite3
@@ -21,11 +22,11 @@ _YES = re.compile(
 
 
 def enabled():
-    return os.getenv("ORDERWEAVE_SEQUENCE_V62") == "1" and state_enabled()
+    return os.getenv(setting_key("SEQUENCE_V62")) == "1" and state_enabled()
 
 
 def explicit_enabled():
-    return os.getenv("ORDERWEAVE_EXPLICIT_V63") == "1" and enabled()
+    return os.getenv(setting_key("EXPLICIT_V63")) == "1" and enabled()
 
 
 def profile_destination(text):

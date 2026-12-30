@@ -5,6 +5,7 @@ line. A receipt can gain a verified answer, but its original bytes are preserved
 """
 from __future__ import annotations
 
+from core.cartpact_config import setting_key
 from collections import defaultdict
 from dataclasses import dataclass
 import os
@@ -377,7 +378,7 @@ def _question_scope(q, rows):
 
 def grounded_answer(message, *, store, session, owner, history) -> str | None:
     """Answer a single English read-only question. Any uncertainty returns control to the service."""
-    if (os.getenv("ORDERWEAVE_SERVICE_V2") != "1" or not owner or getattr(store, "language", "en") != "en"
+    if (os.getenv(setting_key("SERVICE_V2")) != "1" or not owner or getattr(store, "language", "en") != "en"
             or not isinstance(message, str) or not 1 <= len(message) <= 1000):
         return None
     prior = next((h.get("content", "") for h in reversed(history or ()) if isinstance(h, dict)
@@ -520,7 +521,7 @@ def _check_mixed_total(text, message, store, session, owner, record, turn):
 def publish_inquiry(text, *, message, record, store, session, owner, events, current, language,
                     turn, owner_before=None, history=(), traces=(), pending=(), safe=True):
     """Publish a verified consultation or append a factual answer to a protected receipt."""
-    if os.getenv("ORDERWEAVE_SERVICE_V2") != "1":
+    if os.getenv(setting_key("SERVICE_V2")) != "1":
         return text
     controlled = record.get("mode") == "controlled"
     kinds = {x["kind"] for x in record.get("facts", ())}

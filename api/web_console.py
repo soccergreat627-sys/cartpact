@@ -1,4 +1,4 @@
-"""OrderWeave Web 控制台后端：独立会话库、实时链路事件（SSE）与数据库快照差异。
+"""CartPact Web 控制台后端：独立会话库、实时链路事件（SSE）与数据库快照差异。
 
 每个 Web 会话复制一份 τ² retail 种子库并启动独立运行时（英文评测同款 profile，
 不需要 Redis／Chroma）。一轮对话中的工作图节点、模型调用、工具调用、守卫等
@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+from core.cartpact_config import setting_key
 import asyncio
 import json
 import logging
@@ -37,12 +38,12 @@ from monitor import live_events  # noqa: E402
 
 logger = logging.getLogger(__name__)
 
-SESSIONS_DIR = Path(os.getenv("ORDERWEAVE_WEB_SESSIONS", str(ROOT / "data" / "web-sessions"))).resolve()
+SESSIONS_DIR = Path(os.getenv(setting_key("WEB_SESSIONS"), str(ROOT / "data" / "web-sessions"))).resolve()
 BUILTIN_REPLAYS = ROOT / "web" / "replays"
 WEB_DIST = ROOT / "web" / "dist"
-MAX_SESSIONS = max(1, int(os.getenv("ORDERWEAVE_WEB_MAX_SESSIONS", "4")))
+MAX_SESSIONS = max(1, int(os.getenv(setting_key("WEB_MAX_SESSIONS"), "4")))
 # 单会话账本上限只防失控；与评测单会话上限一致。
-SESSION_BUDGET_CNY = float(os.getenv("ORDERWEAVE_WEB_SESSION_BUDGET_CNY", "0.5"))
+SESSION_BUDGET_CNY = float(os.getenv(setting_key("WEB_SESSION_BUDGET_CNY"), "0.5"))
 GREETING = "Hi! How can I help you today?"
 
 # 预置演示场景：身份与订单来自公开 τ² retail 沙箱数据。
@@ -626,7 +627,7 @@ def create_app(manager: Optional[SessionManager] = None) -> FastAPI:
         yield
         await manager.close_all()
 
-    app = FastAPI(title="OrderWeave Console", lifespan=lifespan, docs_url="/api/docs")
+    app = FastAPI(title="CartPact Console", lifespan=lifespan, docs_url="/api/docs")
     app.state.sessions = manager
     app.include_router(build_router(manager))
     if WEB_DIST.is_dir():
@@ -641,5 +642,5 @@ if __name__ == "__main__":
     import uvicorn
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
-    uvicorn.run(app, host=os.getenv("ORDERWEAVE_WEB_HOST", "127.0.0.1"),
-                port=int(os.getenv("ORDERWEAVE_WEB_PORT", "8010")))
+    uvicorn.run(app, host=os.getenv(setting_key("WEB_HOST"), "127.0.0.1"),
+                port=int(os.getenv(setting_key("WEB_PORT"), "8010")))

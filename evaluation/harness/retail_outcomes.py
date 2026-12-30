@@ -1,6 +1,6 @@
 """Offline τ² Retail outcome audit. Only the final aggregate JSON leaves the worker.
 
-python -B -m evaluation.harness.retail_outcomes --runs ../OrderWeave-Runs \
+python -B -m evaluation.harness.retail_outcomes --runs ../CartPact-Runs \
     --tau /path/to/tau2-bench --batches service-base unseen-base --out outcomes.json
 
 The unit is a (table, primary key) whose final value differs from the initial

@@ -356,7 +356,7 @@ def batch(spec, pair, audit, groups=None, precision=None):
 PAGE = """<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>OrderWeave · 任务编排配对评测</title><style>
+<title>CartPact · 任务编排配对评测</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#142c37;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
 main,header>div,footer{width:min(1120px,92%);margin:auto}header{background:#102c38;color:#effcff;padding:22px 0 58px;border-top:4px solid #49d7bc}
 .brand,.intro,.split,.filters{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -399,7 +399,7 @@ summary{font-size:12px;grid-template-columns:.8fr .6fr 2fr 14px}summary small{di
 nav,.filters,.brand button{display:none}article[hidden],details[hidden]{display:block}article+article{break-before:page}
 section:not(.cases),details:not([open]),.trace{break-inside:avoid}.grid{display:block}section{margin:8px auto;padding:12px}}
 </style></head><body><header><div>
-<div class="brand"><b>OrderWeave <span>τ² RETAIL　/　离线复核</span></b><button id="print">打印全部批次</button></div>
+<div class="brand"><b>CartPact <span>τ² RETAIL　/　离线复核</span></b><button id="print">打印全部批次</button></div>
 <h1>任务编排配对评测</h1><p>A、B、C 使用 τ² Retail 开放对话。金色下划线标记自建双任务专项，使用固定顾客脚本。两类分数分别解读。</p>
 </div></header>
 <main><nav aria-label="切换评测批次">__TABS__</nav>__REPORTS__</main>

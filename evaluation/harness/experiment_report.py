@@ -1,6 +1,6 @@
-"""Generate a standalone, redacted Chinese OrderWeave experiment report with the standard library.
+"""Generate a standalone, redacted Chinese CartPact experiment report with the standard library.
 
-python experiment_report.py --runs ../OrderWeave-Runs --out reports/OrderWeave.html
+python experiment_report.py --runs ../CartPact-Runs --out reports/CartPact.html
 Only named result files are read. No credentials, raw messages, tool arguments or model output are exported.
 """
 from __future__ import annotations
@@ -764,8 +764,8 @@ def render(args):
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
-    <title>OrderWeave · 零售 Agent 评测报告</title><style>{CSS}</style></head><body>
-    <header><div class="wrap"><div class="brand"><i></i> OrderWeave <time>生成于 {date}</time></div>
+    <title>CartPact · 零售 Agent 评测报告</title><style>{CSS}</style></head><body>
+    <header><div class="wrap"><div class="brand"><i></i> CartPact <time>生成于 {date}</time></div>
     <h1>零售 Agent 评测报告</h1>
     <p>用户只批准了一部分操作时，系统会办理哪几笔？面对完整零售任务，客服又能否正确完成操作、回答问题？两组实验分别核对这两件事。</p>
     </div></header>

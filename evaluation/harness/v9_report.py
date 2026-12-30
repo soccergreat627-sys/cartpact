@@ -154,11 +154,11 @@ HTML = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-@DIGEST@'; base-uri 'none'; form-action 'none'">
-<title>OrderWeave · τ² Retail 评测</title><style>@STYLE@</style></head>
+<title>CartPact · τ² Retail 评测</title><style>@STYLE@</style></head>
 <body><main>
 <header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
 <rect width="32" height="32" rx="9" fill="#114e49"/><path d="M6 13h11l4-7M26 19H15l-4 7" stroke="#8cf4c5" stroke-width="3" fill="none"/>
-<path d="m7 22 8-16M17 26l8-16" stroke="white" stroke-width="2.2" fill="none"/></svg>OrderWeave</div>
+<path d="m7 22 8-16M17 26l8-16" stroke="white" stroke-width="2.2" fill="none"/></svg>CartPact</div>
 <nav><a href="#board">版本</a><a href="#compare">对照</a><a href="#cases">逐题</a></nav></header>
 <section id="board">
 <div class="eyebrow">τ² BENCH &nbsp; / &nbsp; RETAIL</div>
@@ -203,7 +203,7 @@ HTML = """<!doctype html>
 <div class="pager"><button id="prev">上一页</button><span id="pages"></span><button id="next">下一页</button></div>
 <p class="note">点击一行展开对照。操作列依次为命中笔数、参考笔数、实际写入笔数。题号沿用数据集原始编号，从 0 开始。</p>
 </section>
-<footer>OrderWeave &nbsp; / &nbsp; τ² Retail &nbsp; · &nbsp; 本地离线报告</footer>
+<footer>CartPact &nbsp; / &nbsp; τ² Retail &nbsp; · &nbsp; 本地离线报告</footer>
 <noscript>请启用浏览器 JavaScript 以查看配对和逐题结果。</noscript>
 </main><script>@SCRIPT@</script></body></html>"""
 

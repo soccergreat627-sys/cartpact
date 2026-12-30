@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+from core.cartpact_config import setting_key
 import asyncio
 import hashlib
 import json
@@ -45,7 +46,7 @@ from monitor import live_events
 
 logger = logging.getLogger(__name__)
 
-_RETAIL_SYSTEM_PROMPT = """你是 OrderWeave 的零售客服 Agent，在本地沙箱中处理订单查询、退货申请、政策与商品准备咨询。只使用本会话提供的业务工具和知识证据；不处理与零售售后无关的请求。
+_RETAIL_SYSTEM_PROMPT = """你是 CartPact 的零售客服 Agent，在本地沙箱中处理订单查询、退货申请、政策与商品准备咨询。只使用本会话提供的业务工具和知识证据；不处理与零售售后无关的请求。
 
 必须遵守：
 1. 身份：在查询用户、订单或办理退货前，先请用户提供本人邮箱，或用本人姓名加邮编核对身份，并调用对应查找工具。不要猜测邮箱、姓名或邮编；不要使用客户端 user_id 作为订单授权；不要在同一会话切换用户。身份未绑定时，只能说明规则或请用户核对身份。
@@ -64,7 +65,7 @@ _RETAIL_SYSTEM_PROMPT = """你是 OrderWeave 的零售客服 Agent，在本地�
 固定交易政策原文如下，以原文为准；中文说明不得扩张原文没有的承诺。
 """
 
-_RETAIL_SYSTEM_PROMPT_EN = """You are the retail customer service agent for OrderWeave, working in a local sandbox on order lookup, return requests, policy questions, and product preparation advice. Use only the business tools provided in this session. Do not handle requests unrelated to retail after-sales service.
+_RETAIL_SYSTEM_PROMPT_EN = """You are the retail customer service agent for CartPact, working in a local sandbox on order lookup, return requests, policy questions, and product preparation advice. Use only the business tools provided in this session. Do not handle requests unrelated to retail after-sales service.
 
 You must follow these rules:
 1. Identity: before looking up a user, an order, or a return, ask the user for their own email, or for their full name plus zip code, and call the matching lookup tool. Never guess an email, name, or zip code. Never treat a client user_id as order authorization, and never switch users within one session. Until identity is verified, only explain the rules or ask the user to verify identity.
@@ -571,9 +572,9 @@ class RetailService:
         if not displayed or self.confirmation_client is None:
             return
         from agents.v7_planner import enabled as controller_enabled
-        atomic = os.getenv("ORDERWEAVE_V9") == "1" and controller_enabled(self)
+        atomic = os.getenv(setting_key("V9")) == "1" and controller_enabled(self)
         previous = None
-        if atomic and os.getenv("ORDERWEAVE_V10") == "1":
+        if atomic and os.getenv(setting_key("V10")) == "1":
             from agents.v10_consent import confirmation_text
             history = self.store.visible_history(client_user_id, conv_id, full=True)
             previous = next((h["content"] for h in reversed(history) if h.get("role") == "assistant"), "")
@@ -688,12 +689,12 @@ class RetailService:
                 fallback_model=self.plan_fallback_model, language=self.language)
             live.set(ops=ops)
         explicit_scope = (agenda_enabled() and service_v2() and self.language == "en" and self.skill_library
-                          and ("#W" in message or (os.getenv("ORDERWEAVE_FLOW_V4") == "1"
+                          and ("#W" in message or (os.getenv(setting_key("FLOW_V4")) == "1"
                                                    and re.search(r"\bW\d{5,12}\b", message, re.I)))
                           and not self.store.active_pending(client_user_id, conv_id))
         fallback = ops is None
         if fallback:
-            if (not explicit_scope and not (board and state_enabled())) or os.getenv("ORDERWEAVE_FLOW_V4") != "1":
+            if (not explicit_scope and not (board and state_enabled())) or os.getenv(setting_key("FLOW_V4")) != "1":
                 return {"error": "extraction_failed"}
             ops = {"add": [], "drop": [], "link": []}
         if (agenda_enabled() and service_v2() and self.language == "en" and self.skill_library
@@ -1112,11 +1113,11 @@ class RetailService:
             )
         elif getattr(request, "v7_enabled", False):
             from os import getenv
-            if getenv("ORDERWEAVE_V9")=="1" and getenv("ORDERWEAVE_V10")=="1":
+            if getenv(setting_key("V9"))=="1" and getenv(setting_key("V10"))=="1":
                 from agents.v10_controller import Conversation as Controller
-            elif getenv("ORDERWEAVE_V9")=="1":
+            elif getenv(setting_key("V9"))=="1":
                 from agents.v9_controller import TransactionController as Controller
-            elif getenv("ORDERWEAVE_V8")=="1":
+            elif getenv(setting_key("V8"))=="1":
                 from agents.v8_controller import SemanticController as Controller
             else:
                 from agents.v7_controller import Controller

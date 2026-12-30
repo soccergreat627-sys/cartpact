@@ -1,6 +1,7 @@
 """Compile explicit, independent customer clauses into preview candidates, never commits."""
 from __future__ import annotations
 
+from core.cartpact_config import setting_key
 from dataclasses import dataclass
 import os
 import re
@@ -12,7 +13,7 @@ from agents.retail_plan import ACTIVE
 
 
 def enabled():
-    return os.getenv("ORDERWEAVE_COMPOSE_V5") == "1" and os.getenv("ORDERWEAVE_FLOW_V4") == "1"
+    return os.getenv(setting_key("COMPOSE_V5")) == "1" and os.getenv(setting_key("FLOW_V4")) == "1"
 
 
 # A target starts a scope. Follow-up attributes belong only to that target,

@@ -1,6 +1,7 @@
 """Compact, authenticated order discovery and progressive tool presentation."""
 from __future__ import annotations
 
+from core.cartpact_config import setting_key
 import json
 import os
 import re
@@ -13,7 +14,7 @@ def enabled(req):
 
 
 def active_in_service():
-    return os.environ.get("ORDERWEAVE_GUIDED_TOOLS", "").lower() in {"true", "1"}
+    return os.environ.get(setting_key("GUIDED_TOOLS"), "").lower() in {"true", "1"}
 
 
 def account_index(store, session, *, max_orders=8, max_chars=2200):

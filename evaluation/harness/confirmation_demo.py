@@ -147,7 +147,7 @@ async def run_demo(seed: Path):
     print(f"离线演示 · 两张订单 {FIRST} 和 {SECOND}，每个场景使用独立的临时 SQLite 库。")
     print("故意让确认分类器批准所有操作，再由实际交易服务校验。")
     reports = []
-    with TemporaryDirectory(prefix="orderweave-confirm-") as folder:
+    with TemporaryDirectory(prefix="cartpact-confirm-") as folder:
         for mode, title in (("partial", "1  用户只同意取消一单"), ("stale", "2  确认之后订单发生变化"),
                             ("retry", "3  用户同意两单，客户端重复提交")):
             store = RetailStore(Path(folder) / f"{mode}.sqlite", seed, language="en")
