@@ -1,14 +1,38 @@
 # CartPact · Multi-turn retail agent
 
-[**Interactive console**](https://soccergreat627-sys.github.io/cartpact/console/) · [Local live chat](README.md#local-console) · [中文首页](README.md) · [Interactive replay](https://soccergreat627-sys.github.io/cartpact/#case-cents-30) · [Experiment results](reports/plan-v10.md) · [Attribution](PROVENANCE.md)
+[中文](README.md) | [English](README.en.md)
 
-CartPact tracks several customer requests across a conversation. Model proposals are checked against account ownership, inventory, transaction constraints and per-action approval before a sandbox write. Run `python demo.py --task 30` with Python 3.12 to compare two recorded conversations. The replay requires no API key or external dependencies.
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 3,527 passed](https://img.shields.io/badge/Tests-3%2C527%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/console/) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
 
-On 44 multi-action tasks from a local τ² Retail evaluation, the number of matched reference writes rose from 33/116 to 60/116. Whole-task passes rose from 3 to 7 in the same cents-based configuration. These are single trials on a development set, recorded before the public rename. The Web sandbox now offers an experimental `CARTPACT_PROFILE=semantic` mode. V10 stays the default for the pinned GLM because it matched more operations in free dialogue. The model proposes typed requests. A separate controller validates fields and resolves dependencies before showing one preview at a time. See [architecture and evaluation](reports/semantic.md). Both paths passed 10/24 scripted cases in the last comparison. On 20 previously used free-dialogue tasks, V10.2 passed 2/20 and semantic planning passed 0/20. Select `v10` for the historical baseline or `classic` for the base runtime documented below.
+CartPact tracks requests across orders and turns, schedules changes before an order locks, and reconciles each authorized write with its receipt.
+
+[Local live chat](README.md#local-console) · [Architecture and results](reports/semantic.md) · [Historical evaluation](reports/plan-v10.md) · [Attribution](PROVENANCE.md)
+
+## Key Highlights
+
+- **Order dependencies** improved from **0/6 to 4/6** scripted cases with semantic planning and dependency scheduling.
+- **Matched actions** rose from **33/116 to 60/116** on historical τ² Retail multi-action tasks, comparing V9.4 with V10.2 under cents accounting.
+- **Transaction controls** separate preview and commit, verify each authorization, reconcile receipts and persist handoffs.
+- **3,527 regression tests passed.** Run `python demo.py --task 30` offline or explore the [interactive replay](https://soccergreat627-sys.github.io/cartpact/console/) without an API key.
 
 [![CartPact multi-order case comparison](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
 
-## 🏗️ Architecture
+## V10 and semantic planning
+
+| Metric | V10 | Semantic, round 4 |
+| --- | ---: | ---: |
+| Scripted cases passed | 10/24 | 10/24 |
+| Complex dependencies passed | 0/6 | 4/6 |
+| Scripted actions matched | 19/45 | 21/45 |
+| Clarifications | 26 | 22 |
+| Free-dialogue tasks passed | 2/20 | 0/20 |
+| Free-dialogue actions matched | 34/51 | 2/51 |
+
+**Engineering takeaway**
+
+The worklist and scheduler helped with order dependencies, but strict schemas and literal confirmation commands may amplify variability in GLM-4-FlashX responses. V10.2 matched more actions on the same 20 historical free-dialogue tasks, so the pinned GLM defaults to V10 and `CARTPACT_PROFILE=semantic` remains experimental.
+
+## Base runtime architecture
 
 ```mermaid
 flowchart TD

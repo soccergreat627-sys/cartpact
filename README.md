@@ -1,8 +1,19 @@
 # CartPact · 多轮电商客服 Agent
 
-一次对话可以涉及多个订单。CartPact 分开记录每笔请求、退款方式和确认结果。顾客改变其中一项，其他订单仍可继续处理。
+[中文](README.md) | [English](README.en.md)
 
-[**在线查看订单流程**](https://soccergreat627-sys.github.io/cartpact/console/)　·　[确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent)　·　[本地实时沙箱](#local-console)　·　[评测报告](https://soccergreat627-sys.github.io/cartpact/)　·　[当前架构与对照实验](reports/semantic.md)　·　[English](README.en.md)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 3,527 passed](https://img.shields.io/badge/Tests-3%2C527%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/console/) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
+
+CartPact 把多轮对话中的订单请求拆成独立任务，处理改口、锁单冲突和逐笔确认。每次提交都可追溯到用户授权和数据库回执。
+
+[在线查看订单流程](https://soccergreat627-sys.github.io/cartpact/console/) · [确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent) · [本地实时沙箱](#local-console) · [双轨实验](reports/semantic.md) · [历史评测](https://soccergreat627-sys.github.io/cartpact/)
+
+## 核心工程亮点（Key Highlights）
+
+- **锁单依赖**　第四轮固定脚本中，语义规划配合依赖调度，复杂依赖场景通过数从 **0/6 → 4/6**。
+- **多任务执行**　τ² Retail 历史评测中，V9.4 → V10.2 按分记账，目标操作匹配数 **33/116 → 60/116**。
+- **交易安全**　两阶段写入隔离（Preview/Commit）、逐笔授权、回执账本对账与持久化转人工守卫。
+- **工程验证**　**3,527** 项回归测试通过。无需 API Key 即可一键离线回放或体验[静态交互沙箱](https://soccergreat627-sys.github.io/cartpact/console/)。
 
 [![三笔订单的处理步骤与第 6 轮状态](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
 
@@ -36,27 +47,52 @@ python demo.py --task 30
 
 实时沙箱的「处理方式」可选 **语义规划（实验）**、V10 对照或基础服务。当前智谱模型默认选择 V10，原因是语义规划在自由对话中完成的目标操作更少。在线演示和 CLI 仍回放历史实验。[架构说明和评测明细](reports/semantic.md)列出了两者各自能复现的内容。
 
-```text
-用户原话 → 身份核验 → 模型提出结构化任务 → 程序校验订单、商品和参数
-                                           ↓
-                   逐笔提交 ← 用户确认 ← 展示一笔预览 ← 任务排序
-                       ↓
-                    回执对账 → 重新读取库存和订单 → 处理下一笔
+```mermaid
+flowchart TD
+    U["用户输入与身份核验"] --> P{"CARTPACT_PROFILE"}
+    P --> S["Semantic · 语义规划"]
+    P --> V["V10 · 规则基线"]
+    S --> W["跨轮 Worklist"]
+    V --> W
+    W --> D["锁单依赖调度 · 先改地址和支付，再改商品"]
+    subgraph TX["Transaction Boundary · 交易边界"]
+        A["Preview · 单笔预览"] --> B["逐笔授权"]
+        B --> C{"乐观版本校验"}
+        C -->|一致| E["Commit · 提交"]
+        E --> F["回执与账本对账"]
+        H["Persistent Handoff · 持久化转人工"]
+    end
+    D --> A
+    D -->|语义路径持续无进展| H
+    C -->|已变化，重新核实| W
+    F -->|还有待办，刷新订单| W
 ```
 
-| 设计问题 | 实现与代码 |
+| 核心机制 | 工程实现 |
 | --- | --- |
-| 一句话里有多笔订单，后面还会改口 | [模型输出契约](agents/semantic_plan.py)限定任务和字段。[会话清单](agents/semantic_queue.py)按动作和订单合并补充信息，保留独立任务与已完成记录。 |
-| 用户只说“之前那个”，可能指多笔订单 | [控制器](agents/semantic_controller.py)在缺少明确目标时另行解析订单指代，隐藏第一次猜测。两次不一致时询问订单号。 |
-| 改商品后可能锁单，用户又想先改地址 | [交易调度](agents/transaction_queue.py)优先处理同单地址、支付方式。取消与同单修改互斥，独立订单可先处理。 |
-| 模型可能给出错误商品、地址或支付方式 | [参数编译](agents/semantic_compile.py)只从已核验账户、订单、目录及用户提供的信息生成预览。缺少必要信息时集中追问一项。 |
-| 怎么防止一次确认改两笔订单 | [授权判断](agents/semantic_consent.py)核对当前账户、完整预览和当前消息。[提交边界](agents/transaction_boundary.py)检查待办与操作号，业务库再核验版本及参数。 |
+| **两阶段写入隔离（Preview/Commit）** | 沿用上游预览与提交机制。[提交边界](agents/transaction_boundary.py)把单次授权绑定到一笔已展示的操作，按操作号核对回执。 |
+| **双盲指代消解（Blind Disambiguation）** | [语义路径](agents/semantic_plan.py)缺少明确选单依据时，让同一模型再次解析，第二次看不到第一次选出的订单。结果不一致就询问订单号。 |
+| **提交边界乐观版本校验与持久化转人工守卫** | [业务库](mcp_tools/retail_store.py)提交前复核预览时的数据版本和参数。语义路径读取已持久化的交接事件，重启后也不会重新办理已转交的会话。 |
+| **分位记账与浮点精度隔离（Cents vs Float Reconciliation）** | 业务金额按分记账，评测单独保留 τ² 原生浮点口径。[精度复核](evaluation/harness/v10_currency.py)区分金额表示差异与交易参数错误。 |
 
 实时交易在同一会话里串行执行，入口可接 LangGraph。基础服务仍提供角色图、MCP 和工具循环。下面的历史指标只衡量对应控制器，不用于推断多智能体并行的收益。
 
-## 评测结果
+## 双轨评测与工程边界
 
-[新架构的四轮实测](reports/semantic.md)使用同一款 GLM。第四轮固定脚本中两条路径都通过 10/24，复杂依赖场景从 V10 的 0/6 提升到 4/6。另取历史 20 道多任务题进行自由对话，V10.2 通过 2/20，语义路径通过 0/20，仅匹配 2/51 笔参考操作。语义路径仍处在实验阶段。
+[第四轮对照](reports/semantic.md)使用 `glm-4-flashx-250414`。固定脚本两条路径同轮重跑。自由对话选用历史 20 道多任务题，与 V10.2 同题号的历史结果比较，每题每版一次。
+
+| 指标 | V10 对照组 | 第四版语义架构 |
+| --- | ---: | ---: |
+| 固定脚本通过 | 10/24 | 10/24 |
+| 其中复杂锁单依赖通过 | 0/6 | **4/6** |
+| 固定脚本匹配目标操作 | 19/45 | **21/45** |
+| 固定脚本追问次数 | 26 | **22** |
+| τ² 自由对话整题通过 | **2/20** | 0/20 |
+| τ² 自由对话匹配目标操作 | **34/51** | 2/51 |
+
+**工程结论（Engineering Takeaway）**
+
+跨轮 Worklist 与依赖调度让语义架构完成了 4 场复杂锁单任务，但在轻量模型 GLM-4-FlashX 的自由对话中，严格的 Pydantic 契约与字面授权要求可能放大输出波动，20 题中有 15 题未生成预览。基于这组实验，`CARTPACT_PROFILE` 保留双轨切换，当前模型默认使用自由对话中匹配更多操作的 V10，语义路径用于验证复杂依赖规划。
 
 ### 历史全量基线
 
