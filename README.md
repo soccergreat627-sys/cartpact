@@ -2,25 +2,25 @@
 
 # CartPact · 多轮电商客服 Agent
 
-[**▶ 在线体验控制台**](https://soccergreat627-sys.github.io/cartpact/console/)　·　[**本地实时对话**](#local-console)　·　[**在线评测报告**](https://soccergreat627-sys.github.io/cartpact/)　·　[**直接看第 30 题**](https://soccergreat627-sys.github.io/cartpact/#case-cents-30)　·　[架构与源码](reports/plan-v10-guide.md)　·　[实验结果](reports/plan-v10.md)　·　[English](README.en.md)
+[**在线体验任务推演**](https://soccergreat627-sys.github.io/cartpact/console/)　·　[**试一次中途撤回**](https://soccergreat627-sys.github.io/cartpact/console/#consent)　·　[本地实时沙箱](#local-console)　·　[评测报告](https://soccergreat627-sys.github.io/cartpact/)　·　[架构与源码](reports/plan-v10-guide.md)　·　[English](README.en.md)
 
 [![Offline replay](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml/badge.svg)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-346a99)
 [![MIT](https://img.shields.io/badge/license-MIT-13775f)](LICENSE)
 
-[![进入 CartPact 控制台，查看顾客对话、订单快照和执行链路](assets/console-v10.png)](https://soccergreat627-sys.github.io/cartpact/console/)
+顾客想取消一笔订单、退回运动鞋，还想把平板换成完全相同的规格。最后一项不符合换货规则。**这时，前两项能不能继续？顾客改口后，哪一笔需要重新确认？**
 
-**试一次取消订单**　打开[在线控制台](https://soccergreat627-sys.github.io/cartpact/console/)，左边是顾客与 Agent 的对话，中间是数据库，右边是执行链路。先看第一轮的订单 `#W8770097`，再点「下一轮」。对比 T1 和 T2，订单状态从 `pending` 变为 `cancelled`。展开右侧节点可以检查每轮模型收到了什么。
+[![CartPact 多任务时间线，比较第 30 题两次运行的提交结果](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
 
-在线版提供 6 段沙箱录制，支持暂停、逐轮查看和切换快照。首段是 CartPact V10 的真实模型运行，其余 5 段是基础服务的示例。回放不调用模型。想输入自己的消息，请启动[本地实时对话](#local-console)。
+### 三个可以动手验证的问题
 
-## 多项请求怎样分别处理
+| 想验证什么 | 在控制台试一下 |
+| --- | --- |
+| 一个冲突会拖住其他任务吗？ | [任务推演](https://soccergreat627-sys.github.io/cartpact/console/)默认停在第 30 题第 6 轮。点第 5、6、9、12 轮，分别查看取消、改口和两次退货提交。切到 V9.4，对照另一场运行。 |
+| 确认一笔会连带取消另一笔吗？ | [授权实验](https://soccergreat627-sys.github.io/cartpact/console/#consent)中，第一笔已经取消。选择保留或取消办公椅，用两次真实沙箱运行的操作编号和退款记录核对差异。 |
+| 怎样核实客服的答复？ | [对话回放](https://soccergreat627-sys.github.io/cartpact/console/#replay)中，点「下一轮」再看「写入明细」。同一笔订单从 `pending` 变为 `cancelled`。模型输入输出和守卫事件可在「模型与工具」中展开。 |
 
-一次对话里，顾客想取消一笔订单、退一双鞋，还想把平板换成完全相同的版本。商城只允许换不同规格。**当第三件事卡住时，前两件事还能办完吗？**
-
-CartPact 让模型理解顾客的多项诉求，由程序校验对应的订单、商品、库存和支付方式。每笔交易单独展示预览，顾客确认后才能提交，提交结果可以按操作 ID 回查。
-
-[![第 30 题的两次实际运行。左侧反复澄清后转交，右侧分别在第 5、9、12 轮提交](assets/task-30.png)](https://soccergreat627-sys.github.io/cartpact/#case-cents-30)
+在线版读取实验记录，支持 4 组版本对照、2 条授权分支和 6 段会话回放，无需密钥。前两项使用 CartPact 本地实验。6 段会话中 1 段来自 V10，另 5 段来自上游基础服务。要输入新请求，请使用[本地实时沙箱](#local-console)。
 
 ## 命令行对照回放
 
@@ -90,9 +90,9 @@ RETAIL_SEED_PATH=./data/retail-assets/db.json
 RETAIL_POLICY_PATH=./data/retail-assets/policy.md
 ```
 
-填好自己的智谱密钥后，重新运行 `uv run python -m api.web_console`。点「实时对话」→「取消待发货订单」，点击第一条英文示例发送。看到预览后可以确认，也可以改口。界面提供中英文切换，实时场景使用英文。每次会话使用独立的 SQLite 沙箱，消息会发送给模型服务，调用会产生费用。GLM 在同一会话根目录共享 500 万 token 的用量上限，界面费用按实验费率估算。
+填好自己的智谱密钥后，重新运行 `uv run python -m api.web_console`。点「实时沙箱」→「一次取消两笔订单」。检查英文示例并发送。看到预览后，先「填入确认」并发送，等第二笔预览出现，再「填入撤回」并发送。模型回复可能因运行而异。控制台使用中文界面，实时场景使用英文。每次会话使用独立的 SQLite 沙箱，消息会发送给模型服务，调用会产生费用。GLM 在同一会话根目录共享 500 万 token 的用量上限，界面费用按实验费率估算。
 
-要复现首段的 **V10** 路径，启动前还需在 `.env` 中加入以下开关。可在第二轮的 `response_guard.v7.path` 中核对 `v10`。
+要复现多任务示例的 **V10** 路径，启动前还需在 `.env` 中加入以下开关。可在第二轮的 `response_guard.v7.path` 中核对 `v10`。
 
 ```dotenv
 CARTPACT_GUIDED_TOOLS=1
@@ -108,7 +108,11 @@ CARTPACT_V9=1
 CARTPACT_V10=1
 ```
 
+[![两笔订单的确认与撤回实验](assets/approval-trial.png)](https://soccergreat627-sys.github.io/cartpact/console/#consent)
+
 ## 复现与开发
+
+前端目录 `web/` 安装依赖后，运行 `npm run test:stories` 核对四组案例的 86 轮记录以及确认与撤回的两条分支。运行 `npm run build:pages` 生成只读演示，输出位于 `web/dist-pages/`。发布到 `docs/console/` 时请保留 [许可证汇总](docs/console/licenses.txt)。
 
 ```bash
 # 标准库即可运行

@@ -189,37 +189,6 @@ export function countKinds(turn: Turn): Record<string, number> {
   return counts;
 }
 
-/** 本轮走过的边：按节点顺序相邻成对，加上入口与出口。 */
-export function walkedEdges(turn: Turn | undefined): Set<string> {
-  const edges = new Set<string>();
-  if (!turn || !turn.path.length) return edges;
-  const first = turn.path[0];
-  if (first !== "wait_user") edges.add(`__start__>${first}`);
-  for (let i = 1; i < turn.path.length; i++) edges.add(`${turn.path[i - 1]}>${turn.path[i]}`);
-  const last = turn.path[turn.path.length - 1];
-  if (!turn.running && last !== "wait_user") edges.add(`${last}>__end__`);
-  return edges;
-}
-
-export function nodeStatus(turn: Turn | undefined): Record<string, TraceNode["status"]> {
-  const out: Record<string, TraceNode["status"]> = {};
-  if (!turn) return out;
-  for (const node of Object.values(turn.nodes)) {
-    if (node.kind !== "node") continue;
-    const prev = out[node.name];
-    // 同名节点多次进入时，以进行中优先。
-    if (prev !== "running") out[node.name] = node.status;
-  }
-  if (turn.path.length) out["__start__"] = "ok";
-  if (!turn.running && turn.path[turn.path.length - 1] !== "wait_user") out["__end__"] = "ok";
-  return out;
-}
-
-export function pendingActions(snapshot: Snapshot | null): Json[] {
-  const rows = snapshot?.state?.pending_actions || {};
-  return Object.values(rows).filter((row: Json) => row.status === "displayed");
-}
-
 // Preserve meaningful digits when a single model call costs a fraction of a cent.
 export function formatCost(cost: number): string {
   return cost !== 0 && Math.abs(cost) < 0.001 ? String(Number(cost.toPrecision(3))) : cost.toFixed(4);

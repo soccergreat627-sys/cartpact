@@ -6,7 +6,7 @@ CartPact tracks several customer requests across a conversation. Model proposals
 
 On 44 multi-action tasks from a local τ² Retail evaluation, the number of matched reference writes rose from 33/116 to 60/116. Whole-task passes rose from 3 to 7 in the same cents-based configuration. These are single trials on a development set, recorded before the public rename. The service guide below covers the base runtime. The experimental V10 controller requires separate opt-in settings.
 
-![CartPact console playing a simulated upstream cancellation](assets/cartpact-console.png)
+[![CartPact multi-order case comparison](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
 
 ## 🏗️ Architecture
 
@@ -151,14 +151,14 @@ Keep `user_id` and `conv_id` unchanged across turns. Take sandbox identities fro
 
 ## 🖥️ Web console
 
-A three-pane console for watching the agent work: **conversation**, **database** and **trace**.
+[Open the interactive workspace](https://soccergreat627-sys.github.io/cartpact/console/). The interface is in Chinese. Live sessions and recorded retail messages use English.
 
-- **Conversation**: four preset sandbox scenarios (cancel, return, exchange, address update) with suggested messages, or type your own. Pending confirmations are flagged.
-- **Database** (read-only): the bound customer, their orders and the products involved, plus a *session state* tab with pending actions, confirmation decisions, the request checklist and business events. Every write is highlighted as before → after; snapshots of each turn can be revisited, and the whole sandbox can be searched.
-- **Trace**: the LangGraph skeleton for the chosen mode (single / multi-agent) highlights the path the turn took, and an execution tree grows in real time — workflow nodes → roles → model calls, tools, hooks and the publish guard. Each module is collapsed; open it to see the system prompt (folded), recent messages, output, token usage, cache hits and cost.
-- **Replay**: six recorded sessions (one V10 cancellation and five baseline examples) ship in `web/replays/`; every live session is also recorded to `data/web-sessions/<id>/events.jsonl` (local project paths are redacted) and can be replayed later.
+- **Task timeline** compares four pairs of recorded V9.4 and V10.2 runs. Select a turn or version to inspect each order and its final score.
+- **Approval experiment** lets you choose between two recorded outcomes. Compare order IDs, authorization and sandbox refunds after a cancellation is approved or withdrawn.
+- **Replay** includes one V10 session and five upstream recordings. Select a turn to inspect transaction changes, snapshots, model calls and tool events.
+- **Live sandbox** runs locally with a separate SQLite database per session. Edit a suggested English request and send it. Recordings default to `data/web-sessions/<id>/events.jsonl`. Keep personal sessions private.
 
-Each live session copies the sandbox seed into its own database and runs the same lightweight profile as the evaluation (no Redis, ChromaDB or local models), with a per-session budget of CNY 0.5. A two-turn scenario costs roughly CNY 0.005–0.01 with DeepSeek.
+See [local configuration](README.md#local-console) for the optional GLM adapter and V10 flags. Live sessions have a default CNY 0.5 budget. GLM sessions also share a usage cap.
 
 ```powershell
 # Requires Node.js 18+ once, to build the frontend
