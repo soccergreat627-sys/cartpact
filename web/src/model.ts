@@ -219,3 +219,8 @@ export function pendingActions(snapshot: Snapshot | null): Json[] {
   const rows = snapshot?.state?.pending_actions || {};
   return Object.values(rows).filter((row: Json) => row.status === "displayed");
 }
+
+// Preserve meaningful digits when a single model call costs a fraction of a cent.
+export function formatCost(cost: number): string {
+  return cost !== 0 && Math.abs(cost) < 0.001 ? String(Number(cost.toPrecision(3))) : cost.toFixed(4);
+}

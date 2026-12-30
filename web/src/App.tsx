@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
-import { api, type ReplayItem, type Scenario } from "./api";
+import { api, isPages, replayTitle, type ReplayItem, type Scenario } from "./api";
 import { LangContext, type Lang, useT } from "./i18n";
-import { countKinds, emptyState, pendingActions, reducer, type GraphSpec, type LiveEvent } from "./model";
+import { countKinds, emptyState, formatCost, pendingActions, reducer, type GraphSpec, type LiveEvent } from "./model";
 import { ChatPanel } from "./components/ChatPanel";
 import { DbPanel } from "./components/DbPanel";
 import { GraphView } from "./components/GraphView";
@@ -32,18 +32,30 @@ function useReplay(dispatch: (e: LiveEvent) => void, reset: () => void) {
     const timer = setTimeout(() => { dispatch(ev); setIndex((i) => i + 1); }, delay / speed);
     return () => clearTimeout(timer);
   }, [playing, index, events, speed, dispatch]);
+  // Show the first completed turn immediately in the static demo.
+  const advance = useCallback((list: LiveEvent[], from: number) => {
+    setPlaying(false);
+    let cursor = from;
+    while (cursor < list.length) {
+      const event = list[cursor++];
+      dispatch(event);
+      if (event.type === "turn_end" || event.type === "turn_error") break;
+    }
+    setIndex(cursor);
+  }, [dispatch]);
   const load = useCallback((list: LiveEvent[]) => {
     reset();
     setEvents(list);
-    setIndex(0);
-    setPlaying(true);
-  }, [reset]);
+    if (isPages) advance(list, 0);
+    else { setIndex(0); setPlaying(list.length > 0); }
+  }, [reset, advance]);
   const restart = () => { reset(); setIndex(0); setPlaying(true); };
-  return { events, index, playing, setPlaying, speed, setSpeed, load, restart };
+  const next = () => advance(events, index);
+  return { events, index, playing, setPlaying, speed, setSpeed, load, restart, next };
 }
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>(() => readPref("cartpact.lang", "en"));
+  const [lang, setLang] = useState<Lang>(() => readPref("cartpact.lang", "zh"));
   useEffect(() => { document.documentElement.lang = lang === "zh" ? "zh-CN" : "en"; }, [lang]);
   return (
     <LangContext.Provider value={lang}>
@@ -57,7 +69,7 @@ function Console({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) 
   const [state, rawDispatch] = useReducer(reducer, emptyState);
   const dispatch = useCallback((event: LiveEvent) => rawDispatch({ type: "event", event }), []);
   const reset = useCallback(() => rawDispatch({ type: "reset" }), []);
-  const [source, setSource] = useState<Source>(() => readPref("cartpact.source", "replay"));
+  const [source, setSource] = useState<Source>(() => isPages ? "replay" : readPref("cartpact.source", "replay"));
   const [agentMode, setAgentMode] = useState<string>(() => readPref<string>("cartpact.mode", "multi"));
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [greeting, setGreeting] = useState("Hi! How can I help you today?");
@@ -76,13 +88,13 @@ function Console({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) 
   const replay = useReplay(dispatch, reset);
 
   useEffect(() => {
-    api.scenarios().then((r) => { setScenarios(r.items); setGreeting(r.greeting); }).catch((e) => setToast(String(e)));
+    if (!isPages) api.scenarios().then((r) => { setScenarios(r.items); setGreeting(r.greeting); }).catch((e) => setToast(String(e)));
     api.replays().then((r) => setReplays(r.items)).catch(() => undefined);
   }, []);
 
   useEffect(() => { setFlashSeq((n) => n + 1); }, [state.snapshot]);
   // 会话创建前也显示所选模式的骨架图。
-  useEffect(() => { api.graph(agentMode).then(setIdleGraph).catch(() => undefined); }, [agentMode]);
+  useEffect(() => { if (!isPages) api.graph(agentMode).then(setIdleGraph).catch(() => undefined); }, [agentMode]);
   useEffect(() => { if (toast) { const id = setTimeout(() => setToast(""), 6000); return () => clearTimeout(id); } }, [toast]);
 
   // 切到回放时自动载入第一份录制。
@@ -94,9 +106,14 @@ function Console({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) 
   useEffect(() => {
     if (source !== "replay" || !replayKey) return;
     const [src, name] = replayKey.split("/");
-    api.replay(src, name).then(replay.load).catch((e) => setToast(String(e)));
+    let active = true;
+    replay.load([]);
+    api.replay(src, name).then((events) => {
+      if (active) replay.load(events);
+    }).catch((e) => { if (active) setToast(String(e)); });
     setPinnedTurn(null); setPinnedSnap(null);
-  }, [source, replayKey]); // eslint-disable-line
+    return () => { active = false; };
+  }, [source, replayKey, replay.load]);
 
   async function closeLive() {
     const id = sessionRef.current;
@@ -122,13 +139,17 @@ function Console({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) 
     setPinnedTurn(null); setPinnedSnap(null);
     // 会话启动需要几秒，先把用户消息显示出来。
     setPendingMessage(text);
+    let activeTurn: number | undefined;
     try {
       const id = await ensureSession();
       await api.streamTurn(id, text, (event) => {
-        if (event.type === "turn_start") setPendingMessage("");
+        if (event.type === "turn_start") { activeTurn = event.turn; setPendingMessage(""); }
+        if (event.type === "turn_end" || event.type === "turn_error") activeTurn = undefined;
         dispatch(event);
       });
+      if (activeTurn != null) throw new Error(t("streamLost"));
     } catch (e) {
+      if (activeTurn != null) dispatch({ type: "turn_error", turn: activeTurn, error: String(e) });
       setToast(String(e));
     } finally {
       setPendingMessage("");
@@ -137,7 +158,7 @@ function Console({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) 
   }
 
   function switchSource(next: Source) {
-    if (next === source) return;
+    if (isPages || busy || next === source) return;
     replay.setPlaying(false);
     reset(); setScenario(null); setPinnedTurn(null); setPinnedSnap(null);
     if (next === "replay") { closeLive(); setReplayKey(""); api.replays().then((r) => setReplays(r.items)).catch(() => undefined); }
@@ -168,7 +189,23 @@ function Console({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) 
     replay.restart();
   }
 
+  const complete = replay.events.length > 0 && replay.index === replay.events.length;
+  const selected = replays.find((r) => replayKey === `${r.source}/${r.name}`);
+  function nextTurn() {
+    setPinnedTurn(null); setPinnedSnap(null);
+    replay.next();
+  }
+
   const replayBar = (
+    <>
+      {isPages && (
+        <div className="turn-controls">
+          <span aria-live="polite">{complete ? t("completed") : t("turns")} · {turns.length} / {selected?.turns ?? 0}</span>
+          <button className="btn primary" disabled={!replay.events.length} onClick={complete ? restartReplay : nextTurn}>
+            {complete ? t("again") : t("next")} {complete ? "↺" : "→"}
+          </button>
+        </div>
+      )}
     <div className="replay-bar">
       <button className="btn" disabled={!replay.events.length}
         onClick={() => replay.index === replay.events.length ? restartReplay() : replay.setPlaying(!replay.playing)}>
@@ -185,37 +222,40 @@ function Console({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) 
         {[1, 2, 4].map((s) => <button key={s} className={replay.speed === s ? "on" : ""} onClick={() => replay.setSpeed(s)}>{s}×</button>)}
       </div>
     </div>
+    </>
   );
 
   return (
     <div className="app">
       <header className="topbar">
-        <div className="brand"><img src="/logo.svg" alt="" /><b>CartPact</b><span>{t("console")}</span></div>
-        <div className="seg">
-          <button className={source === "live" ? "on" : ""} onClick={() => switchSource("live")}>{t("live")}</button>
-          <button className={source === "replay" ? "on" : ""} onClick={() => switchSource("replay")}>{t("replay")}</button>
-        </div>
+        <div className="brand"><img src={import.meta.env.BASE_URL + "logo.svg"} alt="" /><b>CartPact</b><span>{t("console")}</span></div>
+        {isPages ? <span className="demo-label">{t("demo")}</span> : (
+          <div className="seg">
+            <button className={source === "live" ? "on" : ""} disabled={busy} onClick={() => switchSource("live")}>{t("live")}</button>
+            <button className={source === "replay" ? "on" : ""} disabled={busy} onClick={() => switchSource("replay")}>{t("replay")}</button>
+          </div>
+        )}
         {source === "live" ? (
           <div className="seg">
             <button className={mode === "single" ? "on" : ""} disabled={busy} onClick={() => newSession("single")}>{t("single")}</button>
             <button className={mode === "multi" ? "on" : ""} disabled={busy} onClick={() => newSession("multi")}>{t("multi")}</button>
           </div>
         ) : (
-          <select className="select" value={replayKey} onChange={(e) => setReplayKey(e.target.value)} title={t("replayHint")}>
+          <select className="select" aria-label={t("replayPick")} value={replayKey} onChange={(e) => setReplayKey(e.target.value)} title={t("replayHint")}>
             {!replays.length && <option value="">{t("replayPick")}</option>}
             {replays.map((r) => (
               <option key={`${r.source}/${r.name}`} value={`${r.source}/${r.name}`}>
-                {r.source === "builtin" ? "★ " : ""}{r.name} · {r.turns}T
+                {replayTitle(r, lang)} · {r.turns}{lang === "zh" ? " 轮" : "T"}
               </option>
             ))}
           </select>
         )}
         <div className="spacer" />
-        <div className={"status-dot" + (running ? "" : " idle")}><i />{running ? `${t("turn") === "第" ? `第 ${last.n} 轮` : `Turn ${last.n}`} · ${t("running")}` : mode === "single" ? t("single") : t("multi")}</div>
+        <div className={"status-dot" + (running ? "" : " idle")}><i />{running ? `${t("turn") === "第" ? `第 ${last.n} 轮` : `Turn ${last.n}`} · ${source === "replay" && !replay.playing ? t("paused") : t("running")}` : mode === "single" ? t("single") : t("multi")}</div>
         <div className="meter" title={source === "replay" ? t("replayHint") : undefined}>
           <span>{t("turns")} <b>{turns.length}</b></span>
           <span>{t("modelCalls")} <b>{modelCalls}</b></span>
-          <span>{source === "replay" ? t("recordedCost") : t("cost")} <b className="mono">¥{state.cost.toFixed(3)}</b></span>
+          <span>{source === "replay" ? t("recordedCost") : t("cost")} <b className="mono">¥{formatCost(state.cost)}</b></span>
         </div>
         <div className="seg">
           <button className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>EN</button>
@@ -224,13 +264,20 @@ function Console({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) 
         {source === "live" && <button className="btn" disabled={busy} onClick={() => newSession()}>↺ {t("newSession")}</button>}
       </header>
 
+      {isPages && (
+        <aside className="demo-guide">
+          <div><strong>{t("guide")}</strong><span>{t("sampleInfo")}</span></div>
+          <a href="../">{t("report")}</a>
+          <a className="install" href="https://github.com/soccergreat627-sys/cartpact#local-console" target="_blank" rel="noreferrer">{t("install")} ↗</a>
+        </aside>
+      )}
       <main className="columns">
         <ChatPanel greeting={state.session?.greeting || greeting} turns={turns} live={source === "live"} busy={busy || running}
           starting={starting} scenarios={scenarios} scenario={scenario} onScenario={setScenario} onSend={send}
           selected={traceTurn?.n ?? 0} onSelect={(n) => { setPinnedTurn(n); setPinnedSnap(n); }}
           pending={pendingActions(state.snapshot)} replayBar={replayBar} pendingMessage={pendingMessage} />
 
-        <DbPanel snapshot={viewSnapshot} changes={viewChanges} turns={snapTurns} viewTurn={viewSnap}
+        <DbPanel key={source === "replay" ? replayKey : "live"} snapshot={viewSnapshot} changes={viewChanges} turns={snapTurns} viewTurn={viewSnap}
           onViewTurn={(n) => setPinnedSnap(n === liveTurn ? null : n)} liveTurn={liveTurn}
           sessionId={source === "live" ? state.session?.id : undefined} flashSeq={flashSeq} />
 

@@ -16,6 +16,19 @@ export interface ReplayItem {
   modified: number;
 }
 
+const replayTitles: Record<string, { zh: string; en: string }> = {
+  "00-v10-cancel": { zh: "V10 · 取消订单", en: "V10 · Cancel an order" },
+  "01-cancel-order": { zh: "基础版 · 取消订单", en: "Baseline · Cancel an order" },
+  "02-return-item": { zh: "退货退款", en: "Return an item" },
+  "03-exchange-item": { zh: "换货补差价", en: "Exchange an item" },
+  "04-update-address": { zh: "更改默认地址", en: "Update an address" },
+  "05-cancel-order-single-agent": { zh: "取消订单（单智能体）", en: "Cancel an order (single agent)" },
+};
+
+export function replayTitle(item: ReplayItem, lang: "zh" | "en"): string {
+  return item.source === "builtin" ? replayTitles[item.name]?.[lang] ?? item.name : item.name;
+}
+
 async function json<T>(res: Response): Promise<T> {
   if (!res.ok) {
     let detail = res.statusText;
@@ -29,7 +42,7 @@ async function json<T>(res: Response): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-export const api = {
+const liveApi = {
   scenarios: () => fetch("/api/web/scenarios").then((r) => json<{ greeting: string; items: Scenario[] }>(r)),
   graph: (mode: string) => fetch(`/api/web/graph?mode=${mode}`).then((r) => json<GraphSpec>(r)),
   replays: () => fetch("/api/web/replays").then((r) => json<{ items: ReplayItem[] }>(r)),
@@ -37,7 +50,7 @@ export const api = {
     const res = await fetch(`/api/web/replays/${source}/${encodeURIComponent(name)}`);
     if (!res.ok) throw new Error(`${res.status} replay not found`);
     const text = await res.text();
-    return text.split("\n").filter(Boolean).map((line) => JSON.parse(line));
+    return parseEvents(text);
   },
   createSession: (mode: string, language: string) =>
     fetch("/api/web/sessions", {
@@ -56,8 +69,9 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ message }),
     });
-    if (!res.ok || !res.body) await json(res);
-    const reader = res.body!.getReader();
+    if (!res.ok) await json(res);
+    if (!res.body) throw new Error("The server returned an empty stream.");
+    const reader = res.body.getReader();
     const decoder = new TextDecoder();
     let buffer = "";
     for (;;) {
@@ -74,3 +88,41 @@ export const api = {
     }
   },
 };
+
+function parseEvents(text: string): LiveEvent[] {
+  return text.trim().split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line));
+}
+
+export const isPages = import.meta.env.MODE === "pages";
+
+// Only the published samples belong in the demo. Do not glob user recordings.
+function replayOnlyApi(): typeof liveApi {
+  const samples = [
+    { name: "00-v10-cancel", turns: 2, load: () => import("../replays/00-v10-cancel.jsonl?raw") },
+    { name: "01-cancel-order", turns: 2,
+      load: () => import("../replays/01-cancel-order.jsonl?raw") },
+    { name: "02-return-item", turns: 3,
+      load: () => import("../replays/02-return-item.jsonl?raw") },
+    { name: "03-exchange-item", turns: 3,
+      load: () => import("../replays/03-exchange-item.jsonl?raw") },
+    { name: "04-update-address", turns: 2,
+      load: () => import("../replays/04-update-address.jsonl?raw") },
+    { name: "05-cancel-order-single-agent", turns: 2,
+      load: () => import("../replays/05-cancel-order-single-agent.jsonl?raw") },
+  ];
+  const unavailable = async (): Promise<never> => { throw new Error("Replay only"); };
+  return {
+    replays: async () => ({
+      items: samples.map(({ name, turns }) => ({ source: "builtin" as const, name, turns, modified: 0 })),
+    }),
+    async replay(source: string, name: string) {
+      const sample = samples.find((item) => source === "builtin" && item.name === name);
+      if (!sample) throw new Error("Unknown sample");
+      return parseEvents((await sample.load()).default);
+    },
+    scenarios: unavailable, graph: unavailable, createSession: unavailable, closeSession: unavailable,
+    search: unavailable, streamTurn: unavailable,
+  };
+}
+
+export const api = isPages ? replayOnlyApi() : liveApi;

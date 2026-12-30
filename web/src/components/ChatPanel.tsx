@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Turn } from "../model";
-import { countKinds } from "../model";
+import { countKinds, formatCost } from "../model";
 import type { Scenario } from "../api";
 import { useT, LangContext } from "../i18n";
 import { useContext } from "react";
@@ -105,7 +105,7 @@ export function ChatPanel(props: {
                     {kinds.tool ? <span className="chip tool">{t("legendTool")} ×{kinds.tool}</span> : null}
                     {turn.changes.some((c) => c.group === "business") && <span className="chip write">{t("dbWrite")}</span>}
                     {waiting && <span className="chip wait">{t("awaiting")}</span>}
-                    {turn.cost != null && <span className="chip plain mono">¥{turn.cost.toFixed(4)}</span>}
+                    {turn.cost != null && <span className="chip plain mono">¥{formatCost(turn.cost)}</span>}
                   </div>
                 </div>
               )}

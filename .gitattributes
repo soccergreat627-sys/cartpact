@@ -2,6 +2,7 @@
 *.gif binary
 *.png binary
 *.jpg binary
+*.woff binary
 *.woff2 binary
 evaluation/data/** -text
 core/retail_semantic_model.json -text
@@ -10,4 +11,5 @@ evaluation/fixtures/** linguist-generated=true
 reports/*.html linguist-generated=true
 reports/*.json linguist-generated=true
 docs/index.html linguist-generated=true
+docs/console/assets/** -text linguist-generated=true
 web/replays/** -text linguist-generated=true

@@ -1,6 +1,6 @@
 # CartPact · Multi-turn retail agent
 
-[中文首页](README.md) · [Interactive replay](https://soccergreat627-sys.github.io/cartpact/#case-cents-30) · [Experiment results](reports/plan-v10.md) · [Attribution](PROVENANCE.md)
+[**Interactive console**](https://soccergreat627-sys.github.io/cartpact/console/) · [Local live chat](README.md#local-console) · [中文首页](README.md) · [Interactive replay](https://soccergreat627-sys.github.io/cartpact/#case-cents-30) · [Experiment results](reports/plan-v10.md) · [Attribution](PROVENANCE.md)
 
 CartPact tracks several customer requests across a conversation. Model proposals are checked against account ownership, inventory, transaction constraints and per-action approval before a sandbox write. Run `python demo.py --task 30` with Python 3.12 to compare two recorded conversations. The replay requires no API key or external dependencies.
 
@@ -156,7 +156,7 @@ A three-pane console for watching the agent work: **conversation**, **database**
 - **Conversation**: four preset sandbox scenarios (cancel, return, exchange, address update) with suggested messages, or type your own. Pending confirmations are flagged.
 - **Database** (read-only): the bound customer, their orders and the products involved, plus a *session state* tab with pending actions, confirmation decisions, the request checklist and business events. Every write is highlighted as before → after; snapshots of each turn can be revisited, and the whole sandbox can be searched.
 - **Trace**: the LangGraph skeleton for the chosen mode (single / multi-agent) highlights the path the turn took, and an execution tree grows in real time — workflow nodes → roles → model calls, tools, hooks and the publish guard. Each module is collapsed; open it to see the system prompt (folded), recent messages, output, token usage, cache hits and cost.
-- **Replay**: five recorded sessions ship in `web/replays/`; every live session is also recorded to `data/web-sessions/<id>/events.jsonl` (local project paths are redacted) and can be replayed later.
+- **Replay**: six recorded sessions (one V10 cancellation and five baseline examples) ship in `web/replays/`; every live session is also recorded to `data/web-sessions/<id>/events.jsonl` (local project paths are redacted) and can be replayed later.
 
 Each live session copies the sandbox seed into its own database and runs the same lightweight profile as the evaluation (no Redis, ChromaDB or local models), with a per-session budget of CNY 0.5. A two-turn scenario costs roughly CNY 0.005–0.01 with DeepSeek.
 

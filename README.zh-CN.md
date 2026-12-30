@@ -1,6 +1,6 @@
 # CartPact 服务与控制台
 
-[项目首页](README.md) · [直接回放第 30 题](https://soccergreat627-sys.github.io/cartpact/#case-cents-30) · [V10 开关](reports/plan-v10-guide.md) · [服务来源](PROVENANCE.md)
+[在线控制台](https://soccergreat627-sys.github.io/cartpact/console/) · [本地实时对话与智谱配置](README.md#local-console) · [项目首页](README.md) · [直接回放第 30 题](https://soccergreat627-sys.github.io/cartpact/#case-cents-30) · [V10 开关](reports/plan-v10-guide.md) · [服务来源](PROVENANCE.md)
 
 这份指南介绍基础运行时、工具、可选记忆服务和控制台。基础控制台与 V10 评测使用不同的运行配置。快速了解多任务调度可先执行 `python demo.py`，无需启动下文的在线服务。
 
@@ -154,7 +154,7 @@ Invoke-RestMethod http://127.0.0.1:8000/chat -Method Post -ContentType "applicat
 - **对话**：四个预置沙箱场景（取消、退货、换货、改地址）及建议话术，也可自由输入；待确认的操作会醒目标出。
 - **数据库**（只读）：已绑定的用户、其订单与涉及商品；“会话状态”页展示待确认动作、确认判定、请求清单与业务事件。每次写入以“旧值 → 新值”高亮，可回看每轮快照，也可搜索整个沙箱。
 - **链路**：按所选模式（单 / 多智能体）显示 LangGraph 骨架并点亮本轮走过的路径；执行树实时生长——工作图节点 → 角色 → 模型调用、工具、钩子与发布守卫。每个模块默认折叠，展开可查看系统提示（折叠显示）、最近消息、输出、token 用量、缓存命中与费用。
-- **回放**：`web/replays/` 内置五段录制；每个实时会话也会录制到 `data/web-sessions/<id>/events.jsonl`（本机项目路径已脱敏），之后可回放。
+- **回放**：`web/replays/` 内置六段录制，其中一段来自 V10，五段来自基础服务；每个实时会话也会录制到 `data/web-sessions/<id>/events.jsonl`（本机项目路径已脱敏），之后可回放。
 
 每个实时会话都会把沙箱种子复制为独立数据库，使用与评测相同的轻量配置（不需要 Redis、ChromaDB 或本地模型），单会话预算 0.5 元。使用 DeepSeek 时，两轮的场景约 0.005—0.01 元。
 

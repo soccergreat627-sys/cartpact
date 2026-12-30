@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import type { TraceNode, Turn } from "../model";
-import { countKinds } from "../model";
+import { countKinds, formatCost } from "../model";
 import { useT } from "../i18n";
 import { Code } from "./Json";
 
@@ -84,7 +84,7 @@ function Details({ node }: { node: TraceNode }) {
             <span>{t("in")} <b>{totalIn.toLocaleString()}</b></span>
             <span>{t("cacheHit")} <b>{totalIn ? Math.round(((u.cache_read || 0) / totalIn) * 100) : 0}%</b></span>
             <span>{t("out")} <b>{(u.output || 0).toLocaleString()}</b></span>
-            <span>¥ <b>{(e.cost_cny ?? 0).toFixed(4)}</b></span>
+            <span>¥ <b>{formatCost(e.cost_cny ?? 0)}</b></span>
             {s.tools?.length ? <span>{t("tools")} <b>{s.tools.length}</b></span> : null}
           </div>
         )}
@@ -217,7 +217,7 @@ export function TraceTree({ turn, onJump }: { turn: Turn; onJump: () => void }) 
         <span className="stat mono">
           {t("legendModel")} ×{kinds.model || 0} · {t("legendTool")} ×{kinds.tool || 0}
           {turn.latency != null && ` · ${fmtMs(turn.latency)}`}
-          {turn.cost != null && ` · ¥${turn.cost.toFixed(4)}`}
+          {turn.cost != null && ` · ¥${formatCost(turn.cost)}`}
         </span>
       </div>
       {turn.roots.map((id) => (

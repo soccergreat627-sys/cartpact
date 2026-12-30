@@ -44,6 +44,9 @@ WEB_DIST = ROOT / "web" / "dist"
 MAX_SESSIONS = max(1, int(os.getenv(setting_key("WEB_MAX_SESSIONS"), "4")))
 # 单会话账本上限只防失控；与评测单会话上限一致。
 SESSION_BUDGET_CNY = float(os.getenv(setting_key("WEB_SESSION_BUDGET_CNY"), "0.5"))
+# 与 GLM 评测使用同一估算费率。共享上限跨会话和进程重启生效。
+GLM_CNY_PER_MTOK = 0.1
+GLM_WEB_TOKEN_CAP = 5_000_000
 GREETING = "Hi! How can I help you today?"
 
 # 预置演示场景：身份与订单来自公开 τ² retail 沙箱数据。
@@ -347,11 +350,15 @@ class SessionManager:
             runtime = await self._factory(folder, mode, language)
             session = WebSession(id=session_id, mode=mode, language=language, folder=folder, runtime=runtime,
                                  client_id=f"web-{session_id}", conv_id=f"conv-{session_id}", template=template)
-            session.snapshot = session.read_snapshot()
-            session.turn_snapshots[0] = session.snapshot
-            session.log({"type": "session", "id": session_id, "mode": mode, "language": language,
-                         "greeting": GREETING, "graph": graph_spec(mode), "ts": time.time(),
-                         "snapshot": session.snapshot})
+            try:
+                session.snapshot = session.read_snapshot()
+                session.turn_snapshots[0] = session.snapshot
+                session.log({"type": "session", "id": session_id, "mode": mode, "language": language,
+                             "greeting": GREETING, "graph": graph_spec(mode), "ts": time.time(),
+                             "snapshot": session.snapshot})
+            except Exception:
+                await runtime.close()
+                raise
             self.sessions[session_id] = session
             return session
 
@@ -381,19 +388,71 @@ class SessionManager:
             await self.close(session_id)
 
 
-async def build_session_runtime(folder: Path, mode: str, language: str) -> Any:
+@dataclass
+class _WebRuntime:
+    """MCP 的 AnyIO 任务组必须在同一任务内进入和退出，HTTP 请求则各自独立。"""
+    service: Any
+    ledger: Any
+    _stop: asyncio.Event
+    _owner: asyncio.Task
+
+    @classmethod
+    async def start(cls, runtime):
+        ready, stop = asyncio.Event(), asyncio.Event()
+
+        async def own_runtime():
+            try:
+                await runtime.start()
+                ready.set()
+                await stop.wait()
+            finally:
+                await runtime.close()
+
+        owner = asyncio.create_task(own_runtime())
+        owner.add_done_callback(lambda _: ready.set())  # 启动失败也要唤醒创建会话的请求。
+        handle = cls(runtime.service, runtime.ledger, stop, owner)
+        try:
+            await ready.wait()
+        except asyncio.CancelledError:
+            await handle.close()
+            raise
+        if owner.done():
+            await owner  # 传播启动异常
+        return handle
+
+    async def close(self):
+        self._stop.set()
+        await asyncio.shield(self._owner)
+
+
+async def build_session_runtime(folder: Path, mode: str, language: str) -> _WebRuntime:
     """与评测 plan profile 同款配置：compiled 上下文、按需 Skill、发布校验、请求清单。"""
     from agents.retail_runtime import RetailRuntimeConfig, build_retail_runtime
+    from core import glm_chat
     from evaluation.harness import config as cfg
 
-    model = cfg.model_settings()
+    use_glm = os.getenv("LLM_MODEL", "").strip() == glm_chat.MODEL
+    if use_glm:
+        from evaluation.harness.glm_meter import Meter
+        from evaluation.retail_ledger import ModelPricing
+
+        key = os.getenv("ZHIPU_API_KEY", "").strip()
+        if not key:
+            raise RuntimeError(f"{glm_chat.MODEL} 需要在服务端配置 ZHIPU_API_KEY")
+        model = dict(model=glm_chat.MODEL, base_url=glm_chat.BASE, settlement_policy="legacy")
+        input_price = output_price = GLM_CNY_PER_MTOK
+        pricing = {glm_chat.MODEL: ModelPricing(glm_chat.MODEL, input_price, output_price)}
+    else:
+        model = cfg.model_settings()
+        input_price, output_price = cfg.INPUT_CNY_PER_MTOK, cfg.OUTPUT_CNY_PER_MTOK
+        pricing = None
     seed_path, policy_path = asset_paths()
     config = RetailRuntimeConfig(
         db_path=folder / "retail.sqlite", seed_path=seed_path, policy_path=policy_path,
         knowledge_path=folder / "unused-knowledge.jsonl", knowledge_collection="web_unused",
         ledger_path=folder / "ledger.sqlite", event_log_path=folder / "service-events.jsonl",
-        budget_cny=SESSION_BUDGET_CNY, input_price_cny_per_mtok=cfg.INPUT_CNY_PER_MTOK,
-        output_price_cny_per_mtok=cfg.OUTPUT_CNY_PER_MTOK, model=model["model"], base_url=model["base_url"],
+        budget_cny=SESSION_BUDGET_CNY, input_price_cny_per_mtok=input_price,
+        output_price_cny_per_mtok=output_price, pricing_table=pricing, model=model["model"], base_url=model["base_url"],
         redis_url="", chroma_host="127.0.0.1", chroma_port=0, chroma_path=folder / "chroma",
         case_id=folder.name, run_id=f"web-{folder.name}", profile_enabled=False,
         memory_key_prefix=f"web:{folder.name}:", memory_collection_suffix="_web",
@@ -404,9 +463,17 @@ async def build_session_runtime(folder: Path, mode: str, language: str) -> Any:
         semantic_routing=False, ledger_settlement_policy=model["settlement_policy"],
         model_thinking="disabled", context_mode="compiled", skill_mode="on_demand",
         task_facts=False, publish_revision=True, request_plan=True)
-    runtime = build_retail_runtime(config)
-    await runtime.start()
-    return runtime
+    if use_glm:
+        meter = Meter(folder.parent / "web-glm-usage.sqlite", folder.name, token_cap=GLM_WEB_TOKEN_CAP)
+        client = glm_chat.GLMChatClient(key, meter=meter)
+        try:
+            runtime = build_retail_runtime(config, inner_client=client)
+        except Exception:
+            await client.close()
+            raise
+    else:
+        runtime = build_retail_runtime(config)
+    return await _WebRuntime.start(runtime)
 
 
 def _order_ids_in(value: Any) -> List[str]:

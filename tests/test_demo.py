@@ -3,6 +3,7 @@
 import io
 import json
 import unittest
+from pathlib import Path
 from contextlib import redirect_stderr, redirect_stdout
 
 import demo
@@ -13,6 +14,34 @@ def output(*args):
     with redirect_stdout(stream):
         demo.main(args)
     return stream.getvalue()
+
+
+class ConsoleReplayTests(unittest.TestCase):
+    def test_public_demo_has_only_builtin_replays_and_no_live_api(self):
+        root = Path(__file__).resolve().parents[1]
+        assets = root / "docs/console/assets"
+        main, = assets.glob("index-*.js")
+        entry = (assets.parent / "index.html").read_text(encoding="utf8")
+        self.assertIn("./assets/" + main.name, entry)
+        script = main.read_text(encoding="utf8")
+        self.assertNotIn("/api/web/", script)
+        samples = sorted((root / "web/replays").glob("*.jsonl"))
+        self.assertEqual(len(samples), 6)
+        self.assertEqual(len(list(assets.glob("*.js"))), len(samples) + 1)
+        for sample in samples:
+            chunk, = assets.glob(sample.stem + "-*.js")
+            self.assertIn(chunk.name, script)
+
+    def test_v10_cancellation_waits_for_user_before_writing(self):
+        sample = Path(__file__).resolve().parents[1] / "web/replays/00-v10-cancel.jsonl"
+        events = [json.loads(line) for line in sample.read_text(encoding="utf8").splitlines()]
+        turns = [e for e in events if e["type"] == "turn_end"]
+        self.assertEqual([e["response_guard"]["v7"]["path"] for e in turns], ["v10", "v10"])
+        first, second = [e["changes"] for e in events if e["type"] == "db"]
+        self.assertFalse(any(c["group"] == "business" for c in first))
+        self.assertTrue(any(c["table"] == "pending_actions" for c in first))
+        order, = [c for c in second if c["table"] == "orders" and c["key"] == "#W8770097"]
+        self.assertIn({"path": "status", "before": "pending", "after": "cancelled"}, order["fields"])
 
 
 class ReplayTests(unittest.TestCase):

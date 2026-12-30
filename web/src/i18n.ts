@@ -4,6 +4,10 @@ export type Lang = "en" | "zh";
 
 const dict = {
   en: {
+    demo: "Interactive replay", report: "Evaluation report", install: "Run live chat locally",
+    guide: "Step through each turn, compare snapshots and expand the trace.",
+    sampleInfo: "Recorded examples only. No live calls or charges.",
+    next: "Next turn", again: "Replay", completed: "Complete", paused: "Paused", streamLost: "The response was interrupted. Please try again.",
     console: "Console", live: "Live", replay: "Replay", single: "Single agent", multi: "Multi-agent",
     newSession: "New session", turns: "Turns", modelCalls: "Model calls", cost: "Cost", recordedCost: "Recorded cost",
     conversation: "Conversation", database: "Database", trace: "Execution trace",
@@ -24,7 +28,11 @@ const dict = {
     tools: "Tools", child: "step", children: "steps", dbWrite: "DB write", greeting: "Greeting", replayHint: "Recorded sessions replay the exact event stream — no model calls.",
   },
   zh: {
-    console: "控制台", live: "实时", replay: "回放", single: "单智能体", multi: "多智能体",
+    demo: "交互回放", report: "查看评测报告", install: "在本地实时对话",
+    guide: "点击「下一轮」推进对话，切换快照对比数据，展开执行节点查看细节。",
+    sampleInfo: "这里展示录制的示例，不调用模型，不产生费用。",
+    next: "下一轮", again: "重新播放", completed: "回放结束", paused: "已暂停", streamLost: "回复中断，请重试。",
+    console: "控制台", live: "实时对话", replay: "示例回放", single: "单智能体", multi: "多智能体",
     newSession: "新建会话", turns: "轮次", modelCalls: "模型调用", cost: "费用", recordedCost: "原始费用",
     conversation: "对话", database: "数据库", trace: "执行链路",
     business: "业务数据", sessionState: "会话状态", snapshot: "快照", liveTag: "最新",
