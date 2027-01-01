@@ -10,6 +10,7 @@ evaluation/fixtures/** -text
 evaluation/fixtures/** linguist-generated=true
 reports/archive/**/*.html linguist-generated=true
 reports/archive/**/*.json linguist-generated=true
-docs/index.html linguist-generated=true
+docs/history.html linguist-generated=true
+docs/traces.json linguist-generated=true
 docs/console/assets/** -text linguist-generated=true
 web/replays/** -text linguist-generated=true

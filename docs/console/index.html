@@ -6,8 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#142947" />
     <title>CartPact Console</title>
-    <script type="module" crossorigin src="./assets/index-BX90ppAn.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CoM20esN.css">
+    <script type="module">
+      // Existing case, consent and replay bookmarks still use the historical console.
+      if (!location.hash) {
+        location.replace('../');
+      } else {
+        const style = document.createElement('link');
+        style.rel = 'stylesheet';
+        style.href = './assets/index-CoM20esN.css';
+        document.head.append(style);
+        import('./assets/index-BX90ppAn.js');
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

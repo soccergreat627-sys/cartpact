@@ -25,4 +25,8 @@ jobs:
           python3 -B -m evaluation.harness.v10_progress
           python3 -B -m evaluation.harness.v10_report
           git diff --exit-code -- reports/archive/plan-v10-progress.json reports/archive/plan-v10.html
-          cmp docs/index.html reports/archive/plan-v10.html
+          cmp docs/history.html reports/archive/plan-v10.html
+      - name: Check the static workbench
+        run: |
+          node --check docs/workbench.js
+          python3 -B -m unittest discover -s tests -p test_web_traces.py

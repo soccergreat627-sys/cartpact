@@ -2,11 +2,11 @@
 
 [中文](README.md) | [English](README.en.md)
 
-![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 4,060 passed](https://img.shields.io/badge/Tests-4%2C060%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/console/) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 4,065 passed](https://img.shields.io/badge/Tests-4%2C065%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
 
 CartPact 把多轮对话中的订单请求拆成独立任务，处理改口、锁单冲突和逐笔确认。每次提交都可追溯到用户授权和数据库回执。
 
-[v1.0.0 发布说明](https://github.com/soccergreat627-sys/cartpact/releases/tag/v1.0.0) · [在线查看订单流程](https://soccergreat627-sys.github.io/cartpact/console/) · [确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent) · [本地实时沙箱](#local-console) · [历史评测](https://soccergreat627-sys.github.io/cartpact/)
+[v1.0.0 发布说明](https://github.com/soccergreat627-sys/cartpact/releases/tag/v1.0.0) · [在线执行图谱](https://soccergreat627-sys.github.io/cartpact/) · [确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent) · [本地实时沙箱](#local-console) · [历史评测](https://soccergreat627-sys.github.io/cartpact/history.html)
 
 ## τ² Retail 同场对照 · 三角色均用 GLM-4.7
 
@@ -33,19 +33,24 @@ CartPact 把多轮对话中的订单请求拆成独立任务，处理改口、�
 - **锁单依赖**　第四轮固定脚本中，语义规划配合依赖调度，复杂依赖场景通过数从 **0/6 → 4/6**。
 - **多任务执行**　τ² Retail 历史评测中，V9.4 → V10.2 按分记账，目标操作匹配数 **33/116 → 60/116**。
 - **交易安全**　预览与提交隔离，逐笔授权并按操作号对账。[离线授权测试](evaluation/harness/consent_adversarial.py)拦截 **153/153** 条混合意图变体，放行 **17/17** 条明确确认。
-- **工程验证**　本地回归测试通过 **4,060** 项，因缺少历史确认档案跳过 1 项。无需 API Key 即可一键离线回放或体验[静态交互沙箱](https://soccergreat627-sys.github.io/cartpact/console/)。
+- **工程验证**　本地回归测试通过 **4,065** 项，含历史确认档案回放和 4 项静态轨迹校验。可直接体验[执行图谱](https://soccergreat627-sys.github.io/cartpact/)或离线回放，无需 API Key。
 
-[![三笔订单的处理步骤与第 6 轮状态](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
+[![混合意图触发授权拦截，Commit 保持锁定](assets/replay-workbench.png)](https://soccergreat627-sys.github.io/cartpact/#mixed)
 
-## 怎么看这次回放
+## 多节点执行工作台
 
-[案例 30](https://soccergreat627-sys.github.io/cartpact/console/)默认停在第 6 轮。充电宝订单已取消，运动鞋等待选择退款方式，平板从换新改为退货。选择左侧步骤或切换轮次，可以看每笔订单如何变化。
+用 **← / →** 逐轮回放，点击节点查看输入、决策与输出。打开「数据库与账本」可核对字段变更和操作号。**DB Writes 只统计当轮提交的业务操作**，预览会留下待确认记录。
 
-- **查看本轮执行记录**可核对这轮预览、提交了哪些操作。**版本对比**可查看 V9.4 和 V10.2 的两次独立运行及整体评测结果。
-- [确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent)展示第一笔已取消后，顾客对第二笔作出不同决定的结果。
-- [对话回放](https://soccergreat627-sys.github.io/cartpact/console/#replay)提供交易核对步骤、数据快照和模型调用详情。
+- [锁单依赖重排](https://soccergreat627-sys.github.io/cartpact/#dependency)　同一订单先改地址，再变更会锁单的商品。
+- [混合意图拦截](https://soccergreat627-sys.github.io/cartpact/#mixed)　同轮确认又要求改另一单的支付方式，旧操作被拦截。
+- [改口与旧 OP 失效](https://soccergreat627-sys.github.io/cartpact/#revision)　补充门牌号后，旧预览作废，新预览等待确认。
+- [跨轮多任务提交](https://soccergreat627-sys.github.io/cartpact/#multi)　两笔订单与账户默认地址分三次授权，逐笔核对回执。
 
-在线版读取实验记录，支持 4 组版本对照、2 条授权分支和 6 段会话回放，无需密钥。前两项使用 CartPact 本地实验。6 段会话中 1 段来自 V10，另 5 段来自上游基础服务。要输入新请求，请使用[本地实时沙箱](#local-console)。
+[导出脚本](scripts/export_web_traces.py)复用仓库里的四个离线回归用例，固定模型回复，实际运行 Semantic 控制器、工具和 SQLite 商店。七个节点按交易阶段归纳轨迹，操作号使用稳定别名。中文气泡是摘要，可逐轮查看原文。这些用例与上表的在线评测分开统计。
+
+仓库已包含 [traces.json](docs/traces.json)。在根目录运行 `python -m http.server 8080 --directory docs`，打开 [localhost:8080](http://localhost:8080/) 即可使用，无需前端构建。安装仓库 Python 3.12 开发依赖后，可用 `python scripts/export_web_traces.py` 重新导出。
+
+[历史案例 30](https://soccergreat627-sys.github.io/cartpact/console/#lab) · [确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent) · [旧版会话回放](https://soccergreat627-sys.github.io/cartpact/console/#replay) · [本地实时沙箱](#local-console)
 
 ## 命令行对照回放
 
@@ -65,7 +70,7 @@ python demo.py --task 30
 
 ## 实时请求怎样变成交易
 
-实时沙箱支持语义规划、V10 对照和基础服务。FlashX 默认使用 V10，这一选择沿用[历史 FlashX 实验](reports/semantic.md)的结果。在线演示和 CLI 回放的是已记录的历史会话。
+实时沙箱支持语义规划、V10 对照和基础服务。FlashX 默认使用 V10，这一选择沿用[历史 FlashX 实验](reports/semantic.md)的结果。工作台展示沙箱轨迹，CLI 回放历史评测会话。
 
 ```mermaid
 flowchart TD
@@ -236,7 +241,7 @@ uv run python -m evaluation.harness.run --suite tau-base --profile plan-multi --
 
 [历史实验和回归归档](reports/archive/README.md)
 
-前端目录 `web/` 安装依赖后，运行 `npm run test:stories` 核对四组案例的 86 轮记录以及确认与撤回的两条分支。运行 `npm run build:pages` 生成只读演示，输出位于 `web/dist-pages/`。发布到 `docs/console/` 时请保留 [许可证汇总](docs/console/licenses.txt)。
+历史控制台源码位于 `web/`。安装该目录依赖后可用 `npm run test:stories` 核对四组案例的 86 轮记录和两条授权分支。新版工作台独立运行，只读取 `docs/traces.json`。请保留历史控制台的[许可证汇总](docs/console/licenses.txt)和兼容入口。
 
 ```bash
 # 标准库即可运行
