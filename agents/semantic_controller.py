@@ -1,7 +1,8 @@
 """Semantic route. Each turn proposes work OR spends a single existing authorization."""
 from __future__ import annotations
 
-import hashlib
+from collections import Counter
+from copy import deepcopy
 import json
 import time
 
@@ -9,12 +10,29 @@ from pydantic import ValidationError
 
 from agents.agent_orchestrator import AgentResponse, AgentType, _stop_exception
 from agents.retail_dispatch import TOOLS
+from agents.retail_followthrough import cancellation_history
+from agents.retail_partial_cancel import partial_cancel
+from agents.retail_provenance import explicit_handoff
+from agents.semantic_address_scope import address_scope
+from agents.semantic_candidates import CandidatePlanner, discovery_request
 from agents.semantic_compile import Ask, compile_preview
-from agents.semantic_plan import (IDENTITY, LOCATE, PLANNER, Identity, Reference, Turn,
+from agents.semantic_coverage import item_gap
+from agents.semantic_grounding import (conflict_choice, ground, inventory, slot_answer,
+                                       unsupported_payment, verified_destination)
+from agents.semantic_progress import after_receipt, observe, preview_key, record_preview, repeated_answer
+from agents.semantic_queries import attach_query, route_query
+from agents.semantic_resolution import resolve_drafts
+from agents.semantic_parameters import saved_address_question, saved_destination
+from agents.v8_semantics import World
+from agents.semantic_plan import (IDENTITY, LOCATE, PLANNER, Identity, Proposal, Reference, ShapeError, Turn,
                                   implicit_targets, model_input, parse)
-from agents.semantic_queue import Worklist
+from agents.semantic_queue import InvalidProposal, Worklist
+from agents.semantic_universal import universal_destinations
 from agents.transaction_boundary import TransactionBoundary
 from agents.transaction_queue import schedule
+from agents.v8_controller import evidence as redact
+from agents.v10_identity import identify, clarification
+from mcp_tools.retail_domain import canonical_args, DomainError
 
 
 def account_lookup(credentials, lines):
@@ -36,8 +54,12 @@ class SemanticController(TransactionBoundary):
     def finish(self, text, route):
         self.audit["route"] = route
         if self.plan:
-            if route not in {"collect", "clarify", "conflict", "await"}:
-                self.plan.checkpoint, self.plan.retries = "", 0
+            if repeated_answer(self.plan, route, text):
+                self.audit["repeated_answer"] = True
+                if route in {"status", "information", "followup"} and not self.audit.get("receipt"):
+                    text += "\nIf this did not answer your question, specify the order and the exact " \
+                            "detail you need, such as the item total, refund amount or next change."
+            text = attach_query(self, text, route)
             self.plan.save(self.store, self.session, self.req.turn)
             self.audit["tasks"] = [dict(id=t.key, kind=t.action, state=t.state) for t in self.plan.tasks]
             self.audit["slot"] = self.plan.slot
@@ -51,23 +73,63 @@ class SemanticController(TransactionBoundary):
         self.audit["question"] = slot
         if route != "clarify" or not plan.focus:
             plan.focus, plan.slot = focus, slot
-        # A different error class, question or focus is not transactional progress.
-        durable = [[t.action, t.order, t.state, t.operation,
-                    {k: v for k, v in t.spec.items() if k != "quote"}] for t in plan.active()]
-        key = hashlib.sha256(json.dumps(durable, sort_keys=True).encode()).hexdigest()
-        plan.retries = plan.retries + 1 if key == plan.checkpoint else 0
-        plan.checkpoint = key
-        self.audit["unchanged"] = plan.retries
+        observe(plan, self.req.message, self.board.orders, route, focus, slot, self.audit)
         if plan.retries >= max(1, self.service.no_progress_limit - 1):
             self.audit["stalled"] = True
             for task in plan.active():
                 task.state = "paused"
             return self.handoff()
         if plan.retries and route != "await":
-            question = "I still need one detail. " + question + " You can also ask for a human."
+            task = next((t for t in plan.active() if t.key == focus), None)
+            if task and task.order and slot in {"items", "different", "options"}:
+                rows = self.board.orders[task.order]["items"]
+                labels = ", ".join(f"{i['name']} ({i['item_id']})" for i in rows)
+                question += f"\nOn {task.order}, you can identify the purchased item by number: {labels}."
+            question += " You can also ask for a human."
         if self.audit.get("receipt"):
-            self.req.v7_next_question = question
+            self.req.next_question = question
         return self.finish(question, route)
+
+    def cancellation_veto(self, key):
+        lines = cancellation_history(self.board, self.req.turn, self.req.message)
+        return partial_cancel(self.board, key, lines)
+
+    def preview(self, task, result):
+        # Treat even a compiled V10 payload as a proposal. Recheck owner,
+        # dependency order and exact target on the semantic worklist.
+        if self.store.active_pending(*self.session) or self.store.bound_user_id(*self.session) != self.plan.owner:
+            return self.finish("Please review the outstanding request.", "busy")
+        if task not in schedule(self.plan) or task.operation or task.action not in TOOLS:
+            return self.ask("Which change should I prepare first?", "conflict", route="conflict")
+        order = self.board.orders.get(task.order)
+        if task.action == "modify_user_address":
+            if task.order or result.get("order_id") or result.get("user_id", self.plan.owner) != self.plan.owner:
+                return self.ask("Which address should I update?", "address", task.key)
+        elif not order or order["user_id"] != self.plan.owner or result.get("order_id") != task.order:
+            return self.ask("Please check the target order.", "order", task.key)
+        if task.action == "cancel" and (notice := self.cancellation_veto(task.order)):
+            self.audit["partial_cancel"] = True
+            return self.ask(notice, "scope", task.key)
+        try:
+            args = canonical_args(task.action, result)
+        except DomainError:
+            return self.ask("Please check the requested details.", "refused", task.key)
+        key = preview_key(task, args)
+        attempts = self.plan.preview_counts.get(key, 0)
+        if attempts >= 2:
+            self.audit["repeated_preview"] = True
+            return self.ask("Those same details were already shown twice without confirmation. "
+                            "No new proposal was issued. What specific detail should change, "
+                            "or should I drop this request?", "revision", task.key)
+        outcome = self.call(TOOLS[task.action], args, preview=True)
+        if outcome.get("action_status") != "pending_confirmation" or not outcome.get("op_id"):
+            return self.ask(str(outcome.get("error") or "Please check the requested details."),
+                            "refused", task.key)
+        record_preview(self.plan, key)
+        task.state, task.operation = "waiting", outcome["op_id"]
+        self.plan.focus, self.plan.slot = task.key, "confirmation"
+        self.audit["target"] = task.action
+        return self.finish("Please check these details before confirming.", "preview")
 
     def dispatch(self, user):
         need = None
@@ -76,16 +138,12 @@ class SemanticController(TransactionBoundary):
             if isinstance(result, Ask):
                 need = need or (task, result)
                 continue
-            if self.store.active_pending(*self.session) or self.store.bound_user_id(*self.session) != self.plan.owner:
-                return self.finish("Please review the outstanding request.", "busy")
-            outcome = self.call(TOOLS[task.action], result, preview=True)
-            if outcome.get("action_status") != "pending_confirmation" or not outcome.get("op_id"):
-                return self.ask(str(outcome.get("error") or "Please check the requested details."),
-                                "refused", task.key)
-            task.state, task.operation = "waiting", outcome["op_id"]
-            self.plan.focus, self.plan.slot = task.key, "confirmation"
-            self.audit["target"] = task.action
-            return self.finish("Please check these details before confirming.", "preview")
+            messages = self.plan.sources.get(task.key) or [task.spec["quote"]]
+            if question := address_scope(task.action, task.order, messages, self.board.orders):
+                return self.ask(question, "address", task.key)
+            if question := item_gap(task.action, self.board.orders.get(task.order), result, messages):
+                return self.ask(question, "items", task.key)
+            return self.preview(task, result)
         if need:
             task, request = need
             return self.ask(request.question, request.slot, task.key)
@@ -100,23 +158,20 @@ class SemanticController(TransactionBoundary):
     async def interpret(self, prompt, payload, schema):
         try:
             try:
-                return await parse(self.service.plan_client, self.service.plan_model, prompt, payload, schema)
-            except (json.JSONDecodeError, ValidationError) as exc:
-                # At most one shape repair for an already stuck conversation.
-                # Never repair a write, a declined confirmation or a failed business check.
-                if schema is not Turn or not self.plan.checkpoint:
-                    raise
+                return await parse(self.service.plan_client, self.service.plan_model, prompt, payload,
+                                   schema, audit=self.audit)
+            except (json.JSONDecodeError, ValidationError, ShapeError) as exc:
                 if isinstance(exc, ValidationError):
                     issues = exc.errors(include_input=False, include_url=False)
-                    if any(e["type"] in {"extra_forbidden", "value_error"} for e in issues):
-                        raise
-                    feedback = [[list(e["loc"]), e["type"]] for e in issues[:4]]
+                    feedback = [[list(e["loc"]), e["type"], e["msg"][:160]] for e in issues[:4]]
                 else:
-                    feedback = [["root", "invalid JSON"]]
+                    feedback = [[[], "invalid_json", str(exc)[:160]]]
                 self.audit["shape_retry"] = True
-                compact = {**payload, "recent": payload["recent"][-2:], "format_errors": feedback}
+                compact = {**payload, "format_errors": feedback}
+                if "recent" in payload:
+                    compact["recent"] = payload["recent"][-2:]
                 return await parse(self.service.plan_client, self.service.plan_model, prompt,
-                                   compact, schema)
+                                   compact, schema, audit=self.audit, salvage=True)
         except Exception as exc:
             if _stop_exception(exc):
                 raise
@@ -162,45 +217,238 @@ class SemanticController(TransactionBoundary):
                 numbers = [f["tracking_id"] for f in order.get("fulfillments", []) if f.get("tracking_id")]
                 reply += " Tracking " + ", ".join(numbers) if numbers else " No tracking number is listed."
             return self.finish(reply, "information")
-        menu = "\n".join(f"{k} ({o['status']}) " + ", ".join(i["name"] for i in o["items"])
-                         for k, o in orders.items())
+        menu = inventory(orders)
         if delta.query == "orders":
             return self.finish(menu or "No orders found.", "information")
         return self.ask(menu + "\nWhich order and change do you mean?", "order", route="clarify")
+
+    async def collect(self, delta, payload, evidence, user):
+        """Keep independent drafts. A rejected sibling must not allow a lock or a commit."""
+        orders, plan = self.board.orders, self.plan
+        issues = []
+
+        def reject(slot, task=None):
+            order = "#" + task.order.upper().lstrip("#") if task else ""
+            issues.append(dict(slot=slot, action=task.action if task and slot not in {"request", "order"} else "",
+                               order=order if order in orders and slot != "order" else ""))
+
+        for slot in delta._issues:
+            reject(slot)
+        # Withdrawals are scoped to tickets that existed at the start of the turn.
+        if delta.drop:
+            try:
+                plan.apply(Turn(intent="withdraw", drop=delta.drop), orders, evidence)
+            except InvalidProposal as exc:
+                reject(exc.slot)
+                return issues
+        delta.tasks = [ground(t, plan, orders, payload["customer_clauses"]) for t in delta.tasks]
+        choice = conflict_choice(plan, delta, evidence[-1])
+        counts = Counter((t.action, t.order) for t in delta.tasks)
+        accepted = 0
+        for task in delta.tasks:
+            if counts[task.action, task.order] > 1:
+                reject("conflict", task)
+                continue
+            if self.identity_only(task) or unsupported_payment(task, plan, payload["customer_input"]):
+                reject("request")
+                continue
+            change = Turn(tasks=[task], drop=choice)
+            targets = implicit_targets(change, plan, orders, evidence)
+            if targets:
+                self.audit["reference_check"] = True
+                context = {k: payload[k] for k in ("orders", "recent", "customer_input")}
+                if len(delta.tasks) > 1:
+                    context["resolve_only_this_phrase"] = task.quote
+                check = await self.interpret(LOCATE, context, Reference)
+                if not check or set(check.orders) != targets:
+                    reject("order", task)
+                    continue
+            try:
+                address = verified_destination(task, orders, user)
+                if task.action in {"modify_address", "modify_user_address"} and not task.address_from:
+                    world = World(orders, user)
+                    supplied = task.address.model_dump(exclude_defaults=True) if task.address else {}
+                    if not address and not supplied:
+                        address = saved_destination(world, task.quote, task.order)
+                    if not address and not supplied.get("zip"):
+                        question = saved_address_question(world, task.quote, task.order)
+                        if question:
+                            reject("address", task)
+                            issues[-1]["question"] = question
+                            continue
+                if task.address_from:
+                    source = user if task.address_from == "profile" else orders.get(task.address_from, {})
+                    if address and address != source.get("address"):
+                        raise InvalidProposal("address_from", "Conflicting destination")
+                    if task.address_from == "profile" and not address and task.quote.isascii():
+                        raise InvalidProposal("address_from", "Unverified profile source")
+                plan.apply(change, orders, evidence, saved_destination=address)
+                ticket = next(t for t in plan.active() if (t.action, t.order) == (task.action, task.order))
+                sources = plan.sources.get(ticket.key, [])
+                plan.sources[ticket.key] = (sources + [redact(s) for s in evidence if task.quote in s])[-12:]
+                if address:
+                    self.audit["saved_destination"] = True
+                if choice:
+                    self.audit["resolved_conflict"] = choice
+                accepted += 1
+            except InvalidProposal as exc:
+                reject(exc.slot, task)
+            except ValidationError:
+                reject("conflict", task)
+        self.audit["accepted"] = accepted
+        return issues
+
+    def clarify_tasks(self, issues):
+        self.audit["clarifications"] = [i["slot"] for i in issues]
+        questions = {
+            "order": "Which order number should I use?",
+            "items": "Which purchased item and quantity do you mean?",
+            "address": "What is the correct delivery address, including street, city and postal code?",
+            "address_from": "Which order number should I copy the address from?",
+            "payment": "Which payment method should I use?",
+            "reason": "Was it ordered by mistake or is it no longer needed?",
+            "drop": "Which open request should I withdraw? Please specify the order and change.",
+            "conflict": "Which single change should I keep for this order and action?",
+        }
+        issue = issues[0]
+        slot = issue["slot"]
+        if issue.get("question"):
+            return self.ask(issue["question"], slot, route="clarify")
+        label = " ".join(filter(None, [issue["order"], issue["action"].replace("_", " ")]))
+        question = questions.get(slot, "Which order and exact change are you requesting?")
+        if not label and slot in {"order", "request", "interpretation", "action", "quote"}:
+            question = inventory(self.board.orders) + "\n" + question
+        return self.ask((f"For {label}, " + question[0].lower() + question[1:]) if label else question,
+                        slot, route="clarify")
+
+    async def discover(self, user, history, previous, *, after_receipt=False):
+        self.audit["planner"] = "catalogue"
+        selection = None
+        if not after_receipt and not self.req.invalidated_ops and not self.req.semantic_consent:
+            selection = resolve_drafts(self.plan, self.req.message)
+            if selection:
+                self.audit["withdrawn_drafts"] = list(selection.withdrawn)
+                if not selection.remaining:
+                    return self.finish(f"I'll leave {selection.order} unchanged. "
+                                       "No cancellation was submitted for that order.", "withdraw")
+        planner = CandidatePlanner(self, user, history)
+        if selection:
+            # Reschedule remaining drafts, without consuming a receipt or
+            # interpreting the selection as a new customer instruction.
+            decision = await planner.propose(user, history, previous, resume=True)
+        else:
+            decision = await planner.propose(user, history, previous, after_receipt=after_receipt)
+        if decision.route == "candidate":
+            task = next(t for t in self.plan.active() if t.key == decision.key)
+            return self.preview(task, decision.args)
+        if decision.route == "handoff":
+            return self.handoff()
+        if decision.route in {"collect", "conflict", "clarify"}:
+            return self.ask(decision.text, self.plan.slot or "request", self.plan.focus, decision.route)
+        return self.finish(decision.text, decision.route)
+
+    def draft_destinations(self, user):
+        """Expand a verified universal scope atomically. Dispatch still previews one at a time."""
+        text, orders = self.req.message, self.board.orders
+        destinations = universal_destinations(text, orders, user)
+        if not destinations:
+            return None
+        staged = deepcopy(self.plan)
+        try:
+            for key, address in destinations.items():
+                current = (orders[key] if key else user)["address"]
+                if all(current.get(k, "") == value for k, value in address.items()):
+                    continue
+                task = Proposal(action="modify_address" if key else "modify_user_address",
+                                order=key, quote=text)
+                staged.apply(Turn(tasks=[task]), orders, [text], saved_destination=address)
+        except (InvalidProposal, ValidationError):
+            return self.ask("Which order or profile address should I update first?", "address")
+        self.audit["universal_targets"] = len(destinations)
+        if not staged.active():
+            return self.finish("Those addresses already match the requested destination.", "information")
+        staged.clarifications = []
+        self.plan = staged
+        return self.dispatch(user)
 
     async def run(self):
         req, store = self.req, self.store
         history = store.visible_history(*self.session, full=True)
         previous = next((h["content"] for h in reversed(history) if h["role"] == "assistant"), "")
         evidence = [req.message]
+        discovery = False
         if not req.retail_user_id:
             evidence = [h["content"] for h in history if h["role"] == "user"][-3:] + evidence
-            failure = await self.authenticate(evidence)
-            if failure:
-                return failure
+            discovery = (any(discovery_request(line) for line in evidence) or
+                         any(discovery_request(h["content"]) for h in history if h["role"] == "user"))
+            if discovery:
+                self.audit["planner"] = "catalogue"
+                lookup = identify(req, self.board, history)
+                if not lookup or not self.call(*lookup).get("success"):
+                    if req.turn >= 5 or explicit_handoff(req.message):
+                        return self.handoff()
+                    prompt = clarification(req, history, failed=bool(lookup))
+                    if not prompt and req.turn > 1:
+                        prompt = ("Please reply with only your first name, last name and account ZIP. "
+                                  "A single account email address also works.")
+                    return self.finish(prompt or "Please give your first and last name and the five-digit ZIP "
+                                       "on your account, or the email you used for the order.",
+                                       "identity_retry" if lookup else "identity")
+            else:
+                failure = await self.authenticate(evidence)
+                if failure:
+                    return failure
         user = self.read()
         if not user:
             return self.finish("I could not verify the current account.", "unavailable")
         self.plan = Worklist.restore(store, self.session, self.board.owner)
         self.reconcile()
+        discovery = discovery or bool(self.plan.planning)
+        if discovery:
+            self.audit["planner"] = "catalogue"
+            if explicit_handoff(req.message):
+                return self.handoff()
         consent = req.semantic_consent
         if req.retail_pending:
             if consent and consent.approved_op:
+                # Also invalidate outstanding previews from older deployments.
+                row = next((r for r in req.initial_pending if r["op_id"] == consent.approved_op), None)
+                if row and row["kind"] == "cancel" and (notice := self.cancellation_veto(row["order_id"])):
+                    self.store.cancel_pending_op(*self.session, row["op_id"], "partial_cancellation")
+                    self.reconcile()
+                    self.audit["partial_cancel"] = True
+                    return self.ask(notice, "scope", route="clarify")
                 if not self.submit(previous):
                     return self.finish("I could not verify this operation. Please check its status.", "unconfirmed")
+                after_receipt(self.plan)
                 user = self.read()
                 if not user:
                     return self.finish("Please check the transaction receipt.", "receipt")
+                if discovery:
+                    return await self.discover(user, history, previous, after_receipt=True)
                 return self.dispatch(user)
             prompt = consent.prompt if consent else ""
             return self.ask(prompt or "Please review the pending request.", "confirmation",
                             self.plan.focus, "await")
+        if not consent and not req.invalidated_ops and not explicit_handoff(req.message):
+            if answer := route_query(self, history):
+                return self.finish(answer, "information")
+        if discovery:
+            return await self.discover(user, history, previous)
         if consent and consent.intent == "withdraw":
             return self.finish("I dropped the displayed request. Earlier receipts are unchanged.", "withdraw")
+        if (not consent and not req.invalidated_ops and not self.plan.active()
+                and not explicit_handoff(req.message) and len(req.message) <= 1400):
+            if expanded := self.draft_destinations(user):
+                return expanded
         payload = model_input(self.plan, self.board.orders, user, history, "\n".join(evidence))
-        delta = await self.interpret(PLANNER, payload, Turn)
+        delta = slot_answer(self.plan, req.message, user) if not consent and not req.invalidated_ops else None
+        if delta:
+            self.audit["slot_answer"] = self.plan.slot
+        else:
+            delta = await self.interpret(PLANNER, payload, Turn)
         if delta is None:
-            return self.ask("Please specify the order and desired change.", "interpretation", route="clarify")
+            return self.clarify_tasks([dict(slot="interpretation", order="", action="")])
         self.audit["intent"] = delta.intent
         if delta.intent in ("handoff", "close"):
             for task in self.plan.active():
@@ -211,21 +459,10 @@ class SemanticController(TransactionBoundary):
             return self.finish("Have a good day.", "close")
         if delta.intent in ("read", "clarify"):
             return self.read_answer(delta)
-        if any(self.identity_only(task) for task in delta.tasks):
-            return self.ask("I found your account. What would you like help with?", "request",
-                            route="clarify")
-        targets = implicit_targets(delta, self.plan, self.board.orders, evidence)
-        if targets:
-            self.audit["reference_check"] = True
-            context = {k: payload[k] for k in ("orders", "recent", "customer_input")}
-            check = await self.interpret(LOCATE, context, Reference)
-            if not check or not targets.issubset(check.orders):
-                return self.ask("Which order number do you mean?", "order", route="clarify")
-        try:
-            self.plan.apply(delta, self.board.orders, evidence)
-        except ValueError as exc:
-            self.audit["rejected"] = type(exc).__name__
-            return self.ask("Please verify the exact order, items and changes.", "evidence", route="clarify")
+        issues = await self.collect(delta, payload, evidence, user)
+        self.plan.clarifications = issues
+        if issues:
+            return self.clarify_tasks(issues)
         if delta.intent == "withdraw" or (delta.drop and not self.plan.active()):
             return self.finish("I will not proceed with that request.", "withdraw")
         if delta.tasks or delta.drop:

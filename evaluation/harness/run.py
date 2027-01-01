@@ -50,7 +50,14 @@ def spent(run_dir: Path) -> float:
 
 
 def make_plan(args, run_dir: Path) -> dict:
+    from core.model_io import capabilities, provider
+    from core.runtime_profile import current_profile
+
     cfg.load_env()
+    controller = current_profile().controller
+    if controller in {"semantic", "v10"} and not cfg.PROFILES[args.profile].request_plan:
+        raise SystemExit("Use --profile plan-multi for the semantic or v10 controller")
+    settings = cfg.model_settings()
     suite = load_suite(args.suite)
     task_ids = suite.task_ids[: args.limit] if args.limit else suite.task_ids
     if args.only:
@@ -61,13 +68,17 @@ def make_plan(args, run_dir: Path) -> dict:
         task_ids = wanted
     plan = {"run_id": args.run_id, "suite": args.suite, "tasks_path": str(suite.tasks_path),
             "suite_digest": suite.digest(), "task_ids": task_ids, "trials": args.trials,
-            "profile": args.profile, "model": cfg.model_settings()["model"], "budget_cny": args.budget_cny,
+            "profile": args.profile, "model": settings["model"], "budget_cny": args.budget_cny,
+            "controller": controller, "provider": provider(),
+            "json_object": capabilities(settings["model"]).json_object,
+            "user_model": settings.get("user_model"), "judge_model": settings.get("judge_model"),
             "git_commit": git_commit(), "skills": skills_digest()}
     path = run_dir / "plan.json"
     if path.exists():
         old = json.loads(path.read_text(encoding="utf-8"))
-        keys = ("suite", "suite_digest", "task_ids", "trials", "profile", "model")
-        if any(old[k] != plan[k] for k in keys):
+        keys = ("suite", "suite_digest", "task_ids", "trials", "profile", "model",
+                "controller", "provider", "json_object", "user_model", "judge_model")
+        if any(old.get(k) != plan[k] for k in keys):
             raise SystemExit("计划与已有 run 不一致；请使用新的 run-id")
         if old["git_commit"] != plan["git_commit"]:
             print(f"警告：代码版本 {old['git_commit']} → {plan['git_commit']}，续跑结果混合版本", file=sys.stderr)

@@ -2,18 +2,18 @@
 
 [中文](README.md) | [English](README.en.md)
 
-![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 3,527 passed](https://img.shields.io/badge/Tests-3%2C527%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/console/) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 3,923 passed](https://img.shields.io/badge/Tests-3%2C923%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/console/) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
 
 CartPact tracks requests across orders and turns, schedules changes before an order locks, and reconciles each authorized write with its receipt.
 
-[Local live chat](README.md#local-console) · [Architecture and results](reports/semantic.md) · [Historical evaluation](reports/plan-v10.md) · [Attribution](PROVENANCE.md)
+[Local live chat](README.md#local-console) · [Architecture and results](reports/semantic.md) · [Rebuild evaluation](reports/semantic-rebuild.md) · [Historical evaluation](reports/plan-v10.md) · [Attribution](PROVENANCE.md)
 
 ## Key Highlights
 
 - **Order dependencies** improved from **0/6 to 4/6** scripted cases with semantic planning and dependency scheduling.
 - **Matched actions** rose from **33/116 to 60/116** on historical τ² Retail multi-action tasks, comparing V9.4 with V10.2 under cents accounting.
 - **Transaction controls** separate preview and commit, verify each authorization, reconcile receipts and persist handoffs.
-- **3,527 regression tests passed.** Run `python demo.py --task 30` offline or explore the [interactive replay](https://soccergreat627-sys.github.io/cartpact/console/) without an API key.
+- **3,923 local regression tests passed.** One test was skipped because the legacy confirmation archive was unavailable. Run `python demo.py --task 30` offline or explore the [interactive replay](https://soccergreat627-sys.github.io/cartpact/console/) without an API key.
 
 [![CartPact multi-order case comparison](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
 
@@ -246,6 +246,12 @@ Download [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B
 </details>
 
 ## 🧪 Reproducing the evaluation
+
+[Archived V9.1–V9.3 regression reports](reports/archive/README.md)
+
+The table above records round four with FlashX. The [follow-up evaluation](reports/semantic-rebuild.md) compared both builds on the same 20 tasks with GLM-4.7 as the agent and FlashX as the user and judge. Task passes rose from **2/20** to **3/20**, and matched actions from **22/51** to **29/51**. The task-level difference was not statistically significant. Read the controller from `response_guard.tx_audit.path`. The deprecated `v7` alias remains available.
+
+For Chat Completions, set `CARTPACT_PROVIDER=openai`, `OPENAI_BASE_URL`, `OPENAI_API_KEY` and an exact deployment ID in `LLM_MODEL` as shown in [.env.example](.env.example). Use a trusted API root without `/chat/completions`. Set `CARTPACT_JSON_MODE=off` if the endpoint lacks JSON mode. Run `python -m evaluation.harness.run --profile plan-multi --suite <suite> --run-id <new-id>` with a distinct run ID per model and controller. Configure actual rates in `HARNESS_PRICING_TABLE`.
 
 ```powershell
 # Offline tests: no datasets, no real models, no network

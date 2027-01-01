@@ -1,6 +1,6 @@
-"""Request-scoped consent. Free-form text can inform planning, never authorize a write.
+"""Request-scoped consent. Model approval alone can never authorize a write.
 
-Only a whole customer command bound to one visible server preview can grant
+Only a whole customer confirmation bound to one visible server preview can grant
 permission. The dispatcher rechecks this independently. The store still owns
 the turn, customer, action arguments, freshness and single-use transaction.
 """
@@ -8,9 +8,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
+import re
 from typing import Any, Literal
 
 from evaluation.retail_budget import BudgetExceeded, TurnRequestLimitExceeded
+from agents.semantic_recap import confirms as confirms_recap, restates_exchange
+from core.model_io import decode_object, json_options
 from mcp_tools.retail_domain import ADDRESS_FIELDS, WRITE_KINDS, canonical_args
 
 Intent = Literal["approve", "withdraw", "revise", "request", "question", "conditional", "uncertain"]
@@ -112,6 +115,13 @@ def _command(message, previous, row, turn) -> Intent | None:
         return "approve"
     if plain in {"no", "no thanks", "withdraw", "do not proceed", "撤回", "不确认", "不要执行"}:
         return "withdraw"
+    # A scoped proceed command can bind the order and destination or the
+    # settlement as additional literal evidence. The same check is repeated
+    # on the original message at dispatch and during offline receipt audit.
+    if row["kind"] in ("modify_address", "exchange", "modify_items") and not _QUALIFIED.search(raw):
+        destination = _address_echo(row["args"], row["display_text"]) if row["kind"] == "modify_address" else ""
+        if confirms_recap(raw, row, address=destination):
+            return "approve"
     return None
 
 
@@ -128,10 +138,262 @@ def _bound(pending, previous, turn, owner):
     return None
 
 
-def authorized_operation(message, previous, pending, *, turn, owner) -> str:
-    """Replay the whole-message check without consulting any model output."""
+_ASSENT = r"(?:yes|sure|ok(?:ay)?|sounds good|that sounds good|i (?:confirm|approve|agree))"
+_QUALIFIED = re.compile(
+    r"\b(?:but|if|unless|provided|except|however|actually|instead|also|not|no|never|"
+    r"wait|stop|don't|don’t|without)\b|[?？]|(?:但是|如果|另外|不要|改成|同时)", re.I)
+_REVISION = re.compile(
+    r"\b(?:also|instead|change|update|switch|replace|add|keep|another|modify|correct|use|using|"
+    r"deliver|ship|send|pay|address|payment|card|paypal|cancel|return|exchange|refund|remove|"
+    r"withdraw|move|redirect|charge|make|substitute|include|exclude|leave|skip|buy)\b", re.I)
+_SUBJECT = {
+    "cancel": "cancellation|order cancellation",
+    "return": "return|return request",
+    "exchange": "exchange",
+    "modify_items": "item change|item modification",
+    "modify_address": "address change|shipping address change",
+    "modify_user_address": "account address change|default address change",
+    "modify_payment": "payment change|payment method change",
+}
+
+
+def _address_echo(args, display):
+    """Treat even previously displayed address values as untrusted text.
+
+    Only consume simple, individually delimited components in this optional
+    shortcut. A more complex international address still accepts CONFIRM OP.
+    """
+    # The final component has no trailing delimiter. Never let it absorb an
+    # instruction as part of the country. Other destinations use a separate
+    # consent command; this restriction does not affect address entry.
+    country = args.get("country", "").casefold()
+    postcode = args.get("zip", "")
+    if country in {"us", "usa", "united states", "united states of america"}:
+        if not re.fullmatch(r"[0-9]{5}(?:-[0-9]{4})?", postcode):
+            return ""
+    elif country in {"uk", "united kingdom"}:
+        if not re.fullmatch(r"[A-Z]{1,2}[0-9][A-Z0-9]? ?[0-9][A-Z]{2}", postcode, re.I):
+            return ""
+    else:
+        return ""
+    fields = [args[k] for k in ("address1", "address2", "city", "state", "zip", "country") if args.get(k)]
+    for field in fields:
+        if (not re.fullmatch(r"[A-Za-z0-9]+(?:[ -][A-Za-z0-9]+){0,6}", field)
+                or re.search(r"\b(?:and|or|then|after|before|plus|with|to|for|my|the|op|only|order|"
+                             r"item|process|proceed|confirm|approve|do|want|need|abort|pause|hold|"
+                             r"halt|revoke|reject|decline|undo|void|disregard|scratch|forget|rescind|"
+                             r"transaction|authorize|authorise|postpone|wrong|incorrect)\b", field, re.I)
+                or _QUALIFIED.search(field)
+                or _REVISION.search(field)):
+            return ""
+    address = ", ".join(fields)
+    return address if address and address in display else ""
+
+
+def _natural(message, previous, row):
+    """Consume the entire utterance, never just the model's quote.
+
+    Literal targets are derived from the server. Unrecognized complements,
+    including partial addresses, amounts, payment aliases and second actions,
+    require a new review even if the classifier silently omitted them.
+    """
+    if (not isinstance(message, str) or not message.isprintable() or len(message) > 512
+            or not previous.rstrip().endswith(row["display_text"])):
+        return False
+    raw = " ".join(message.split()).removesuffix(".").removesuffix("!")
+    if _QUALIFIED.search(raw):
+        return False
+    kind, args = row["kind"], row["args"]
+    op = re.escape(row["op_id"])
+    order = args.get("order_id", "")
+    target = op
+    if order and re.fullmatch(r"#[A-Za-z0-9_-]+", order):
+        target += r"|(?:order )?" + re.escape(order)
+    target = f"(?:{target})"
+    subject = rf"(?:the |this )?(?:{_SUBJECT[kind]})(?: (?:of|for) {target})?"
+    proceed = rf"(?:go ahead|proceed)(?: with (?:it|{subject}|{target}))?"
+    action = rf"(?:{proceed}|(?:confirm|approve) (?:{subject}|{target}))"
+    if kind == "cancel":
+        action = rf"(?:{action}|(?:go ahead and )?cancel (?:it|the order|{target}))"
+    # Exact literals only. Never infer a payment method, currency or address
+    # from the classifier's extracted fields or a substring of the display.
+    literals = []
+    if kind in ("modify_address", "modify_user_address"):
+        address = _address_echo(args, row["display_text"])
+        if address:
+            literals.append("to " + address)
+    method = args.get("payment_method_id")
+    if method and re.fullmatch(r"[A-Za-z0-9_-]+", method):
+        literals.append("using " + method)
+    cents = row.get("amount_cents")
+    if type(cents) is int and cents >= 0 and kind in ("cancel", "return"):
+        amount = f"${cents // 100}.{cents % 100:02d}"
+        if amount in row["display_text"]:
+            literals.append("for " + amount)
+    for literal in literals:
+        if raw.endswith(" " + literal):
+            raw = raw[:-len(literal)-1]
+            break
+    # Only the go-ahead conjunction above is part of a single action.
+    phrase = rf"(?:{_ASSENT}(?:,? (?:please )?{action})?|(?:please )?{action})(?:,? please)?"
+    return bool(re.fullmatch(phrase, raw, flags=re.IGNORECASE | re.ASCII))
+
+
+def _item_restatement(text, row):
+    """A matching recap can keep a preview alive, never authorize it.
+
+    Compare the two sides separately. A bag of words from the entire display
+    would also match a swap in the opposite direction or the wrong price.
+    """
+    if row["kind"] not in ("exchange", "modify_items") or not re.match(rf"^{_ASSENT}\b", text):
+        return False
+    args, display = row["args"], row["display_text"].casefold()
+    try:
+        preview = json.loads(row["preview_json"], object_pairs_hook=_unique)
+        item, = preview["new_items"]
+        if ([item["old_item_id"]] != args["item_ids"] or [item["item_id"]] != args["new_item_ids"]
+                or preview["payment_check"]["payment_method_id"] != args["payment_method_id"]):
+            return False
+        difference = preview["price_difference"]
+        amount = f"${abs(difference):,.2f}"
+        if "$" in text:
+            if amount not in display or (difference < 0 and "pay" in text.split()):
+                return False
+            text = text.replace(amount, " ", 1)
+        # The card suffix belongs to the displayed method, not to the internal ID.
+        method = args["payment_method_id"].casefold()
+        card = re.search(r"\bending in \d{4}(?= \(" + re.escape(method) + r"\))", display)
+        if card and preview["payment_check"]["source"] == "credit_card":
+            text = text.replace("credit card " + card[0], " ", 1)
+        text = text.replace(args["order_id"].casefold(), " ", 1).replace(row["op_id"].casefold(), " ", 1)
+        if any(char in text for char in "$#?"):
+            return False
+        before, after = re.split(r"\bfor\b", text)
+        neutral = set("yes sure ok okay sounds good i confirm the details please proceed with want to "
+                      "a an and my order will pay price difference of using in".split())
+        neutral.add("exchange" if row["kind"] == "exchange" else "modification")
+        for side, fields in ((before, item["old_options"]), (after, item["options"])):
+            if not fields:
+                return False
+            for value in (item["name"], *fields.values()):
+                if not value or value.casefold() not in display:
+                    return False
+                side, count = re.subn(r"(?<!\w)" + re.escape(value.casefold()) + r"(?!\w)", " ", side, count=1)
+                if not count:
+                    return False
+            if set(re.findall(r"\w+", side)) - neutral - set(" ".join(fields).casefold().split()):
+                return False
+        return True
+    except (KeyError, TypeError, ValueError, AttributeError, RecursionError):
+        return False
+
+
+def _detail_echo(text, row):
+    """A statement that details *are* correct is not an instruction to correct them.
+
+    Match the entire recap. Any named product must be the single displayed
+    replacement, bound to the same old and new IDs. Never infer consent here.
+    """
+    if row["kind"] not in {"exchange", "modify_items"} or "correct" not in text:
+        return False
+    subject = _SUBJECT[row["kind"]]
+    recap = rf"{_ASSENT},? (?:please )?proceed with (?:the|this) (?:{subject})"
+    check = r"[.,] (?:i confirm (?:that )?)?(?:all )?(?:the )?details are correct"
+    if re.fullmatch(recap + check + r"[.!]?", text):
+        return True
+    try:
+        preview = json.loads(row["preview_json"], object_pairs_hook=_unique)
+        item, = preview["new_items"]
+        name = item["name"].casefold()
+        if (row["args"]["item_ids"] != [item["old_item_id"]]
+                or row["args"]["new_item_ids"] != [item["item_id"]]
+                or name not in row["display_text"].casefold()
+                or not re.fullmatch(r"[a-z]+(?:[ -][a-z]+){0,5}", name)
+                or _REVISION.search(name)):
+            return False
+    except (KeyError, TypeError, ValueError, AttributeError, RecursionError):
+        return False
+    product = re.escape(name)
+    return bool(re.fullmatch(recap + rf"(?: for (?:the|my) {product})?" + check
+                             + rf"(?: and i(?:'m| am) happy with (?:the|my) (?:new )?{product})?[.!]?", text))
+
+
+def _address_recap(text, row):
+    """Recognize a two-sided shipping recap and distinguish it from an edit."""
+    if row["kind"] != "modify_address":
+        return None
+    order = row["args"].get("order_id", "")
+    if order and order == row.get("order_id") and order in row["display_text"]:
+        # Only retain the preview. Never normalize this message into a command.
+        leader = rf"{_ASSENT},? (?:please )?proceed with (?:changing the address|the address change)"
+        target = leader + r" for order " + re.escape(order.casefold())
+        if re.fullmatch(target + r"[.!]?", text):
+            return True
+        literal = _address_echo(row["args"], row["display_text"])
+        if literal:
+            # A city alone never identifies a destination. Show the full
+            # proposal again instead of treating the city as a correction.
+            city = row["args"]["city"]
+            if (re.fullmatch(r"[A-Za-z]+(?:[ -][A-Za-z]+){0,4}", city)
+                    and row["display_text"].splitlines().count("New address: " + literal) == 1
+                    and not _QUALIFIED.search(text)
+                    and re.fullmatch(target + r" to (?:my|the) " + re.escape(city.casefold())
+                                     + r" address[.!]?", text)):
+                return True
+            destinations = {literal.casefold()}
+            if row["args"].get("country") == "USA" and literal.endswith(", USA"):
+                destinations.add(literal[:-5].casefold())
+            if any(re.fullmatch(target + r" to my new address: " + re.escape(addr) + r"[.!]?", text)
+                   for addr in destinations):
+                return True
+    if "current address is " not in text:
+        return None
+    lead = r"(?:i see the details for the (?:shipping )?address change\. )?(?:the |my )?current address is "
+    if not re.match(lead, text) or "change it to " not in text:
+        return None
+    display = row["display_text"]
+    original = re.findall(r"^Current address: ([^\r\n]+)$", display, re.M)
+    destination = _address_echo(row["args"], display)
+    if (len(original) != 1 or not destination or display.count("New address: " + destination + "\n") != 1
+            or not re.fullmatch(r"[A-Za-z0-9 ,.-]{1,180}", original[0]) or _REVISION.search(original[0])):
+        return False
+    pattern = (lead + re.escape(original[0].casefold()) + r",? and i (?:want|would like) to change it to "
+               + re.escape(destination.casefold()) + rf"\. {_ASSENT},? (?:please )?proceed"
+               + r"(?: with (?:this|the) (?:shipping )?address change)?[.!]?")
+    return bool(re.fullmatch(pattern, text))
+
+
+def _mixed(message, row):
+    """A positive lead followed by a correction must retire the old preview."""
+    if not isinstance(message, str) or len(message) > 4000:
+        return False
+    text = " ".join(message.lower().split())
+    if text.startswith("confirm op-"):
+        prefix = "confirm " + row["op_id"].lower()
+        if not text.startswith(prefix + " "):
+            return False
+        text = "yes " + text[len(prefix):].strip()
+    if re.match(r"^(?:确认|同意|好的)", text):
+        return any(s in text for s in ("但是", "改成", "另外", "还要", "同时", "更换", "先别"))
+    if not re.match(rf"^(?:{_ASSENT}|please proceed|go ahead|confirm op-[0-9a-f]+)\b", text):
+        return False
+    ids = re.findall(r"#[a-z0-9_-]+|op-[0-9a-f]+", text)
+    if any(i not in {row["op_id"].lower(), (row.get("order_id") or "").lower()} for i in ids):
+        return True
+    # Mentioning the current subject or its exact identifiers is not a delta.
+    # Only strip a single noun phrase. A second action, even on this same
+    # order, must still invalidate the preview. Never use this text to approve.
+    for identifier in ids:
+        text = text.replace(identifier, " ", 1)
+    text = re.sub(rf"\b(?:the|this) (?:{_SUBJECT[row['kind']]})\b", " ", text, count=1)
+    return bool(_REVISION.search(text) or re.search(r"[$0-9]", text))
+
+
+def authorized_operation(message, previous, pending, *, turn, owner, reviewed=False) -> str:
+    """Replay the whole-message check. Natural replies also need a positive review."""
     row = _bound(pending, previous, turn, owner)
-    if row and _command(message, previous, row, turn) == "approve":
+    if row and (_command(message, previous, row, turn) == "approve"
+                or (reviewed is True and _natural(message, previous, row))):
         return row["op_id"]
     return ""
 
@@ -149,8 +411,7 @@ under address1,address2,city,state,zip,country. Preserve each verbatim. Do not i
 async def _interpret(client, model, message, row) -> Intent:
     """A model proposes a route. Its text and fields never enter the transaction arguments."""
     payload = dict(action=row["kind"], target=row.get("order_id") or "account", message=message)
-    options = ({"extra_body": {"response_format": {"type": "json_object"}}}
-               if model == "glm-4-flashx-250414" else {})
+    options = json_options(model)
     response = await client.messages.create(
         model=model, temperature=0, max_tokens=400, system=_SYSTEM,
         messages=[{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}], **options)
@@ -161,7 +422,7 @@ async def _interpret(client, model, message, row) -> Intent:
         block = {"type": block.type, "text": block.text}
     if block.get("type") != "text" or not isinstance(block.get("text"), str):
         return "uncertain"
-    parsed = json.loads(block["text"], object_pairs_hook=_unique)
+    parsed = decode_object(block["text"], pairs_hook=_unique)
     if not isinstance(parsed, dict) or set(parsed) != {"intent", "quote", "order_id", "address"}:
         return "uncertain"
     intent, quote, order, address = (parsed[k] for k in ("intent", "quote", "order_id", "address"))
@@ -202,12 +463,23 @@ async def judge(client, model, message, previous, pending, *, turn, owner, langu
             raise
         except Exception:
             intent = "uncertain"  # No retry or fallback to a less restrictive classifier.
-    approved = command == "approve"
+    approved = command == "approve" or (
+        intent == "approve" and _natural(message, previous, row))
+    if not approved and not command and isinstance(message, str) and len(message) <= 4000:
+        text = message.strip().casefold()
+        recap = _address_recap(text, row)
+        if intent not in ("withdraw", "conditional") and (
+                recap or _detail_echo(text, row) or _item_restatement(text, row)
+                or (not _QUALIFIED.search(text) and restates_exchange(text, row))):
+            intent = "uncertain"
+        elif (intent in ("approve", "uncertain", "question")
+              and not _natural(message, previous, row) and (recap is False or _mixed(message, row))):
+            intent = "revise"
     category = "unconditional_approve" if approved else {
         "withdraw": "explicit_reject", "revise": "param_change", "request": "param_change",
         "conditional": "conditional_approve", "question": "clarification_question",
     }.get(intent, "ambiguous")
     prompt = "" if approved or category in {"explicit_reject", "param_change"} else _prompt(row, turn, language)
-    reason = "Explicit command for the displayed action." if approved else (
+    reason = "Unconditional confirmation for the displayed action." if approved else (
         "A separate confirmation is required." if prompt else "Previous preview withdrawn or superseded.")
     return Consent(intent, [dict(op_id=op, approved=approved, category=category, reason=reason)], prompt)

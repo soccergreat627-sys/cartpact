@@ -19,7 +19,8 @@ class Desk(Shop):
     async def create(self, model, messages, **kwargs):
         self.calls.append((model, json.loads(messages[0]["content"])))
         data = self.responses.pop(0)
-        return SimpleNamespace(content=[{"type":"text","text":json.dumps(data)}], stop_reason="end_turn")
+        raw = data if isinstance(data, str) else json.dumps(data)
+        return SimpleNamespace(content=[{"type":"text","text":raw}], stop_reason="end_turn")
 
     def turn(self, text, *objects):
         self.responses = list(objects)
@@ -83,10 +84,17 @@ def test_lock_sensitive_pipeline_and_restart(desk):
     dict(action="return", order=C, quote="取消订单", items=[dict(item="fake")]),
     dict(action="return", order=C, quote="取消订单", items=[dict(item="1000000001")] * 2),
 ])
-def test_reject_entire_unsafe_bundle(desk, bad):
-    desk.turn(f"{EMAIL} {A} {B} {C} 取消订单", {"tasks": [cancel(reason="ordered by mistake"), bad]})
-    assert not desk.plan().tasks and not desk.store.active_pending(*SESSION)
-    assert not desk.receipts()
+def test_isolate_unsafe_proposal_without_previewing_its_sibling(desk, bad):
+    before = desk.store.business_snapshot()
+    delta = {"tasks": [cancel(reason="ordered by mistake"), bad]}
+    # A cancellation containing items fails schema validation, including its one repair.
+    attempts = 2 if bad["action"] == "cancel" and "items" in bad else 1
+    out = desk.turn(f"{EMAIL} {A} {B} {C} 取消订单", *([delta] * attempts))
+    task, = desk.plan().tasks
+    assert task.state == "open" and task.spec == cancel()
+    assert out.response_guard["v7"]["route"] == "clarify"
+    assert not desk.store.active_pending(*SESSION) and not desk.receipts()
+    assert desk.store.business_snapshot() == before
 
 
 def test_bounded_no_progress_and_no_automatic_success(desk):
@@ -134,7 +142,10 @@ def test_no_invented_reason_or_empty_withdrawal(desk):
     desk.turn(f"{EMAIL} {A} 取消订单", dict(tasks=[cancel(reason="ordered by mistake")]))
     task, = desk.plan().active()
     assert "reason" not in task.spec and not desk.store.active_pending(*SESSION)
-    answer = desk.turn("撤回", dict(intent="withdraw", tasks=[]))
+    invalid = dict(intent="withdraw", tasks=[])
+    answer = desk.turn("撤回", invalid, invalid)
+    assert answer.response_guard["v7"]["shape_retry"]
+    assert desk.plan().active()[0].state == "open"
     assert answer.response_guard["v7"]["route"] == "clarify"
     desk.turn("不办了", dict(intent="close", tasks=[]))
     assert not desk.plan().active()
@@ -216,3 +227,98 @@ def test_handoff_is_terminal_after_restart_and_late_confirmations(desk):
     assert sum(e["event_type"] == "handoff_requested" for e in fresh.store.list_events(*SESSION)) == 1
     assert not fresh.store.recorded_handoff(SESSION[0], "another")
     assert not fresh.store.recorded_handoff("another", SESSION[1])
+
+
+
+@pytest.mark.parametrize("intent", ["read", "clarify", "close", "handoff"])
+def test_non_work_does_not_require_tasks(intent):
+    assert Turn.model_validate(dict(intent=intent)).tasks == []
+
+
+def test_safe_coercion_and_nested_extra_names_are_auditable(desk):
+    item = dict(item=" 1000000001 ", keep_other="true", note="never log this", options={"color": "blue"})
+    proposal = dict(action=" modify_items ", order=f" {A} ", quote="  blue mug  ",
+                    payment="original", items=[item], explanation="never log this")
+    out = desk.turn(f"{EMAIL} {A} blue mug original", dict(tasks=[proposal], metadata={"commit": True}))
+    audit = out.response_guard["v7"]
+    assert set(audit["ignored_fields"]) == {"Turn.metadata", "Proposal.explanation", "Selection.note"}
+    assert "never log this" not in str(audit) and "shape_retry" not in audit
+    assert desk.plan().tasks[0].spec["items"][0]["keep_other"] is True
+    assert desk.preview(out)["kind"] == "modify_items" and not desk.receipts()
+    for value in (1, "yes", None, "no", 0.0):
+        with pytest.raises(ValueError):
+            Turn.model_validate(dict(tasks=[dict(proposal, items=[dict(item, keep_other=value)])]))
+
+
+@pytest.mark.parametrize("malformed", ['{"tasks":', {"tasks": [{"action":"cancel"}]},
+                                      {"intent":"read", "tasks":[cancel()]}])
+def test_first_turn_repairs_once_with_structured_feedback(desk, malformed):
+    out = desk.turn(f"{EMAIL} {A} 取消订单 no longer needed", malformed,
+                    {"tasks": [cancel(reason="no longer needed")]})
+    assert out.response_guard["v7"]["shape_retry"] and desk.calls[1][1]["format_errors"]
+    assert desk.preview(out)["order_id"] == A and not desk.receipts()
+
+
+def test_first_turn_failure_consumes_only_one_question_and_no_authority(desk):
+    out = desk.turn(EMAIL + " help", "{", "{")
+    assert out.response_guard["v7"]["unchanged"] == 0
+    assert not desk.plan().tasks and not desk.receipts()
+    follow = desk.turn("anything", {"intent":"clarify"})
+    assert follow.response_guard["v7"]["unchanged"] == 1
+
+
+def test_partial_work_survives_restart_and_followup_without_early_handoff(desk):
+    desk.turn(EMAIL, {"intent":"clarify"})
+    desk.turn("I need help", {"intent":"clarify"})
+    first = cancel(quote="cancel", reason="no longer needed")
+    other = cancel(B, quote="another one")
+    out = desk.turn(f"cancel {A} no longer needed and another one", dict(tasks=[first, other]), {"orders":[]})
+    audit = out.response_guard["v7"]
+    assert audit["route"] == "clarify" and audit["unchanged"] == 0 and audit["accepted"] == 1
+    assert "order number" in out.response and not desk.store.active_pending(*SESSION)
+    fresh = Desk(desk.store)
+    assert [t.order for t in fresh.plan().tasks] == [A]
+    out = fresh.turn(f"cancel {B} no longer needed", dict(tasks=[dict(first, order=B)]))
+    assert fresh.calls[-1][1]["clarifications"][0]["slot"] == "order"
+    assert fresh.preview(out)["order_id"] == A
+    assert [t.order for t in fresh.plan().active()] == [A, B] and not fresh.receipts()
+
+
+def test_duplicate_target_does_not_silently_overwrite_or_drop_new_ticket(desk):
+    tasks = [cancel(), cancel(A.lstrip("#")), cancel(B)]
+    desk.turn(f"{EMAIL} {A} {B} 取消订单", dict(tasks=tasks))
+    assert [t.order for t in desk.plan().active()] == [B]
+    desk.turn(f"{A} 取消订单", dict(tasks=[cancel()], drop=["T2"]))
+    assert [t.order for t in desk.plan().active()] == [B]
+    assert not desk.store.active_pending(*SESSION) and not desk.receipts()
+
+
+@pytest.mark.parametrize("kind", ["cancel", "return"])
+def test_reviewed_confirmation_real_dispatch_and_receipt(desk, kind):
+    order = A if kind == "cancel" else C
+    proposal = (cancel(quote="cancel", reason="no longer needed") if kind == "cancel" else
+                dict(action="return", order=C, quote="return", items=[dict(item="1000000001")],
+                     payment="original"))
+    out = desk.turn(f"{EMAIL} {order} {kind} no longer needed original", dict(tasks=[proposal]))
+    row = desk.preview(out)
+    text = (f"Yes, please go ahead and cancel order {order}." if kind == "cancel" else
+            "Sounds good, please proceed with the return.")
+    assert not desk.receipts()
+    answer = desk.turn(text, dict(intent="approve", quote=text.split(",")[0],
+                                  order_id=A if kind == "cancel" else "", address={}))
+    assert desk.receipts() == [row["op_id"]] and desk.plan().tasks[0].state == "done"
+    assert desk.store.confirmation_decision(*SESSION, answer.turn, row["op_id"])["approved"]
+    assert not desk.store.active_pending(*SESSION)
+
+
+def test_mixed_assent_retires_old_operation_and_replans_new_draft(desk):
+    row = desk.preview(desk.turn(f"{EMAIL} {A} 取消订单 no longer needed",
+                                 {"tasks":[cancel(reason="no longer needed")]}))
+    text = f"Yes, but actually change the payment for {B} to paypal."
+    change = dict(action="modify_payment", order=B, quote=text, payment="paypal")
+    out = desk.turn(text, dict(intent="approve", quote="Yes", order_id="", address={}),
+                    {"tasks":[change]})
+    new = desk.preview(out)
+    assert new["order_id"] == B and new["op_id"] != row["op_id"]
+    assert desk.plan().tasks[0].state == "revised"
+    assert not desk.receipts() and desk.store.business_snapshot()["orders"][A]["status"] == "pending"

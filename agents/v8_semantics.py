@@ -6,6 +6,7 @@ import json
 import re
 from dataclasses import dataclass, field, asdict
 from core.llm_utils import extract_text_content
+from core.model_io import decode_object, json_options
 from agents.v7_planner import Plan, Task
 
 
@@ -133,15 +134,14 @@ async def interpret(service, system, payload, *, limit=460):
         max_tokens=limit,
         temperature=0.0,
         system=system,
-        extra_body={"response_format": {"type": "json_object"}},
+        **json_options(service.plan_model),
         messages=[
             dict(role="user", content=json.dumps(payload, separators=(",", ":"), ensure_ascii=False))
         ],
     )
     raw = extract_text_content(reply.content).strip()
-    raw = re.sub(r"^\x60+(?:json)?\s*|\s*\x60+$", "", raw, flags=re.I)
     try:
-        result = json.loads(raw)
+        result = decode_object(raw)
     except ValueError:
         return {}
     return result if isinstance(result, dict) else {}

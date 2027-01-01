@@ -103,10 +103,15 @@ def load_env() -> None:
 
 
 def model_settings() -> dict:
+    from core.model_io import provider
+    from core.openai_chat import endpoint
+
     model = os.getenv("LLM_MODEL", "").strip()
-    base_url = os.getenv("ANTHROPIC_BASE_URL", "").strip()
-    if not model or not os.getenv("ANTHROPIC_API_KEY", "").strip():
-        raise RuntimeError("需要在 .env 配置 ANTHROPIC_API_KEY 与 LLM_MODEL")
+    chat = provider() == "openai"
+    key = "OPENAI_API_KEY" if chat else "ANTHROPIC_API_KEY"
+    if not model or not os.getenv(key, "").strip():
+        raise RuntimeError(f"需要在 .env 配置 {key} 与 LLM_MODEL")
+    base_url = endpoint() if chat else os.getenv("ANTHROPIC_BASE_URL", "").strip()
     settlement = "deepseek_flash_cache_20261024" if model == "deepseek-flash" else "legacy"
     from evaluation.retail_ledger import ModelPricing
 
@@ -118,7 +123,10 @@ def model_settings() -> dict:
         if model not in table or (aux_model and aux_model not in table):
             raise ValueError("Missing model in HARNESS_PRICING_TABLE")
         settlement = table[model].settlement_policy
+    user = os.getenv("HARNESS_USER_MODEL", "").strip() or model
+    judge = os.getenv("HARNESS_JUDGE_MODEL", "").strip() or model
+    if chat and {user, judge} - {model} - set(table or {}):
+        raise ValueError("Price each additional user/judge model in HARNESS_PRICING_TABLE")
     return {"aux_model": aux_model, "pricing_table": table,
             "model": model, "base_url": base_url, "settlement_policy": settlement,
-            "user_model": os.getenv("HARNESS_USER_MODEL", "").strip() or model,
-            "judge_model": os.getenv("HARNESS_JUDGE_MODEL", "").strip() or model}
+            "user_model": user, "judge_model": judge}

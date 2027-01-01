@@ -20,6 +20,8 @@ from typing import Any, Dict, List, Optional
 
 from core.redis_settings import redis_connection_url
 from core.runtime_profile import RuntimeProfile, current_profile
+from core.model_io import provider
+from core.openai_chat import OpenAIChatClient, endpoint
 from agents.agent_orchestrator import AgentOrchestrator, ResponseComposer
 from agents.retail_agent import RetailAgent, RetailService
 from agents.retail_support import (
@@ -445,12 +447,13 @@ class RetailRuntimeConfig:
 
     @classmethod
     def from_env(cls) -> "RetailRuntimeConfig":
-        api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
-        if not api_key:
-            raise RuntimeError("未设置 ANTHROPIC_API_KEY")
+        chat = provider() == "openai"
+        key_name = "OPENAI_API_KEY" if chat else "ANTHROPIC_API_KEY"
+        if not os.getenv(key_name, "").strip():
+            raise RuntimeError(f"未设置 {key_name}")
         model = (
             _env_text("LLM_MODEL")
-            or _env_text("ANTHROPIC_MODEL")
+            or ("" if chat else _env_text("ANTHROPIC_MODEL"))
         )
         if not model:
             raise RuntimeError("未设置 LLM_MODEL")
@@ -529,7 +532,7 @@ class RetailRuntimeConfig:
                 "RETAIL_OUTPUT_CNY_PER_MTOK"
             ),
             model=model,
-            base_url=_env_text("ANTHROPIC_BASE_URL"),
+            base_url=endpoint() if chat else _env_text("ANTHROPIC_BASE_URL"),
             redis_url=redis_connection_url(),
             chroma_host=_env_text("CHROMA_HOST", "127.0.0.1"),
             chroma_port=int(_env_text("CHROMA_PORT", "8002")),
@@ -812,8 +815,14 @@ def _build_retail_runtime(config: RetailRuntimeConfig, encoder, inner_client=Non
         settlement_policy=config.ledger_settlement_policy,
     )
     thinking = {"type": config.model_thinking} if config.model_thinking in {"enabled", "disabled"} else None
+    api_key = ""
     if inner_client is not None:
         client = BudgetedClient(inner_client, ledger, "agent", thinking=thinking)
+    elif provider() == "openai":
+        if endpoint() != config.base_url.rstrip("/"):
+            raise ValueError("Chat endpoint differs from runtime configuration")
+        models = {config.model, *(config.pricing_table or {})}
+        client = BudgetedClient(OpenAIChatClient(models), ledger, "agent")
     else:
         api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
         if not api_key:

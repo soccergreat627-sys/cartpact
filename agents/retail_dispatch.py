@@ -55,7 +55,8 @@ def approved_steps(req, decisions, previous):
         from agents.semantic_consent import SOURCE, authorized_operation
 
         op = authorized_operation(req.message, previous, req.initial_pending, turn=req.turn,
-                                  owner=getattr(req, "retail_user_id", None))
+                                  owner=getattr(req, "retail_user_id", None),
+                                  reviewed=consent.intent == "approve")
         if (not op or consent.approved_op != op or not isinstance(decisions, dict)
                 or set(decisions) != {op} or len(req.retail_pending) != 1):
             return []
@@ -334,15 +335,15 @@ def resolve(proposal, board, goals, utterances, user):
 async def propose(client, model, payload):
     from agents.agent_orchestrator import _stop_exception
     from core.llm_utils import extract_text_content
+    from core.model_io import decode_object, json_options
     try:
         result = await client.messages.create(
             model=model, temperature=0, max_tokens=1000, system=PROMPT,
-            **({"extra_body": {"response_format": {"type": "json_object"}}}
-               if model == "glm-4-flashx-250414" else {}),
+            **json_options(model),
             messages=[dict(role="user", content=json.dumps(payload, ensure_ascii=False, separators=(",", ":")))])
         if result.stop_reason != "end_turn":
             return []
-        parsed = json.loads(extract_text_content(result.content).strip())
+        parsed = decode_object(extract_text_content(result.content))
         if isinstance(parsed, dict) and isinstance(parsed.get("proposals"), list):
             return parsed["proposals"][:8]
     except Exception as exc:

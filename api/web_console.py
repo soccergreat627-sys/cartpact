@@ -281,11 +281,11 @@ def _web_profile(name: Optional[ProfileName] = None) -> RuntimeProfile:
     # Only explicit presets replace the site's profile, including archived flag combinations.
     if name is not None:
         return resolve_profile(environ={"CARTPACT_PROFILE": name})
-    from core.glm_chat import MODEL as glm_model
+    from core.model_io import capabilities
     model = os.getenv("LLM_MODEL", "").strip()
     # With the pinned GLM, V10 retained more requested operations in free dialogue.
     # Explicit session and deployment selections continue to take precedence.
-    if model == glm_model:
+    if capabilities(model).pinned_glm:
         return resolve_profile(default="v10")
     return resolve_profile(default="semantic" if model else "classic")
 
@@ -462,9 +462,10 @@ async def build_session_runtime(folder: Path, mode: str, language: str, *,
     """与评测 plan profile 同款配置：compiled 上下文、按需 Skill、发布校验、请求清单。"""
     from agents.retail_runtime import RetailRuntimeConfig, build_retail_runtime
     from core import glm_chat
+    from core.model_io import capabilities
     from evaluation.harness import config as cfg
 
-    use_glm = os.getenv("LLM_MODEL", "").strip() == glm_chat.MODEL
+    use_glm = capabilities(os.getenv("LLM_MODEL", "").strip()).pinned_glm
     if use_glm:
         from evaluation.harness.glm_meter import Meter
         from evaluation.retail_ledger import ModelPricing
@@ -478,7 +479,10 @@ async def build_session_runtime(folder: Path, mode: str, language: str, *,
     else:
         model = cfg.model_settings()
         input_price, output_price = cfg.INPUT_CNY_PER_MTOK, cfg.OUTPUT_CNY_PER_MTOK
-        pricing = None
+        pricing = model.get("pricing_table")
+        if pricing:
+            primary = pricing[model["model"]]
+            input_price, output_price = primary.input_cny_per_mtok, primary.output_cny_per_mtok
     seed_path, policy_path = asset_paths()
     config = RetailRuntimeConfig(
         runtime_profile=profile or _web_profile(),

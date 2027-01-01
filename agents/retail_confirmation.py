@@ -12,6 +12,7 @@ import unicodedata
 from typing import Any, Dict, List, Optional
 
 from core.llm_utils import extract_text_content
+from core.model_io import decode_object, json_options
 from mcp_tools.retail_store import validated_confirmations
 from agents import retail_order_scope
 
@@ -188,8 +189,7 @@ async def classify_confirmations(client: Any, model: str, message: str, previous
                "previous_agent_message": previous,
                "latest_customer_message": str(message or "")}
     try:
-        options = ({"extra_body": {"response_format": {"type": "json_object"}}}
-                   if model == "glm-4-flashx-250414" else {})
+        options = json_options(model)
         scoped = (retail_order_scope.eligible(model, pending)
                   and _mentions_product(message, pending))
         if scoped:
@@ -202,7 +202,7 @@ async def classify_confirmations(client: Any, model: str, message: str, previous
         if getattr(response, "stop_reason", "end_turn") != "end_turn":
             return None
         text = extract_text_content(response.content)
-        decisions = json.loads(text, object_pairs_hook=_unique_fields)["decisions"]
+        decisions = decode_object(text, pairs_hook=_unique_fields)["decisions"]
         if not isinstance(decisions, list):
             return None
         if scoped:

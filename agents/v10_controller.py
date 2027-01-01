@@ -185,7 +185,7 @@ class Conversation(TransactionController):
                 and not DECLINE.search(m)
             ):
                 pending_requests = (
-                    self.store.request_plan(*self.session)[0].get("v8_intake", {}).get("messages", [])
+                    self.intake_messages()
                     if not p.evidence
                     else []
                 )
@@ -256,7 +256,7 @@ class Conversation(TransactionController):
                 return self.clarify(m, history, response)
             if not p.evidence and not p.tasks:
                 initial = (
-                    self.store.request_plan(*self.session)[0].get("v8_intake", {}).get("messages", [])
+                    self.intake_messages()
                 )
                 combined = " ".join([*initial, m])
                 places = bool(ADDRESS_CONTENT.search(combined))

@@ -8,7 +8,7 @@ from memory.retail_session import SessionBoard
 
 
 class TransactionBoundary:
-    path = "v7"
+    path = "transaction"
 
     def prepare_commit(self, scoped, previous):
         """Legacy controllers may normalize a scoped copy of the message."""
@@ -24,7 +24,7 @@ class TransactionBoundary:
         self.started = time.monotonic()
         self.plan = None
         self.audit = {"path":self.path,"turn":req.turn}
-        req.v7_audit = self.audit
+        req.tx_audit = self.audit
 
     def call(self, name, payload, *, preview=False):
         start = time.monotonic()
@@ -52,7 +52,7 @@ class TransactionBoundary:
 
     def reconcile(self):
         self.plan.reconcile(self.store.list_events(*self.session),
-                            self.store.active_pending(*self.session),self.req.v7_invalidated)
+                            self.store.active_pending(*self.session), self.req.invalidated_ops)
 
     def submit(self, previous):
         req = self.req
@@ -60,7 +60,7 @@ class TransactionBoundary:
         scoped = copy(req)
         self.prepare_commit(scoped, previous)
         scoped.service_board = self.board
-        selected = approved_steps(scoped,req.v7_decisions,previous)
+        selected = approved_steps(scoped, req.consent_decisions, previous)
         if len(displayed)!=1 or len(selected)!=1:
             return False
         active = displayed[0]

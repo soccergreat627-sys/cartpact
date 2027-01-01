@@ -69,7 +69,8 @@ class EvalBridge:
             raise EvalBridgeError("未配置 Judge 请求处理函数")
         self.stderr_path.parent.mkdir(parents=True, exist_ok=True)
         self._stderr_handle = open(self.stderr_path, "w", encoding="utf-8")
-        env = dict(os.environ)
+        env = {k: v for k, v in os.environ.items() if k.upper() not in
+               {"OPENAI_API_KEY", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ZHIPU_API_KEY"}}
         env["PYTHONIOENCODING"] = "utf-8"
         env["PYTHONUTF8"] = "1"
         command = [

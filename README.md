@@ -2,18 +2,18 @@
 
 [中文](README.md) | [English](README.en.md)
 
-![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 3,527 passed](https://img.shields.io/badge/Tests-3%2C527%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/console/) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 3,923 passed](https://img.shields.io/badge/Tests-3%2C923%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/console/) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
 
 CartPact 把多轮对话中的订单请求拆成独立任务，处理改口、锁单冲突和逐笔确认。每次提交都可追溯到用户授权和数据库回执。
 
-[在线查看订单流程](https://soccergreat627-sys.github.io/cartpact/console/) · [确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent) · [本地实时沙箱](#local-console) · [双轨实验](reports/semantic.md) · [历史评测](https://soccergreat627-sys.github.io/cartpact/)
+[在线查看订单流程](https://soccergreat627-sys.github.io/cartpact/console/) · [确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent) · [本地实时沙箱](#local-console) · [双轨实验](reports/semantic.md) · [重构复测](reports/semantic-rebuild.md) · [历史评测](https://soccergreat627-sys.github.io/cartpact/)
 
 ## 核心工程亮点（Key Highlights）
 
 - **锁单依赖**　第四轮固定脚本中，语义规划配合依赖调度，复杂依赖场景通过数从 **0/6 → 4/6**。
 - **多任务执行**　τ² Retail 历史评测中，V9.4 → V10.2 按分记账，目标操作匹配数 **33/116 → 60/116**。
 - **交易安全**　两阶段写入隔离（Preview/Commit）、逐笔授权、回执账本对账与持久化转人工守卫。
-- **工程验证**　**3,527** 项回归测试通过。无需 API Key 即可一键离线回放或体验[静态交互沙箱](https://soccergreat627-sys.github.io/cartpact/console/)。
+- **工程验证**　本地回归测试通过 **3,923** 项，因缺少历史确认档案跳过 1 项。无需 API Key 即可一键离线回放或体验[静态交互沙箱](https://soccergreat627-sys.github.io/cartpact/console/)。
 
 [![三笔订单的处理步骤与第 6 轮状态](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
 
@@ -144,11 +144,17 @@ RETAIL_POLICY_PATH=./data/retail-assets/policy.md
 | `v10` | `glm-4-flashx-250414` 的 Web 默认值。复跑 V10 的英文规则控制器。 |
 | `classic` | 使用基础角色图或单 Agent 工具循环。 |
 
-显式配置优先。未指定配置时，已有的旧实验开关仍然生效。可在每轮日志的 `response_guard.v7.path` 检查交易控制器，`v7` 是沿用的日志字段名。
+显式配置优先。未指定配置时，已有的旧实验开关仍然生效。可在每轮日志的 `response_guard.tx_audit.path` 检查交易控制器。旧日志字段 `response_guard.v7` 作为兼容别名保留。
+
+**切换模型**　按 [.env.example](.env.example) 设置 `CARTPACT_PROVIDER=openai`、`OPENAI_BASE_URL`、`OPENAI_API_KEY` 和服务端返回的确切 `LLM_MODEL`。使用兼容 Chat Completions 的可信服务地址，地址末尾省略 `/chat/completions`。不支持 JSON 模式时设 `CARTPACT_JSON_MODE=off`。通用评测入口为 `python -m evaluation.harness.run --profile plan-multi --suite <套件> --run-id <新编号>`。每组模型和轨道单独使用运行编号，通过 `HARNESS_PRICING_TABLE` 配置实际费率。
+
+表中保留第四轮 FlashX 历史结果。后续[同模型重构复测](reports/semantic-rebuild.md)使用 GLM-4.7 作为客服，模拟用户与评审使用 FlashX。在同一组 20 道自由对话题上，重构前后整题通过数从 **2/20** 变为 **3/20**，目标操作匹配数从 **22/51** 增至 **29/51**。样本量有限，整题提升未达到统计显著性。
 
 [![确认与撤回的订单状态对照](assets/approval-trial.png)](https://soccergreat627-sys.github.io/cartpact/console/#consent)
 
 ## 复现与开发
+
+[V9.1–V9.3 历史回归归档](reports/archive/README.md)
 
 前端目录 `web/` 安装依赖后，运行 `npm run test:stories` 核对四组案例的 86 轮记录以及确认与撤回的两条分支。运行 `npm run build:pages` 生成只读演示，输出位于 `web/dist-pages/`。发布到 `docs/console/` 时请保留 [许可证汇总](docs/console/licenses.txt)。
 

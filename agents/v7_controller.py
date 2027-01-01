@@ -47,6 +47,7 @@ def summary(orders, question):
 
 
 class Controller(TransactionBoundary):
+    path = "v7"
     planning_state = Plan
     account_lookup = staticmethod(identify)
 

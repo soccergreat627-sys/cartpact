@@ -120,6 +120,16 @@ _CONTROLLERS = {
 }
 
 
+def controller_enabled(service) -> bool:
+    """Select the transaction controller only when its runtime dependencies exist."""
+    profile = getattr(service, "runtime_profile", None) or current_profile()
+    if profile.controller == "classic":
+        return False
+    return bool((service.language == "en" or (profile.semantic and service.language == "zh"))
+                and service.plan_client is not None and service.confirmation_client is not None
+                and service.skill_library and not service.support_enabled)
+
+
 def controller_class():
     module, name = _CONTROLLERS[current_profile().controller]
     return getattr(import_module(module), name)

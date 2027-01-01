@@ -154,7 +154,7 @@ class RetailWorkflow:
         req = call["context"]["request"]
         started = time.perf_counter()
         board = getattr(req, "service_board", None)
-        if getattr(req, "v7_enabled", False):
+        if getattr(req, "tx_enabled", False):
             call["response"] = await self.service._execute_turn(call["context"])
             from core.runtime_profile import current_profile
             live_events.emit("route", "select_role", primary="service", supporting=[],

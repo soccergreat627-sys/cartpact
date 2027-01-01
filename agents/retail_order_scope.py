@@ -5,6 +5,8 @@ import json
 import re
 import unicodedata
 
+from core.model_io import capabilities
+
 
 PROMPT = """Decide separately for each order whether the customer wants that WHOLE order cancelled NOW.
 Each order is still active. Use only the latest customer reply as permission. Match the product, amount,
@@ -24,7 +26,7 @@ Do not give reasons or paraphrase the quote."""
 
 
 def eligible(model, pending):
-    if model != "glm-4-flashx-250414" or not 2 <= len(pending) <= 4:
+    if not capabilities(model).scoped_cancellations or not 2 <= len(pending) <= 4:
         return False
     return all(p.get("status") == "displayed" and p.get("kind") == "cancel"
                and re.fullmatch(r"#W\d+", str(p.get("order_id", "")))

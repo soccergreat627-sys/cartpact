@@ -48,6 +48,7 @@ class TransactionController(SemanticController):
     intent_system = SYSTEM
     model_payload = staticmethod(payload)
     planner = staticmethod(update)
+    expand_set = staticmethod(explicit_set)
     already_satisfied = staticmethod(duplicate_destination)
     version = "v9"
 
@@ -493,7 +494,7 @@ class TransactionController(SemanticController):
         self.audit.update(proposed=len(proposals(response)), replanned=bool(p.slot))
         self.audit["accepted"] = self.planner(p, self.world, response, message)
         if not self.audit.get("scope_selected") and p.slot != "review":
-            self.audit["set_expansion"] = explicit_set(p, self.world, message)
+            self.audit["set_expansion"] = self.expand_set(p, self.world, message)
         if first and not p.active():
             self.ambiguity = ambiguities(self.world, " ".join(p.evidence.values()))
         self.no_change = self.already_satisfied(p, self.world)

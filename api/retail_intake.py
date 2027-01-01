@@ -58,9 +58,9 @@ class IntakeResult(BaseModel):
 
 
 async def start_session(runtime, request: StartSession) -> IntakeResult:
-    from agents.v7_planner import enabled
+    from core.runtime_profile import controller_enabled
 
-    if runtime is None or not enabled(runtime.service):
+    if runtime is None or not controller_enabled(runtime.service):
         raise HTTPException(409,"English retail controller is not enabled.")
     # Never reinterpret a reply to a pending preview as account lookup. The
     # client cannot supply a session ID, operation ID or free-form action.

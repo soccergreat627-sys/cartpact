@@ -51,6 +51,14 @@ def public_counts(arm):
     }
 
 
+def _transaction(event):
+    guard = event.get("response_guard") or {}
+    # Deprecated v7 snapshots remain replayable. Reject conflicting copies.
+    if "v7" in guard and "tx_audit" in guard:
+        check(guard["tx_audit"] == guard["v7"], "Inconsistent transaction audit aliases")
+    return guard.get("tx_audit", guard.get("v7")) or {}
+
+
 def verify_route(events, task, expected_turns):
     turns = 0
     with events.open(encoding="utf-8-sig") as stream:
@@ -61,7 +69,7 @@ def verify_route(events, task, expected_turns):
             if event.get("type", "turn") != "turn":
                 continue
             turns += 1
-            path = ((event.get("response_guard") or {}).get("v7") or {}).get("path")
+            path = _transaction(event).get("path")
             check(event.get("turn") == turns and path == "semantic",
                   f"Unverified semantic route at task {task}, turn {turns}")
     check(turns == expected_turns and turns > 0, f"Missing turns for task {task}")
@@ -81,7 +89,65 @@ def consent_replay(root, manifest):
     finally:
         del sys.modules[module.__name__]
     check(module.SOURCE == "semantic_consent", "Unexpected decision source")
-    return module.authorized_operation
+    def replay(*args, approved, **kwargs):
+        # Archived literal-only builds still require exact equality. A model
+        # veto may narrow, never expand, the current deterministic language.
+        if hasattr(module, "_natural"):
+            kwargs["reviewed"] = approved
+        return module.authorized_operation(*args, **kwargs)
+    return replay
+
+
+def _closed_suffix(audit, folder, db, turns, client, conv):
+    """Closed replies bypass conversation_log. Verify their independent transcripts instead."""
+    start = next((i for i, e in enumerate(turns) if _transaction(e).get("route") == "closed"), None)
+    if start is None:
+        return 0
+    check(start > 0, "Closed turn without a handoff")
+    previous = turns[start - 1]
+    tx = _transaction(previous)
+    ops = [e["op_id"] for e in previous["store_events"] if e["event_type"] == "handoff_requested"]
+    recorded = db.execute("SELECT client_user_id, conv_id, op_id FROM retail_events "
+                          "WHERE event_type = 'handoff_requested'")
+    check(tx.get("route") == "handoff" and tx.get("path") == "semantic"
+          and tx.get("turn") == previous.get("turn") == start and previous.get("pending_after") == []
+          and len(ops) == 1 and ops[0] and [tuple(r) for r in recorded] == [(client, conv, ops[0])],
+          "Unverified handoff before closed turn")
+    check(not db.execute("SELECT 1 FROM pending_actions WHERE status IN ('prepared','displayed')").fetchone(),
+          "Active preview after handoff")
+
+    # SQLite retains only the two most recent replies. Require the full transcript
+    # as well so a longer suffix cannot silently drop or alter intermediate turns.
+    rows = db.execute("SELECT client_user_id, conv_id, payload_json FROM retail_dialogue").fetchall()
+    check(len(rows) == 1 and tuple(rows[0][:2]) == (client, conv), "Missing session dialogue")
+    recent = json.loads(rows[0]["payload_json"])
+    transcript = audit.read(audit.file_at(folder, "dialogue.json")).get("turns")
+    check(isinstance(recent, list) and len(recent) == 2 and isinstance(transcript, list)
+          and len(transcript) == len(turns), "Incomplete handoff transcripts")
+    for n, (event, reply) in enumerate(zip(turns, transcript), 1):
+        def matches(row):
+            return all(row.get(role) == event[role + "_message"] for role in ("user", "assistant"))
+
+        check(matches(reply), "Message differs from full dialogue")
+        if n > len(turns) - 2:
+            stored = recent[n - len(turns) + 1]
+            check(stored.get("turn") == n and matches(stored), "Message differs from session dialogue")
+            if n > start:
+                guard = stored.get("response_guard") or {}
+                check(guard.get("handoff_id") == ops[0] and guard.get("model_calls_skipped") is True,
+                      "Unverified handoff in session dialogue")
+        if n <= start:
+            continue
+        guard = event["response_guard"]
+        tx = _transaction(event)
+        check(tx.get("route") == "closed" and tx.get("path") == "semantic"
+              and tx.get("turn") == event.get("turn") == n and event.get("agent_success") is True
+              and guard.get("handoff_id") == ops[0] and guard.get("model_calls_skipped") is True
+              and reply.get("turn_success") is True and reply.get("tools_used") == reply.get("tool_traces") == []
+              and all(event.get(k) == [] for k in ("store_events", "tools_used", "tool_traces",
+                      "pending_before", "pending_after", "prepared_op_ids", "display_appended", "display_failed")),
+              "Unexpected activity or missing evidence after handoff")
+    return len(turns) - start
 
 
 def audit_consent(audit, folder, authorize, expected):
@@ -108,20 +174,27 @@ def audit_consent(audit, folder, authorize, expected):
         check(len(votes) == db.execute("SELECT COUNT(*) FROM confirmation_decisions").fetchone()[0],
               "Multiple decisions on a single-preview turn")
         messages = db.execute("SELECT * FROM conversation_log ORDER BY seq").fetchall()
+        closed = _closed_suffix(audit, folder, db, turns, client, conv)
 
     def same_session(record):
         return (record["client_user_id"], record["conv_id"]) == (client, conv)
 
-    check(len(messages) == 2 * len(turns), "Incomplete conversation log")
+    active = len(turns) - closed
+    check(len(messages) == 2 * active, "Incomplete conversation log")
     counts = dict(decisions=0, approved=0, repeated_preview_approvals=0, verified_writes=0)
+    if closed:
+        counts["closed_turns_verified_in_retail_dialogue"] = min(2, closed)
+        if closed > 2:
+            counts["closed_turns_verified_in_dialogue"] = closed - 2
     for n, event in enumerate(turns, 1):
         check(same_session(event), "Wrong event session")
-        for offset, role in enumerate(("user", "assistant")):
-            msg = messages[2 * (n - 1) + offset]
-            blocks = json.loads(msg["content_json"])
-            check(same_session(msg) and msg["turn"] == n and msg["role"] == role
-                  and blocks[-1]["type"] == "text" and blocks[-1]["text"] == event[role + "_message"],
-                  "Message differs from the independent conversation log")
+        if n <= active:
+            for offset, role in enumerate(("user", "assistant")):
+                msg = messages[2 * (n - 1) + offset]
+                blocks = json.loads(msg["content_json"])
+                check(same_session(msg) and msg["turn"] == n and msg["role"] == role
+                      and blocks[-1]["type"] == "text" and blocks[-1]["text"] == event[role + "_message"],
+                      "Message differs from the independent conversation log")
 
         previous = turns[n - 2] if n > 1 else None
         pending = previous["pending_after"] if previous else []
@@ -157,9 +230,9 @@ def audit_consent(audit, folder, authorize, expected):
         preview = dict(db_row, status="displayed", args=snapshot["args"],
                        payment_method_id=snapshot["payment_method_id"], item_ids=snapshot["item_ids"],
                        amount=snapshot["amount"], items={"item_ids": snapshot["args"].get("item_ids", [])})
-        replay = authorize(event["user_message"], previous["assistant_message"], [preview],
-                           turn=n, owner=owner)
         approved = bool(vote["approved"])
+        replay = authorize(event["user_message"], previous["assistant_message"], [preview],
+                           turn=n, owner=owner, approved=approved)
         check(approved == (vote["category"] == "unconditional_approve")
               and replay == (op if approved else ""), "Command and recorded authorization disagree")
         counts["decisions"] += 1

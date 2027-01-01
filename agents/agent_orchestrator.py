@@ -164,6 +164,12 @@ class AgentCallError(RuntimeError):
         self.knowledge_hits = knowledge_hits
 
 
+def _deprecated_tx_alias(name: str) -> property:
+    """Deprecated V7 request spelling. Keep one authoritative value even after copy()."""
+    return property(lambda req: getattr(req, name), lambda req, value: setattr(req, name, value),
+                    doc=f"Deprecated. Use {name}.")
+
+
 @dataclass
 class Request:
     message:     str
@@ -200,6 +206,19 @@ class Request:
     loaded_skills: List[str] = field(default_factory=list)
     # 发布前校验：(草稿, 本角色工具轨迹) -> 守卫发现列表；由服务层按当前业务状态提供。
     publish_check: Optional[Any] = None
+    # Internal transaction context, never populated from the public chat body.
+    tx_enabled: bool = False
+    tx_audit: Dict[str, Any] = field(default_factory=dict)
+    consent_decisions: Dict[str, Dict[str, Any]] = field(default_factory=dict)
+    invalidated_ops: List[Dict[str, Any]] = field(default_factory=list)
+    next_question: str = ""
+    semantic_consent: Optional[Any] = None
+
+    v7_enabled = _deprecated_tx_alias("tx_enabled")
+    v7_audit = _deprecated_tx_alias("tx_audit")
+    v7_decisions = _deprecated_tx_alias("consent_decisions")
+    v7_invalidated = _deprecated_tx_alias("invalidated_ops")
+    v7_next_question = _deprecated_tx_alias("next_question")
 
 
 @dataclass

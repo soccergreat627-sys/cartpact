@@ -5,7 +5,7 @@ turns, and join a receipt to one proposed task only by the store's operation ID.
 """
 from __future__ import annotations
 
-from core.runtime_profile import current_profile
+from core.runtime_profile import controller_enabled as enabled  # Deprecated import path.
 from agents.transaction_queue import TransactionQueue, schedule
 from dataclasses import dataclass, field, asdict
 import json
@@ -13,6 +13,7 @@ import re
 from collections import Counter
 
 from core.llm_utils import extract_text_content
+from core.model_io import decode_object, json_options
 from agents.retail_service_v2 import ids, reason_for
 from agents.retail_dispatch import TOOLS
 
@@ -47,15 +48,6 @@ payment must be the exact short phrase the CUSTOMER used to choose a method, e.g
 address ONLY literals the customer supplies, with fields address1,address2,city,state,zip,country. No invented values.
 If a request is ambiguous, ask a short focused question in question. Never promise, authorize, submit or claim success.
 For reading only or a greeting use empty tasks. Never change another customer's records."""
-
-
-def enabled(service):
-    profile = getattr(service, "runtime_profile", None) or current_profile()
-    if profile.controller == "classic":
-        return False
-    return bool((service.language == "en" or (profile.semantic and service.language == "zh"))
-                and service.plan_client is not None and service.confirmation_client is not None
-                and service.skill_library and not service.support_enabled)
 
 
 @dataclass
@@ -216,10 +208,10 @@ async def extract(service, plan, orders, current, previous):
                "last_agent_question":previous[-450:], "latest_customer_message":current}
     reply = await service.plan_client.messages.create(
         model=service.plan_model, max_tokens=900, temperature=0.0, system=SYSTEM,
-        extra_body={"response_format":{"type":"json_object"}},
+        **json_options(service.plan_model),
         messages=[{"role":"user","content":json.dumps(payload,separators=(",",":"),ensure_ascii=False)}])
     try:
-        ans = json.loads(extract_text_content(reply.content).strip())
+        ans = decode_object(extract_text_content(reply.content))
         return ans if isinstance(ans,dict) else {}
     except (TypeError, ValueError, AttributeError):
         return {}

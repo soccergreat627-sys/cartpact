@@ -329,6 +329,7 @@ async def extract(client: Any, model: str, plan: Dict[str, Any], previous_reply:
                   language: str = "en") -> Optional[Dict[str, Any]]:
     """调用模型提出清单增量；失败返回 None（本轮不更新清单，不阻断对话）。"""
     from core.llm_utils import extract_text_content
+    from core.model_io import decode_object, json_options
 
     checklist = [{k: g.get(k) for k in ("id", "kind", "order_id", "summary", "status")}
                  for g in plan.get("goals") or [] if g["status"] in ACTIVE]
@@ -352,15 +353,13 @@ async def extract(client: Any, model: str, plan: Dict[str, Any], previous_reply:
         try:
             response = await client.messages.create(
                 model=current, max_tokens=max_tokens, temperature=0.0, system=system,
-                **({"extra_body": {"response_format": {"type": "json_object"}}}
-                   if current == "glm-4-flashx-250414" else {}),
+                **json_options(current),
                 messages=[{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}])
             if getattr(response, "stop_reason", "end_turn") != "end_turn":
                 reason = "stop_reason"
             else:
                 text = extract_text_content(response.content).strip()
-                match = re.search(r"\{.*\}", text, re.S)
-                ops = json.loads(match.group(0) if match and not text.startswith("[") else text)
+                ops = decode_object(text)
                 if isinstance(ops, dict):
                     return resolve_evidence(ops, clauses) if clauses is not None else ops
                 reason = "non_dict"

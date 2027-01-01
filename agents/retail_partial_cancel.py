@@ -6,6 +6,7 @@ import re
 from agents.retail_agenda import mentions, norm
 from agents.retail_lifecycle import enabled
 from agents.retail_parameters import references
+from core.runtime_profile import current_profile
 
 
 _ACT = re.compile(r"\b(?:cancel(?:l?ing|lations?)?|remov(?:e|ing)|drop|take off)\b")
@@ -93,7 +94,7 @@ def partial_cancel(board, oid, utterances) -> str | None:
     not the number of items covered. A reason or bare assent never clears a veto.
     Returning None leaves every existing authorization check in place.
     """
-    if (not enabled() or not isinstance(oid, str) or not getattr(board, "owner", None)
+    if (not (enabled() or current_profile().semantic) or not isinstance(oid, str) or not getattr(board, "owner", None)
             or not getattr(board, "orders", None)):
         return None
     pending = {key: row for key, row in board.orders.items()

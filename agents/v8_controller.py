@@ -150,15 +150,7 @@ class SemanticController(Controller):
                 or self.store.bound_user_id(*self.session) != p.owner
             ):
                 return self.finish("I need to check the outstanding operation first.", "busy")
-            outcome = self.call(TOOLS[t.action], result, preview=True)
-            if outcome.get("action_status") == "pending_confirmation" and outcome.get("op_id"):
-                t.state, t.operation = "waiting", outcome["op_id"]
-                self.audit["target"] = t.action
-                return self.finish("Please review the details below before confirming.", "preview")
-            self.audit["preview_failed"] = t.action
-            return self.question(
-                t, "scope", str(outcome.get("error") or "Which change should I prepare instead?")
-            )
+            return self.stage_preview(t, result)
         if pending:
             p.alternative = pending[-1]
             return self.question(*pending[:-1])
@@ -176,10 +168,24 @@ class SemanticController(Controller):
             return self.question(row, "conflict", text)
         return None
 
+    def stage_preview(self, t, result):
+        outcome = self.call(TOOLS[t.action], result, preview=True)
+        if outcome.get("action_status") == "pending_confirmation" and outcome.get("op_id"):
+            t.state, t.operation = "waiting", outcome["op_id"]
+            self.audit["target"] = t.action
+            return self.finish("Please review the details below before confirming.", "preview")
+        self.audit["preview_failed"] = t.action
+        return self.question(
+            t, "scope", str(outcome.get("error") or "Which change should I prepare instead?")
+        )
+
+    def intake_messages(self):
+        return self.store.request_plan(*self.session)[0].get("v8_intake", {}).get("messages", [])
+
     def record(self, message, history):
         p = self.plan
         if not p.evidence:
-            values = self.store.request_plan(*self.session)[0].get("v8_intake", {}).get("messages", [])
+            values = self.intake_messages()
             for line in [*values, *[evidence(r["content"]) for r in history if r["role"] == "user"]]:
                 if line and line not in p.evidence.values():
                     p.evidence[str(len(p.evidence) + 1)] = line
@@ -301,6 +307,7 @@ class SemanticController(Controller):
         if (
             p.tasks
             and not p.active()
+            and not self.audit.get("query_mixed")
             and re.search(
                 r"\b(?:success|status|processed|completed|already|confirm|submitted)\b", message, re.I
             )
