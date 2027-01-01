@@ -189,7 +189,7 @@ async def classify_confirmations(client: Any, model: str, message: str, previous
                "latest_customer_message": str(message or "")}
     try:
         options = ({"extra_body": {"response_format": {"type": "json_object"}}}
-                   if model == "glm-4-flashx-250414" else {})
+                   if model in {"glm-4-flashx-250414", "glm-4.7"} else {})
         scoped = (retail_order_scope.eligible(model, pending)
                   and _mentions_product(message, pending))
         if scoped:
@@ -202,6 +202,11 @@ async def classify_confirmations(client: Any, model: str, message: str, previous
         if getattr(response, "stop_reason", "end_turn") != "end_turn":
             return None
         text = extract_text_content(response.content)
+        if model == "glm-4.7":
+            # 仅剥离完整的外层代码围栏，不从说明文字或多个候选中挑选授权。
+            fenced = re.fullmatch(r"```(?:json)?\s*(\{.*\})\s*```", text.strip(), re.I | re.S)
+            if fenced:
+                text = fenced.group(1)
         decisions = json.loads(text, object_pairs_hook=_unique_fields)["decisions"]
         if not isinstance(decisions, list):
             return None
