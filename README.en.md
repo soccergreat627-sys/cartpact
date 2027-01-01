@@ -6,18 +6,42 @@
 
 CartPact tracks requests across orders and turns, schedules changes before an order locks, and reconciles each authorized write with its receipt.
 
-[Local live chat](README.md#local-console) · [Architecture and results](reports/semantic.md) · [Rebuild evaluation](reports/semantic-rebuild.md) · [Historical evaluation](reports/plan-v10.md) · [Attribution](PROVENANCE.md)
+[Local live chat](README.md#local-console) · [Release evaluation](reports/semantic-rebuild.md#flashx-release) · [GLM-4.7 comparison](reports/semantic-rebuild.md) · [Historical evaluation](reports/plan-v10.md) · [Attribution](PROVENANCE.md)
 
 ## Key Highlights
 
 - **Order dependencies** improved from **0/6 to 4/6** scripted cases with semantic planning and dependency scheduling.
 - **Matched actions** rose from **33/116 to 60/116** on historical τ² Retail multi-action tasks, comparing V9.4 with V10.2 under cents accounting.
-- **Transaction controls** separate preview and commit, verify each authorization, reconcile receipts and persist handoffs.
+- **Transaction controls** separate preview from commit, reconcile receipts and persist handoffs. The [release audit](reports/semantic-rebuild.md#flashx-release) verified consent for all 23 writes.
 - **4,034 local regression tests passed.** One test was skipped because the legacy confirmation archive was unavailable. Run `python demo.py --task 30` offline or explore the [interactive replay](https://soccergreat627-sys.github.io/cartpact/console/) without an API key.
 
 [![CartPact multi-order case comparison](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
 
-## Historical V10 and semantic planning results
+## Evaluation on 20 multi-action τ² Retail tasks
+
+**The release passed 2 of 20 tasks and matched 20 of 51 reference actions.** The three runs tied on task passes. V10.2 matched the most reference actions, so the FlashX sandbox still defaults to V10.
+
+| Metric | V10.2 | Earlier Semantic | Semantic release |
+| --- | ---: | ---: | ---: |
+| Tasks passed | 2/20 | 2/20 | **2/20** |
+| Reference actions matched | 34/51 | 26/51 | **20/51** |
+| Final database matches | 6/20 | 3/20 | 4/20 |
+| Tasks with a preview | 18/20 | 17/20 | 15/20 |
+| Tasks with a handoff | 5/20 | 7/20 | 13/20 |
+| Repeated previews with identical arguments | 0 | 22 | 4 |
+| Agent model calls | 134 | 197 | 119 |
+
+The [online release run and audit](reports/semantic-rebuild.md#flashx-release) used `glm-4-flashx-250414` for the agent, customer simulator and language judge. The first two columns use historical runs on the same task IDs. Each version ran each task once, with cents accounting and a 24-turn limit. These tasks were used during development.
+
+**Cancellations accounted for the largest drop.** Matches fell from 7/8 to 1/8 compared with the earlier Semantic run. On task 78 the agent kept asking whether to cancel the entire order after the customer had already specified that scope. More conversations ended in handoffs, so fewer calls alone do not establish an efficiency gain.
+
+### Other experiments
+
+- **GLM-4.7 agent.** An [earlier comparison](reports/semantic-rebuild.md) kept FlashX as simulator and judge. From the baseline to the second rebuild, matched actions rose from **22/51 to 29/51** and passes from **2/20 to 3/20**. The task-level difference was not statistically significant.
+- **Scripted customers.** In [round four](reports/semantic.md), both versions passed 10/24 cases. Semantic planning and scheduling passed **4/6** complex order-lock cases, compared with 0/6 for V10.
+
+<details>
+<summary>Historical FlashX results from round four</summary>
 
 | Metric | V10 | Semantic, round 4 |
 | --- | ---: | ---: |
@@ -28,9 +52,7 @@ CartPact tracks requests across orders and turns, schedules changes before an or
 | Free-dialogue tasks passed | 2/20 | 0/20 |
 | Free-dialogue actions matched | 34/51 | 2/51 |
 
-**Engineering takeaway**
-
-The worklist and scheduler helped with order dependencies, but strict schemas and literal confirmation commands may amplify variability in GLM-4-FlashX responses. V10.2 matched more actions on the same 20 historical free-dialogue tasks, so the pinned GLM defaults to V10 and `CARTPACT_PROFILE=semantic` remains experimental.
+</details>
 
 ## How a request reaches the store
 
@@ -238,11 +260,7 @@ Download [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B
 
 ## Reproducing the evaluation
 
-### What the measurements cover
-
-The table above records round four with FlashX. A [later comparison](reports/semantic-rebuild.md) held the agent at GLM-4.7 and used FlashX for the simulated customer and judge. On the same 20 tasks, passes rose from **2/20** to **3/20** and matched actions from **22/51** to **29/51**. The task-level difference was not statistically significant.
-
-Both experiments predate the current changes to progress tracking, preview selection and consent. Offline regression tests cover those changes. A new free-dialogue run is required to measure their effect on pass rates. See the [historical archive](reports/archive/README.md) for earlier scripts, results and replay data.
+The [release audit](reports/semantic-rebuild.md#flashx-release) covers 194 turns and 39 consent decisions. All 23 writes had verified consent, and 20 matched reference actions. See the [historical archive](reports/archive/README.md) for earlier results and replay data.
 
 ### Offline checks
 

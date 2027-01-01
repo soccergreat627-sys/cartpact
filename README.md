@@ -6,13 +6,13 @@
 
 CartPact 把多轮对话中的订单请求拆成独立任务，处理改口、锁单冲突和逐笔确认。每次提交都可追溯到用户授权和数据库回执。
 
-[在线查看订单流程](https://soccergreat627-sys.github.io/cartpact/console/) · [确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent) · [本地实时沙箱](#local-console) · [双轨实验](reports/semantic.md) · [重构复测](reports/semantic-rebuild.md) · [历史评测](https://soccergreat627-sys.github.io/cartpact/)
+[在线查看订单流程](https://soccergreat627-sys.github.io/cartpact/console/) · [确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent) · [本地实时沙箱](#local-console) · [封版在线复测](reports/semantic-rebuild.md#flashx-release) · [GLM-4.7 实验](reports/semantic-rebuild.md) · [历史评测](https://soccergreat627-sys.github.io/cartpact/)
 
 ## 核心工程亮点（Key Highlights）
 
 - **锁单依赖**　第四轮固定脚本中，语义规划配合依赖调度，复杂依赖场景通过数从 **0/6 → 4/6**。
 - **多任务执行**　τ² Retail 历史评测中，V9.4 → V10.2 按分记账，目标操作匹配数 **33/116 → 60/116**。
-- **交易安全**　两阶段写入隔离（Preview/Commit）、逐笔授权、回执账本对账与持久化转人工守卫。
+- **交易安全**　预览与提交隔离，逐笔授权并按操作号对账，转人工状态跨重启保留。[封版复测](reports/semantic-rebuild.md#flashx-release)核验了全部 23 笔写入的授权。
 - **工程验证**　本地回归测试通过 **4,034** 项，因缺少历史确认档案跳过 1 项。无需 API Key 即可一键离线回放或体验[静态交互沙箱](https://soccergreat627-sys.github.io/cartpact/console/)。
 
 [![三笔订单的处理步骤与第 6 轮状态](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
@@ -95,20 +95,42 @@ flowchart TD
 
 ## 双轨评测与工程边界
 
-[第四轮对照](reports/semantic.md)使用 `glm-4-flashx-250414`。固定脚本两条路径同轮重跑。自由对话选用历史 20 道多任务题，与 V10.2 同题号的历史结果比较，每题每版一次。
+### τ² Retail · 20 题自由对话
 
-| 指标 | V10 对照组 | 第四版语义架构 |
+**封版复测通过 2/20 题，匹配 20/51 笔目标操作。** 三个版本的整题通过数相同，V10.2 匹配的目标操作最多，因此 FlashX 实时沙箱仍默认使用 V10。
+
+| 指标 | V10.2 | 旧 Semantic | 封版 Semantic |
+| --- | ---: | ---: | ---: |
+| 整题通过 | 2/20 | 2/20 | **2/20** |
+| 匹配目标操作 | 34/51 | 26/51 | **20/51** |
+| 数据库终态一致 | 6/20 | 3/20 | 4/20 |
+| 生成过预览 | 18/20 | 17/20 | 15/20 |
+| 发生转人工 | 5/20 | 7/20 | 13/20 |
+| 同参数重复预览次数 | 0 | 22 | 4 |
+| 客服模型调用次数 | 134 | 197 | 119 |
+
+[封版在线复测与逐笔核查](reports/semantic-rebuild.md#flashx-release)使用 `glm-4-flashx-250414` 担任客服、模拟用户和语言裁判。前两列来自相同题号的历史记录，每题每版各跑一次，按美分记账，最多 24 轮。样本包含开发时看过的题。
+
+**主要退步在取消订单。** 与旧 Semantic 相比，取消操作匹配从 7/8 降至 1/8。第 78 题里，顾客已明确要取消整单，系统仍反复追问。更多会话以转人工结束，不能把调用量下降全部算作效率提升。
+
+### 其他实验
+
+- **GLM-4.7 客服**　在[此前的两轮重构实验](reports/semantic-rebuild.md)中，模拟用户和裁判仍用 FlashX。改造前至第二轮，目标操作匹配从 **22/51 增至 29/51**，整题通过从 **2/20 增至 3/20**。整题差异未达到统计显著性。
+- **固定脚本**　[第四轮对照](reports/semantic.md)中，V10 与当时的语义架构均通过 10/24 场。语义架构在复杂锁单依赖场景中通过 **4/6** 场，V10 为 0/6。固定脚本直接提供客户台词，单独检验任务调度。
+
+<details>
+<summary>查看第四轮 FlashX 历史数据</summary>
+
+| 指标 | V10 对照组 | 第四轮 Semantic |
 | --- | ---: | ---: |
 | 固定脚本通过 | 10/24 | 10/24 |
-| 其中复杂锁单依赖通过 | 0/6 | **4/6** |
-| 固定脚本匹配目标操作 | 19/45 | **21/45** |
-| 固定脚本追问次数 | 26 | **22** |
-| τ² 自由对话整题通过 | **2/20** | 0/20 |
-| τ² 自由对话匹配目标操作 | **34/51** | 2/51 |
+| 其中复杂锁单依赖通过 | 0/6 | 4/6 |
+| 固定脚本匹配目标操作 | 19/45 | 21/45 |
+| 固定脚本追问次数 | 26 | 22 |
+| 自由对话整题通过 | 2/20 | 0/20 |
+| 自由对话匹配目标操作 | 34/51 | 2/51 |
 
-**工程结论（Engineering Takeaway）**
-
-跨轮 Worklist 与依赖调度让语义架构完成了 4 场复杂锁单任务，但在轻量模型 GLM-4-FlashX 的自由对话中，严格的 Pydantic 契约与字面授权要求可能放大输出波动，20 题中有 15 题未生成预览。基于这组实验，`CARTPACT_PROFILE` 保留双轨切换，当前模型默认使用自由对话中匹配更多操作的 V10，语义路径用于验证复杂依赖规划。
+</details>
 
 ### 历史全量基线
 
@@ -163,10 +185,6 @@ RETAIL_POLICY_PATH=./data/retail-assets/policy.md
 显式配置优先。未指定配置时，已有的旧实验开关仍然生效。可在每轮日志的 `response_guard.tx_audit.path` 检查交易控制器。旧日志字段 `response_guard.v7` 作为兼容别名保留。
 
 **切换模型**　按 [.env.example](.env.example) 设置 `CARTPACT_PROVIDER=openai`、`OPENAI_BASE_URL`、`OPENAI_API_KEY` 和服务端返回的确切 `LLM_MODEL`。使用兼容 Chat Completions 的可信服务地址，地址末尾省略 `/chat/completions`。不支持 JSON 模式时设 `CARTPACT_JSON_MODE=off`。同一服务端可以为自由对话的三个角色指定不同部署。
-
-表中保留第四轮 FlashX 历史结果。后续[同模型重构复测](reports/semantic-rebuild.md)使用 GLM-4.7 作为客服，模拟用户与评审使用 FlashX。在同一组 20 道自由对话题上，重构前后整题通过数从 **2/20** 变为 **3/20**，目标操作匹配数从 **22/51** 增至 **29/51**。样本量有限，整题提升未达到统计显著性。此次封版调整了停滞判定、子任务预览和授权复核，尚未在线重跑这 20 题。
-
-**封版离线核查**　把第 86、110、111 题前五轮的用户原话送入空规划器，三题都没有在第 5 轮转人工，也没有提交。第 86、111 题仍在核对商品清单。该检查只能验证早退路径，无法推算真实预览率。[授权对抗回放](evaluation/harness/consent_adversarial.py)对 17 条历史回复分别追加 9 类冲突信息，即使模拟模型全部给出肯定判断，授权和提交前复核仍拦截了 153/153 条变体。另有 17/17 条独立确认指令通过。
 
 ### 为 τ² 自由对话选择模型
 
