@@ -6,18 +6,41 @@
 
 CartPact tracks requests across orders and turns, schedules changes before an order locks, and reconciles each authorized write with its receipt.
 
-[Local live chat](README.md#local-console) · [v1.0.0 evaluation](reports/semantic-rebuild.md#release-v1) · [GLM-4.7 comparison](reports/semantic-rebuild.md) · [Historical evaluation](reports/plan-v10.md) · [Attribution](PROVENANCE.md)
+[v1.0.0 Release](https://github.com/soccergreat627-sys/cartpact/releases/tag/v1.0.0) · [Interactive replay](https://soccergreat627-sys.github.io/cartpact/console/) · [Local live chat](README.md#local-console) · [Historical evaluation](reports/plan-v10.md) · [Attribution](PROVENANCE.md)
+
+## τ² Retail comparison with GLM-4.7 in all three roles
+
+The agent, customer simulator and language judge all used `glm-4.7`. Each controller ran one independent dialogue per task on the same 20 multi-action tasks, with a 24-turn limit and cents accounting.
+
+| Metric | V10.2 (JSON fix) | Semantic v1.0.0 |
+| --- | ---: | ---: |
+| Tasks passed | **6/20 (30%)** | **3/20 (15%)** |
+| Reference actions matched | 33/51 | 18/51 |
+| Cancellations matched (subset) | 3/8 | 2/8 |
+| Extra or mismatched commits | 1 | 2 |
+| Final database matches | 6/20 | 3/20 |
+| Tasks with a preview | 15/20 | 13/20 |
+| Tasks with a handoff | 4/20 | 14/20 |
+
+**V10.2 passed three more tasks and matched 15 more actions in this run.** Semantic used fewer agent model calls (108 vs. 165) and handed off 14 tasks. All 54 commits across both runs had matching authorizations. Three did not match reference actions.
+
+A pass requires a normal user stop and a reward of 1. V10.2 hit the turn limit on task 99, which counts as a failure in the 20-task denominator. Only commits count as matches. The task-level difference was not statistically significant (exact McNemar p = 0.25). These development cases do not estimate performance on all 114 tasks.
+
+[Task-level CSV](https://github.com/soccergreat627-sys/cartpact/releases/download/v1.0.0/cartpact-glm47-retail20.csv) · [Release and audit](https://github.com/soccergreat627-sys/cartpact/releases/tag/v1.0.0) · [V10.2 fix](https://github.com/soccergreat627-sys/cartpact/commit/aa3f03aa6fdaa0deeb512aee811661e03b69a77a) · [Semantic source](https://github.com/soccergreat627-sys/cartpact/tree/v1.0.0)
 
 ## Key Highlights
 
 - **Order dependencies** improved from **0/6 to 4/6** scripted cases with semantic planning and dependency scheduling.
 - **Matched actions** rose from **33/116 to 60/116** on historical τ² Retail multi-action tasks, comparing V9.4 with V10.2 under cents accounting.
-- **Transaction controls** separate preview from commit, reconcile receipts and persist handoffs. The [release audit](reports/semantic-rebuild.md#release-v1) verified consent for all 15 writes.
+- **Transaction controls** bind each approval to a displayed preview and reconcile commits by operation ID. The [offline consent test](evaluation/harness/consent_adversarial.py) blocked **153/153** mixed-intent variants and accepted **17/17** positive controls.
 - **4,060 local regression tests passed.** One test was skipped because the legacy confirmation archive was unavailable. Run `python demo.py --task 30` offline or explore the [interactive replay](https://soccergreat627-sys.github.io/cartpact/console/) without an API key.
 
 [![CartPact multi-order case comparison](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
 
-## Evaluation on 20 multi-action τ² Retail tasks
+## Historical comparisons
+
+<details>
+<summary>20 tasks with a FlashX agent and different simulator and judge settings</summary>
 
 **v1.0.0 passed 3/20 tasks (15%) and matched 3/8 target cancellations (37.5%).** All 15 commits matched reference actions. The agent left 36 reference actions incomplete. The FlashX sandbox still defaults to V10.
 
@@ -36,6 +59,8 @@ CartPact tracks requests across orders and turns, schedules changes before an or
 Each column covers the same 20 multi-action development tasks, one dialogue per task, with a 24-turn cap and cents accounting. All runs used `glm-4-flashx-250414` as the agent. The first three used FlashX for all roles. **v1.0.0 used GLM-4.7 for both the customer simulator and the language judge.** The last three columns use the Semantic controller.
 
 **Cancellation matches increased while overall coverage fell.** Compared with cpsem12, cancellation matches rose from 1 to 3 and matches on other actions fell from 19 to 12. The code and dialogue environment changed together, so this comparison cannot isolate the fix. [Per-task results and consent audit](reports/semantic-rebuild.md#release-v1) · [All-FlashX comparison](reports/semantic-rebuild.md#flashx-release)
+
+</details>
 
 ### Other experiments
 

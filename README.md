@@ -6,13 +6,33 @@
 
 CartPact 把多轮对话中的订单请求拆成独立任务，处理改口、锁单冲突和逐笔确认。每次提交都可追溯到用户授权和数据库回执。
 
-[在线查看订单流程](https://soccergreat627-sys.github.io/cartpact/console/) · [确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent) · [本地实时沙箱](#local-console) · [v1.0.0 复测](reports/semantic-rebuild.md#release-v1) · [GLM-4.7 实验](reports/semantic-rebuild.md) · [历史评测](https://soccergreat627-sys.github.io/cartpact/)
+[v1.0.0 发布说明](https://github.com/soccergreat627-sys/cartpact/releases/tag/v1.0.0) · [在线查看订单流程](https://soccergreat627-sys.github.io/cartpact/console/) · [确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent) · [本地实时沙箱](#local-console) · [历史评测](https://soccergreat627-sys.github.io/cartpact/)
+
+## τ² Retail 同场对照 · 三角色均用 GLM-4.7
+
+客服、模拟用户与语言裁判均使用 `glm-4.7`。两组使用同一批 20 道多任务题，每题独立对话一次，最多 24 轮，按美分记账。
+
+| 指标 | V10.2（JSON 修复版） | Semantic v1.0.0 |
+| --- | ---: | ---: |
+| 整题通过 | **6/20 (30%)** | **3/20 (15%)** |
+| 匹配目标操作 | 33/51 | 18/51 |
+| 其中，匹配目标取消 | 3/8 | 2/8 |
+| 额外或错参提交 | 1 | 2 |
+| 数据库终态一致 | 6/20 | 3/20 |
+| 生成过预览 | 15/20 | 13/20 |
+| 转人工 | 4/20 | 14/20 |
+
+**这次 V10.2 多通过 3 题，多匹配 15 笔操作。** Semantic 调用客服模型 108 次，少于 V10.2 的 165 次，转人工的题目则多了 10 道。两组共 54 笔提交均有对应授权，其中 3 笔未匹配参考目标。
+
+整题通过要求用户正常结束且奖励为 1。V10.2 第 99 题达到轮次上限，按失败计入 20 题。匹配数只统计实际提交。两组整题差异未达统计显著性（配对精确检验 p = 0.25），本次开发集结果不能外推到 114 题全量。
+
+[逐题数据 CSV](https://github.com/soccergreat627-sys/cartpact/releases/download/v1.0.0/cartpact-glm47-retail20.csv) · [发布说明与安全审计](https://github.com/soccergreat627-sys/cartpact/releases/tag/v1.0.0) · [V10.2 修复](https://github.com/soccergreat627-sys/cartpact/commit/aa3f03aa6fdaa0deeb512aee811661e03b69a77a) · [Semantic 源码](https://github.com/soccergreat627-sys/cartpact/tree/v1.0.0)
 
 ## 核心工程亮点（Key Highlights）
 
 - **锁单依赖**　第四轮固定脚本中，语义规划配合依赖调度，复杂依赖场景通过数从 **0/6 → 4/6**。
 - **多任务执行**　τ² Retail 历史评测中，V9.4 → V10.2 按分记账，目标操作匹配数 **33/116 → 60/116**。
-- **交易安全**　预览与提交隔离，逐笔授权并按操作号对账，转人工状态跨重启保留。[v1.0.0 复测](reports/semantic-rebuild.md#release-v1)核验了全部 15 笔写入的授权。
+- **交易安全**　预览与提交隔离，逐笔授权并按操作号对账。[离线授权测试](evaluation/harness/consent_adversarial.py)拦截 **153/153** 条混合意图变体，放行 **17/17** 条明确确认。
 - **工程验证**　本地回归测试通过 **4,060** 项，因缺少历史确认档案跳过 1 项。无需 API Key 即可一键离线回放或体验[静态交互沙箱](https://soccergreat627-sys.github.io/cartpact/console/)。
 
 [![三笔订单的处理步骤与第 6 轮状态](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
@@ -45,7 +65,7 @@ python demo.py --task 30
 
 ## 实时请求怎样变成交易
 
-实时沙箱的「处理方式」可选 **语义规划（实验）**、V10 对照或基础服务。当前智谱模型默认选择 V10，原因是语义规划在自由对话中完成的目标操作更少。在线演示和 CLI 仍回放历史实验。[架构说明和评测明细](reports/semantic.md)列出了两者各自能复现的内容。
+实时沙箱支持语义规划、V10 对照和基础服务。FlashX 默认使用 V10，这一选择沿用[历史 FlashX 实验](reports/semantic.md)的结果。在线演示和 CLI 回放的是已记录的历史会话。
 
 ```mermaid
 flowchart TD
@@ -95,7 +115,8 @@ flowchart TD
 
 ## 双轨评测与工程边界
 
-### τ² Retail · 20 题自由对话
+<details>
+<summary>历史对照 · FlashX 客服，模拟用户与裁判配置有变化</summary>
 
 **v1.0.0 通过 3/20 题（15%），匹配 3/8 笔目标取消（37.5%）。** 15 笔实际提交都符合参考操作，仍有 36 笔目标操作未完成。FlashX 实时沙箱继续默认使用 V10。
 
@@ -114,6 +135,8 @@ flowchart TD
 四列使用同一组 20 道开发期多任务题，每题一次，最多 24 轮，按美分记账。客服均为 `glm-4-flashx-250414`。前三列的模拟用户和语言裁判也用 FlashX，**v1.0.0 将这两个角色换成了 GLM-4.7**。后面三列均使用 Semantic 控制器。
 
 **取消匹配增加，整体任务覆盖下降。** 与 cpsem12 相比，取消匹配从 1 笔增至 3 笔，其他操作匹配从 19 笔降至 12 笔。代码和对话环境同时变化，无法单独估计修复的效果。[逐题结果与授权审计](reports/semantic-rebuild.md#release-v1) · [三角色 FlashX 历史对照](reports/semantic-rebuild.md#flashx-release)
+
+</details>
 
 ### 其他实验
 
