@@ -5,6 +5,7 @@ import re
 from copy import copy
 from collections import Counter
 from agents.agent_loop import LoopHook
+from agents.core.references import ids
 from agents.retail_guidance import _append
 from agents.retail_provenance import _evidence, _UNSAFE as _IDENTITY_UNSAFE, explicit_handoff
 from agents.retail_tool_schedule import loaded
@@ -14,7 +15,6 @@ from mcp_tools.retail_domain import WRITE_KINDS
 from memory.retail_session import SessionBoard
 
 
-_ID = re.compile(r"(?<!\w)#?(W\d{5,12})\b", re.I)
 _CANCEL = re.compile(r"\bcancel(?:l?(?:ing|ation|ed|ations))?\b", re.I)
 _SCOPE = re.compile(r"\b(?:both|all)(?: of)?(?: these| those| my| the| our)?(?: pending)? orders\b", re.I)
 _UNSAFE = re.compile(
@@ -266,10 +266,6 @@ def farewell(text):
         r"(?:(?:i'm satisfied for now|that's all(?: for now)?|i'll reach out if i have more questions "
         r"in the future|you too) )*(?:goodbye|bye|have a (?:nice|great|good|wonderful) day(?: (?:too|as well))?)",
         normalized))
-
-
-def ids(text):
-    return tuple(dict.fromkeys("#" + m.upper() for m in _ID.findall(text)))
 
 
 def reason_for(text):

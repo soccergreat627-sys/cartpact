@@ -8,9 +8,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 import re
 
-from agents.retail_receipt import _cents, _require, _usd
-from agents.v8_receipts import _ERRORS, _read as refund_entries, summary as refund_summary
-from agents.v8_settlement import summary as adjustment_summary
+from agents.core.reads import _cents, _require, _usd
+from agents.core.reads.receipts import _ERRORS, _read as refund_entries, summary as refund_summary
+from agents.core.reads.settlement import summary as adjustment_summary
 
 
 _ORDER = re.compile(r"(?<!\w)#?(w\d{5,12})\b", re.I)
@@ -154,8 +154,8 @@ def attach_query(controller, text, route):
     if not note or controller.audit.get("receipt"):
         return text
     if route == "preview":
-        existing = getattr(controller.req, "v8_verified_note", "")
-        controller.req.v8_verified_note = "\n".join(filter(None, [existing, note]))
+        existing = getattr(controller.req, "verified_note", "")
+        controller.req.verified_note = "\n".join(filter(None, [existing, note]))
     elif route in {"collect", "information", "clarify", "conflict", "status", "intake", "inquiry"}:
         return note + "\n\n" + text
     return text

@@ -10,7 +10,7 @@ from evaluation.harness import v10_audit as report
 
 
 def saved(name):
-    return json.loads((report.REPO / "reports" / name).read_text("utf-8-sig"))
+    return json.loads((report.REPO / "reports" / "archive" / name).read_text("utf-8-sig"))
 
 
 def test_frozen_groups_detect_swaps_even_when_all_totals_agree():

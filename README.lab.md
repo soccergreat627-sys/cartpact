@@ -2,19 +2,19 @@
 
 ## V10 跨轮规划与任务范围
 
-[评测结论和局限](reports/plan-v10.md) · [离线逐题对照](reports/plan-v10.html) · [第 30 题源码走读](reports/plan-v10-guide.md) · [旧版 44 题诊断](reports/plan-v10-disclosure.md)
+[评测结论和局限](reports/plan-v10.md) · [离线逐题对照](reports/archive/plan-v10.html) · [第 30 题源码走读](reports/archive/plan-v10-guide.md) · [旧版 44 题诊断](reports/archive/plan-v10-disclosure.md)
 
 实验分支以 V10.2 为当前实现。按原先的分位金额配置，多笔任务从 3/44 提高到 7/44，匹配操作从 33/116 提高到 60/116，全量从 27/114 到 28/114。按 τ² 原生浮点计算，V9.4、V10.1、V10.2 的全量结果分别为 28、37、35 题通过，多任务分别为 4、11、10 题通过。各批次各题一次，保留了保守计分和所有回退样例。实验路径需显式启用。
 
 ## V9.4 逐笔授权与跨轮任务管理
 
-[实验复盘](reports/plan-v9.md) · [114 题交互报告](reports/plan-v9.html) · [32 段话术四组对照](reports/plan-v94-matrix.html) · [三次复测](reports/plan-v94-matched.md) · [取消订单回放](reports/plan-v93-replay.html) · [按调用链读代码](reports/plan-v93-guide.md)
+[实验复盘](reports/archive/plan-v9.md) · [114 题交互报告](reports/archive/plan-v9.html) · [32 段话术四组对照](reports/archive/plan-v94-matrix.html) · [三次复测](reports/archive/plan-v94-matched.md) · [取消订单回放](reports/archive/plan-v93-replay.html) · [按调用链读代码](reports/archive/plan-v93-guide.md)
 
 本轮以交易确认与执行一致性为重点。模型提出请求，程序按账户、订单、商品与本轮授权决定哪些操作可以提交。相同客户脚本、真实 GLM 条件下，三次都能通过的多笔任务从 10/24 提高到 17/24。完整本地 τ² Retail 从 V8.2 的 22/114 提高到 V9.4 的 27/114，其中多笔任务为 3/44。实验入口仍需显式启用，原有路径保留。对照不能证明对所有新问题都能取得同样提升。
 
 ## V8.2 语义规划与交易校验
 
-[离线交互报告](reports/plan-v8.html) · [完整结果与失败分类](reports/plan-v8.md) · [按取消订单读源码](reports/plan-v8-design.md)
+[离线交互报告](reports/archive/plan-v8.html) · [完整结果与失败分类](reports/archive/plan-v8.md) · [按取消订单读源码](reports/archive/plan-v8-design.md)
 
 模型识别跨轮意图、关联请求和提议商品版本。程序根据账户、订单状态、库存和价格校验候选，维护待办及逐笔确认，提交后按事件和账本核对回执。原版仓库保留，实验路径需显式启用。
 
@@ -22,7 +22,7 @@
 
 ## V7 任务控制器与分轮账户查询
 
-[交互报告](reports/plan-v7.html) · [完整数据和结论](reports/plan-v7.md) · [源码导读与 HTTP 示例](reports/plan-v7-design.md)
+[交互报告](reports/archive/plan-v7.html) · [完整数据和结论](reports/archive/plan-v7.md) · [源码导读与 HTTP 示例](reports/archive/plan-v7-design.md)
 
 在相同 36 道双操作脚本和 7 轮上限下，V7.6 从同轮收集信息的 13 道通过，增加到先单独收集身份的 21 道。V6.1 同期从 12 道增加到 18 道。这个结果只覆盖已见脚本。原始本地 τ² Retail 114 题中，V7.6 通过 7 题，V6.1 通过 15 题。新控制器仅供实验，没有切换默认处理路径。
 
@@ -30,7 +30,7 @@
 
 ## 多任务状态与跨轮确认
 
-[九页交互报告](reports/plan-state.html) · [全量与新题结果](reports/plan-state.md) · [沿一笔请求读源码](reports/plan-state-design.md)
+[九页交互报告](reports/archive/plan-state.html) · [全量与新题结果](reports/archive/plan-state.md) · [沿一笔请求读源码](reports/archive/plan-state-design.md)
 
 本地 τ² Retail 全部 114 题，V5.3、V6、V6.1 分别通过 11、12、15 题。V6.1 多过的 4 题全部来自无参考写入和单笔任务。44 道多笔题单独复测，V6.2 通过 2 道，V5.3 通过 1 道。四组双任务脚本首次评测中，只有第四组的候选超过基线。所有实验按原始判分保留，尚无稳定泛化收益。
 
@@ -38,7 +38,7 @@
 
 ## 早期执行可靠性复测
 
-[五页交互报告](reports/plan-flow.html) · [逐项结果与限制](reports/plan-flow.md) · [源码阅读路线](reports/plan-flow-design.md)
+[五页交互报告](reports/archive/plan-flow.html) · [逐项结果与限制](reports/archive/plan-flow.md) · [源码阅读路线](reports/archive/plan-flow-design.md)
 
 同一款 GLM-4-FlashX-250414 下，V3c 和 V4 在 25 道历史 τ² Retail 题上分别通过 4 道和 6 道。第二套独立双任务脚本中，V4 和 V5 严格通过 1/12 和 3/12，已执行的目标操作从 6/24 到 14/24。两组对照使用不同的顾客与评分规则。
 
@@ -46,7 +46,7 @@
 
 ## 多任务编排与执行状态管理
 
-[交互式评测](reports/plan-report.html) · [实验结论与边界](reports/plan-results.md) · [按节点读实现](reports/plan-design.md)
+[交互式评测](reports/archive/plan-report.html) · [实验结论与边界](reports/archive/plan-results.md) · [按节点读实现](reports/archive/plan-design.md)
 
 第三版任务调度的代码冻结在 `a449103`。新增按订单拆分的请求清单、商品件数校验、付款参数绑定、同单依赖约束、逐项批准和重启恢复核对。用 `python -B -m evaluation.harness.task_demo` 运行离线示例。
 
@@ -54,11 +54,11 @@
 
 ## 上一阶段的服务层对照
 
-这一阶段可从[六轮取消订单对照](reports/service-walkthrough.html)开始，依次查看[节点与源码](reports/service-design.md)和[第三版逐题结果](reports/service-release.html)。运行 `python -B -m evaluation.harness.service_preview` 可从脱敏 JSON 生成只读的[本地演示台](http://127.0.0.1:8416/)，一小时后自动停止。在已配置零售种子和政策的本地环境中运行 `python -B -m evaluation.harness.service_demo`，可离线演示重启后只确认一单、拒绝另一单。
+这一阶段可从[六轮取消订单对照](reports/archive/service-walkthrough.html)开始，依次查看[节点与源码](reports/archive/service-design.md)和[第三版逐题结果](reports/archive/service-release.html)。运行 `python -B -m evaluation.harness.service_preview` 可从脱敏 JSON 生成只读的[本地演示台](http://127.0.0.1:8416/)，一小时后自动停止。在已配置零售种子和政策的本地环境中运行 `python -B -m evaluation.harness.service_demo`，可离线演示重启后只确认一单、拒绝另一单。
 
 本轮 GLM 对照以 d9b892f 为基线。14 道开发题复跑从 1/14 到第三版 4/14，另两批新题分别从 0/12 到第一版 0/12、1/10 到第二版 1/10。第三版没有单独的新题验证。开发题中双方均可复核的 10 题里，参考终态要求变更的 7 题仅通过 1 题。后续定向修正和离线回归没有替换这些分数。服务层改造默认关闭，使用英语零售、Skill 库及 `ORDERWEAVE_SERVICE_V2=1` 启用。下文保留上轮交付的实验记录。
 
-[交互报告](reports/retail-report.html) · [匿名结果](reports/retail-results.json) · [三场故障演示](evaluation/harness/confirmation_demo.py) · [改款核验](evaluation/harness/variant_audit.py)
+[交互报告](reports/archive/retail-report.html) · [匿名结果](reports/archive/retail-results.json) · [三场故障演示](evaluation/harness/confirmation_demo.py) · [改款核验](evaluation/harness/variant_audit.py)
 
 顾客有两张未发货的订单，问“只取消椅子，键盘继续发货”。如果分类器把两张都批准了，最终会取消几张？这个分支把**数据库实际改了哪几张订单**作为验收依据。它也追踪另一个容易遗漏的问题。两件商品同时改款后，订单上每一行的款号、价格、规格能不能对应上？
 

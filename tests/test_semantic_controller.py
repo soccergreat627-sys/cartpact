@@ -274,14 +274,17 @@ def test_partial_work_survives_restart_and_followup_without_early_handoff(desk):
     other = cancel(B, quote="another one")
     out = desk.turn(f"cancel {A} no longer needed and another one", dict(tasks=[first, other]), {"orders":[]})
     audit = out.response_guard["v7"]
-    assert audit["route"] == "clarify" and audit["unchanged"] == 0 and audit["accepted"] == 1
-    assert "order number" in out.response and not desk.store.active_pending(*SESSION)
+    assert audit["route"] == "preview" and audit["partial_preview"] and audit["accepted"] == 1
+    assert "order number" in out.response and desk.preview(out)["order_id"] == A
+    assert not desk.receipts()
     fresh = Desk(desk.store)
     assert [t.order for t in fresh.plan().tasks] == [A]
+    receipt = fresh.turn(YES)
+    assert len(fresh.receipts()) == 1 and "order number" in receipt.response
     out = fresh.turn(f"cancel {B} no longer needed", dict(tasks=[dict(first, order=B)]))
     assert fresh.calls[-1][1]["clarifications"][0]["slot"] == "order"
-    assert fresh.preview(out)["order_id"] == A
-    assert [t.order for t in fresh.plan().active()] == [A, B] and not fresh.receipts()
+    assert fresh.preview(out)["order_id"] == B
+    assert [t.order for t in fresh.plan().active()] == [B] and len(fresh.receipts()) == 1
 
 
 def test_duplicate_target_does_not_silently_overwrite_or_drop_new_ticket(desk):

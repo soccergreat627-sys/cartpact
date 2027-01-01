@@ -265,7 +265,7 @@ def progress(audit, runs, batch):
 def score(audit, runs, batch, retail, outcomes=None, consent_root=None):
     folder = audit.file_at(runs, batch)
     check(batch not in (BASELINE, "task", "refs", "group", "focus"), "Ambiguous batch name")
-    reference_file = audit.REPO / "reports" / "plan-v10-cents.json"
+    reference_file = audit.REPO / "reports" / "archive" / "plan-v10-cents.json"
     raw = reference_file.read_bytes().replace(b"\r\n", b"\n")
     check(sha256(raw).hexdigest() == REPORT_SHA, "Historical cents report changed")
     prior = json.loads(raw)

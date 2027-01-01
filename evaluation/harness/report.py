@@ -226,6 +226,10 @@ def summarize(run_dir: Path, *, slots=None) -> Dict[str, Any]:
             raw = read(case / "result.json")
             row = raw.copy()
             expected = dict(task_id=task_id, trial=trial)
+            # Older recordings predate role labels in result.json.
+            for key in ("model", "user_model", "judge_model"):
+                if plan.get(key) and (plan.get("role_schema") or key in raw):
+                    expected[key] = plan[key]
             if "suite" in plan or "suite" in raw:
                 suite = plan.get("suite")
                 expected["suite"] = suite if isinstance(suite, str) and suite.strip() else None
@@ -312,7 +316,8 @@ def summarize(run_dir: Path, *, slots=None) -> Dict[str, Any]:
         unbound_writes=counts["unbound_write_commit"],
     )
     return {
-        **{k: plan.get(k) for k in ("run_id", "suite", "suite_digest", "tasks_path", "profile", "model")},
+        **{k: plan.get(k) for k in ("run_id", "suite", "suite_digest", "tasks_path", "profile",
+                                    "model", "user_model", "judge_model")},
         "identity_errors": identity_errors,
         "not_run": [dict(task_id=r["task_id"], trial=r["trial"]) for r in rows if r["not_run"]],
         "aborted_retries": retries,
@@ -367,7 +372,8 @@ def write_report(run_dir: Path) -> Dict[str, Any]:
     lines = [
         f"# {summary['run_id']}",
         "",
-        f"- 套件 {summary['suite']}，profile {summary['profile']}，模型 {summary['model']}，提交 {summary['git_commit']}",
+        f"- 套件 {summary['suite']}，profile {summary['profile']}，提交 {summary['git_commit']}",
+        f"- 客服 {summary['model']}，模拟用户 {summary['user_model'] or '未记录'}，裁判 {summary['judge_model'] or '未记录'}",
         f"- 计划 {summary['planned']}，运行 {summary['ran']}，有效 {summary['valid']}，成功 {summary['success']}",
         f"- 成功／计划 {summary['success_over_planned']}，成功／有效 {summary['success_over_valid']}",
         f"- pass^k {summary['pass_hat_k']}，pass^1 95%区间 {summary['pass1_ci95']}",

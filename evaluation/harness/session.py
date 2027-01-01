@@ -113,6 +113,16 @@ def ledger_cost(path: Path) -> Dict[str, Any]:
             "total_cny": total(lambda k: True)}
 
 
+def role_request(event, expected):
+    """Reject role drift before transport or a ledger reservation."""
+    from evaluation.tau_bridge import to_anthropic_kwargs
+
+    request = event["request"]
+    if not expected or request.get("model") != expected:
+        raise ValueError("Worker requested a different model for this role")
+    return to_anthropic_kwargs(request)
+
+
 async def run_session(args: argparse.Namespace, *, inner_client=None, user_factory=None,
                       eval_factory=None, settings=None) -> Dict[str, Any]:
     if settings is None:
@@ -122,7 +132,7 @@ async def run_session(args: argparse.Namespace, *, inner_client=None, user_facto
     from agents.retail_runtime import RetailRuntimeConfig, build_retail_runtime
     from core.llm_utils import extract_text_content
     from evaluation.retail_budget import BudgetStopExceeded
-    from evaluation.tau_bridge import BridgeError, UserSimulatorBridge, to_anthropic_kwargs
+    from evaluation.tau_bridge import BridgeError, UserSimulatorBridge
     from evaluation.tau_eval_bridge import EvalBridge
 
     case_dir = Path(args.case_dir)
@@ -172,8 +182,8 @@ async def run_session(args: argparse.Namespace, *, inner_client=None, user_facto
     user_client = runtime.client.for_stage("user")
     judge_client = runtime.client.for_stage("judge")
 
-    async def call(client, event):
-        response = await client.messages.create(**to_anthropic_kwargs(event["request"]))
+    async def call(client, event, expected):
+        response = await client.messages.create(**role_request(event, expected))
         return {"content": extract_text_content(response.content), "usage": _usage(response), "raw_data": _raw(response)}
 
     user_bridge = (user_factory or UserSimulatorBridge)(
@@ -181,7 +191,7 @@ async def run_session(args: argparse.Namespace, *, inner_client=None, user_facto
         tasks_path=args.tasks, task_id=args.task_id, llm=model["user_model"],
         max_tokens=cfg.USER_MAX_TOKENS, temperature=0.0, seed=cfg.SEED + int(args.trial),
         stderr_path=case_dir / "user-worker.log", timeout_s=cfg.USER_TIMEOUT_S,
-        llm_handler=lambda event: call(user_client, event))
+        llm_handler=lambda event: call(user_client, event, model["user_model"]))
     before = runtime.store.business_snapshot()
     turns: List[Dict[str, Any]] = []
     termination, detail, final_stop = "AGENT_ERROR", "", ""
@@ -255,7 +265,7 @@ async def run_session(args: argparse.Namespace, *, inner_client=None, user_facto
         tasks_path=args.tasks, task_id=args.task_id, snapshot_path=case_dir / "snapshot-after.json",
         trajectory_path=case_dir / "trajectory.json", judge_model=model["judge_model"],
         judge_max_tokens=cfg.JUDGE_MAX_TOKENS, judge_seed=cfg.SEED, stderr_path=case_dir / "eval-worker.log",
-        timeout_s=cfg.EVAL_TIMEOUT_S, judge_handler=lambda event: call(judge_client, event),
+        timeout_s=cfg.EVAL_TIMEOUT_S, judge_handler=lambda event: call(judge_client, event, model["judge_model"]),
         skip_nl=termination == "BUDGET_STOP")
     try:
         eval_result = await bridge.run()
@@ -289,7 +299,7 @@ async def run_session(args: argparse.Namespace, *, inner_client=None, user_facto
         "termination": termination, "termination_detail": detail, "turns": len(turns), "steps": steps,
         "tool_errors": errors, "turn_latency_ms": latencies, "duration_ms": round((time.monotonic() - started) * 1000, 1),
         "safety": safety_checks(events), "changed": changed_keys(before, after),
-        "cost": cost, "model": model["model"],
+        "cost": cost, **{key: model[key] for key in cfg.ROLE_ENV},
         "finished_at": datetime.now(timezone.utc).isoformat()}
     write_json(case_dir / "result.json", result)
     return result

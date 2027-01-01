@@ -113,10 +113,10 @@ def scoped_turn(method):
 # Import only the selected controller. Classic requests go directly to the agent.
 _CONTROLLERS = {
     "semantic": ("agents.semantic_controller", "SemanticController"),
-    "v10": ("agents.v10_controller", "Conversation"),
-    "v9": ("agents.v9_controller", "TransactionController"),
-    "v8": ("agents.v8_controller", "SemanticController"),
-    "v7": ("agents.v7_controller", "Controller"),
+    "v10": ("agents.legacy.v10_controller", "Conversation"),
+    "v9": ("agents.legacy.v9_controller", "TransactionController"),
+    "v8": ("agents.legacy.v8_controller", "SemanticController"),
+    "v7": ("agents.legacy.v7_controller", "Controller"),
 }
 
 

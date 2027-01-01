@@ -13,8 +13,8 @@ assert.deepEqual(diagnostics, []);
 const { stories } = await import(
   "data:text/javascript;base64," + Buffer.from(outputText).toString("base64")
 );
-const pair = JSON.parse(read("../../reports/plan-v10-cents.json"));
-const traces = JSON.parse(read("../../reports/plan-v10-traces.json"));
+const pair = JSON.parse(read("../../reports/archive/plan-v10-cents.json"));
+const traces = JSON.parse(read("../../reports/archive/plan-v10-traces.json"));
 
 // The public traces use an empty order alias for the account's default address.
 const actions = {

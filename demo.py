@@ -5,7 +5,7 @@ import json
 from itertools import zip_longest
 from pathlib import Path
 
-REPORTS = Path(__file__).resolve().parent / "reports"
+REPORTS = Path(__file__).resolve().parent / "reports" / "archive"
 PAIRS = ("cents", "native", "iteration")
 VERSIONS = {
     "full94": "V9.4",

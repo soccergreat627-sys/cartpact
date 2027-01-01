@@ -8,11 +8,8 @@ import time
 
 from pydantic import ValidationError
 
-from agents.agent_orchestrator import AgentResponse, AgentType, _stop_exception
-from agents.retail_dispatch import TOOLS
-from agents.retail_followthrough import cancellation_history
-from agents.retail_partial_cancel import partial_cancel
-from agents.retail_provenance import explicit_handoff
+from agents.core.retail import (AgentResponse, AgentType, TOOLS, cancellation_history,
+                                explicit_handoff, partial_cancel, stop_exception)
 from agents.semantic_address_scope import address_scope
 from agents.semantic_candidates import CandidatePlanner, discovery_request
 from agents.semantic_compile import Ask, compile_preview
@@ -20,18 +17,19 @@ from agents.semantic_coverage import item_gap
 from agents.semantic_grounding import (conflict_choice, ground, inventory, slot_answer,
                                        unsupported_payment, verified_destination)
 from agents.semantic_progress import after_receipt, observe, preview_key, record_preview, repeated_answer
+from agents.semantic_identity import challenged_email, identity_context, identity_stalled
 from agents.semantic_queries import attach_query, route_query
 from agents.semantic_resolution import resolve_drafts
 from agents.semantic_parameters import saved_address_question, saved_destination
-from agents.v8_semantics import World
+from agents.core.planning.world import World
 from agents.semantic_plan import (IDENTITY, LOCATE, PLANNER, Identity, Proposal, Reference, ShapeError, Turn,
                                   implicit_targets, model_input, parse)
 from agents.semantic_queue import InvalidProposal, Worklist
 from agents.semantic_universal import universal_destinations
 from agents.transaction_boundary import TransactionBoundary
 from agents.transaction_queue import schedule
-from agents.v8_controller import evidence as redact
-from agents.v10_identity import identify, clarification
+from agents.core.dialogue import evidence as redact
+from agents.core.identity.lookup import identify, clarification
 from mcp_tools.retail_domain import canonical_args, DomainError
 
 
@@ -60,6 +58,10 @@ class SemanticController(TransactionBoundary):
                     text += "\nIf this did not answer your question, specify the order and the exact " \
                             "detail you need, such as the item total, refund amount or next change."
             text = attach_query(self, text, route)
+            if route in {"information", "status", "inquiry", "followup"} and (
+                    self.audit.get("price_query") or self.audit.get("answered_query")):
+                self.plan.retries = 0
+                self.audit["progress"] = True
             self.plan.save(self.store, self.session, self.req.turn)
             self.audit["tasks"] = [dict(id=t.key, kind=t.action, state=t.state) for t in self.plan.tasks]
             self.audit["slot"] = self.plan.slot
@@ -74,7 +76,10 @@ class SemanticController(TransactionBoundary):
         if route != "clarify" or not plan.focus:
             plan.focus, plan.slot = focus, slot
         observe(plan, self.req.message, self.board.orders, route, focus, slot, self.audit)
-        if plan.retries >= max(1, self.service.no_progress_limit - 1):
+        # Reviewing a set is not authorizing a write. Give the customer a
+        # separate opportunity to answer the more specific review question.
+        limit = max(1, self.service.no_progress_limit - 1) + (slot == "review")
+        if plan.retries >= limit:
             self.audit["stalled"] = True
             for task in plan.active():
                 task.state = "paused"
@@ -94,8 +99,8 @@ class SemanticController(TransactionBoundary):
         lines = cancellation_history(self.board, self.req.turn, self.req.message)
         return partial_cancel(self.board, key, lines)
 
-    def preview(self, task, result):
-        # Treat even a compiled V10 payload as a proposal. Recheck owner,
+    def preview(self, task, result, reminder=""):
+        # Treat even a compiled catalogue payload as a proposal. Recheck owner,
         # dependency order and exact target on the semantic worklist.
         if self.store.active_pending(*self.session) or self.store.bound_user_id(*self.session) != self.plan.owner:
             return self.finish("Please review the outstanding request.", "busy")
@@ -129,21 +134,40 @@ class SemanticController(TransactionBoundary):
         task.state, task.operation = "waiting", outcome["op_id"]
         self.plan.focus, self.plan.slot = task.key, "confirmation"
         self.audit["target"] = task.action
+        if reminder:
+            self.req.next_question = ("For the separate request, " + reminder[:1].lower() + reminder[1:]
+                                      + " Please confirm the displayed action separately.")
+            self.audit["partial_preview"] = True
         return self.finish("Please check these details before confirming.", "preview")
 
-    def dispatch(self, user):
-        need = None
+    def dispatch(self, user, accepted=None):
+        issues = self.plan.clarifications
+        candidates, need = [], None
         for task in schedule(self.plan):
+            if accepted is not None and task.key not in accepted:
+                continue
+            if issues and not self.independent(task, issues):
+                continue
             result = compile_preview(task, self.board, user)
+            if not isinstance(result, Ask):
+                messages = self.plan.sources.get(task.key) or [task.spec["quote"]]
+                if question := address_scope(task.action, task.order, messages, self.board.orders):
+                    result = Ask("address", question)
+                elif question := item_gap(task.action, self.board.orders.get(task.order), result, messages):
+                    result = Ask("items", question)
+                elif task.action == "cancel" and (notice := self.cancellation_veto(task.order)):
+                    self.audit["partial_cancel"] = True
+                    result = Ask("scope", notice)
             if isinstance(result, Ask):
                 need = need or (task, result)
-                continue
-            messages = self.plan.sources.get(task.key) or [task.spec["quote"]]
-            if question := address_scope(task.action, task.order, messages, self.board.orders):
-                return self.ask(question, "address", task.key)
-            if question := item_gap(task.action, self.board.orders.get(task.order), result, messages):
-                return self.ask(question, "items", task.key)
-            return self.preview(task, result)
+            else:
+                candidates.append((task, result))
+        if candidates:
+            task, result = candidates[0]
+            reminder = self.question_for(issues[0]) if issues else (need[1].question if need else "")
+            return self.preview(task, result, reminder)
+        if issues:
+            return self.clarify_tasks(issues)
         if need:
             task, request = need
             return self.ask(request.question, request.slot, task.key)
@@ -154,6 +178,26 @@ class SemanticController(TransactionBoundary):
             return self.ask(f"For {row.order}, which change should I keep: {choices}?",
                             "conflict", row.key, "conflict")
         return self.finish("The operation has been recorded.", "receipt") if self.audit.get("receipt") else None
+
+    @staticmethod
+    def independent(task, issues):
+        # An unknown target must not let a lock, a withdrawal or a competing
+        # edit pass. A second cancellation cannot change a verified first one.
+        for issue in issues:
+            if issue["slot"] in {"drop", "conflict"} or not issue.get("action"):
+                return False
+            if issue.get("order"):
+                if issue["order"] == task.order:
+                    return False
+            elif issue["slot"] == "order":
+                delivered = {"exchange", "return"}
+                if (task.action in delivered) != (issue["action"] in delivered):
+                    continue
+                if task.action != "cancel" or issue["action"] != "cancel":
+                    return False
+            else:
+                return False
+        return True
 
     async def interpret(self, prompt, payload, schema):
         try:
@@ -173,12 +217,12 @@ class SemanticController(TransactionBoundary):
                 return await parse(self.service.plan_client, self.service.plan_model, prompt,
                                    compact, schema, audit=self.audit, salvage=True)
         except Exception as exc:
-            if _stop_exception(exc):
+            if stop_exception(exc):
                 raise
             self.audit["reason"] = type(exc).__name__
             return None
 
-    async def authenticate(self, lines):
+    async def authenticate(self, lines, history):
         tokens = {part.strip('.,;:()<>[]"') for part in lines[-1].translate(
             str.maketrans({ch: " " for ch in "，。；：、！？"})).split() if "@" in part}
         if len(tokens) == 1:
@@ -189,7 +233,8 @@ class SemanticController(TransactionBoundary):
         if lookup and self.call(*lookup).get("success"):
             self.credentials = lookup[1]
             return None
-        if self.req.turn >= 3:
+        if explicit_handoff(self.req.message) or identity_stalled(
+                history, self.req.message, self.service.no_progress_limit, self.identity_state, self.audit):
             return self.handoff()
         return self.finish("Please provide your email, or your first and last name with ZIP code.",
                            "identity_retry" if lookup else "identity")
@@ -216,9 +261,11 @@ class SemanticController(TransactionBoundary):
             if delta.query == "tracking":
                 numbers = [f["tracking_id"] for f in order.get("fulfillments", []) if f.get("tracking_id")]
                 reply += " Tracking " + ", ".join(numbers) if numbers else " No tracking number is listed."
+            self.audit["answered_query"] = True
             return self.finish(reply, "information")
         menu = inventory(orders)
         if delta.query == "orders":
+            self.audit["answered_query"] = True
             return self.finish(menu or "No orders found.", "information")
         return self.ask(menu + "\nWhich order and change do you mean?", "order", route="clarify")
 
@@ -226,10 +273,11 @@ class SemanticController(TransactionBoundary):
         """Keep independent drafts. A rejected sibling must not allow a lock or a commit."""
         orders, plan = self.board.orders, self.plan
         issues = []
+        self.accepted = set()
 
         def reject(slot, task=None):
             order = "#" + task.order.upper().lstrip("#") if task else ""
-            issues.append(dict(slot=slot, action=task.action if task and slot not in {"request", "order"} else "",
+            issues.append(dict(slot=slot, action=task.action if task and slot != "request" else "",
                                order=order if order in orders and slot != "order" else ""))
 
         for slot in delta._issues:
@@ -290,6 +338,7 @@ class SemanticController(TransactionBoundary):
                     self.audit["saved_destination"] = True
                 if choice:
                     self.audit["resolved_conflict"] = choice
+                self.accepted.add(ticket.key)
                 accepted += 1
             except InvalidProposal as exc:
                 reject(exc.slot, task)
@@ -298,8 +347,7 @@ class SemanticController(TransactionBoundary):
         self.audit["accepted"] = accepted
         return issues
 
-    def clarify_tasks(self, issues):
-        self.audit["clarifications"] = [i["slot"] for i in issues]
+    def question_for(self, issue):
         questions = {
             "order": "Which order number should I use?",
             "items": "Which purchased item and quantity do you mean?",
@@ -310,16 +358,19 @@ class SemanticController(TransactionBoundary):
             "drop": "Which open request should I withdraw? Please specify the order and change.",
             "conflict": "Which single change should I keep for this order and action?",
         }
-        issue = issues[0]
         slot = issue["slot"]
         if issue.get("question"):
-            return self.ask(issue["question"], slot, route="clarify")
+            return issue["question"]
         label = " ".join(filter(None, [issue["order"], issue["action"].replace("_", " ")]))
         question = questions.get(slot, "Which order and exact change are you requesting?")
         if not label and slot in {"order", "request", "interpretation", "action", "quote"}:
             question = inventory(self.board.orders) + "\n" + question
-        return self.ask((f"For {label}, " + question[0].lower() + question[1:]) if label else question,
-                        slot, route="clarify")
+        return (f"For {label}, " + question[0].lower() + question[1:]) if label else question
+
+    def clarify_tasks(self, issues):
+        self.audit["clarifications"] = [i["slot"] for i in issues]
+        route = "collect" if self.audit.get("receipt") else "clarify"
+        return self.ask(self.question_for(issues[0]), issues[0]["slot"], route=route)
 
     async def discover(self, user, history, previous, *, after_receipt=False):
         self.audit["planner"] = "catalogue"
@@ -340,7 +391,7 @@ class SemanticController(TransactionBoundary):
             decision = await planner.propose(user, history, previous, after_receipt=after_receipt)
         if decision.route == "candidate":
             task = next(t for t in self.plan.active() if t.key == decision.key)
-            return self.preview(task, decision.args)
+            return self.preview(task, decision.args, decision.text)
         if decision.route == "handoff":
             return self.handoff()
         if decision.route in {"collect", "conflict", "clarify"}:
@@ -378,14 +429,18 @@ class SemanticController(TransactionBoundary):
         evidence = [req.message]
         discovery = False
         if not req.retail_user_id:
+            self.identity_state = identity_context(store, self.session, req.turn)
             evidence = [h["content"] for h in history if h["role"] == "user"][-3:] + evidence
             discovery = (any(discovery_request(line) for line in evidence) or
                          any(discovery_request(h["content"]) for h in history if h["role"] == "user"))
+            discovery = discovery or self.identity_state.get("catalogue", False)
             if discovery:
                 self.audit["planner"] = "catalogue"
-                lookup = identify(req, self.board, history)
+                lookup = (identify(req, self.board, history)
+                          or challenged_email(req, self.board, history, identify))
                 if not lookup or not self.call(*lookup).get("success"):
-                    if req.turn >= 5 or explicit_handoff(req.message):
+                    if explicit_handoff(req.message) or identity_stalled(
+                            history, req.message, self.service.no_progress_limit, self.identity_state, self.audit):
                         return self.handoff()
                     prompt = clarification(req, history, failed=bool(lookup))
                     if not prompt and req.turn > 1:
@@ -395,7 +450,7 @@ class SemanticController(TransactionBoundary):
                                        "on your account, or the email you used for the order.",
                                        "identity_retry" if lookup else "identity")
             else:
-                failure = await self.authenticate(evidence)
+                failure = await self.authenticate(evidence, history)
                 if failure:
                     return failure
         user = self.read()
@@ -450,6 +505,8 @@ class SemanticController(TransactionBoundary):
         if delta is None:
             return self.clarify_tasks([dict(slot="interpretation", order="", action="")])
         self.audit["intent"] = delta.intent
+        if delta.intent == "handoff" and not explicit_handoff(req.message):
+            return self.ask("Which order or change needs attention?", "request", route="clarify")
         if delta.intent in ("handoff", "close"):
             for task in self.plan.active():
                 task.state = "paused"
@@ -462,7 +519,8 @@ class SemanticController(TransactionBoundary):
         issues = await self.collect(delta, payload, evidence, user)
         self.plan.clarifications = issues
         if issues:
-            return self.clarify_tasks(issues)
+            self.audit["clarifications"] = [i["slot"] for i in issues]
+            return self.dispatch(user, self.accepted)
         if delta.intent == "withdraw" or (delta.drop and not self.plan.active()):
             return self.finish("I will not proceed with that request.", "withdraw")
         if delta.tasks or delta.drop:

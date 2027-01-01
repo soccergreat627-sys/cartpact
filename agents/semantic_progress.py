@@ -79,9 +79,11 @@ def observe(plan, message, orders, route, focus, slot, audit):
             plan.milestones[anchor] = _STAGE[slot]
             audit["milestone"] = slot
             progressed = True
+    if audit.get("price_query") or audit.get("receipt"):
+        progressed = True
     if progressed:
         plan.recoveries = 0
-    elif fresh and plan.recoveries < 2 and route in {"clarify", "collect"}:
+    elif fresh and route in {"clarify", "collect", "conflict"}:
         plan.recoveries += 1
         audit["new_evidence"] = len(fresh)
         progressed = True

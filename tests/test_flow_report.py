@@ -8,7 +8,7 @@ from evaluation.harness import flow_compare as cmp
 from evaluation.harness import flow_report as ui
 
 
-REPORTS = Path(__file__).resolve().parents[1]/"reports"
+REPORTS = Path(__file__).resolve().parents[1] / "reports" / "archive"
 
 
 def test_order_of_independent_item_pairs_is_not_order_of_replacements():

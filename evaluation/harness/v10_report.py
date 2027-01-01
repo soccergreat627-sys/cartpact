@@ -4,7 +4,7 @@ from pathlib import Path
 import argparse
 import json
 
-REPORTS = Path(__file__).resolve().parents[2] / "reports"
+REPORTS = Path(__file__).resolve().parents[2] / "reports" / "archive"
 FILES = ("cents", "native", "iteration", "first")
 FIELDS = (
     "success",

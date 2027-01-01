@@ -12,13 +12,13 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from agents.v8_semantics import World
-from agents.v9_plan import Book, update
-from agents.v91_scope import explicit_set
-from agents.v10_intake import canonical
-from agents.v10_plan import Agenda, compile_turn
-from agents.v10_scope import reconcile
-from agents.v10_constraints import check_scopes
+from agents.core.planning.world import World
+from agents.core.planning.ledger import Book, update
+from agents.core.planning.selection import explicit_set
+from agents.core.planning.intake import canonical
+from agents.core.planning.agenda import Agenda, compile_turn
+from agents.core.planning.scope import reconcile
+from agents.core.planning.constraints import check_scopes
 from evaluation.harness.plan_challenge import KINDS
 from evaluation.harness.v10_currency import DEFAULT_SEED
 from evaluation.harness.v10_report import REPORTS, read

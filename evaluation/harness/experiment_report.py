@@ -1,6 +1,6 @@
 """Generate a standalone, redacted Chinese CartPact experiment report with the standard library.
 
-python experiment_report.py --runs ../CartPact-Runs --out reports/CartPact.html
+python experiment_report.py --runs ../CartPact-Runs --out reports/archive/CartPact.html
 Only named result files are read. No credentials, raw messages, tool arguments or model output are exported.
 """
 from __future__ import annotations

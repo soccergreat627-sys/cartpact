@@ -229,7 +229,7 @@ def analyze(v7, focus, *, runs=None, batch=None, partial=False):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--v7", type=Path, required=True)
-    parser.add_argument("--focus", type=Path, default=Path("reports/plan-v8-focus.json"))
+    parser.add_argument("--focus", type=Path, default=Path("reports/archive/plan-v8-focus.json"))
     parser.add_argument("--runs", type=Path)
     parser.add_argument("--batch")
     parser.add_argument("--partial", action="store_true")

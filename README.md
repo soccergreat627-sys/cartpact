@@ -2,7 +2,7 @@
 
 [中文](README.md) | [English](README.en.md)
 
-![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 3,923 passed](https://img.shields.io/badge/Tests-3%2C923%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/console/) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 4,034 passed](https://img.shields.io/badge/Tests-4%2C034%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/console/) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
 
 CartPact 把多轮对话中的订单请求拆成独立任务，处理改口、锁单冲突和逐笔确认。每次提交都可追溯到用户授权和数据库回执。
 
@@ -13,7 +13,7 @@ CartPact 把多轮对话中的订单请求拆成独立任务，处理改口、�
 - **锁单依赖**　第四轮固定脚本中，语义规划配合依赖调度，复杂依赖场景通过数从 **0/6 → 4/6**。
 - **多任务执行**　τ² Retail 历史评测中，V9.4 → V10.2 按分记账，目标操作匹配数 **33/116 → 60/116**。
 - **交易安全**　两阶段写入隔离（Preview/Commit）、逐笔授权、回执账本对账与持久化转人工守卫。
-- **工程验证**　本地回归测试通过 **3,923** 项，因缺少历史确认档案跳过 1 项。无需 API Key 即可一键离线回放或体验[静态交互沙箱](https://soccergreat627-sys.github.io/cartpact/console/)。
+- **工程验证**　本地回归测试通过 **4,034** 项，因缺少历史确认档案跳过 1 项。无需 API Key 即可一键离线回放或体验[静态交互沙箱](https://soccergreat627-sys.github.io/cartpact/console/)。
 
 [![三笔订单的处理步骤与第 6 轮状态](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
 
@@ -41,7 +41,7 @@ python demo.py --task 30
 - 右侧 V10.2 为三项诉求分别建任务。第 5 轮先取消订单。顾客选择把无法原样换新的平板改为退货，系统随后分别确认退款方式，在第 9、12 轮申请两笔退货。
 - `Preview` 只表示展示，`COMMIT` 表示沙箱已写入。回放使用两次独立生成的对话，只读已记录的结果，不调用模型。
 
-把题号换成 0–113 的任意整数。加 `--pair native` 可查看原生浮点计价下的对照。也可在浏览器直接打开 [reports/plan-v10.html](reports/plan-v10.html) 的本地副本。
+把题号换成 0–113 的任意整数。加 `--pair native` 可查看原生浮点计价下的对照。也可在浏览器直接打开 [reports/archive/plan-v10.html](reports/archive/plan-v10.html) 的本地副本。
 
 ## 实时请求怎样变成交易
 
@@ -49,24 +49,40 @@ python demo.py --task 30
 
 ```mermaid
 flowchart TD
-    U["用户输入与身份核验"] --> P{"CARTPACT_PROFILE"}
-    P --> S["Semantic · 语义规划"]
-    P --> V["V10 · 规则基线"]
-    S --> W["跨轮 Worklist"]
-    V --> W
-    W --> D["锁单依赖调度 · 先改地址和支付，再改商品"]
-    subgraph TX["Transaction Boundary · 交易边界"]
-        A["Preview · 单笔预览"] --> B["逐笔授权"]
-        B --> C{"乐观版本校验"}
-        C -->|一致| E["Commit · 提交"]
-        E --> F["回执与账本对账"]
-        H["Persistent Handoff · 持久化转人工"]
+    U["用户输入"] --> P{"CARTPACT_PROFILE"}
+    P -->|semantic| S["semantic_controller.py · 解析用户诉求"]
+    P -->|v10| V["legacy/ · 规则基线"]
+    P -->|classic| G["基础角色图与工具循环"]
+    K["agents/core/ · 身份、订单、商品和候选查询"] --> S
+    K --> V
+    S --> W["跨轮 Worklist · 保留未完成任务"]
+    W --> D["按锁单依赖调度 · 先地址与支付，后商品"]
+    D -->|独立且明确| A
+    D -->|缺字段或相互冲突| Q["追问缺失字段"]
+    Q --> U
+    V --> A
+    subgraph TX["transaction_boundary.py · 交易边界"]
+        A["Preview · 展示一笔操作"] --> B{"下一轮单独授权"}
+        B -->|已授权| C{"核对用户、操作号、参数和版本"}
+        C -->|一致| E["Commit · 提交一次"]
+        E --> F["按操作号核对账本回执"]
     end
-    D --> A
-    D -->|语义路径持续无进展| H
-    C -->|已变化，重新核实| W
-    F -->|还有待办，刷新订单| W
+    B -->|改口或新增| U
+    C -->|预览失效| U
+    F -->|还有待办| U
+    S -->|持续无进展| H["持久化转人工"]
+    G --> T["基础零售工具 · 预览与确认"]
 ```
+
+例如，用户要取消一笔已明确的订单，还要退一件没说清型号的商品。两项互不影响时，系统先展示取消预览，同时追问退货商品。用户若在确认时又修改参数，旧预览不能直接提交。
+
+| 从哪里读代码 | 负责什么 |
+| --- | --- |
+| [agents/core/](agents/core/) | 新旧轨道共用的身份核验、订单读取、商品检索和候选规划。 |
+| [semantic_controller.py](agents/semantic_controller.py) · [semantic_plan.py](agents/semantic_plan.py) | 管理跨轮任务。新信息、有效查询和任务推进计入进展，重复同一条信息不会一直重置停滞计数。 |
+| [semantic_consent.py](agents/semantic_consent.py) · [transaction_boundary.py](agents/transaction_boundary.py) | 简短指令走快速通道。自然语言授权还要经过混合意图拦截、语义复核和预览字段比对。 |
+| [agents/legacy/](agents/legacy/) | 保留 V7–V10 的旧控制器和兼容导入。语义内核可独立加载。 |
+| [reports/](reports/) · [历史档案](reports/archive/README.md) | 顶层保留语义对照、重构复测和 V10 结论。过程报告、原始指标与历史页面按索引查阅。 |
 
 | 核心机制 | 工程实现 |
 | --- | --- |
@@ -108,13 +124,13 @@ flowchart TD
 
 多任务多通过 4 题，其他题净回退 3 题。按 τ² 原生浮点计算时，V9.4、V10.1 和 V10.2 分别通过 **28、37、35** 题，多任务分别通过 **4、11、10** 题。两种金额格式分组比较，不把最高单次成绩用作当前版成绩。
 
-每批每题只跑一次，题目参与过开发。原始判分保留了参考操作异常的题，按异常全判失败时，V10.2 原生浮点为 31/114。另设 24 场封存脚本，真实服务模型从 6 场通过提升到 9 场，其中 6 场复杂依赖仍未通过。见 [结果与局限](reports/plan-v10.md)、[固定输入消融](reports/plan-v10-ablation.json) 和 [逐题需求披露分析](reports/plan-v10-disclosure.md)。
+每批每题只跑一次，题目参与过开发。原始判分保留了参考操作异常的题，按异常全判失败时，V10.2 原生浮点为 31/114。另设 24 场封存脚本，真实服务模型从 6 场通过提升到 9 场，其中 6 场复杂依赖仍未通过。见 [结果与局限](reports/plan-v10.md)、[固定输入消融](reports/archive/plan-v10-ablation.json) 和 [逐题需求披露分析](reports/archive/plan-v10-disclosure.md)。
 
 <a id="local-console"></a>
 
 ## 启动本地控制台
 
-在项目根目录使用 Python 3.12、uv 和 Node.js 20 或 22。仅查看内置回放可以跳过模型配置。
+在项目根目录使用 Python 3.12、uv 和 Node.js 20 或 22。仅查看内置回放可以跳过模型配置。Windows 若需从源码构建 `chroma-hnswlib`，请先安装带 C++ 工作负载的 Visual Studio Build Tools。
 
 ```bash
 uv sync --frozen
@@ -146,15 +162,36 @@ RETAIL_POLICY_PATH=./data/retail-assets/policy.md
 
 显式配置优先。未指定配置时，已有的旧实验开关仍然生效。可在每轮日志的 `response_guard.tx_audit.path` 检查交易控制器。旧日志字段 `response_guard.v7` 作为兼容别名保留。
 
-**切换模型**　按 [.env.example](.env.example) 设置 `CARTPACT_PROVIDER=openai`、`OPENAI_BASE_URL`、`OPENAI_API_KEY` 和服务端返回的确切 `LLM_MODEL`。使用兼容 Chat Completions 的可信服务地址，地址末尾省略 `/chat/completions`。不支持 JSON 模式时设 `CARTPACT_JSON_MODE=off`。通用评测入口为 `python -m evaluation.harness.run --profile plan-multi --suite <套件> --run-id <新编号>`。每组模型和轨道单独使用运行编号，通过 `HARNESS_PRICING_TABLE` 配置实际费率。
+**切换模型**　按 [.env.example](.env.example) 设置 `CARTPACT_PROVIDER=openai`、`OPENAI_BASE_URL`、`OPENAI_API_KEY` 和服务端返回的确切 `LLM_MODEL`。使用兼容 Chat Completions 的可信服务地址，地址末尾省略 `/chat/completions`。不支持 JSON 模式时设 `CARTPACT_JSON_MODE=off`。同一服务端可以为自由对话的三个角色指定不同部署。
 
-表中保留第四轮 FlashX 历史结果。后续[同模型重构复测](reports/semantic-rebuild.md)使用 GLM-4.7 作为客服，模拟用户与评审使用 FlashX。在同一组 20 道自由对话题上，重构前后整题通过数从 **2/20** 变为 **3/20**，目标操作匹配数从 **22/51** 增至 **29/51**。样本量有限，整题提升未达到统计显著性。
+表中保留第四轮 FlashX 历史结果。后续[同模型重构复测](reports/semantic-rebuild.md)使用 GLM-4.7 作为客服，模拟用户与评审使用 FlashX。在同一组 20 道自由对话题上，重构前后整题通过数从 **2/20** 变为 **3/20**，目标操作匹配数从 **22/51** 增至 **29/51**。样本量有限，整题提升未达到统计显著性。此次封版调整了停滞判定、子任务预览和授权复核，尚未在线重跑这 20 题。
+
+**封版离线核查**　把第 86、110、111 题前五轮的用户原话送入空规划器，三题都没有在第 5 轮转人工，也没有提交。第 86、111 题仍在核对商品清单。该检查只能验证早退路径，无法推算真实预览率。[授权对抗回放](evaluation/harness/consent_adversarial.py)对 17 条历史回复分别追加 9 类冲突信息，即使模拟模型全部给出肯定判断，授权和提交前复核仍拦截了 153/153 条变体。另有 17/17 条独立确认指令通过。
+
+### 为 τ² 自由对话选择模型
+
+按[评测指南](evaluation/README.md)准备独立的 τ² Python 环境和数据。用进程环境变量指定 `HARNESS_TAU_PYTHON`、`HARNESS_TAU_DATA`。以下三个变量可写入本地 `.env`，也可在运行前临时设置，非空的进程变量优先。
+
+| 角色 | 变量 | 留空时使用 |
+| --- | --- | --- |
+| 客服 | `HARNESS_AGENT_MODEL` | `LLM_MODEL` |
+| 模拟用户 | `HARNESS_USER_MODEL` | 当前客服模型 |
+| 语言裁判 | `HARNESS_JUDGE_MODEL` | 当前客服模型，仅有语言断言的题目会调用 |
+
+多模型共用同一服务端和凭据。用 `HARNESS_PRICING_TABLE` 为所有部署设置实际人民币单价。例如每个模型条目按 `{"部署ID":{"input_cny_per_mtok":1,"output_cny_per_mtok":2}}` 的格式填写，示例数字仅说明每百万 token 的计价单位。不同角色或轨道组合使用新的 `--run-id`。
+
+```bash
+# 配置好本地数据、凭据和价格后，仅生成 plan.json，不调用模型
+uv run python -m evaluation.harness.run --suite tau-base --profile plan-multi --only 28 --trials 1 --concurrency 1 --budget-cny 1 --run-id role-smoke-01 --plan-only
+```
+
+检查输出的三种模型和控制器。去掉 `--plan-only` 会启动付费运行。题 28 包含语言断言。每个会话另有 0.5 元预算限制，报告按角色记录模型，账本记录实际调用。固定脚本 `semantic_bench` 直接读取客户台词并按程序判分，无模拟用户或裁判调用。其在线客服按 `--service-model`、`HARNESS_AGENT_MODEL`、历史 FlashX 默认值依次选择，仍受已审核模型白名单限制。
 
 [![确认与撤回的订单状态对照](assets/approval-trial.png)](https://soccergreat627-sys.github.io/cartpact/console/#consent)
 
 ## 复现与开发
 
-[V9.1–V9.3 历史回归归档](reports/archive/README.md)
+[历史实验和回归归档](reports/archive/README.md)
 
 前端目录 `web/` 安装依赖后，运行 `npm run test:stories` 核对四组案例的 86 轮记录以及确认与撤回的两条分支。运行 `npm run build:pages` 生成只读演示，输出位于 `web/dist-pages/`。发布到 `docs/console/` 时请保留 [许可证汇总](docs/console/licenses.txt)。
 
@@ -170,7 +207,7 @@ uv run python -m pytest -q tests/test_semantic_controller.py tests/test_semantic
 uv run python -I -B evaluation/harness/semantic_bench.py offline --root . --panel full --out semantic-offline.json
 ```
 
-回归输出文件必须使用新名字。完整在线复评需要单独准备运行资产和模型凭据，会产生费用。详见 [运行条件与开关](reports/plan-v10-guide.md)、[服务与 Web 控制台](README.zh-CN.md)、[历史实验索引](README.lab.md) 和 [英文服务指南](README.en.md)。
+回归输出文件必须使用新名字。完整在线复评需要单独准备运行资产和模型凭据，会产生费用。详见 [运行条件与开关](reports/archive/plan-v10-guide.md)、[服务与 Web 控制台](README.zh-CN.md)、[历史实验索引](README.lab.md) 和 [英文服务指南](README.en.md)。
 
 ## 项目来源与许可
 

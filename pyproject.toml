@@ -15,6 +15,7 @@ dependencies = [
     "chromadb==0.5.23",
     "prometheus-client==0.21.1",
     "httpx==0.28.1",
+    "iso3166==2.1.1",
     "python-dotenv==1.0.1",
     "mcp==1.12.4",
     "langgraph==1.2.16",

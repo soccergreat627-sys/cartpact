@@ -64,10 +64,10 @@ def test_explicit_legacy_disables_and_prerequisites():
 
 @pytest.mark.parametrize(("name", "module", "cls"), [
     ("semantic", "agents.semantic_controller", "SemanticController"),
-    ("v10", "agents.v10_controller", "Conversation"),
+    ("v10", "agents.legacy.v10_controller", "Conversation"),
 ])
 def test_controller_lookup_and_language(name, module, cls):
-    from agents.v7_planner import enabled
+    from agents.core.planning.tasks import enabled
 
     service = SimpleNamespace(language="en", plan_client=object(), confirmation_client=object(),
                               skill_library=True, support_enabled=False)

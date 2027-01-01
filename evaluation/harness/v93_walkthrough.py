@@ -201,9 +201,9 @@ list.onchange=draw;document.getElementById('prev').onclick=()=>step(-1);document
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--report", type=Path, default=Path("reports/plan-v93-revocation-regression.json")
+        "--report", type=Path, default=Path("reports/archive/plan-v93-revocation-regression.json")
     )
-    parser.add_argument("--out", type=Path, default=Path("reports/plan-v93-replay.html"))
+    parser.add_argument("--out", type=Path, default=Path("reports/archive/plan-v93-replay.html"))
     args = parser.parse_args()
     if args.out.suffix.lower() != ".html" or args.out.exists():
         parser.error("Choose a new HTML file.")

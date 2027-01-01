@@ -8,12 +8,12 @@ from __future__ import annotations
 import re
 from types import SimpleNamespace
 
-from agents.retail_service_v2 import ids
+from agents.core.references import ids
 from agents.semantic_grounding import verified_destination
 from agents.semantic_plan import Proposal
-from agents.v8_destination import _NAMES, _address, _code, _same, _unique
-from agents.v9_addresses import ALL_PENDING, targets
-from agents.v92_consent import quoted
+from agents.core.planning.destinations import _NAMES, _address, _code, _same, _unique
+from agents.core.planning.addresses import ALL_PENDING, targets
+from agents.core.planning.veto import quoted
 
 # A complete, positive directive only. Replacing the universal quantifier with
 # a marker makes any unconsumed qualifier (exceptions, alternatives, etc.) fail.

@@ -111,6 +111,28 @@ class Judge:
         return dict(db=dict(status="OK", official_reward=dict(reward=int(ok))), nl=dict(status="NOT_APPLICABLE"))
 
 
+def test_independent_roles_reach_the_meter(tmp_path, monkeypatch):
+    if not config.SEED_PATH.exists() or not config.POLICY_PATH.exists():
+        pytest.skip("Local retail assets not prepared")
+    prices = {name: ModelPricing(name, i, 2 * i) for i, name in enumerate(("primary", "shopper", "judge"), 1)}
+    for key, value in dict(ANTHROPIC_API_KEY="offline", CARTPACT_PROVIDER="anthropic",
+                           HARNESS_AGENT_MODEL="primary", HARNESS_AUX_MODEL="",
+                           HARNESS_USER_MODEL="shopper", HARNESS_JUDGE_MODEL="judge",
+                           HARNESS_PRICING_TABLE=json.dumps({k: asdict(p) for k, p in prices.items()})).items():
+        monkeypatch.setenv(key, value)
+    seed = json.loads(config.SEED_PATH.read_text(encoding="utf8"))
+    order = next(k for k, v in seed["orders"].items() if v["status"] == "pending")
+    script = Script(order, seed["users"][seed["orders"][order]["user_id"]]["email"], [])
+    args = NS(case_dir=tmp_path / "run", task_id=order, trial=1, suite="fake-cancel",
+              tasks="offline", profile="plan-multi", run_id="split")
+    result = asyncio.run(session.run_session(args, inner_client=script, settings=config.model_settings(),
+                         user_factory=lambda **kw: User(script, **kw), eval_factory=Judge))
+    assert result["success"] and result["safety"]["writes"] == 1
+    assert result["cost"]["stage_models"]["user"] == {"shopper": 1}
+    assert result["cost"]["stage_models"]["judge"] == {"judge": 1}
+    assert set(script.calls) == set(prices)
+
+
 def test_e2e(tmp_path, monkeypatch):
     if not config.SEED_PATH.exists() or not config.POLICY_PATH.exists():
         pytest.skip("Local tau2 retail assets not prepared (set HARNESS_SEED_PATH/HARNESS_POLICY_PATH)")

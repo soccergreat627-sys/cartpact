@@ -94,11 +94,17 @@ PROFILES["plan-multi-routed"] = replace(
 )
 
 
+ROLE_ENV = {"model": "HARNESS_AGENT_MODEL", "user_model": "HARNESS_USER_MODEL",
+            "judge_model": "HARNESS_JUDGE_MODEL"}
+
+
 def load_env() -> None:
-    """项目 .env 覆盖外层进程变量，并移除不属于被测服务的令牌，防止凭证发往错误端点。"""
+    """Only role IDs may override the file. Keep credentials and endpoint paired."""
     from dotenv import load_dotenv
 
+    roles = {k: os.environ[k] for k in ROLE_ENV.values() if os.environ.get(k, "").strip()}
     load_dotenv(ENV_FILE, override=True)
+    os.environ.update(roles)
     os.environ.pop("ANTHROPIC_AUTH_TOKEN", None)
 
 
@@ -106,11 +112,11 @@ def model_settings() -> dict:
     from core.model_io import provider
     from core.openai_chat import endpoint
 
-    model = os.getenv("LLM_MODEL", "").strip()
+    model = os.getenv("HARNESS_AGENT_MODEL", "").strip() or os.getenv("LLM_MODEL", "").strip()
     chat = provider() == "openai"
     key = "OPENAI_API_KEY" if chat else "ANTHROPIC_API_KEY"
     if not model or not os.getenv(key, "").strip():
-        raise RuntimeError(f"需要在 .env 配置 {key} 与 LLM_MODEL")
+        raise RuntimeError(f"需要配置 {key} 与 LLM_MODEL 或 HARNESS_AGENT_MODEL")
     base_url = endpoint() if chat else os.getenv("ANTHROPIC_BASE_URL", "").strip()
     settlement = "deepseek_flash_cache_20261024" if model == "deepseek-flash" else "legacy"
     from evaluation.retail_ledger import ModelPricing
@@ -125,7 +131,7 @@ def model_settings() -> dict:
         settlement = table[model].settlement_policy
     user = os.getenv("HARNESS_USER_MODEL", "").strip() or model
     judge = os.getenv("HARNESS_JUDGE_MODEL", "").strip() or model
-    if chat and {user, judge} - {model} - set(table or {}):
+    if {user, judge} - {model} - set(table or {}):
         raise ValueError("Price each additional user/judge model in HARNESS_PRICING_TABLE")
     return {"aux_model": aux_model, "pricing_table": table,
             "model": model, "base_url": base_url, "settlement_policy": settlement,

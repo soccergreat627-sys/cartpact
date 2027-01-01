@@ -81,8 +81,8 @@ def test_allowlisted_dashboard_and_default_cli(tmp_path, monkeypatch, names):
     assert low < report["summary"]["full90"]["success_per_planned"] < high
     assert "private_message" not in json.dumps(data)
     monkeypatch.chdir(tmp_path)
-    target = tmp_path / "reports"
-    target.mkdir()
+    target = tmp_path / "reports" / "archive"
+    target.mkdir(parents=True)
     (target / "plan-v9-full.json").write_text(json.dumps(report), encoding="utf8")
     assert v9_report.main([]) == 0
     html = (target / "plan-v9.html").read_text(encoding="utf8")

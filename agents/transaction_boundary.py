@@ -2,8 +2,7 @@
 from copy import copy
 import time
 
-from agents.retail_dispatch import TOOLS, approved_steps
-from agents.retail_tools import retail_tools
+from agents.core.retail import TOOLS, approved_steps, retail_tools
 from memory.retail_session import SessionBoard
 
 

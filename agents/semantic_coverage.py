@@ -8,10 +8,10 @@ from __future__ import annotations
 from collections import Counter
 import re
 
-from agents.retail_service_v2 import ids
-from agents.v10_intake import product_named
-from agents.v10_scope import parts
-from agents.v92_consent import non_request
+from agents.core.references import ids
+from agents.core.planning.intake import product_named
+from agents.core.planning.scope import parts
+from agents.core.planning.veto import non_request
 
 _RETURN = re.compile(r"\b(?:return(?:ing)?|send back)\b", re.I)
 _CHANGE = re.compile(r"\b(?:exchange|replace|modify|swap|change|switch|upgrade)\b", re.I)

@@ -6,7 +6,7 @@ import pytest
 
 from evaluation.harness import state_report as report
 
-REPORTS = Path(__file__).resolve().parents[1] / "reports"
+REPORTS = Path(__file__).resolve().parents[1] / "reports" / "archive"
 
 
 def test_reproducible_sanitized_dashboard():

@@ -21,7 +21,7 @@ from types import ModuleType
 
 LAB = Path(__file__).resolve().parents[2]
 FIXTURES = LAB / "evaluation/fixtures/v9_blind/final32"
-REPORT = LAB / "reports/plan-v94-blind.json"
+REPORT = LAB / "reports/archive/plan-v94-blind.json"
 COMMITS = {
     "v8": "841c7fd8f4086ed6afb9badc83f7af538f18c0e6",
     "v9": "fb4e39ed90115602b30757bc97aa3dff82e45e12",

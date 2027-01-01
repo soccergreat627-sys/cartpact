@@ -295,5 +295,5 @@ def parity(directory):
 
 
 if __name__ == "__main__":
-    directory = Path("reports")
+    directory = Path("reports/archive")
     (directory/"plan-flow.html").write_bytes(build(directory).encode("utf8"))

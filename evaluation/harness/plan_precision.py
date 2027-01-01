@@ -97,7 +97,7 @@ if __name__=="__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--runs",type=Path,required=True)
     p.add_argument("--tau",type=Path,required=True)
-    p.add_argument("--reports",type=Path,default=Path("reports"))
+    p.add_argument("--reports",type=Path,default=Path("reports/archive"))
     a = p.parse_args()
     data = audit(a.tau,a.runs,a.reports)
     (a.reports/"plan-precision.json").write_text(json.dumps(data,indent=2)+"\n",encoding="utf8")

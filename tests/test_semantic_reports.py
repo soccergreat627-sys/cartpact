@@ -5,7 +5,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORTS = ROOT / "reports" / "semantic"
+REPORTS = ROOT / "reports" / "archive" / "semantic"
 
 
 class Evidence(unittest.TestCase):

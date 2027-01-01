@@ -8,16 +8,17 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import re
 
-from agents.retail_service_v2 import ids
-from agents.v9_addresses import ALL_PENDING
-from agents.v10_destination import COPY
-from agents.v10_intake import product_named
-from agents.v10_plan import PROFILE_EDIT, PROFILE_SOURCE
-from agents.v10_scope import parts
+from agents.core.references import ids
+from agents.core.planning.addresses import ALL_PENDING
+from agents.core.planning.address_source import COPY
+from agents.core.planning.intake import product_named
+from agents.core.planning.agenda import PROFILE_EDIT, PROFILE_SOURCE
+from agents.core.planning.scope import parts
 
 
 _ADDRESS = re.compile(r"\b(?:address(?:es)?|ship(?:ping)?|deliver(?:y)?|redirect|reroute)\b|地址|寄到|送到", re.I)
 _PROFILE = re.compile(r"\b(?:profile|default|account|registered|future orders?)\b|默认|账户|账号|个人资料", re.I)
+PROFILE_ORIGIN = re.compile(r"\bfrom (?:my |the )?(?:profile|account)\b", re.I)
 _ORDER = re.compile(r"\b(?:orders?|shipments?|packages?|pending)\b|订单|这单", re.I)
 _SOURCE = re.compile(r"\b(?:from|to match|same as) (?:my |the )?(?:order )?#?W\d{5,12}\b", re.I)
 _REVISION = re.compile(r"\b(?:actually|instead|correction|only|just)\b|改为|只改", re.I)
@@ -65,7 +66,7 @@ def _scope(messages, orders):
             current.address_only = True
             target = _SOURCE.sub("", COPY.sub("", text))
             current.sources.update(set(ids(text)) - set(ids(target)))
-            target = PROFILE_SOURCE.sub("", target)
+            target = PROFILE_ORIGIN.sub("", PROFILE_SOURCE.sub("", target))
             target = re.sub(r"(?:改为|寄到|送到|使用)(?:我的)?默认地址", "", target)
             profile = bool(PROFILE_EDIT.search(text) or _PROFILE.search(target))
             target = re.sub(r"\bfuture orders?\b", "", target, flags=re.I)

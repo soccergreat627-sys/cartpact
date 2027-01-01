@@ -4,9 +4,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 import re
 
-from agents.retail_service_v2 import ids
-from agents.v7_scope import resolve_conflict
-from agents.v92_consent import non_request, quoted
+from agents.core.references import ids
+from agents.core.planning.conflicts import resolve_conflict
+from agents.core.planning.veto import non_request, quoted
 
 
 @dataclass(frozen=True)

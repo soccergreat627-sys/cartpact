@@ -1,6 +1,6 @@
 """Order discovery for English conversations, isolated from execution.
 
-Use the V10 catalogue, evidence compiler and dialogue policy to fill in drafts.
+Use the shared catalogue, evidence compiler and dialogue policy to fill in drafts.
 Only the semantic Worklist owns a ticket's lifecycle and operation ID. The
 planner can return one proposed preview, a question, or an informational reply.
 """
@@ -10,7 +10,7 @@ from collections import Counter
 from dataclasses import asdict, dataclass
 import re
 
-from agents.retail_service_v2 import ids
+from agents.core.references import ids
 from agents.semantic_address_scope import address_scope, address_target
 from agents.semantic_compile import Ask, verify_candidate
 from agents.semantic_coverage import complete_return, item_gap
@@ -19,18 +19,18 @@ from agents.semantic_parameters import (
     saved_address_question,
 )
 from agents.semantic_queue import Ticket
-from agents.v7_slots import Need
-from agents.v8_controller import evidence
-from agents.v8_resolver import keyword
-from agents.v8_semantics import World
-from agents.v9_plan import Request, revise, supports
-from agents.v91_scope import explicit_set
-from agents.v92_consent import non_request, quoted
-from agents.v10_controller import Conversation, inventory, topics, agenda_note, payment_scope
-from agents.v10_intake import offered
-from agents.v10_plan import Agenda, EXPLICIT_PAYMENT, SCOPE, explicit_change
-from agents.v10_revision import before
-from agents.v10_scope import candidates, parts
+from agents.core.planning.slots import Need
+from agents.core.dialogue import evidence
+from agents.core.planning.resolver import keyword
+from agents.core.planning.world import World
+from agents.core.planning.ledger import Request, revise, supports
+from agents.core.planning.selection import explicit_set
+from agents.core.planning.veto import non_request, quoted
+from agents.core.catalogue_planner import CataloguePlanner, inventory, topics, agenda_note, payment_scope
+from agents.core.planning.intake import offered
+from agents.core.planning.agenda import Agenda, EXPLICIT_PAYMENT, SCOPE, explicit_change
+from agents.core.planning.revision import before
+from agents.core.planning.scope import candidates, parts
 
 
 def discovery_request(message):
@@ -54,6 +54,40 @@ class Decision:
     text: str = ""
     key: str = ""
     args: dict | None = None
+
+
+REVIEW = """
+The pending review is about the list of purchased items, never approval to transact.
+If the latest customer turn unambiguously says the displayed item list is complete
+without adjustments, conditions or new requests, return goals:[] and add
+"item_review":{"key":"<ticket key>","items":["<purchased handle>",...],
+"quote":"<exact full latest customer message>"}.
+Otherwise omit item_review and report changes normally."""
+
+
+def reviewed_basket(plan, world, answer, message):
+    """A scope answer can only acknowledge a previously requested, unchanged item set."""
+    review = answer.get("item_review")
+    if (plan.slot != "review" or not isinstance(review, dict) or answer.get("goals") != []
+            or set(review) != {"key", "items", "quote"} or review["quote"] != message
+            or not message.strip() or non_request(message)):
+        return None
+    task = next((t for t in plan.active() if t.key == plan.focus == review["key"]), None)
+    if (not task or task.state != "open" or task.operation or not task.items
+            or task.action not in {"modify_items", "exchange"} or task.order not in world.orders
+            or set(ids(message)) - {task.order}):
+        return None
+    refs = review["items"]
+    if (not isinstance(refs, list) or not all(isinstance(r, str) for r in refs)
+            or len(refs) != len(set(refs)) or not set(refs) <= world.items.keys()
+            or Counter(world.item_id(r, task.order) for r in refs) != Counter(task.items)):
+        return None
+    # Never discard a competing purchase or overwrite an edit made during planning.
+    mentioned = candidates(world, message)
+    if (set(mentioned) - {task.order}
+            or Counter(r["item_id"] for r in mentioned.get(task.order, [])) - Counter(task.items)):
+        return None
+    return task
 
 
 def restore(work):
@@ -188,7 +222,7 @@ def scoped_expansion(plan, world, message):
     return explicit_set(plan, world, message)
 
 
-class CandidatePlanner(Conversation):
+class CandidatePlanner(CataloguePlanner):
     """Reuse read and planning steps. No legacy pending operations or consent."""
     address_source = staticmethod(draft_address)
     expand_set = staticmethod(scoped_expansion)
@@ -218,14 +252,17 @@ class CandidatePlanner(Conversation):
         return Decision("handoff")
 
     async def ask(self, system, payload, limit=460):
-        if system == self.intent_system and ("address_cities" in payload or self.plan.slot == "address"):
-            system += PARAMETERS
-            limit = max(limit, 900)
+        if system == self.intent_system:
+            if "address_cities" in payload or self.plan.slot == "address":
+                system += PARAMETERS
+                limit = max(limit, 900)
+            if self.plan.slot == "review":
+                system += REVIEW
         return await super().ask(system, payload, limit)
 
     async def decide(self, user, history, previous):
         message = self.req.message
-        if not self.req.retail_pending and not self.req.v7_invalidated:
+        if not self.req.retail_pending and not self.req.invalidated_ops:
             if keep_preflight(self.plan, message):
                 self.record(message, history)
                 self.audit["kept_shipping"] = True
@@ -290,7 +327,15 @@ class CandidatePlanner(Conversation):
         return Decision(path, text)
 
     def stage_preview(self, t, result):
-        return Decision("candidate", key=t.key, args=result)
+        # No model output, price estimate, choice list or yes/no question from
+        # a sibling may be confused with the confirmation of this operation.
+        issue = next((q for q in self.deferred if q["order"] != t.order), None)
+        reminder = self.host.question_for(issue) if issue else ""
+        return Decision("candidate", text=reminder, key=t.key, args=result)
+
+    async def dispatch(self, user):
+        self.deferred = []
+        return await super().dispatch(user)
 
     async def plan_turn(self, history, message):
         answer = await super().plan_turn(history, message)
@@ -305,9 +350,27 @@ class CandidatePlanner(Conversation):
                 t.action, t.order, t.address = "modify_address", target, {}
                 self.audit["shipping_rebound"] = True
         hydrate(p, self.world, answer, message, self.audit)
+        if self.asked == "review" and not self.req.invalidated_ops:
+            task = reviewed_basket(p, self.world, answer, message)
+            if task and any(b.key == task.key and b.source == task.source and b.items == tuple(task.items)
+                            for b in self.baskets):
+                task.reviewed_items = task.items.copy()
+                self.audit["reviewed"] = True
         return answer
 
     async def prepare(self, t, user):
+        result = await self.prepare_candidate(t, user)
+        if isinstance(result, Need):
+            if result.field == "review":
+                self.audit["review_requested"] = True
+                if self.asked == "review":
+                    result = Need("review", result.question + "\nReply with just 'Yes' if the list is "
+                                  "complete, or name the items to change. This only checks the list.")
+            slot = {"review": "items", "options": "items", "different": "items"}.get(result.field, result.field)
+            self.deferred.append(dict(order=t.order, action=t.action, slot=slot))
+        return result
+
+    async def prepare_candidate(self, t, user):
         messages = evidence_lines(self.plan, t)
         orders = self.world.orders
         if t.destination.startswith("scope:"):

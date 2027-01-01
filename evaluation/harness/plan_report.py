@@ -568,8 +568,8 @@ def build(reports: Path) -> str:
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--reports", type=Path, default=Path("reports"))
-    parser.add_argument("--out", type=Path, default=Path("reports/plan-report.html"))
+    parser.add_argument("--reports", type=Path, default=Path("reports/archive"))
+    parser.add_argument("--out", type=Path, default=Path("reports/archive/plan-report.html"))
     args = parser.parse_args(argv)
     if args.out.suffix.lower() != ".html" or args.out.is_symlink():
         parser.error("请指定独立的 .html 输出文件")

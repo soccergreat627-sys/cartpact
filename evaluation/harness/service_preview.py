@@ -7,7 +7,7 @@ import time
 
 from evaluation.harness import service_report, service_walkthrough
 
-ROOT = Path(__file__).resolve().parents[2] / "reports"
+ROOT = Path(__file__).resolve().parents[2] / "reports" / "archive"
 
 
 def preview_data(root):

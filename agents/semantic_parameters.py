@@ -10,15 +10,16 @@ import re
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from agents.retail_service_v2 import ids
+from agents.core.references import ids
+from agents.semantic_address_scope import PROFILE_ORIGIN
 from agents.semantic_plan import Address
-from agents.v8_destination import _address, _city, _code, _same, _unique, _UNSAFE, _STREET, _NAMES
-from agents.v8_resolver import named
-from agents.v8_semantics import proposals
-from agents.v9_addresses import ADDRESS, COMPACT, compact_destination
-from agents.v9_plan import revise
-from agents.v92_consent import quoted
-from agents.v10_destination import COPY, entries, location, resolve
+from agents.core.planning.destinations import _address, _city, _code, _same, _unique, _UNSAFE, _STREET, _NAMES
+from agents.core.planning.resolver import named
+from agents.core.planning.world import proposals
+from agents.core.planning.addresses import ADDRESS, COMPACT, compact_destination
+from agents.core.planning.ledger import revise
+from agents.core.planning.veto import quoted
+from agents.core.planning.address_source import COPY, entries, location, resolve
 
 PARAMETERS = """
 For an address goal, also supply "destination":{"turn":3,"address":{"address1":"...","address2":"","city":"...","state":"...","zip":"..."}} for a literal address, or "destination":{"turn":3,"copy_from":"B"} for an explicitly requested copy from B. Use the customer_turns key where the NEW destination was given, even if different from source. Never invent fields or copy the current address from an agent statement. Omit destination if unknown. A request to keep an address/payment unchanged is NOT a goal.
@@ -78,7 +79,65 @@ def saved_address_question(world, text, target):
             ". Name the source order or profile without repeating the ZIP, or provide a different full address.")
 
 
+def _excluded_scope(clause):
+    """A standalone exclusion can narrow scope, never supply an address."""
+    words = set(clause.casefold().replace("’", "'").replace(",", " ").split())
+    if not words & {"profile", "account"} and not {"other", "orders"} <= words:
+        return False
+    if "orders" in words and "other" not in words:
+        return False
+    if not re.search(r"\b(?:don't|do not|no need)\b", clause, re.I):
+        return False
+    return words <= {
+        "i", "my", "the", "any", "to", "at", "time", "this", "now", "please", "and", "or",
+        "don't", "do", "not", "no", "need", "want", "make", "changes", "change", "update", "modify",
+        "profile", "account", "other", "pending", "orders",
+    }
+
+
+def _profile_destination(world, text, target):
+    """Check a directed copy. Match each optional location to its own snapshot."""
+    if not target or quoted(text) or ids(text) != (target,):
+        return None
+    current, profile = _target(world, target), _target(world, "")
+    if not current or not profile or _same(current, profile):
+        return None
+    clauses = [s.strip() for s in re.split(r"[.!?;]+", text.casefold().replace("’", "'")) if s.strip()]
+    if not clauses or not PROFILE_ORIGIN.search(clauses[0]):
+        return None
+    # An explicit exclusion of other orders or of the profile cannot expand
+    # the scope. A correction, a condition, or a reference to this order can.
+    if not all(_excluded_scope(clause) for clause in clauses[1:]):
+        return None
+    instruction = clauses[0]
+    if _UNSAFE.search(instruction) or _VETO.search(instruction) or "address" not in instruction.split():
+        return None
+    parts = PROFILE_ORIGIN.split(instruction)
+    if len(parts) != 2 or not re.search(r"\b(?:use|copy)\b", parts[0]):
+        return None
+    # A source or old-address qualifier must be a complete known label.
+    # Strip syntax and the exact target handle, never arbitrary user values.
+    def matches(fragment, address, syntax):
+        fragment = fragment.replace(target.casefold(), " ")
+        words = fragment.replace(",", " ").split()
+        label = " ".join(w for w in words if w not in syntax)
+        city = address["city"].casefold()
+        state = address["state"].casefold()
+        return label in ("", city, city + " " + state)
+
+    shared = {"order", "for", "the", "my", "shipping", "delivery", "address"}
+    if (not matches(parts[0], profile, shared | {"use", "copy", "please", "i", "would", "like", "to"})
+            or not matches(parts[1], current, shared | {"to", "replace", "current"})):
+        return None
+    if (parts[1].strip() and "replace" not in parts[1].split()
+            and not re.fullmatch(r"\s*for (?:order )?#?w\d+\s*", parts[1])):
+        return None
+    return dict(profile)
+
+
 def saved_destination(world, text, target):
+    if PROFILE_ORIGIN.search(text):
+        return _profile_destination(world, text, target)
     current = _target(world, target)
     source = entries(world)
     text = re.sub(r"(?<=[.!?])\s+(?:There are|I (?:have|need)) no other (?:pending )?"
@@ -242,7 +301,16 @@ def hydrate(plan, world, answer, message, audit):
     now = len(plan.evidence)
     if not now or quoted(message) or set(ids(message)) - world.orders.keys():
         return
+    # The catalogue may propose a profile edit from the noun in an exclusion.
+    # Retire only a newly inferred draft with no positive profile evidence.
+    profile = [s.strip() for s in re.split(r"[.!?;]+", message.casefold().replace("’", "'"))
+               if re.search(r"\b(?:profile|account)\b", s)]
     for t in plan.active():
+        if t.action == "modify_user_address" and t.source == now and not t.operation and profile:
+            if all(_excluded_scope(re.sub(r"\b(profile|account) address\b", r"\1", s)) for s in profile):
+                t.state, t.changed = "revised", now
+                audit["profile_excluded"] = True
+                continue
         if sku := item_choice(world, t, answer, message):
             t.items = t.item_answer = [sku]
             t.link(now, message)
@@ -267,7 +335,7 @@ def hydrate(plan, world, answer, message, audit):
         else:
             found = saved_destination(world, message, t.order)
         if found and not _same(found, current):
-            origin = "copy" if COPY.search(message) else "bound"
+            origin = "copy" if COPY.search(message) or PROFILE_ORIGIN.search(message) else "bound"
             t.address, t.destination = found, f"{origin}:{source or now}"
             t.link(now, message)
 
@@ -281,7 +349,7 @@ def draft_address(world, task, lines):
     if current and task.destination.startswith("bound:") and _address(task.address):
         if not _same(task.address, current):
             return dict(task.address)
-    if lines and COPY.search(lines[-1]):
+    if lines and (COPY.search(lines[-1]) or PROFILE_ORIGIN.search(lines[-1])):
         return saved_destination(world, lines[-1], task.order)
     if current and lines:
         message = lines[-1]

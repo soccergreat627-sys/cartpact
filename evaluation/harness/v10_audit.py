@@ -25,7 +25,7 @@ from .service_report import file_at
 
 REPO = Path(__file__).resolve().parents[2]
 DATA = REPO / "evaluation/data/tau_retail/upstream_data/tau2/domains/retail"
-ANCHOR = REPO / "reports/plan-v8-full.json"
+ANCHOR = REPO / "reports/archive/plan-v8-full.json"
 # Digest of only sorted [task,number of write actions] pairs from the historical report.
 SPLIT_SHA256 = "35bff913867121bd3fe3b86fe544256795e1e0b9f6dbe6d8532774604eeae4a4"
 FOCUS_SHA256 = "128ebe9a0d9f7f5a977d4169991da5a86bef0e9a21da24eab88d6f407f1b657b"

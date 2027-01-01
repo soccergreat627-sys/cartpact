@@ -39,7 +39,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--runs", type=Path, required=True)
     p.add_argument("--tasks", type=Path, required=True)
-    p.add_argument("--reports", type=Path, default=Path("reports"))
+    p.add_argument("--reports", type=Path, default=Path("reports/archive"))
     args = p.parse_args()
     raw = args.tasks.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()

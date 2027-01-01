@@ -134,8 +134,8 @@ def render(report):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--report", type=Path, default=Path("reports/plan-v9-full.json"))
-    parser.add_argument("--out", type=Path, default=Path("reports/plan-v9.html"))
+    parser.add_argument("--report", type=Path, default=Path("reports/archive/plan-v9-full.json"))
+    parser.add_argument("--out", type=Path, default=Path("reports/archive/plan-v9.html"))
     args = parser.parse_args(argv)
     if args.out.suffix.lower() != ".html" or args.out.exists():
         parser.error("Choose a new HTML path")

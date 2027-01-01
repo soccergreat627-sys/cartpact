@@ -13,7 +13,7 @@ from pydantic import (BaseModel, ConfigDict, Field, PrivateAttr, StringConstrain
 
 from core.llm_utils import extract_text_content
 from core.model_io import InvalidObject as ShapeError, decode_object, json_options, unique_fields
-from agents.v10_scope import parts
+from agents.core.planning.scope import parts
 
 Token = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=128)]
 Action = Literal["cancel", "return", "exchange", "modify_items", "modify_address",

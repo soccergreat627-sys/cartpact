@@ -1,0 +1,1 @@
+"""Shared catalogue helpers."""

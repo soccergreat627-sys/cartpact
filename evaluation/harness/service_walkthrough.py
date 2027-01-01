@@ -261,7 +261,7 @@ def render(rows, lanes, scoped=()):
 def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("--runs", type=Path, required=True)
-    cli.add_argument("--reports", type=Path, default=Path("reports"))
+    cli.add_argument("--reports", type=Path, default=Path("reports/archive"))
     args = cli.parse_args()
     rows = collect(args.runs, args.reports / "retail-outcomes.json")
     output = args.reports / "service-walkthrough"

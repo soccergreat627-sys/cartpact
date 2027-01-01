@@ -213,12 +213,14 @@ class Request:
     invalidated_ops: List[Dict[str, Any]] = field(default_factory=list)
     next_question: str = ""
     semantic_consent: Optional[Any] = None
+    verified_note: str = ""
 
     v7_enabled = _deprecated_tx_alias("tx_enabled")
     v7_audit = _deprecated_tx_alias("tx_audit")
     v7_decisions = _deprecated_tx_alias("consent_decisions")
     v7_invalidated = _deprecated_tx_alias("invalidated_ops")
     v7_next_question = _deprecated_tx_alias("next_question")
+    v8_verified_note = _deprecated_tx_alias("verified_note")
 
 
 @dataclass

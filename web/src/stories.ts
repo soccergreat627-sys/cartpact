@@ -45,7 +45,7 @@ export interface Story {
   links: { label: string; href: string }[];
 }
 
-// route、slot、active 及本轮事件对应 reports/plan-v10-traces.json 的五列。
+// route、slot、active 及本轮事件对应 reports/archive/plan-v10-traces.json 的五列。
 // 同一轮可能先写入上一笔，再展示下一笔。focus 只用于标记该轮的重点。
 function step(
   turn: number,
@@ -72,7 +72,7 @@ function step(
   };
 }
 
-const reports = "https://github.com/soccergreat627-sys/cartpact/blob/main/reports";
+const reports = "https://github.com/soccergreat627-sys/cartpact/blob/main/reports/archive";
 
 function evidence(id: number, line: number) {
   return [

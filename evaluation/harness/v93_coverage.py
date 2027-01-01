@@ -23,7 +23,7 @@ from .session import is_write_event
 
 
 DEFAULT = ("full82", "full90", "full93")
-OUTPUT = Path("reports/plan-v93-coverage.json")
+OUTPUT = Path("reports/archive/plan-v93-coverage.json")
 PARTITION = ("reference_error", "not_bound", "only_subcent_eligible", "db_pass_nl_fail",
              "mixed", "absent_target_cue", "named_with_trace_signal", "named_only", "unknown")
 FLAGS = ("not_bound", "reference_error", "aborted", "db_pass_nl_fail", "only_subcent_eligible",

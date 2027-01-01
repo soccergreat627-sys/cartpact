@@ -1205,7 +1205,7 @@ class RetailStore:
                           "response_guard": {key: response_guard[key] for key in (
                               "recovery_signature", "recovery_count", "no_progress_signature", "no_progress_count",
                               "receipt_questions", "service_path", "reason_targets", "return_scope",
-                              "preview_repeated", "item_question",
+                              "preview_repeated", "item_question", "identity_progress",
                               "payment_secret_blocked", "unsupported_completion_blocked",
                               "unverified_preview_blocked", "unsupported_promise_blocked",
                               "livelock_phase", "livelock_reason", "livelock_fp",

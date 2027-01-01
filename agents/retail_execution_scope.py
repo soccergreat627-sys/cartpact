@@ -317,7 +317,7 @@ def select_commits(message, previous, displayed, decisions, *, board=None) -> li
     normalized = _normalize(message)
     wanted = set(_scope(normalized, previous, displayed))
     if not wanted and feature_enabled("V9") and len(approved) == len(displayed) == 1:
-        from agents.v92_consent import restated_scope
+        from agents.core.planning.veto import restated_scope
         single = restated_scope(message, raw_previous, displayed)
         if single in approved:
             wanted = set(_scope("yes please proceed", previous, displayed))

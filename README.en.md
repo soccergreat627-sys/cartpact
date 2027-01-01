@@ -2,7 +2,7 @@
 
 [中文](README.md) | [English](README.en.md)
 
-![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 3,923 passed](https://img.shields.io/badge/Tests-3%2C923%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/console/) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 4,034 passed](https://img.shields.io/badge/Tests-4%2C034%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/console/) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
 
 CartPact tracks requests across orders and turns, schedules changes before an order locks, and reconciles each authorized write with its receipt.
 
@@ -13,11 +13,11 @@ CartPact tracks requests across orders and turns, schedules changes before an or
 - **Order dependencies** improved from **0/6 to 4/6** scripted cases with semantic planning and dependency scheduling.
 - **Matched actions** rose from **33/116 to 60/116** on historical τ² Retail multi-action tasks, comparing V9.4 with V10.2 under cents accounting.
 - **Transaction controls** separate preview and commit, verify each authorization, reconcile receipts and persist handoffs.
-- **3,923 local regression tests passed.** One test was skipped because the legacy confirmation archive was unavailable. Run `python demo.py --task 30` offline or explore the [interactive replay](https://soccergreat627-sys.github.io/cartpact/console/) without an API key.
+- **4,034 local regression tests passed.** One test was skipped because the legacy confirmation archive was unavailable. Run `python demo.py --task 30` offline or explore the [interactive replay](https://soccergreat627-sys.github.io/cartpact/console/) without an API key.
 
 [![CartPact multi-order case comparison](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
 
-## V10 and semantic planning
+## Historical V10 and semantic planning results
 
 | Metric | V10 | Semantic, round 4 |
 | --- | ---: | ---: |
@@ -32,54 +32,35 @@ CartPact tracks requests across orders and turns, schedules changes before an or
 
 The worklist and scheduler helped with order dependencies, but strict schemas and literal confirmation commands may amplify variability in GLM-4-FlashX responses. V10.2 matched more actions on the same 20 historical free-dialogue tasks, so the pinned GLM defaults to V10 and `CARTPACT_PROFILE=semantic` remains experimental.
 
-## Base runtime architecture
+## How a request reaches the store
 
 ```mermaid
 flowchart TD
-    Client[HTTP API / CLI] --> Service[Shared retail service]
-    Service --> Graph[LangGraph state graph<br/>SQLite checkpoints]
-    Graph --> Route[Rules + structured intent<br/>optional semantic gate]
-    Route --> Host[On-demand role dispatch]
-    Host --> General[General]
-    Host --> Technical[Technical]
-    Host --> Billing[Billing]
-    Host --> Escalation[Escalation]
-    General & Technical & Billing & Escalation --> Loop[Hook-based agent loop<br/>skills · checklist · trace spans]
-    Loop --> Tools[stdio MCP tool boundary]
-    Tools --> Store[(SQLite store<br/>identity · pending details<br/>transactions · events)]
-    Loop --> Guard[Pre-publish check<br/>response guard]
-    Guard --> Service
-    Tools -. optional .-> RAG[ChromaDB Dense + BM25<br/>RRF · Qwen reranker]
-    Service -. optional .-> Memory[Redis working memory<br/>ChromaDB long-term memory]
+    Input[Customer turn] --> Service[Retail service]
+    Service --> Profile{CARTPACT_PROFILE}
+    Profile -->|semantic| Planner[Semantic controller and worklist]
+    Profile -->|v10| Baseline[Legacy transaction controller]
+    Profile -->|classic| Graph[Role graph or agent loop]
+    Domain[agents/core<br/>Identity, catalogue and planning] --> Planner
+    Domain --> Baseline
+    Planner --> Schedule[Dependency checks and draft selection]
+    Schedule --> Boundary[TransactionBoundary]
+    Baseline --> Boundary
+    Graph --> Tools[Retail tools]
+    Tools --> Store
+    Boundary --> Store[(SQLite store)]
+    Store --> Preview[Display one preview]
+    Preview --> Decision{Next customer turn}
+    Decision -->|Correction or new request| Service
+    Decision -->|Separate authorization| Verify[Check owner, operation ID, arguments and version]
+    Verify --> Commit[Commit once and reconcile the receipt]
 ```
 
-The graph advances the workflow; the store owns business authorization.
+The [semantic controller](agents/semantic_controller.py) tracks progress through verified facts and the state of each request. A missing field on another order can trigger a targeted question alongside a ready preview. Conflicting changes to the same order still block execution. In particular, address and payment changes must be handled before an item change locks the order.
 
-### How a write is carried out
+The [consent check](agents/semantic_consent.py) accepts explicit commands for one visible preview. Other replies require evidence that the customer agrees to the displayed terms. A correction, new request or condition cannot authorize that operation in the same turn. The [transaction boundary](agents/transaction_boundary.py) matches each write to a waiting task and checks its receipt. A persisted handoff stops further processing.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor C as Customer
-    participant A as Agent (primary role)
-    participant M as MCP tools
-    participant S as SQLite store
-    C->>A: I want to return a delivered item
-    A->>C: Please verify: email, or name + zip code
-    C->>A: Identity details
-    A->>M: find user / read owned orders
-    A->>M: return_delivered_order_items(...)
-    M->>S: prepare pending details + fingerprint
-    S-->>A: pending details (not executed)
-    A->>C: Order, items, refund amount, destination — confirm?
-    Note over C,A: Turn ends, checkpoint persisted (survives restart)
-    C->>A: Yes, go ahead
-    A->>A: classify confirmation on the real message
-    A->>M: identical call
-    M->>S: check shown · same args · fingerprint · single use
-    S-->>A: executed + business event
-    A->>C: Return requested (no claim that money has arrived)
-```
+The `classic` profile uses the existing agent loop or graph. Its optional retrieval and memory components can inform a response. Only the retail store can commit a transaction.
 
 <details>
 <summary><b>Components and their boundaries</b></summary>
@@ -102,12 +83,20 @@ sequenceDiagram
 
 </details>
 
-## 🚀 Quick start
+## Quick start
+
+Run a recorded case in a checkout with Python 3.12. This command uses the standard library and needs no API key.
+
+```powershell
+python demo.py --task 30
+```
+
+The following steps set up live chat.
 
 ### Requirements
 
 - Windows, Python 3.12 and [uv](https://docs.astral.sh/uv/) (other platforms have not been validated equally)
-- An Anthropic Messages-compatible model endpoint and your own API key
+- An Anthropic Messages or OpenAI Chat Completions compatible endpoint and your own API key
 
 The lightweight business mode below needs **no** Redis, ChromaDB or local models.
 
@@ -134,7 +123,7 @@ Files go to `data/retail-assets/` (ignored by Git).
 
 ### 3. Configure the model and budget
 
-Edit `.env`:
+For Anthropic Messages, edit `.env` as shown below.
 
 ```dotenv
 ANTHROPIC_API_KEY=your-own-key
@@ -145,7 +134,9 @@ RETAIL_OUTPUT_CNY_PER_MTOK=current-output-price
 RETAIL_BUDGET_CNY=1
 ```
 
-Prices are CNY per million tokens and must match your provider; startup rejects missing or invalid rates. The built-in ledger reserves an upper bound per request and stops at the budget — it is not a provider invoice.
+Enter the provider rates in CNY per million tokens. The ledger reserves an upper bound per request and stops at the budget. Use the provider invoice for actual charges.
+
+For Chat Completions, use `CARTPACT_PROVIDER=openai`, `OPENAI_API_KEY` and a trusted `OPENAI_BASE_URL` without the `/chat/completions` suffix. Keep `LLM_MODEL` and the budget settings. Set `CARTPACT_JSON_MODE=off` for endpoints without JSON mode. See [.env.example](.env.example).
 
 ### 4. Run
 
@@ -245,42 +236,77 @@ Download [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B
 
 </details>
 
-## 🧪 Reproducing the evaluation
+## Reproducing the evaluation
 
-[Archived V9.1–V9.3 regression reports](reports/archive/README.md)
+### What the measurements cover
 
-The table above records round four with FlashX. The [follow-up evaluation](reports/semantic-rebuild.md) compared both builds on the same 20 tasks with GLM-4.7 as the agent and FlashX as the user and judge. Task passes rose from **2/20** to **3/20**, and matched actions from **22/51** to **29/51**. The task-level difference was not statistically significant. Read the controller from `response_guard.tx_audit.path`. The deprecated `v7` alias remains available.
+The table above records round four with FlashX. A [later comparison](reports/semantic-rebuild.md) held the agent at GLM-4.7 and used FlashX for the simulated customer and judge. On the same 20 tasks, passes rose from **2/20** to **3/20** and matched actions from **22/51** to **29/51**. The task-level difference was not statistically significant.
 
-For Chat Completions, set `CARTPACT_PROVIDER=openai`, `OPENAI_BASE_URL`, `OPENAI_API_KEY` and an exact deployment ID in `LLM_MODEL` as shown in [.env.example](.env.example). Use a trusted API root without `/chat/completions`. Set `CARTPACT_JSON_MODE=off` if the endpoint lacks JSON mode. Run `python -m evaluation.harness.run --profile plan-multi --suite <suite> --run-id <new-id>` with a distinct run ID per model and controller. Configure actual rates in `HARNESS_PRICING_TABLE`.
+Both experiments predate the current changes to progress tracking, preview selection and consent. Offline regression tests cover those changes. A new free-dialogue run is required to measure their effect on pass rates. See the [historical archive](reports/archive/README.md) for earlier scripts, results and replay data.
+
+### Offline checks
 
 ```powershell
-# Offline tests: no datasets, no real models, no network
 uv run --locked python -m pytest tests -q
+python demo.py --task 30
 ```
 
-The harness in `evaluation/harness/` builds the system under test from the production runtime and reuses the official τ² user simulator and DB/NL scoring. Each session runs in its own subprocess with its own database, checkpoint and ledger; re-running a `run-id` only fills in missing sessions.
+Some integration tests require local τ² assets or optional browser fixtures. The [fixed-script benchmark](evaluation/harness/semantic_bench.py) supplies the customer turns and checks outcomes programmatically. It never calls a simulator or language judge. For its online arms, `--service-model` takes precedence over `HARNESS_AGENT_MODEL`, which falls back to the historical FlashX model. The benchmark only accepts supported model IDs.
 
-1. Create a separate τ environment: `uv venv .venv-tau --python 3.12`, then install `tau2` from `git+https://github.com/sierra-research/tau2-bench@fc0055dc4e0a316c3f83133267fbd6faaa770992`.
-2. Point `HARNESS_TAU_DATA` at a directory containing `tau2/domains/retail/{db.json,policy.md,tasks.json}`.
-3. Put model credentials in `.env`.
+### Free-dialogue runs with separate models
+
+The [τ² harness](evaluation/harness/run.py) starts a separate process, database, checkpoint and usage ledger for each session. Install the [pinned τ² version](https://github.com/sierra-research/tau2-bench/tree/fc0055dc4e0a316c3f83133267fbd6faaa770992) in a dedicated environment. In the shell, set `HARNESS_TAU_PYTHON` to its Python executable and `HARNESS_TAU_DATA` to the directory containing `tau2/domains/retail/{db.json,policy.md,tasks.json}`. The live sandbox download alone does not supply the task suite.
+
+| Role | Setting | Fallback |
+| --- | --- | --- |
+| Retail agent | `HARNESS_AGENT_MODEL` | `LLM_MODEL` |
+| Simulated customer | `HARNESS_USER_MODEL` | Selected agent |
+| Language judge | `HARNESS_JUDGE_MODEL` | Selected agent |
+
+All three roles share the same provider endpoint and credentials. Shell values for these three model settings override their entries in `.env`. When using multiple models, include every distinct deployment ID in `HARNESS_PRICING_TABLE`. Replace the example names and rates below with your own provider's IDs and prices in CNY per million tokens.
+
+```dotenv
+CARTPACT_PROFILE=semantic
+HARNESS_AGENT_MODEL=agent-id
+HARNESS_USER_MODEL=user-id
+HARNESS_JUDGE_MODEL=judge-id
+HARNESS_PRICING_TABLE='{"agent-id":{"input_cny_per_mtok":2,"output_cny_per_mtok":8},"user-id":{"input_cny_per_mtok":1,"output_cny_per_mtok":4},"judge-id":{"input_cny_per_mtok":2,"output_cny_per_mtok":8}}'
+```
+
+Use `CARTPACT_PROFILE` to select `semantic`, `v10` or `classic`. The CLI option `--profile plan-multi` selects the harness setup. Check the active transaction controller in `response_guard.tx_audit.path`.
+
+Validate the plan first in the activated project environment. This step requires the dataset, model credentials and price configuration. It writes a plan without calling a model.
 
 ```powershell
-# 14 in-scope tasks × 3 trials, global budget CNY 5
-uv run python -m evaluation.harness.run --suite tau-core --trials 3 --run-id my-run --budget-cny 5
+python -m evaluation.harness.run --suite tau-base --profile plan-multi --only 30 --trials 1 --concurrency 1 --budget-cny 1 --run-id role-smoke-01 --plan-only
 ```
 
-Real model calls cost money — always set a budget and run a small pilot first. See the [evaluation guide (Chinese)](evaluation/README.md) for suites, paired comparison, judge calibration and the offline aggregator.
+Remove `--plan-only` to run the case. This command uses paid model calls.
+
+```powershell
+python -m evaluation.harness.run --suite tau-base --profile plan-multi --only 30 --trials 1 --concurrency 1 --budget-cny 1 --run-id role-smoke-01
+```
+
+Task 30 has no natural-language assertions. To exercise the judge, choose `--only 28` and a fresh `--run-id`. Reusing a run ID resumes missing sessions. Choose a new ID whenever the models, controller or task list change. See the [evaluation guide](evaluation/README.md) for more suites and the offline aggregator.
 
 ## 📂 Project layout
 
 ```text
 api/          FastAPI app, CLI entry and SSE web console
-agents/       Roles, hook loop, LangGraph workflow, confirmation, guard, checklist, routing, livelock & scope guards
+agents/
+  core/       Shared identity checks, catalogue, references, read operations and planning
+  semantic_*  Structured proposals, worklist, customer evidence, progress and consent
+  transaction_queue.py      Task dependencies and conflict checks
+  transaction_boundary.py   Preview, commit, receipt checks and handoff
+  retail_*    Service entry points, intent routing, guards and tool dispatch
+  legacy/     Historical controllers and import aliases for earlier experiments
 core/         Context engine (32K/70% hysteresis), intent recognition, semantic routing, skill loader
 mcp_tools/    stdio MCP server/client, retail store/domain, payload compaction, retrieval, Qwen adapters
 memory/       Conversation memory, scoped tool_facts, write-invalidated ScopedReadCache
 monitor/      Performance monitoring, live event spans and Prometheus metrics
 evaluation/   τ² bridge, resumable harness, paired bootstrap compare, failure diagnosis, stability, SQLite ledger
+reports/      Semantic planning, rebuild comparison and historical V10 findings
+  archive/    Earlier reports, JSON evidence and HTML replays
 skills/       Runtime business skills (policy sections + procedures)
 tests/        Offline tests without private datasets or paid API calls
 web/          React web console and built-in replays

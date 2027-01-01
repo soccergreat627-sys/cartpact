@@ -286,7 +286,7 @@ def analyze(report, runs, data, batches=None):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--report", type=Path, default=Path("reports/plan-v8-full.json"))
+    parser.add_argument("--report", type=Path, default=Path("reports/archive/plan-v8-full.json"))
     for key in ("runs", "data", "out"):
         parser.add_argument("--" + key, type=Path, required=True)
     parser.add_argument("--batches", nargs="+", help="Defaults to all full8 batches in the report")

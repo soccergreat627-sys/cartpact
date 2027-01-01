@@ -282,6 +282,6 @@ def build(directory):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--reports", type=Path, default=Path("reports"))
+    parser.add_argument("--reports", type=Path, default=Path("reports/archive"))
     folder = parser.parse_args().reports
     (folder/"plan-state.html").write_text(build(folder), encoding="utf8", newline="\n")

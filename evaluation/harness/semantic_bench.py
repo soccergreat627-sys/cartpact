@@ -35,6 +35,13 @@ SMALL = ("Q03", "Q04", "Q11", "Q12", "Q17", "Q18", "Q21", "Q22")
 SERVICE_MODELS = (live.MODEL,)
 
 
+def service_model(explicit=None):
+    """This deck uses scripted users and deterministic checks, only the agent calls a model."""
+    model = explicit or os.getenv("HARNESS_AGENT_MODEL", "").strip() or live.MODEL
+    live.require(model in SERVICE_MODELS, "Unauthorized service model. Use evaluation.harness.run for other deployments.")
+    return model
+
+
 def panel(name):
     live.require(name in {"small", "full"}, "Unknown panel")
     engine, data = live.protocol()
@@ -336,7 +343,7 @@ def main(argv=None):
             continue
         sub.add_argument("--experiment", required=True)
         sub.add_argument("--runs", type=Path, required=True)
-        sub.add_argument("--service-model", choices=SERVICE_MODELS, default=live.MODEL)
+        sub.add_argument("--service-model", choices=SERVICE_MODELS, help="Defaults to HARNESS_AGENT_MODEL or the fixed pin")
         if name == "pair":
             sub.add_argument("--against-model", choices=SERVICE_MODELS)
             sub.add_argument("--route", choices=ARMS, default="semantic", help="Used for model contrasts")
@@ -348,6 +355,8 @@ def main(argv=None):
         else:
             sub.add_argument("--parallel", type=int, default=1, choices=range(1, 6))
     args = parser.parse_args(argv)
+    if hasattr(args, "service_model"):
+        args.service_model = service_model(args.service_model)
     live.require(sys.flags.isolated and sys.dont_write_bytecode, "Run with python -I -B")
     for key, value in vars(args).items():
         if isinstance(value, Path):

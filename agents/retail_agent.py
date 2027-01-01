@@ -593,13 +593,13 @@ class RetailService:
         atomic = feature_enabled("V9") and controller_enabled(self)
         previous = None
         if atomic and feature_enabled("V10"):
-            from agents.v10_consent import confirmation_text
+            from agents.legacy.v10_consent import confirmation_text
             history = self.store.visible_history(client_user_id, conv_id, full=True)
             previous = next((h["content"] for h in reversed(history) if h.get("role") == "assistant"), "")
             message = confirmation_text(message, previous, pending, turn=turn,
                                         owner=self.store.bound_user_id(client_user_id, conv_id))
         if atomic:
-            from agents.v92_consent import veto
+            from agents.core.planning.veto import veto
             category = veto(message, displayed)
             if category:
                 decisions = [dict(op_id=p["op_id"], category=category, approved=False,
@@ -1222,12 +1222,14 @@ class RetailService:
         if getattr(request, "tx_enabled", False):
             audit = request.tx_audit
             guarded.record["tx_audit"] = audit
+            if "identity_progress" in audit:
+                guarded.record["identity_progress"] = audit["identity_progress"]
             guarded.record["v7"] = audit  # Deprecated serialized alias for existing clients.
             if (audit.get("path") in {"v8","v9","v10","semantic"} and audit.get("receipt")
                     and not pending_after and guarded.record.get("mode") == "controlled"
                     and not guarded.record.get("findings") and response.success and current_bound_user):
-                from agents.v8_receipts import summary as refund_summary
-                from agents.v8_settlement import summary as adjustment_summary
+                from agents.core.reads.receipts import summary as refund_summary
+                from agents.core.reads.settlement import summary as adjustment_summary
                 total = refund_summary(self.store, (client_user_id, conv_id), current_bound_user)
                 if not total:
                     total = adjustment_summary(self.store, (client_user_id, conv_id), current_bound_user,
@@ -1235,7 +1237,7 @@ class RetailService:
                 if total and total not in text:
                     text += "\n\n" + total
                     audit["total_visible"] = True
-            note = getattr(request, "v8_verified_note", "")
+            note = getattr(request, "verified_note", "")
             if (note and audit.get("path") in {"v8","v9","v10","semantic"}
                     and audit.get("route") == "preview"
                     and response.success and current_bound_user and len(pending_after) == 1
@@ -1257,6 +1259,14 @@ class RetailService:
             # Preserve an independently compiled question after a verified
             # receipt. Do not append model text, or overlay an active preview.
             question = request.next_question
+            if (question and audit.get("path") == "semantic" and audit.get("partial_preview")
+                    and audit.get("route") == "preview" and response.success and current_bound_user
+                    and len(pending_after) == 1 and not guarded.record.get("findings")
+                    and not guarded.record.get("recovery_signature")
+                    and self.store.bound_user_id(client_user_id, conv_id) == current_bound_user):
+                # Keep the authoritative preview intact and last. Only a
+                # deterministic question can accompany it, never a second action.
+                text = f"{question}\n\n{text}"
             if (question and response.success and current_bound_user and not pending_after
                     and audit.get("route") == "collect"
                     and audit.get("receipt") and guarded.record.get("mode") == "controlled"

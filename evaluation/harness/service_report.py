@@ -1,6 +1,6 @@
 """Offline, allowlisted τ² service report for two independent before/after comparisons.
 
-python -m evaluation.harness.service_report --runs ../CartPact-Runs --out reports/service-report.html
+python -m evaluation.harness.service_report --runs ../CartPact-Runs --out reports/archive/service-report.html
 Reads completed or partial glm_batch directories without loading any application configuration.
 """
 from __future__ import annotations

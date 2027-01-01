@@ -14,9 +14,9 @@ def read(p):
 
 
 def bind_message(db, owner, message, frames):
-    from agents.v7_planner import Plan, schedule
-    from agents.v7_bind import bind
-    from agents.v7_slots import compile_task, Need
+    from agents.core.planning.tasks import Plan, schedule
+    from agents.core.planning.binding import bind
+    from agents.core.planning.slots import compile_task, Need
     from agents.retail_dispatch import TOOLS
     class Catalogue:
         def bound_user_id(self, *_):

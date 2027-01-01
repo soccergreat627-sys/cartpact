@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import subprocess
 import sys
 from statistics import median
@@ -69,7 +70,7 @@ def make_plan(args, run_dir: Path) -> dict:
     plan = {"run_id": args.run_id, "suite": args.suite, "tasks_path": str(suite.tasks_path),
             "suite_digest": suite.digest(), "task_ids": task_ids, "trials": args.trials,
             "profile": args.profile, "model": settings["model"], "budget_cny": args.budget_cny,
-            "controller": controller, "provider": provider(),
+            "controller": controller, "provider": provider(), "role_schema": 1,
             "json_object": capabilities(settings["model"]).json_object,
             "user_model": settings.get("user_model"), "judge_model": settings.get("judge_model"),
             "git_commit": git_commit(), "skills": skills_digest()}
@@ -83,6 +84,8 @@ def make_plan(args, run_dir: Path) -> dict:
         if old["git_commit"] != plan["git_commit"]:
             print(f"警告：代码版本 {old['git_commit']} → {plan['git_commit']}，续跑结果混合版本", file=sys.stderr)
         plan["git_commit"] = old["git_commit"]
+        if "role_schema" not in old:
+            plan.pop("role_schema")
     run_dir.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
     return plan
@@ -115,7 +118,8 @@ async def execute(plan: dict, run_dir: Path, concurrency: int, max_trial: int = 
                     sys.executable, "-m", "evaluation.harness.session", "--suite", plan["suite"],
                     "--tasks", plan["tasks_path"], "--task-id", task_id, "--trial", str(trial),
                     "--profile", plan["profile"], "--run-id", plan["run_id"], "--case-dir", str(case_dir),
-                    cwd=str(cfg.ROOT), stdout=log, stderr=log)
+                    cwd=str(cfg.ROOT), stdout=log, stderr=log,
+                    env={**os.environ, **{var: plan[key] for key, var in cfg.ROLE_ENV.items()}})
                 code = await proc.wait()
             running -= 1
             result = case_dir / "result.json"
@@ -142,13 +146,19 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=0, help="只取套件前 N 题，用于试点")
     parser.add_argument("--only", default="", help="逗号分隔的任务 ID，用于冒烟或定向复验")
     parser.add_argument("--max-trial", type=int, default=0, help="本次只执行前 N 次试验，计划不变，可稍后续跑")
-    parser.add_argument("--report-only", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--report-only", action="store_true")
+    modes.add_argument("--plan-only", action="store_true", help="仅生成计划并核对模型，不启动 worker")
     args = parser.parse_args()
     run_dir = cfg.RUNS / args.run_id
     if not args.report_only:
         if not args.suite:
             parser.error("需要 --suite")
         plan = make_plan(args, run_dir)
+        if args.plan_only:
+            print(json.dumps({k: plan[k] for k in ("run_id", "controller", "task_ids", *cfg.ROLE_ENV)},
+                             ensure_ascii=False))
+            return 0
         asyncio.run(execute(plan, run_dir, args.concurrency, args.max_trial))
     summary = write_report(run_dir)
     print(json.dumps({k: summary[k] for k in ("planned", "ran", "valid", "success", "pass_hat_k",

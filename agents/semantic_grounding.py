@@ -7,14 +7,16 @@ from __future__ import annotations
 import re
 from types import SimpleNamespace
 
-from agents.retail_service_v2 import ids
+from agents.core.references import ids
+from agents.semantic_address_scope import PROFILE_ORIGIN
+from agents.semantic_parameters import saved_destination
 from agents.semantic_plan import Proposal, Turn, place
 from agents.semantic_queue import order_key
-from agents.v8_destination import _city
-from agents.v9_plan import supports
-from agents.v10_destination import destination_phrase, resolve
-from agents.v10_intake import product_named
-from agents.v10_scope import clear_reason
+from agents.core.planning.destinations import _city
+from agents.core.planning.ledger import supports
+from agents.core.planning.address_source import destination_phrase, resolve
+from agents.core.planning.intake import product_named
+from agents.core.planning.scope import clear_reason
 
 
 def inventory(orders):
@@ -127,7 +129,12 @@ def verified_destination(task, orders, user):
     if not destination:
         return None
     world = SimpleNamespace(orders=orders, user=user)
-    address = resolve(world, task, [task.quote])
+    if PROFILE_ORIGIN.search(task.quote):
+        if task.action != "modify_address" or task.address_from not in {"", "profile"}:
+            return None
+        address = saved_destination(world, task.quote, task.order)
+    else:
+        address = resolve(world, task, [task.quote])
     supplied = task.address.model_dump(exclude_defaults=True) if task.address else {}
     if not address or any(address.get(k) != val for k, val in supplied.items()):
         return None

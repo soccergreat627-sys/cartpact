@@ -16,7 +16,7 @@ from .plan_audit import require
 from .v94_matrix import _check_row, _counts, _pair, verify_records, matrix
 from .v94_repeat import jobs, protocol
 
-REPORTS = Path("reports")
+REPORTS = Path("reports/archive")
 ARMS = ("v8", "v9")
 
 

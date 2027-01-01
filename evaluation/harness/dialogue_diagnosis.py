@@ -198,7 +198,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--runs", type=Path, required=True)
     parser.add_argument("--data", type=Path, required=True)
-    parser.add_argument("--out", type=Path, default=Path("reports/turn-diagnosis.json"))
+    parser.add_argument("--out", type=Path, default=Path("reports/archive/turn-diagnosis.json"))
     args = parser.parse_args()
     report = audit(args.runs,args.data)
     args.out.write_bytes((json.dumps(report, ensure_ascii=False, indent=2)+"\n").encode("utf8"))

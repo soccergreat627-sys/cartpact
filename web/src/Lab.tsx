@@ -123,7 +123,7 @@ function Method({ story, turn, version }: { story: Story; turn: StoryTurn; versi
       />
       <div className="links">
         <Source url={story.links[0].href}>逐轮对照</Source>
-        <Source url={repo + "/blob/main/reports/plan-v10-traces.json"}>原始轨迹</Source>
+        <Source url={repo + "/blob/main/reports/archive/plan-v10-traces.json"}>原始轨迹</Source>
       </div>
       <h3>V10.2 相关实现</h3>
       {[

@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .v94_matrix import matrix, verify_records
 
-REPORTS = Path("reports")
+REPORTS = Path("reports/archive")
 DECK = Path("evaluation/fixtures/v9_blind/final32/deck.json")
 
 

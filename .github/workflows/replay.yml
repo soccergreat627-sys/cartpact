@@ -24,5 +24,5 @@ jobs:
         run: |
           python3 -B -m evaluation.harness.v10_progress
           python3 -B -m evaluation.harness.v10_report
-          git diff --exit-code -- reports/plan-v10-progress.json reports/plan-v10.html
-          cmp docs/index.html reports/plan-v10.html
+          git diff --exit-code -- reports/archive/plan-v10-progress.json reports/archive/plan-v10.html
+          cmp docs/index.html reports/archive/plan-v10.html

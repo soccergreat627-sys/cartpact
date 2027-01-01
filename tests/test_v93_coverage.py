@@ -38,7 +38,7 @@ def fixture(tmp_path, monkeypatch):
 
 def test_default_cli_paired_counts_are_redacted_and_preserve_duplicates(tmp_path, fixture, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    (tmp_path / "reports").mkdir()
+    (tmp_path / coverage.OUTPUT.parent).mkdir(parents=True)
     assert coverage.main(arguments(fixture)) == 0
     out = read(coverage.OUTPUT)
     old, current, last = (out["batches"][b] for b in coverage.DEFAULT)
