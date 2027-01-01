@@ -28,5 +28,6 @@ jobs:
           cmp docs/history.html reports/archive/plan-v10.html
       - name: Check the static workbench
         run: |
+          node --check docs/i18n.js
           node --check docs/workbench.js
           python3 -B -m unittest discover -s tests -p test_web_traces.py

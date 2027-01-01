@@ -58,7 +58,14 @@ button:disabled { cursor: default; opacity: .39; }
   color: white; background: var(--blue); box-shadow: 0 2px 4px #1d4ed827, inset 0 1px 0 #ffffff29;
 }
 #scenarios .icon, .metric .icon { width: 16px; height: 16px; }
-.metrics { gap: 9px; white-space: nowrap; }
+.metrics { gap: 8px; white-space: nowrap; }
+.languages {
+  display: flex; align-items: center; margin-inline-start: 4px; padding: 2px;
+  border: 1px solid var(--line); border-radius: 9px; background: white; color: #cbd5e1;
+}
+.languages button { color: var(--sub); font-size: 12px; line-height: 1; min-width: 34px; height: 28px; padding: 0 6px; border-radius: 6px; }
+.languages button[aria-pressed="true"] { background: #eaf1ff; color: #174ec5; font-weight: 700; }
+.languages span { font-size: 11px; }
 .metric {
   font-size: clamp(11px,.84vw,14px); font-weight: 550; gap: 5px; color: #374962;
   background: var(--canvas); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px;
@@ -184,7 +191,7 @@ h1 { font-size: clamp(17px,1.32vw,23px); line-height: 1.5; font-weight: 680; }
 .group h3 { gap: 8px; padding: 10px 13px; border-bottom: 1px solid #e9edf4; background: var(--canvas); }
 .group h3 .icon { width: 17px; height: 17px; color: #63758d; }
 .group.decision h3 .icon { color: var(--blue); }
-.group h3 small, .block-title small { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 400; }
+.block-title small { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 400; }
 dl { padding: 7px 13px; }
 dl > div { display: grid; grid-template-columns: minmax(68px,31%) minmax(0,1fr); gap: 10px; padding: 6px 0; align-items: baseline; }
 dt, dd { font-size: clamp(12px,.92vw,15px); overflow-wrap: anywhere; }
@@ -215,6 +222,12 @@ ins { background: #edfcf3; color: #087345; text-decoration: none; }
 .audit-table th:nth-child(3) { width: 28%; }
 .audit-table th:nth-child(2) { width: 23%; }
 .audit-table .label { padding: 2px 5px; }
+:lang(en) .audit-table .label { font-size: clamp(10px,.79vw,13px); }
+:lang(en) .audit-table th:last-child { width: 28%; }
+:lang(en) .audit-table .label::before { display: none; }
+:lang(en) .tabs { padding-inline: 6px; }
+:lang(en) .tabs button { font-size: clamp(12px,.94vw,16px); gap: 5px; }
+:lang(en) .node-heading h3 { font-size: clamp(14px,1.07vw,18px); }
 .receipt { color: #17643f; margin-top: 7px; font-size: 12px; overflow-wrap: anywhere; }
 #store .empty { padding: 14px; border-radius: 8px; background: var(--canvas); }
 #store details { margin-top: 15px; }
@@ -244,7 +257,11 @@ dialog::backdrop { background: #12213a66; }
   .top { padding-inline: 14px; }
   .metrics { gap: 6px; }
   .metric { padding: 7px; }
-  #scenarios button { padding: 0 10px; gap: 5px; }
+  #scenarios button { padding: 0 9px; gap: 5px; }
+  .identity img { width: 34px; height: 34px; }
+  .languages { margin-inline-start: 0; }
+  #github { padding: 1px; margin-left: 2px; }
+  .subtitle { font-size: 9.5px; }
   .turn { padding: 12px; }
   #turns { padding: 9px; }
 }
@@ -264,7 +281,7 @@ dialog::backdrop { background: #12213a66; }
   .bubble { padding: 7px 10px; }
   .turn { padding-block: 10px; }
 }
-@media (max-width: 1180px) {
+@media (max-width: 1239px) {
   .top { flex-wrap: wrap; min-height: 0; row-gap: 10px; padding: 10px 14px; }
   #scenarios { order: 3; margin: auto; }
   #scenarios button { padding-inline: 14px; }
@@ -297,19 +314,24 @@ dialog::backdrop { background: #12213a66; }
   .brand span { font-size: 10px; padding-inline: 4px; }
   .top { gap: 10px 4px; padding: 11px; }
   .subtitle { display: none; }
-  .metrics { gap: 4px; }
-  .metric { font-size: 10px; gap: 3px; padding: 5px 4px; border-radius: 6px; }
-  .metric .icon { display: none; }
+  .metrics { display: contents; }
+  #scenarios { order: 2; }
+  .metric { order: 3; }
+  .identity { flex: 1; }
+  .languages { margin-right: 7px; }
+  .metric { font-size: 11px; gap: 5px; padding: 6px; border-radius: 7px; flex: 1; justify-content: center; }
+  .metric .icon { height: 14px; width: 14px; }
   #github { margin: 0; padding: 2px; }
   #github .icon { width: 19px; height: 19px; }
   #scenarios { display: grid; width: 100%; grid-template-columns: repeat(2,minmax(0,1fr)); border-radius: 15px; gap: 3px; }
   #scenarios button { border-radius: 11px; font-size: 13px; padding: 0 4px; }
-  .legend { gap: 10px; font-size: 10px; }
+  .legend { flex-wrap: wrap; gap: 6px 10px; font-size: 10px; }
   .node .name { font-size: 20px; }
   .node .caption { font-size: 17px; }
   .node .tag { font-size: 16px; }
   .node .phase { font-size: 14px; }
   .node[data-node="grounding"] .name { font-size: 18px; }
+  .audit-table th, .audit-table td { padding-inline: 2px; }
   .legend span { gap: 4px; }
   .outcome { padding-block: 12px; gap: 8px; }
   .graph .scene-intro { padding: 14px 13px 5px; }
@@ -320,6 +342,13 @@ dialog::backdrop { background: #12213a66; }
   .bubble { padding: 7px 10px; font-size: 13px; line-height: 1.5; }
   .turn-head { margin-bottom: 6px; }
   .original { margin-top: 6px; }
+}
+@media (max-width: 359px) {
+  .graph h2 { font-size: 14px; gap: 5px; }
+  .zoom button { width: 26px; }
+  #scale { width: 41px; }
+  .legend { column-gap: 6px; }
+  .audit-table .label { padding-inline: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

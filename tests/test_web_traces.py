@@ -15,14 +15,27 @@ class WorkbenchTests(unittest.TestCase):
         cls.scenes = json.loads((ROOT / "docs/traces.json").read_text("utf8"))["scenarios"]
         cls.cases = {scene["id"]: scene["turns"] for scene in cls.scenes}
 
+    def assert_localized(self, record, fields):
+        translations = record["i18n"]
+        self.assertEqual(set(translations), {"en", "zh"})
+        for language, values in translations.items():
+            for field in fields.split():
+                self.assertIsInstance(values[field], type(record[field]))
+                if isinstance(values[field], str):
+                    self.assertTrue(values[field].strip())
+            if language == "en":
+                self.assertNotRegex(json.dumps(values, ensure_ascii=False), r"[\u3400-\u9fff]")
+
     def test_graph_contract_and_sources(self):
         self.assertEqual(len(self.scenes), 4)
         self.assertEqual(set(self.cases), {"dependency", "mixed", "revision", "multi"})
         for scene in self.scenes:
+            self.assert_localized(scene, "title badge summary")
             module, test = scene["source"].split("::")
             self.assertIn(f"def {test}(", (ROOT / module).read_text("utf8"))
             self.assertIn(scene["start_turn"], range(1, len(scene["turns"]) + 1))
             for index, turn in enumerate(scene["turns"], 1):
+                self.assert_localized(turn, "user_summary assistant_summary route_label")
                 self.assertEqual(turn["turn_index"], index)
                 self.assertEqual(turn["audit"]["turn"], index)
                 self.assertEqual(turn["audit"]["path"], "semantic")
@@ -32,6 +45,7 @@ class WorkbenchTests(unittest.TestCase):
                 self.assertEqual(set(nodes), NODES)
                 self.assertIn(turn["focus_node"], nodes)
                 for node in nodes.values():
+                    self.assert_localized(node, "badge_text short_text summary input decision output")
                     self.assertIn(node["status"], STATES)
                     self.assertTrue(node["badge_text"] and node["summary"] and node["short_text"])
                     for key in ("input", "decision", "output"):

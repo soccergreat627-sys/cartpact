@@ -66,7 +66,7 @@
 
 ## 先演示三个失败场景
 
-在已准备好 Python 3.12 环境和公开零售种子文件的仓库根目录运行。依赖和资产准备沿用[原版安装指南](README.zh-CN.md)。若只有 data/retail-assets/db.json，请先设置环境变量 `HARNESS_SEED_PATH` 为该文件的绝对路径。这三条命令不需要模型密钥。
+在已准备好 Python 3.12 环境和公开零售种子文件的仓库根目录运行。依赖和资产准备沿用[原版安装指南](GUIDE.zh-CN.md)。若只有 data/retail-assets/db.json，请先设置环境变量 `HARNESS_SEED_PATH` 为该文件的绝对路径。这三条命令不需要模型密钥。
 
 ```sh
 python -m evaluation.harness.confirmation_demo

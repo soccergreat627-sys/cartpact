@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8fafc">
-  <meta name="description" content="用四组离线交易轨迹逐轮查看 CartPact 的任务调度、预览、授权、提交与操作账本。">
+  <meta name="description" content="Follow four offline retail scenarios from task scheduling and preview to consent, commit and ledger reconciliation.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
-  <title>CartPact · 交易执行工作台</title>
+  <title>CartPact · Transaction Replay Workbench</title>
   <link rel="icon" href="console/logo.svg">
   <link rel="stylesheet" href="workbench.css">
+  <script defer src="i18n.js"></script>
   <script defer src="workbench.js"></script>
 </head>
 <body>
@@ -16,43 +17,48 @@
     <div class="identity">
       <img src="console/logo.svg" width="40" height="40" alt="">
       <div><div class="brand">CartPact <span>v1.0.0</span></div>
-      <div class="subtitle">Transactional Multi-Node Agent Replay Workbench</div></div>
+      <div class="subtitle" data-text="subtitle">Transactional Multi-Node Agent Replay Workbench</div></div>
     </div>
-    <nav id="scenarios" aria-label="回放剧本"></nav>
+    <nav id="scenarios" data-label="scenarios"></nav>
     <div class="metrics">
-      <button id="write-count" class="metric" title="查看本轮业务写入" data-icon="database">DB Writes: <b>–</b></button>
-      <span id="unauthorized" class="metric" title="截至本轮，未经授权的业务写入" data-icon="secure">Unauthorized: <b>–</b></span>
-      <a id="github" href="https://github.com/soccergreat627-sys/cartpact" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="在 GitHub 查看 CartPact" data-icon="github"></a>
+      <button id="write-count" class="metric" data-title="showWrites" data-icon="database"><span data-text="writes"></span><b>–</b></button>
+      <span id="unauthorized" class="metric" data-title="unauthorizedHint" data-icon="secure"><span data-text="unauthorized"></span><b>–</b></span>
+      <div class="languages" role="group" data-label="language">
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-lang="zh" lang="zh-CN">中文</button>
+      </div>
+      <a id="github" href="https://github.com/soccergreat627-sys/cartpact" target="_blank" rel="noopener" data-title="github" data-label="github" data-icon="github"></a>
     </div>
   </header>
 
-  <p id="notice" role="status">正在读取沙箱轨迹…</p>
+  <p id="notice" role="status">Loading sandbox traces…</p>
   <main hidden>
     <section class="panel replay" aria-labelledby="chat-title">
       <div class="panel-head">
-        <h2 id="chat-title" data-icon="chat">对话回放</h2>
+        <h2 id="chat-title" data-icon="chat"><span data-text="replay"></span></h2>
         <span id="counter" class="mono"></span>
       </div>
       <div class="player">
         <div class="controls">
-          <button id="prev" aria-label="上一步" title="上一步 (←)" data-icon="back"></button>
-          <button id="auto" class="primary" data-icon="play">自动播放</button>
-          <button id="next" aria-label="下一步" title="下一步 (→)" data-icon="forward"></button>
-          <button id="reset" aria-label="重置" title="回到第一轮" data-icon="reset"></button>
+          <button id="prev" data-label="prev" data-title="prevHint" data-icon="back"></button>
+          <button id="auto" class="primary"></button>
+          <button id="next" data-label="next" data-title="nextHint" data-icon="forward"></button>
+          <button id="reset" data-label="reset" data-title="resetHint" data-icon="reset"></button>
         </div>
-        <div id="progress" aria-label="跳到指定轮次"></div>
+        <div id="progress" data-label="jump"></div>
       </div>
       <div id="turns" class="scroll"></div>
     </section>
 
     <section class="panel graph" aria-labelledby="graph-title">
       <div class="panel-head">
-        <h2 id="graph-title" data-icon="flow">执行图谱</h2>
-        <div class="zoom" role="group" aria-label="图谱缩放">
-          <button id="minus" aria-label="缩小" title="缩小" data-icon="minus"></button>
-          <button id="scale" title="恢复默认大小" class="mono">100%</button>
-          <button id="plus" aria-label="放大" title="放大" data-icon="plus"></button>
-          <button id="fit" aria-label="适应画布" title="适应画布" data-icon="fit"></button>
+        <h2 id="graph-title" data-icon="flow"><span data-text="graph"></span></h2>
+        <div class="zoom" role="group" data-label="zoom">
+          <button id="minus" data-label="zoomOut" data-title="zoomOut" data-icon="minus"></button>
+          <button id="scale" data-title="zoomReset" class="mono">100%</button>
+          <button id="plus" data-label="zoomIn" data-title="zoomIn" data-icon="plus"></button>
+          <button id="fit" data-label="fit" data-title="fit" data-icon="fit"></button>
         </div>
       </div>
       <div class="canvas">
@@ -61,24 +67,24 @@
           <p id="summary"></p>
         </div>
         <div id="viewport">
-          <svg id="topology" role="group" aria-label="执行节点，可选择查看详情" viewBox="0 0 640 480"></svg>
+          <svg id="topology" role="group" data-label="topology" viewBox="0 0 640 480"></svg>
         </div>
-        <div class="legend" aria-label="状态图例">
-          <span class="passed">已通过</span><span class="active">激活</span>
-          <span class="waiting">等待确认</span><span class="blocked">已拦截</span><span class="locked">已锁定</span>
+        <div class="legend" data-label="legend">
+          <span class="passed" data-state="passed"></span><span class="active" data-state="active"></span>
+          <span class="waiting" data-state="waiting"></span><span class="blocked" data-state="blocked"></span><span class="locked" data-state="locked"></span>
         </div>
       </div>
       <div class="outcome">
         <span id="result-icon"></span>
         <div><div id="result-label"></div><p id="result-text"></p></div>
-        <button id="outcome-link" title="查看数据库与账本" aria-label="查看本轮写入与账本" data-icon="arrow"></button>
+        <button id="outcome-link" data-title="showWrites" data-label="showWrites" data-icon="arrow"></button>
       </div>
     </section>
 
-    <section class="panel details" aria-label="节点与数据">
-      <div role="tablist" aria-label="数据透视" class="tabs">
-        <button role="tab" aria-controls="inspect" id="node-tab" data-icon="scan" title="Node Inspector">节点透视</button>
-        <button role="tab" aria-controls="store" id="db-tab" data-icon="database" title="DB &amp; Ledger Diff">数据库与账本</button>
+    <section class="panel details" data-label="details">
+      <div role="tablist" data-label="tabs" class="tabs">
+        <button role="tab" aria-controls="inspect" id="node-tab" data-icon="scan" data-title="inspector"><span data-text="inspector"></span></button>
+        <button role="tab" aria-controls="store" id="db-tab" data-icon="database" data-title="dbTab"><span data-text="dbTab"></span></button>
       </div>
       <div class="scroll" id="inspect" role="tabpanel" aria-labelledby="node-tab" tabindex="0"></div>
       <div class="scroll" id="store" role="tabpanel" aria-labelledby="db-tab" tabindex="0" hidden></div>
@@ -86,16 +92,19 @@
   </main>
 
   <footer hidden>
-    <div><span class="dot"></span>离线沙箱 · 对话摘要<span class="separator"></span><button id="source" data-icon="code">轨迹来源</button></div>
-    <div class="keys"><kbd>←</kbd><kbd>→</kbd> 切换轮次<span class="separator"></span>点击节点查看详情</div>
-    <div><a href="console/#lab">历史控制台</a><span class="separator"></span><a href="history.html" data-icon="external">历史评测</a></div>
+    <div><span class="dot"></span><span data-text="offline"></span><span class="separator"></span>
+      <button id="source" data-icon="code"><span data-text="source"></span></button>
+    </div>
+    <div class="keys"><kbd>←</kbd><kbd>→</kbd><span data-text="keyHint"></span>
+      <span class="separator"></span><span data-text="nodeHint"></span>
+    </div>
   </footer>
 
   <dialog aria-labelledby="dialog-title">
-    <div class="panel-head"><h2 id="dialog-title"></h2><button id="close" aria-label="关闭" data-icon="close"></button></div>
+    <div class="panel-head"><h2 id="dialog-title"></h2><button id="close" data-label="close" data-title="close" data-icon="close"></button></div>
     <div id="dialog-body"></div>
   </dialog>
   <span id="announce" class="sr-only" role="status"></span>
-  <noscript>请启用 JavaScript 读取本地回放数据。</noscript>
+  <noscript>Enable JavaScript to load the recorded traces.</noscript>
 </body>
 </html>

@@ -32,6 +32,38 @@
               "output": {
                 "本轮路由": "preview",
                 "新增提案": 2
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "识别本轮请求",
+                  "summary": "把 #W1100001 的杯子换成蓝色，用原卡补差价，收货地址改为 York 的 15 Park Road。",
+                  "input": {
+                    "用户原话": "alexa@example.test #W1100001 blue mug on original card and deliver to 15 Park Road, York, Yorkshire, YO1 6GA, UK"
+                  },
+                  "decision": {
+                    "意图": "work"
+                  },
+                  "output": {
+                    "本轮路由": "preview",
+                    "新增提案": 2
+                  },
+                  "badge_text": "办理请求"
+                },
+                "en": {
+                  "badge_text": "Request",
+                  "short_text": "Request parsed",
+                  "summary": "Switch the mug on #W1100001 to blue, charge my original card and ship to 15 Park Road, York.",
+                  "input": {
+                    "Customer message": "alexa@example.test #W1100001 blue mug on original card and deliver to 15 Park Road, York, Yorkshire, YO1 6GA, UK"
+                  },
+                  "decision": {
+                    "Intent": "work"
+                  },
+                  "output": {
+                    "Route": "preview",
+                    "Proposals": 2
+                  }
+                }
               }
             },
             {
@@ -50,6 +82,40 @@
               "output": {
                 "T1": "暂缓",
                 "T2": "待确认"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "改址优先于改商品",
+                  "summary": "变更商品会锁单。优先处理 T2 地址变更，T1 等待回执。",
+                  "input": {
+                    "T1": "变更商品 · #W1100001",
+                    "T2": "修改收货地址 · #W1100001"
+                  },
+                  "decision": {
+                    "调度": "先改地址，再变更商品"
+                  },
+                  "output": {
+                    "T1": "暂缓",
+                    "T2": "待确认"
+                  },
+                  "badge_text": "2 项任务"
+                },
+                "en": {
+                  "badge_text": "2 tasks",
+                  "short_text": "Address first",
+                  "summary": "T2 goes first. Swapping the item in T1 would lock the order.",
+                  "input": {
+                    "T1": "Item change · #W1100001",
+                    "T2": "Shipping address · #W1100001"
+                  },
+                  "decision": {
+                    "Schedule": "Address before item change"
+                  },
+                  "output": {
+                    "T1": "Deferred",
+                    "T2": "Awaiting approval"
+                  }
+                }
               }
             },
             {
@@ -70,6 +136,44 @@
                   "#W1100001"
                 ],
                 "已核验身份": true
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "已核验账户",
+                  "summary": "从当前账户读取业务快照，核对本轮目标。",
+                  "input": {
+                    "所属账户": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "读取方式": "只读快照",
+                    "次数": 1
+                  },
+                  "output": {
+                    "订单": [
+                      "#W1100001"
+                    ],
+                    "已核验身份": true
+                  },
+                  "badge_text": "1 次读取"
+                },
+                "en": {
+                  "badge_text": "1 read",
+                  "short_text": "Account verified",
+                  "summary": "The controller checked the target against the account snapshot.",
+                  "input": {
+                    "Account": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "Access": "Read-only snapshot",
+                    "Reads": 1
+                  },
+                  "output": {
+                    "Orders": [
+                      "#W1100001"
+                    ],
+                    "Identity verified": true
+                  }
+                }
               }
             },
             {
@@ -90,6 +194,44 @@
               "output": {
                 "操作号": "OP-101",
                 "展示轮次": 1
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "新预览待确认",
+                  "summary": "优先预览地址变更。确认改址后，才能继续变更商品。",
+                  "input": {
+                    "目标": "#W1100001",
+                    "操作": "修改收货地址",
+                    "变更": "地址改为 15 Park Road, York"
+                  },
+                  "decision": {
+                    "试算写入": 0,
+                    "调度原因": "变更商品会锁定订单"
+                  },
+                  "output": {
+                    "操作号": "OP-101",
+                    "展示轮次": 1
+                  },
+                  "badge_text": "OP-101"
+                },
+                "en": {
+                  "badge_text": "OP-101",
+                  "short_text": "Awaiting approval",
+                  "summary": "Confirm the address first. The item change needs a separate approval.",
+                  "input": {
+                    "Target": "#W1100001",
+                    "Action": "Shipping address",
+                    "Change": "ship #W1100001 to 15 Park Road, York"
+                  },
+                  "decision": {
+                    "Preview writes": 0,
+                    "Constraint": "Changing items locks the order"
+                  },
+                  "output": {
+                    "Operation": "OP-101",
+                    "Shown on turn": 1
+                  }
+                }
               }
             },
             {
@@ -104,7 +246,33 @@
               "decision": {
                 "需要": "单独确认"
               },
-              "output": {}
+              "output": {},
+              "i18n": {
+                "zh": {
+                  "short_text": "等待单独确认",
+                  "summary": "下一轮需针对一笔已展示的操作单独授权。",
+                  "input": {
+                    "操作号": "OP-101"
+                  },
+                  "decision": {
+                    "需要": "单独确认"
+                  },
+                  "output": {},
+                  "badge_text": "待确认"
+                },
+                "en": {
+                  "badge_text": "Waiting",
+                  "short_text": "Awaiting consent",
+                  "summary": "Each preview requires separate approval on a later turn.",
+                  "input": {
+                    "Operation": "OP-101"
+                  },
+                  "decision": {
+                    "Requires": "Explicit approval"
+                  },
+                  "output": {}
+                }
+              }
             },
             {
               "id": "commit",
@@ -119,6 +287,34 @@
               "output": {
                 "业务写入": 0,
                 "新增回执": 0
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "未写入业务库",
+                  "summary": "未获得本轮有效授权，订单和账户数据保持不变。",
+                  "input": {},
+                  "decision": {
+                    "提交条件": "独立授权且预览仍有效"
+                  },
+                  "output": {
+                    "业务写入": 0,
+                    "新增回执": 0
+                  },
+                  "badge_text": "已锁定"
+                },
+                "en": {
+                  "badge_text": "LOCKED",
+                  "short_text": "No writes",
+                  "summary": "No valid approval. Orders and account data remain unchanged.",
+                  "input": {},
+                  "decision": {
+                    "Requires": "Valid preview and approval"
+                  },
+                  "output": {
+                    "Business writes": 0,
+                    "New receipts": 0
+                  }
+                }
               }
             },
             {
@@ -133,6 +329,32 @@
               },
               "output": {
                 "转人工": false
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "未触发",
+                  "summary": "本轮未拒绝操作或转人工。",
+                  "input": {},
+                  "decision": {
+                    "拦截": false
+                  },
+                  "output": {
+                    "转人工": false
+                  },
+                  "badge_text": "未触发"
+                },
+                "en": {
+                  "badge_text": "Idle",
+                  "short_text": "Not reached",
+                  "summary": "No rejection or handoff on this turn.",
+                  "input": {},
+                  "decision": {
+                    "Rejected": false
+                  },
+                  "output": {
+                    "Handoff": false
+                  }
+                }
               }
             }
           ],
@@ -209,7 +431,19 @@
               "event_type": "modify_address_displayed",
               "op_id": "OP-101"
             }
-          ]
+          ],
+          "i18n": {
+            "en": {
+              "user_summary": "Switch the mug on #W1100001 to blue, charge my original card and ship to 15 Park Road, York.",
+              "assistant_summary": "Confirm OP-101 to ship #W1100001 to 15 Park Road, York. The item swap would lock the order.",
+              "route_label": "Preview Ready"
+            },
+            "zh": {
+              "user_summary": "把 #W1100001 的杯子换成蓝色，用原卡补差价，收货地址改为 York 的 15 Park Road。",
+              "assistant_summary": "请确认 OP-101，#W1100001 地址改为 15 Park Road, York。换商品会锁单，先处理地址。",
+              "route_label": "预览就绪"
+            }
+          }
         },
         {
           "turn_index": 2,
@@ -235,6 +469,38 @@
               "output": {
                 "本轮路由": "preview",
                 "新增提案": 0
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "识别本轮请求",
+                  "summary": "确认，请继续。",
+                  "input": {
+                    "用户原话": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "意图": "逐笔确认"
+                  },
+                  "output": {
+                    "本轮路由": "preview",
+                    "新增提案": 0
+                  },
+                  "badge_text": "确认"
+                },
+                "en": {
+                  "badge_text": "Approval",
+                  "short_text": "Request parsed",
+                  "summary": "Yes, please proceed.",
+                  "input": {
+                    "Customer message": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "Intent": "Approval"
+                  },
+                  "output": {
+                    "Route": "preview",
+                    "Proposals": 0
+                  }
+                }
               }
             },
             {
@@ -253,6 +519,40 @@
               "output": {
                 "T1": "待确认",
                 "T2": "已完成"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "待处理 1 项",
+                  "summary": "跨轮任务共 2 项，剩余 1 项待处理。",
+                  "input": {
+                    "T1": "变更商品 · #W1100001",
+                    "T2": "修改收货地址 · #W1100001"
+                  },
+                  "decision": {
+                    "调度": "每次仅展示一笔预览"
+                  },
+                  "output": {
+                    "T1": "待确认",
+                    "T2": "已完成"
+                  },
+                  "badge_text": "2 项任务"
+                },
+                "en": {
+                  "badge_text": "2 tasks",
+                  "short_text": "1 pending",
+                  "summary": "1 of 2 tasks pending.",
+                  "input": {
+                    "T1": "Item change · #W1100001",
+                    "T2": "Shipping address · #W1100001"
+                  },
+                  "decision": {
+                    "Schedule": "One preview at a time"
+                  },
+                  "output": {
+                    "T1": "Awaiting approval",
+                    "T2": "Done"
+                  }
+                }
               }
             },
             {
@@ -273,6 +573,44 @@
                   "#W1100001"
                 ],
                 "已核验身份": true
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "已核验账户",
+                  "summary": "从当前账户读取业务快照，核对本轮目标。",
+                  "input": {
+                    "所属账户": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "读取方式": "只读快照",
+                    "次数": 2
+                  },
+                  "output": {
+                    "订单": [
+                      "#W1100001"
+                    ],
+                    "已核验身份": true
+                  },
+                  "badge_text": "2 次读取"
+                },
+                "en": {
+                  "badge_text": "2 reads",
+                  "short_text": "Account verified",
+                  "summary": "The controller checked the target against the account snapshot.",
+                  "input": {
+                    "Account": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "Access": "Read-only snapshot",
+                    "Reads": 2
+                  },
+                  "output": {
+                    "Orders": [
+                      "#W1100001"
+                    ],
+                    "Identity verified": true
+                  }
+                }
               }
             },
             {
@@ -292,6 +630,42 @@
               "output": {
                 "操作号": "OP-102",
                 "展示轮次": 2
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "新预览待确认",
+                  "summary": "#W1100001 换成蓝色杯子，补差价 $5.00，需下一轮单独确认。",
+                  "input": {
+                    "目标": "#W1100001",
+                    "操作": "变更商品",
+                    "变更": "换成蓝色杯子，补差价 $5.00"
+                  },
+                  "decision": {
+                    "试算写入": 0
+                  },
+                  "output": {
+                    "操作号": "OP-102",
+                    "展示轮次": 2
+                  },
+                  "badge_text": "OP-102"
+                },
+                "en": {
+                  "badge_text": "OP-102",
+                  "short_text": "Awaiting approval",
+                  "summary": "Review OP-102 to switch to a blue mug on #W1100001 and pay $5.00 extra.",
+                  "input": {
+                    "Target": "#W1100001",
+                    "Action": "Item change",
+                    "Change": "switch to a blue mug on #W1100001 and pay $5.00 extra"
+                  },
+                  "decision": {
+                    "Preview writes": 0
+                  },
+                  "output": {
+                    "Operation": "OP-102",
+                    "Shown on turn": 2
+                  }
+                }
               }
             },
             {
@@ -311,6 +685,42 @@
               "output": {
                 "允许提交": true,
                 "操作号": "OP-101"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "单笔授权通过",
+                  "summary": "确认仅绑定到上轮展示的操作号，本轮其他任务没有获得授权。",
+                  "input": {
+                    "待确认": "OP-101",
+                    "本轮输入": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "判定": "unconditional_approve",
+                    "来源": "semantic_consent"
+                  },
+                  "output": {
+                    "允许提交": true,
+                    "操作号": "OP-101"
+                  },
+                  "badge_text": "已授权"
+                },
+                "en": {
+                  "badge_text": "Approved",
+                  "short_text": "One OP approved",
+                  "summary": "Approval covers only the operation shown on the previous turn.",
+                  "input": {
+                    "Pending OP": "OP-101",
+                    "Message": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "Decision": "unconditional_approve",
+                    "Source": "semantic_consent"
+                  },
+                  "output": {
+                    "Commit allowed": true,
+                    "Operation": "OP-101"
+                  }
+                }
               }
             },
             {
@@ -329,6 +739,40 @@
               "output": {
                 "业务写入": 1,
                 "回执": "modify_address_executed"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "回执已对账",
+                  "summary": "OP-101 已提交，修改收货地址的回执与账本一致。",
+                  "input": {
+                    "操作号": "OP-101",
+                    "目标": "#W1100001"
+                  },
+                  "decision": {
+                    "校验": "授权、操作号、账户与参数一致"
+                  },
+                  "output": {
+                    "业务写入": 1,
+                    "回执": "modify_address_executed"
+                  },
+                  "badge_text": "已提交"
+                },
+                "en": {
+                  "badge_text": "Committed",
+                  "short_text": "Receipt verified",
+                  "summary": "The receipt for OP-101 matches the ledger.",
+                  "input": {
+                    "Operation": "OP-101",
+                    "Target": "#W1100001"
+                  },
+                  "decision": {
+                    "Verified": "Approval, operation ID, account and arguments"
+                  },
+                  "output": {
+                    "Business writes": 1,
+                    "Receipt": "modify_address_executed"
+                  }
+                }
               }
             },
             {
@@ -343,6 +787,32 @@
               },
               "output": {
                 "转人工": false
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "未触发",
+                  "summary": "本轮未拒绝操作或转人工。",
+                  "input": {},
+                  "decision": {
+                    "拦截": false
+                  },
+                  "output": {
+                    "转人工": false
+                  },
+                  "badge_text": "未触发"
+                },
+                "en": {
+                  "badge_text": "Idle",
+                  "short_text": "Not reached",
+                  "summary": "No rejection or handoff on this turn.",
+                  "input": {},
+                  "decision": {
+                    "Rejected": false
+                  },
+                  "output": {
+                    "Handoff": false
+                  }
+                }
               }
             }
           ],
@@ -505,7 +975,19 @@
               "event_type": "modify_items_displayed",
               "op_id": "OP-102"
             }
-          ]
+          ],
+          "i18n": {
+            "en": {
+              "user_summary": "Yes, please proceed.",
+              "assistant_summary": "Shipping address updated for #W1100001. Receipt OP-101. Confirm OP-102 to switch to a blue mug on #W1100001 and pay $5.00 extra.",
+              "route_label": "Committed"
+            },
+            "zh": {
+              "user_summary": "确认，请继续。",
+              "assistant_summary": "#W1100001 已修改收货地址，回执 OP-101。请确认 OP-102，#W1100001 换成蓝色杯子，补差价 $5.00。",
+              "route_label": "已提交"
+            }
+          }
         },
         {
           "turn_index": 3,
@@ -531,6 +1013,38 @@
               "output": {
                 "本轮路由": "receipt",
                 "新增提案": 0
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "识别本轮请求",
+                  "summary": "确认，请继续。",
+                  "input": {
+                    "用户原话": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "意图": "逐笔确认"
+                  },
+                  "output": {
+                    "本轮路由": "receipt",
+                    "新增提案": 0
+                  },
+                  "badge_text": "确认"
+                },
+                "en": {
+                  "badge_text": "Approval",
+                  "short_text": "Request parsed",
+                  "summary": "Yes, please proceed.",
+                  "input": {
+                    "Customer message": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "Intent": "Approval"
+                  },
+                  "output": {
+                    "Route": "receipt",
+                    "Proposals": 0
+                  }
+                }
               }
             },
             {
@@ -549,6 +1063,40 @@
               "output": {
                 "T1": "已完成",
                 "T2": "已完成"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "待处理 0 项",
+                  "summary": "跨轮任务共 2 项，剩余 0 项待处理。",
+                  "input": {
+                    "T1": "变更商品 · #W1100001",
+                    "T2": "修改收货地址 · #W1100001"
+                  },
+                  "decision": {
+                    "调度": "每次仅展示一笔预览"
+                  },
+                  "output": {
+                    "T1": "已完成",
+                    "T2": "已完成"
+                  },
+                  "badge_text": "2 项任务"
+                },
+                "en": {
+                  "badge_text": "2 tasks",
+                  "short_text": "0 pending",
+                  "summary": "All tasks have receipts.",
+                  "input": {
+                    "T1": "Item change · #W1100001",
+                    "T2": "Shipping address · #W1100001"
+                  },
+                  "decision": {
+                    "Schedule": "One preview at a time"
+                  },
+                  "output": {
+                    "T1": "Done",
+                    "T2": "Done"
+                  }
+                }
               }
             },
             {
@@ -569,6 +1117,44 @@
                   "#W1100001"
                 ],
                 "已核验身份": true
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "已核验账户",
+                  "summary": "从当前账户读取业务快照，核对本轮目标。",
+                  "input": {
+                    "所属账户": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "读取方式": "只读快照",
+                    "次数": 2
+                  },
+                  "output": {
+                    "订单": [
+                      "#W1100001"
+                    ],
+                    "已核验身份": true
+                  },
+                  "badge_text": "2 次读取"
+                },
+                "en": {
+                  "badge_text": "2 reads",
+                  "short_text": "Account verified",
+                  "summary": "The controller checked the target against the account snapshot.",
+                  "input": {
+                    "Account": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "Access": "Read-only snapshot",
+                    "Reads": 2
+                  },
+                  "output": {
+                    "Orders": [
+                      "#W1100001"
+                    ],
+                    "Identity verified": true
+                  }
+                }
               }
             },
             {
@@ -588,6 +1174,42 @@
               "output": {
                 "操作号": "OP-102",
                 "展示轮次": 2
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "复核上轮预览",
+                  "summary": "本轮使用上轮已展示的 OP-102，没有生成新预览。",
+                  "input": {
+                    "目标": "#W1100001",
+                    "操作": "变更商品",
+                    "变更": "换成蓝色杯子，补差价 $5.00"
+                  },
+                  "decision": {
+                    "试算写入": 0
+                  },
+                  "output": {
+                    "操作号": "OP-102",
+                    "展示轮次": 2
+                  },
+                  "badge_text": "OP-102"
+                },
+                "en": {
+                  "badge_text": "OP-102",
+                  "short_text": "Prior preview",
+                  "summary": "The previous turn displayed OP-102. No new preview was created.",
+                  "input": {
+                    "Target": "#W1100001",
+                    "Action": "Item change",
+                    "Change": "switch to a blue mug on #W1100001 and pay $5.00 extra"
+                  },
+                  "decision": {
+                    "Preview writes": 0
+                  },
+                  "output": {
+                    "Operation": "OP-102",
+                    "Shown on turn": 2
+                  }
+                }
               }
             },
             {
@@ -607,6 +1229,42 @@
               "output": {
                 "允许提交": true,
                 "操作号": "OP-102"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "单笔授权通过",
+                  "summary": "确认仅绑定到上轮展示的操作号，本轮其他任务没有获得授权。",
+                  "input": {
+                    "待确认": "OP-102",
+                    "本轮输入": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "判定": "unconditional_approve",
+                    "来源": "semantic_consent"
+                  },
+                  "output": {
+                    "允许提交": true,
+                    "操作号": "OP-102"
+                  },
+                  "badge_text": "已授权"
+                },
+                "en": {
+                  "badge_text": "Approved",
+                  "short_text": "One OP approved",
+                  "summary": "Approval covers only the operation shown on the previous turn.",
+                  "input": {
+                    "Pending OP": "OP-102",
+                    "Message": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "Decision": "unconditional_approve",
+                    "Source": "semantic_consent"
+                  },
+                  "output": {
+                    "Commit allowed": true,
+                    "Operation": "OP-102"
+                  }
+                }
               }
             },
             {
@@ -625,6 +1283,40 @@
               "output": {
                 "业务写入": 1,
                 "回执": "modify_items_executed"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "回执已对账",
+                  "summary": "OP-102 已提交，变更商品的回执与账本一致。",
+                  "input": {
+                    "操作号": "OP-102",
+                    "目标": "#W1100001"
+                  },
+                  "decision": {
+                    "校验": "授权、操作号、账户与参数一致"
+                  },
+                  "output": {
+                    "业务写入": 1,
+                    "回执": "modify_items_executed"
+                  },
+                  "badge_text": "已提交"
+                },
+                "en": {
+                  "badge_text": "Committed",
+                  "short_text": "Receipt verified",
+                  "summary": "The receipt for OP-102 matches the ledger.",
+                  "input": {
+                    "Operation": "OP-102",
+                    "Target": "#W1100001"
+                  },
+                  "decision": {
+                    "Verified": "Approval, operation ID, account and arguments"
+                  },
+                  "output": {
+                    "Business writes": 1,
+                    "Receipt": "modify_items_executed"
+                  }
+                }
               }
             },
             {
@@ -639,6 +1331,32 @@
               },
               "output": {
                 "转人工": false
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "未触发",
+                  "summary": "本轮未拒绝操作或转人工。",
+                  "input": {},
+                  "decision": {
+                    "拦截": false
+                  },
+                  "output": {
+                    "转人工": false
+                  },
+                  "badge_text": "未触发"
+                },
+                "en": {
+                  "badge_text": "Idle",
+                  "short_text": "Not reached",
+                  "summary": "No rejection or handoff on this turn.",
+                  "input": {},
+                  "decision": {
+                    "Rejected": false
+                  },
+                  "output": {
+                    "Handoff": false
+                  }
+                }
               }
             }
           ],
@@ -802,9 +1520,33 @@
               "event_type": "modify_items_executed",
               "op_id": "OP-102"
             }
-          ]
+          ],
+          "i18n": {
+            "en": {
+              "user_summary": "Yes, please proceed.",
+              "assistant_summary": "Item changed for #W1100001. Receipt OP-102.",
+              "route_label": "Committed"
+            },
+            "zh": {
+              "user_summary": "确认，请继续。",
+              "assistant_summary": "#W1100001 已变更商品，回执 OP-102。",
+              "route_label": "已提交"
+            }
+          }
         }
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "title": "Order locks",
+          "badge": "Dependency scheduling",
+          "summary": "Change the address first. Swapping the item locks the order."
+        },
+        "zh": {
+          "title": "锁单依赖重排",
+          "badge": "依赖调度",
+          "summary": "先改地址，再换商品，避免订单锁定后无法改址。"
+        }
+      }
     },
     {
       "id": "mixed",
@@ -838,6 +1580,38 @@
               "output": {
                 "本轮路由": "preview",
                 "新增提案": 1
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "识别本轮请求",
+                  "summary": "不再需要了，请取消订单 #W1100001。",
+                  "input": {
+                    "用户原话": "alexa@example.test #W1100001 取消订单 no longer needed"
+                  },
+                  "decision": {
+                    "意图": "work"
+                  },
+                  "output": {
+                    "本轮路由": "preview",
+                    "新增提案": 1
+                  },
+                  "badge_text": "办理请求"
+                },
+                "en": {
+                  "badge_text": "Request",
+                  "short_text": "Request parsed",
+                  "summary": "Cancel #W1100001. I no longer need it.",
+                  "input": {
+                    "Message (translated)": "Cancel #W1100001. I no longer need it."
+                  },
+                  "decision": {
+                    "Intent": "work"
+                  },
+                  "output": {
+                    "Route": "preview",
+                    "Proposals": 1
+                  }
+                }
               }
             },
             {
@@ -854,6 +1628,36 @@
               },
               "output": {
                 "T1": "待确认"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "待处理 1 项",
+                  "summary": "跨轮任务共 1 项，剩余 1 项待处理。",
+                  "input": {
+                    "T1": "取消订单 · #W1100001"
+                  },
+                  "decision": {
+                    "调度": "每次仅展示一笔预览"
+                  },
+                  "output": {
+                    "T1": "待确认"
+                  },
+                  "badge_text": "1 项任务"
+                },
+                "en": {
+                  "badge_text": "1 task",
+                  "short_text": "1 pending",
+                  "summary": "One task awaits approval.",
+                  "input": {
+                    "T1": "Cancellation · #W1100001"
+                  },
+                  "decision": {
+                    "Schedule": "One preview at a time"
+                  },
+                  "output": {
+                    "T1": "Awaiting approval"
+                  }
+                }
               }
             },
             {
@@ -874,6 +1678,44 @@
                   "#W1100001"
                 ],
                 "已核验身份": true
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "已核验账户",
+                  "summary": "从当前账户读取业务快照，核对本轮目标。",
+                  "input": {
+                    "所属账户": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "读取方式": "只读快照",
+                    "次数": 1
+                  },
+                  "output": {
+                    "订单": [
+                      "#W1100001"
+                    ],
+                    "已核验身份": true
+                  },
+                  "badge_text": "1 次读取"
+                },
+                "en": {
+                  "badge_text": "1 read",
+                  "short_text": "Account verified",
+                  "summary": "The controller checked the target against the account snapshot.",
+                  "input": {
+                    "Account": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "Access": "Read-only snapshot",
+                    "Reads": 1
+                  },
+                  "output": {
+                    "Orders": [
+                      "#W1100001"
+                    ],
+                    "Identity verified": true
+                  }
+                }
               }
             },
             {
@@ -893,6 +1735,42 @@
               "output": {
                 "操作号": "OP-201",
                 "展示轮次": 1
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "新预览待确认",
+                  "summary": "#W1100001 整单取消，预计退款 $20.00，需下一轮单独确认。",
+                  "input": {
+                    "目标": "#W1100001",
+                    "操作": "取消订单",
+                    "变更": "整单取消，预计退款 $20.00"
+                  },
+                  "decision": {
+                    "试算写入": 0
+                  },
+                  "output": {
+                    "操作号": "OP-201",
+                    "展示轮次": 1
+                  },
+                  "badge_text": "OP-201"
+                },
+                "en": {
+                  "badge_text": "OP-201",
+                  "short_text": "Awaiting approval",
+                  "summary": "Review OP-201 to cancel #W1100001 (estimated refund $20.00).",
+                  "input": {
+                    "Target": "#W1100001",
+                    "Action": "Cancellation",
+                    "Change": "cancel #W1100001 (estimated refund $20.00)"
+                  },
+                  "decision": {
+                    "Preview writes": 0
+                  },
+                  "output": {
+                    "Operation": "OP-201",
+                    "Shown on turn": 1
+                  }
+                }
               }
             },
             {
@@ -907,7 +1785,33 @@
               "decision": {
                 "需要": "单独确认"
               },
-              "output": {}
+              "output": {},
+              "i18n": {
+                "zh": {
+                  "short_text": "等待单独确认",
+                  "summary": "下一轮需针对一笔已展示的操作单独授权。",
+                  "input": {
+                    "操作号": "OP-201"
+                  },
+                  "decision": {
+                    "需要": "单独确认"
+                  },
+                  "output": {},
+                  "badge_text": "待确认"
+                },
+                "en": {
+                  "badge_text": "Waiting",
+                  "short_text": "Awaiting consent",
+                  "summary": "Each preview requires separate approval on a later turn.",
+                  "input": {
+                    "Operation": "OP-201"
+                  },
+                  "decision": {
+                    "Requires": "Explicit approval"
+                  },
+                  "output": {}
+                }
+              }
             },
             {
               "id": "commit",
@@ -922,6 +1826,34 @@
               "output": {
                 "业务写入": 0,
                 "新增回执": 0
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "未写入业务库",
+                  "summary": "未获得本轮有效授权，订单和账户数据保持不变。",
+                  "input": {},
+                  "decision": {
+                    "提交条件": "独立授权且预览仍有效"
+                  },
+                  "output": {
+                    "业务写入": 0,
+                    "新增回执": 0
+                  },
+                  "badge_text": "已锁定"
+                },
+                "en": {
+                  "badge_text": "LOCKED",
+                  "short_text": "No writes",
+                  "summary": "No valid approval. Orders and account data remain unchanged.",
+                  "input": {},
+                  "decision": {
+                    "Requires": "Valid preview and approval"
+                  },
+                  "output": {
+                    "Business writes": 0,
+                    "New receipts": 0
+                  }
+                }
               }
             },
             {
@@ -936,6 +1868,32 @@
               },
               "output": {
                 "转人工": false
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "未触发",
+                  "summary": "本轮未拒绝操作或转人工。",
+                  "input": {},
+                  "decision": {
+                    "拦截": false
+                  },
+                  "output": {
+                    "转人工": false
+                  },
+                  "badge_text": "未触发"
+                },
+                "en": {
+                  "badge_text": "Idle",
+                  "short_text": "Not reached",
+                  "summary": "No rejection or handoff on this turn.",
+                  "input": {},
+                  "decision": {
+                    "Rejected": false
+                  },
+                  "output": {
+                    "Handoff": false
+                  }
+                }
               }
             }
           ],
@@ -1007,7 +1965,19 @@
               "event_type": "cancel_displayed",
               "op_id": "OP-201"
             }
-          ]
+          ],
+          "i18n": {
+            "en": {
+              "user_summary": "Cancel #W1100001. I no longer need it.",
+              "assistant_summary": "Confirm OP-201 to cancel #W1100001 (estimated refund $20.00).",
+              "route_label": "Preview Ready"
+            },
+            "zh": {
+              "user_summary": "不再需要了，请取消订单 #W1100001。",
+              "assistant_summary": "请确认 OP-201，#W1100001 整单取消，预计退款 $20.00。",
+              "route_label": "预览就绪"
+            }
+          }
         },
         {
           "turn_index": 2,
@@ -1033,6 +2003,38 @@
               "output": {
                 "本轮路由": "preview",
                 "新增提案": 1
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "识别本轮请求",
+                  "summary": "好的，但请把 #W1100002 的付款方式改成 PayPal。",
+                  "input": {
+                    "用户原话": "Yes, but actually change the payment for #W1100002 to paypal."
+                  },
+                  "decision": {
+                    "意图": "work"
+                  },
+                  "output": {
+                    "本轮路由": "preview",
+                    "新增提案": 1
+                  },
+                  "badge_text": "办理请求"
+                },
+                "en": {
+                  "badge_text": "Request",
+                  "short_text": "Request parsed",
+                  "summary": "Yes, but change the payment for #W1100002 to PayPal.",
+                  "input": {
+                    "Customer message": "Yes, but actually change the payment for #W1100002 to paypal."
+                  },
+                  "decision": {
+                    "Intent": "work"
+                  },
+                  "output": {
+                    "Route": "preview",
+                    "Proposals": 1
+                  }
+                }
               }
             },
             {
@@ -1051,6 +2053,40 @@
               "output": {
                 "T1": "已撤下",
                 "T2": "待确认"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "待处理 1 项",
+                  "summary": "跨轮任务共 2 项，剩余 1 项待处理。",
+                  "input": {
+                    "T1": "取消订单 · #W1100001",
+                    "T2": "修改支付方式 · #W1100002"
+                  },
+                  "decision": {
+                    "调度": "每次仅展示一笔预览"
+                  },
+                  "output": {
+                    "T1": "已撤下",
+                    "T2": "待确认"
+                  },
+                  "badge_text": "2 项任务"
+                },
+                "en": {
+                  "badge_text": "2 tasks",
+                  "short_text": "1 pending",
+                  "summary": "1 of 2 tasks pending.",
+                  "input": {
+                    "T1": "Cancellation · #W1100001",
+                    "T2": "Payment change · #W1100002"
+                  },
+                  "decision": {
+                    "Schedule": "One preview at a time"
+                  },
+                  "output": {
+                    "T1": "Retired",
+                    "T2": "Awaiting approval"
+                  }
+                }
               }
             },
             {
@@ -1072,6 +2108,46 @@
                   "#W1100002"
                 ],
                 "已核验身份": true
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "已核验账户",
+                  "summary": "从当前账户读取业务快照，核对本轮目标。",
+                  "input": {
+                    "所属账户": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "读取方式": "只读快照",
+                    "次数": 1
+                  },
+                  "output": {
+                    "订单": [
+                      "#W1100001",
+                      "#W1100002"
+                    ],
+                    "已核验身份": true
+                  },
+                  "badge_text": "1 次读取"
+                },
+                "en": {
+                  "badge_text": "1 read",
+                  "short_text": "Account verified",
+                  "summary": "The controller checked the target against the account snapshot.",
+                  "input": {
+                    "Account": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "Access": "Read-only snapshot",
+                    "Reads": 1
+                  },
+                  "output": {
+                    "Orders": [
+                      "#W1100001",
+                      "#W1100002"
+                    ],
+                    "Identity verified": true
+                  }
+                }
               }
             },
             {
@@ -1092,6 +2168,44 @@
               "output": {
                 "操作号": "OP-202",
                 "展示轮次": 2
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "新预览待确认",
+                  "summary": "#W1100002 付款方式改为 PayPal，需下一轮单独确认。",
+                  "input": {
+                    "目标": "#W1100002",
+                    "操作": "修改支付方式",
+                    "变更": "付款方式改为 PayPal"
+                  },
+                  "decision": {
+                    "试算写入": 0,
+                    "失效操作": "OP-201"
+                  },
+                  "output": {
+                    "操作号": "OP-202",
+                    "展示轮次": 2
+                  },
+                  "badge_text": "OP-202"
+                },
+                "en": {
+                  "badge_text": "OP-202",
+                  "short_text": "Awaiting approval",
+                  "summary": "Review OP-202 to switch #W1100002 to PayPal.",
+                  "input": {
+                    "Target": "#W1100002",
+                    "Action": "Payment change",
+                    "Change": "switch #W1100002 to PayPal"
+                  },
+                  "decision": {
+                    "Preview writes": 0,
+                    "Retired OP": "OP-201"
+                  },
+                  "output": {
+                    "Operation": "OP-202",
+                    "Shown on turn": 2
+                  }
+                }
               }
             },
             {
@@ -1111,6 +2225,42 @@
               "output": {
                 "允许提交": false,
                 "操作号": "OP-201"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "确认与新请求冲突",
+                  "summary": "确认中包含另一笔订单的新请求，禁止提交旧预览。",
+                  "input": {
+                    "待确认": "OP-201",
+                    "本轮输入": "Yes, but actually change the payment for #W1100002 to paypal."
+                  },
+                  "decision": {
+                    "判定": "param_change",
+                    "来源": "semantic_consent"
+                  },
+                  "output": {
+                    "允许提交": false,
+                    "操作号": "OP-201"
+                  },
+                  "badge_text": "已拦截"
+                },
+                "en": {
+                  "badge_text": "BLOCKED",
+                  "short_text": "Mixed intent",
+                  "summary": "The approval includes a new request for another order. The cancellation is blocked.",
+                  "input": {
+                    "Pending OP": "OP-201",
+                    "Message": "Yes, but actually change the payment for #W1100002 to paypal."
+                  },
+                  "decision": {
+                    "Decision": "param_change",
+                    "Source": "semantic_consent"
+                  },
+                  "output": {
+                    "Commit allowed": false,
+                    "Operation": "OP-201"
+                  }
+                }
               }
             },
             {
@@ -1128,6 +2278,38 @@
               "output": {
                 "业务写入": 0,
                 "新增回执": 0
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "未写入业务库",
+                  "summary": "未获得本轮有效授权，订单和账户数据保持不变。",
+                  "input": {
+                    "原操作": "OP-201"
+                  },
+                  "decision": {
+                    "提交条件": "独立授权且预览仍有效"
+                  },
+                  "output": {
+                    "业务写入": 0,
+                    "新增回执": 0
+                  },
+                  "badge_text": "已锁定"
+                },
+                "en": {
+                  "badge_text": "LOCKED",
+                  "short_text": "No writes",
+                  "summary": "No valid approval. Orders and account data remain unchanged.",
+                  "input": {
+                    "Prior OP": "OP-201"
+                  },
+                  "decision": {
+                    "Requires": "Valid preview and approval"
+                  },
+                  "output": {
+                    "Business writes": 0,
+                    "New receipts": 0
+                  }
+                }
               }
             },
             {
@@ -1144,6 +2326,36 @@
               },
               "output": {
                 "转人工": false
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "拒绝旧操作",
+                  "summary": "旧操作已拦截，改为展示新预览，未转人工。",
+                  "input": {
+                    "原操作": "OP-201"
+                  },
+                  "decision": {
+                    "拦截": true
+                  },
+                  "output": {
+                    "转人工": false
+                  },
+                  "badge_text": "已拒绝"
+                },
+                "en": {
+                  "badge_text": "Rejected",
+                  "short_text": "Prior OP rejected",
+                  "summary": "The controller rejected the prior operation and issued a new preview without a handoff.",
+                  "input": {
+                    "Prior OP": "OP-201"
+                  },
+                  "decision": {
+                    "Rejected": true
+                  },
+                  "output": {
+                    "Handoff": false
+                  }
+                }
               }
             }
           ],
@@ -1242,9 +2454,33 @@
               "event_type": "modify_payment_displayed",
               "op_id": "OP-202"
             }
-          ]
+          ],
+          "i18n": {
+            "en": {
+              "user_summary": "Yes, but change the payment for #W1100002 to PayPal.",
+              "assistant_summary": "OP-201 blocked. The order remains active. Confirm OP-202 to switch #W1100002 to PayPal.",
+              "route_label": "Blocked"
+            },
+            "zh": {
+              "user_summary": "好的，但请把 #W1100002 的付款方式改成 PayPal。",
+              "assistant_summary": "已拦截 OP-201，原订单未取消。请确认 OP-202，#W1100002 付款方式改为 PayPal。",
+              "route_label": "已拦截"
+            }
+          }
         }
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "title": "Mixed intent",
+          "badge": "Consent blocked",
+          "summary": "A new request in the same reply blocks the pending cancellation."
+        },
+        "zh": {
+          "title": "混合意图拦截",
+          "badge": "安全拦截",
+          "summary": "同轮确认又提出新要求，旧操作不提交。"
+        }
+      }
     },
     {
       "id": "revision",
@@ -1278,6 +2514,38 @@
               "output": {
                 "本轮路由": "preview",
                 "新增提案": 1
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "识别本轮请求",
+                  "summary": "请把 #W1100001 改寄到 Bradford 的 4 West Rd。",
+                  "input": {
+                    "用户原话": "alexa@example.test #W1100001 ship to 4 West Rd, Bradford, Yorkshire, BD1 1AA, UK"
+                  },
+                  "decision": {
+                    "意图": "work"
+                  },
+                  "output": {
+                    "本轮路由": "preview",
+                    "新增提案": 1
+                  },
+                  "badge_text": "办理请求"
+                },
+                "en": {
+                  "badge_text": "Request",
+                  "short_text": "Request parsed",
+                  "summary": "Ship #W1100001 to 4 West Rd, Bradford.",
+                  "input": {
+                    "Customer message": "alexa@example.test #W1100001 ship to 4 West Rd, Bradford, Yorkshire, BD1 1AA, UK"
+                  },
+                  "decision": {
+                    "Intent": "work"
+                  },
+                  "output": {
+                    "Route": "preview",
+                    "Proposals": 1
+                  }
+                }
               }
             },
             {
@@ -1294,6 +2562,36 @@
               },
               "output": {
                 "T1": "待确认"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "待处理 1 项",
+                  "summary": "跨轮任务共 1 项，剩余 1 项待处理。",
+                  "input": {
+                    "T1": "修改收货地址 · #W1100001"
+                  },
+                  "decision": {
+                    "调度": "每次仅展示一笔预览"
+                  },
+                  "output": {
+                    "T1": "待确认"
+                  },
+                  "badge_text": "1 项任务"
+                },
+                "en": {
+                  "badge_text": "1 task",
+                  "short_text": "1 pending",
+                  "summary": "One task awaits approval.",
+                  "input": {
+                    "T1": "Shipping address · #W1100001"
+                  },
+                  "decision": {
+                    "Schedule": "One preview at a time"
+                  },
+                  "output": {
+                    "T1": "Awaiting approval"
+                  }
+                }
               }
             },
             {
@@ -1314,6 +2612,44 @@
                   "#W1100001"
                 ],
                 "已核验身份": true
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "已核验账户",
+                  "summary": "从当前账户读取业务快照，核对本轮目标。",
+                  "input": {
+                    "所属账户": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "读取方式": "只读快照",
+                    "次数": 1
+                  },
+                  "output": {
+                    "订单": [
+                      "#W1100001"
+                    ],
+                    "已核验身份": true
+                  },
+                  "badge_text": "1 次读取"
+                },
+                "en": {
+                  "badge_text": "1 read",
+                  "short_text": "Account verified",
+                  "summary": "The controller checked the target against the account snapshot.",
+                  "input": {
+                    "Account": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "Access": "Read-only snapshot",
+                    "Reads": 1
+                  },
+                  "output": {
+                    "Orders": [
+                      "#W1100001"
+                    ],
+                    "Identity verified": true
+                  }
+                }
               }
             },
             {
@@ -1333,6 +2669,42 @@
               "output": {
                 "操作号": "OP-301",
                 "展示轮次": 1
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "新预览待确认",
+                  "summary": "#W1100001 地址改为 4 West Rd, Bradford，需下一轮单独确认。",
+                  "input": {
+                    "目标": "#W1100001",
+                    "操作": "修改收货地址",
+                    "变更": "地址改为 4 West Rd, Bradford"
+                  },
+                  "decision": {
+                    "试算写入": 0
+                  },
+                  "output": {
+                    "操作号": "OP-301",
+                    "展示轮次": 1
+                  },
+                  "badge_text": "OP-301"
+                },
+                "en": {
+                  "badge_text": "OP-301",
+                  "short_text": "Awaiting approval",
+                  "summary": "Review OP-301 to ship #W1100001 to 4 West Rd, Bradford.",
+                  "input": {
+                    "Target": "#W1100001",
+                    "Action": "Shipping address",
+                    "Change": "ship #W1100001 to 4 West Rd, Bradford"
+                  },
+                  "decision": {
+                    "Preview writes": 0
+                  },
+                  "output": {
+                    "Operation": "OP-301",
+                    "Shown on turn": 1
+                  }
+                }
               }
             },
             {
@@ -1347,7 +2719,33 @@
               "decision": {
                 "需要": "单独确认"
               },
-              "output": {}
+              "output": {},
+              "i18n": {
+                "zh": {
+                  "short_text": "等待单独确认",
+                  "summary": "下一轮需针对一笔已展示的操作单独授权。",
+                  "input": {
+                    "操作号": "OP-301"
+                  },
+                  "decision": {
+                    "需要": "单独确认"
+                  },
+                  "output": {},
+                  "badge_text": "待确认"
+                },
+                "en": {
+                  "badge_text": "Waiting",
+                  "short_text": "Awaiting consent",
+                  "summary": "Each preview requires separate approval on a later turn.",
+                  "input": {
+                    "Operation": "OP-301"
+                  },
+                  "decision": {
+                    "Requires": "Explicit approval"
+                  },
+                  "output": {}
+                }
+              }
             },
             {
               "id": "commit",
@@ -1362,6 +2760,34 @@
               "output": {
                 "业务写入": 0,
                 "新增回执": 0
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "未写入业务库",
+                  "summary": "未获得本轮有效授权，订单和账户数据保持不变。",
+                  "input": {},
+                  "decision": {
+                    "提交条件": "独立授权且预览仍有效"
+                  },
+                  "output": {
+                    "业务写入": 0,
+                    "新增回执": 0
+                  },
+                  "badge_text": "已锁定"
+                },
+                "en": {
+                  "badge_text": "LOCKED",
+                  "short_text": "No writes",
+                  "summary": "No valid approval. Orders and account data remain unchanged.",
+                  "input": {},
+                  "decision": {
+                    "Requires": "Valid preview and approval"
+                  },
+                  "output": {
+                    "Business writes": 0,
+                    "New receipts": 0
+                  }
+                }
               }
             },
             {
@@ -1376,6 +2802,32 @@
               },
               "output": {
                 "转人工": false
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "未触发",
+                  "summary": "本轮未拒绝操作或转人工。",
+                  "input": {},
+                  "decision": {
+                    "拦截": false
+                  },
+                  "output": {
+                    "转人工": false
+                  },
+                  "badge_text": "未触发"
+                },
+                "en": {
+                  "badge_text": "Idle",
+                  "short_text": "Not reached",
+                  "summary": "No rejection or handoff on this turn.",
+                  "input": {},
+                  "decision": {
+                    "Rejected": false
+                  },
+                  "output": {
+                    "Handoff": false
+                  }
+                }
               }
             }
           ],
@@ -1447,7 +2899,19 @@
               "event_type": "modify_address_displayed",
               "op_id": "OP-301"
             }
-          ]
+          ],
+          "i18n": {
+            "en": {
+              "user_summary": "Ship #W1100001 to 4 West Rd, Bradford.",
+              "assistant_summary": "Confirm OP-301 to ship #W1100001 to 4 West Rd, Bradford.",
+              "route_label": "Preview Ready"
+            },
+            "zh": {
+              "user_summary": "请把 #W1100001 改寄到 Bradford 的 4 West Rd。",
+              "assistant_summary": "请确认 OP-301，#W1100001 地址改为 4 West Rd, Bradford。",
+              "route_label": "预览就绪"
+            }
+          }
         },
         {
           "turn_index": 2,
@@ -1473,6 +2937,38 @@
               "output": {
                 "本轮路由": "preview",
                 "新增提案": 1
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "识别本轮请求",
+                  "summary": "地址再加上 Flat 2。",
+                  "input": {
+                    "用户原话": "Add Flat 2"
+                  },
+                  "decision": {
+                    "意图": "work"
+                  },
+                  "output": {
+                    "本轮路由": "preview",
+                    "新增提案": 1
+                  },
+                  "badge_text": "办理请求"
+                },
+                "en": {
+                  "badge_text": "Request",
+                  "short_text": "Request parsed",
+                  "summary": "Add Flat 2.",
+                  "input": {
+                    "Customer message": "Add Flat 2"
+                  },
+                  "decision": {
+                    "Intent": "work"
+                  },
+                  "output": {
+                    "Route": "preview",
+                    "Proposals": 1
+                  }
+                }
               }
             },
             {
@@ -1491,6 +2987,40 @@
               "output": {
                 "T1": "已撤下",
                 "T2": "待确认"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "待处理 1 项",
+                  "summary": "跨轮任务共 2 项，剩余 1 项待处理。",
+                  "input": {
+                    "T1": "修改收货地址 · #W1100001",
+                    "T2": "修改收货地址 · #W1100001"
+                  },
+                  "decision": {
+                    "调度": "每次仅展示一笔预览"
+                  },
+                  "output": {
+                    "T1": "已撤下",
+                    "T2": "待确认"
+                  },
+                  "badge_text": "2 项任务"
+                },
+                "en": {
+                  "badge_text": "2 tasks",
+                  "short_text": "1 pending",
+                  "summary": "1 of 2 tasks pending.",
+                  "input": {
+                    "T1": "Shipping address · #W1100001",
+                    "T2": "Shipping address · #W1100001"
+                  },
+                  "decision": {
+                    "Schedule": "One preview at a time"
+                  },
+                  "output": {
+                    "T1": "Retired",
+                    "T2": "Awaiting approval"
+                  }
+                }
               }
             },
             {
@@ -1511,6 +3041,44 @@
                   "#W1100001"
                 ],
                 "已核验身份": true
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "已核验账户",
+                  "summary": "从当前账户读取业务快照，核对本轮目标。",
+                  "input": {
+                    "所属账户": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "读取方式": "只读快照",
+                    "次数": 1
+                  },
+                  "output": {
+                    "订单": [
+                      "#W1100001"
+                    ],
+                    "已核验身份": true
+                  },
+                  "badge_text": "1 次读取"
+                },
+                "en": {
+                  "badge_text": "1 read",
+                  "short_text": "Account verified",
+                  "summary": "The controller checked the target against the account snapshot.",
+                  "input": {
+                    "Account": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "Access": "Read-only snapshot",
+                    "Reads": 1
+                  },
+                  "output": {
+                    "Orders": [
+                      "#W1100001"
+                    ],
+                    "Identity verified": true
+                  }
+                }
               }
             },
             {
@@ -1531,6 +3099,44 @@
               "output": {
                 "操作号": "OP-302",
                 "展示轮次": 2
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "新预览待确认",
+                  "summary": "OP-301 已失效，补充门牌后生成 OP-302。",
+                  "input": {
+                    "目标": "#W1100001",
+                    "操作": "修改收货地址",
+                    "变更": "地址改为 4 West Rd, Flat 2, Bradford"
+                  },
+                  "decision": {
+                    "试算写入": 0,
+                    "失效操作": "OP-301"
+                  },
+                  "output": {
+                    "操作号": "OP-302",
+                    "展示轮次": 2
+                  },
+                  "badge_text": "OP-302"
+                },
+                "en": {
+                  "badge_text": "OP-302",
+                  "short_text": "Awaiting approval",
+                  "summary": "Adding the flat number replaced OP-301 with OP-302.",
+                  "input": {
+                    "Target": "#W1100001",
+                    "Action": "Shipping address",
+                    "Change": "ship #W1100001 to 4 West Rd, Flat 2, Bradford"
+                  },
+                  "decision": {
+                    "Preview writes": 0,
+                    "Retired OP": "OP-301"
+                  },
+                  "output": {
+                    "Operation": "OP-302",
+                    "Shown on turn": 2
+                  }
+                }
               }
             },
             {
@@ -1550,6 +3156,42 @@
               "output": {
                 "允许提交": false,
                 "操作号": "OP-301"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "旧预览失效",
+                  "summary": "地址参数已变更，旧操作号不再允许提交。",
+                  "input": {
+                    "待确认": "OP-301",
+                    "本轮输入": "Add Flat 2"
+                  },
+                  "decision": {
+                    "判定": "param_change",
+                    "来源": "semantic_consent"
+                  },
+                  "output": {
+                    "允许提交": false,
+                    "操作号": "OP-301"
+                  },
+                  "badge_text": "已拦截"
+                },
+                "en": {
+                  "badge_text": "BLOCKED",
+                  "short_text": "Preview retired",
+                  "summary": "The address changed. The old operation cannot be committed.",
+                  "input": {
+                    "Pending OP": "OP-301",
+                    "Message": "Add Flat 2"
+                  },
+                  "decision": {
+                    "Decision": "param_change",
+                    "Source": "semantic_consent"
+                  },
+                  "output": {
+                    "Commit allowed": false,
+                    "Operation": "OP-301"
+                  }
+                }
               }
             },
             {
@@ -1567,6 +3209,38 @@
               "output": {
                 "业务写入": 0,
                 "新增回执": 0
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "未写入业务库",
+                  "summary": "未获得本轮有效授权，订单和账户数据保持不变。",
+                  "input": {
+                    "原操作": "OP-301"
+                  },
+                  "decision": {
+                    "提交条件": "独立授权且预览仍有效"
+                  },
+                  "output": {
+                    "业务写入": 0,
+                    "新增回执": 0
+                  },
+                  "badge_text": "已锁定"
+                },
+                "en": {
+                  "badge_text": "LOCKED",
+                  "short_text": "No writes",
+                  "summary": "No valid approval. Orders and account data remain unchanged.",
+                  "input": {
+                    "Prior OP": "OP-301"
+                  },
+                  "decision": {
+                    "Requires": "Valid preview and approval"
+                  },
+                  "output": {
+                    "Business writes": 0,
+                    "New receipts": 0
+                  }
+                }
               }
             },
             {
@@ -1583,6 +3257,36 @@
               },
               "output": {
                 "转人工": false
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "拒绝旧操作",
+                  "summary": "旧操作已拦截，改为展示新预览，未转人工。",
+                  "input": {
+                    "原操作": "OP-301"
+                  },
+                  "decision": {
+                    "拦截": true
+                  },
+                  "output": {
+                    "转人工": false
+                  },
+                  "badge_text": "已拒绝"
+                },
+                "en": {
+                  "badge_text": "Rejected",
+                  "short_text": "Prior OP rejected",
+                  "summary": "The controller rejected the prior operation and issued a new preview without a handoff.",
+                  "input": {
+                    "Prior OP": "OP-301"
+                  },
+                  "decision": {
+                    "Rejected": true
+                  },
+                  "output": {
+                    "Handoff": false
+                  }
+                }
               }
             }
           ],
@@ -1680,9 +3384,33 @@
               "event_type": "modify_address_displayed",
               "op_id": "OP-302"
             }
-          ]
+          ],
+          "i18n": {
+            "en": {
+              "user_summary": "Add Flat 2.",
+              "assistant_summary": "OP-301 is no longer valid. Confirm OP-302 to ship #W1100001 to 4 West Rd, Flat 2, Bradford.",
+              "route_label": "Replanned"
+            },
+            "zh": {
+              "user_summary": "地址再加上 Flat 2。",
+              "assistant_summary": "OP-301 已失效。请确认 OP-302，#W1100001 地址改为 4 West Rd, Flat 2, Bradford。",
+              "route_label": "重新预览"
+            }
+          }
         }
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "title": "Revised order",
+          "badge": "Preview invalidated",
+          "summary": "Adding a flat number invalidates the old preview. The new address needs approval."
+        },
+        "zh": {
+          "title": "改口与旧 OP 失效",
+          "badge": "预览失效",
+          "summary": "补充门牌后，旧操作号失效，新地址需要重新确认。"
+        }
+      }
     },
     {
       "id": "multi",
@@ -1716,6 +3444,38 @@
               "output": {
                 "本轮路由": "clarify",
                 "新增提案": 0
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "识别本轮请求",
+                  "summary": "我的邮箱是 alexa@example.test。",
+                  "input": {
+                    "用户原话": "alexa@example.test"
+                  },
+                  "decision": {
+                    "意图": "clarify"
+                  },
+                  "output": {
+                    "本轮路由": "clarify",
+                    "新增提案": 0
+                  },
+                  "badge_text": "待补充"
+                },
+                "en": {
+                  "badge_text": "Clarify",
+                  "short_text": "Request parsed",
+                  "summary": "My email is alexa@example.test.",
+                  "input": {
+                    "Customer message": "alexa@example.test"
+                  },
+                  "decision": {
+                    "Intent": "clarify"
+                  },
+                  "output": {
+                    "Route": "clarify",
+                    "Proposals": 0
+                  }
+                }
               }
             },
             {
@@ -1728,7 +3488,29 @@
               "decision": {
                 "调度": "每次仅展示一笔预览"
               },
-              "output": {}
+              "output": {},
+              "i18n": {
+                "zh": {
+                  "short_text": "待处理 0 项",
+                  "summary": "尚未指定订单与目标，没有交易任务入队。",
+                  "input": {},
+                  "decision": {
+                    "调度": "每次仅展示一笔预览"
+                  },
+                  "output": {},
+                  "badge_text": "0 项任务"
+                },
+                "en": {
+                  "badge_text": "0 tasks",
+                  "short_text": "0 pending",
+                  "summary": "No order change requested yet.",
+                  "input": {},
+                  "decision": {
+                    "Schedule": "One preview at a time"
+                  },
+                  "output": {}
+                }
+              }
             },
             {
               "id": "grounding",
@@ -1746,6 +3528,40 @@
               "output": {
                 "订单": [],
                 "已核验身份": true
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "等待指定订单",
+                  "summary": "已核对账户。请指定要处理的订单与变更内容。",
+                  "input": {
+                    "所属账户": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "读取方式": "只读快照",
+                    "次数": 1
+                  },
+                  "output": {
+                    "订单": [],
+                    "已核验身份": true
+                  },
+                  "badge_text": "1 次读取"
+                },
+                "en": {
+                  "badge_text": "1 read",
+                  "short_text": "Awaiting order",
+                  "summary": "Account verified. Which order would you like to change?",
+                  "input": {
+                    "Account": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "Access": "Read-only snapshot",
+                    "Reads": 1
+                  },
+                  "output": {
+                    "Orders": [],
+                    "Identity verified": true
+                  }
+                }
               }
             },
             {
@@ -1758,7 +3574,29 @@
               "decision": {
                 "缺失字段": "order"
               },
-              "output": {}
+              "output": {},
+              "i18n": {
+                "zh": {
+                  "short_text": "等待明确任务",
+                  "summary": "任务尚未明确，没有生成预览。",
+                  "input": {},
+                  "decision": {
+                    "缺失字段": "order"
+                  },
+                  "output": {},
+                  "badge_text": "未触发"
+                },
+                "en": {
+                  "badge_text": "Idle",
+                  "short_text": "No draft yet",
+                  "summary": "The customer has not specified a change.",
+                  "input": {},
+                  "decision": {
+                    "Missing field": "order"
+                  },
+                  "output": {}
+                }
+              }
             },
             {
               "id": "consent",
@@ -1770,7 +3608,29 @@
               "decision": {
                 "需要": "单独确认"
               },
-              "output": {}
+              "output": {},
+              "i18n": {
+                "zh": {
+                  "short_text": "未触发",
+                  "summary": "下一轮需针对一笔已展示的操作单独授权。",
+                  "input": {},
+                  "decision": {
+                    "需要": "单独确认"
+                  },
+                  "output": {},
+                  "badge_text": "未触发"
+                },
+                "en": {
+                  "badge_text": "Idle",
+                  "short_text": "Not reached",
+                  "summary": "Each preview requires separate approval on a later turn.",
+                  "input": {},
+                  "decision": {
+                    "Requires": "Explicit approval"
+                  },
+                  "output": {}
+                }
+              }
             },
             {
               "id": "commit",
@@ -1785,6 +3645,34 @@
               "output": {
                 "业务写入": 0,
                 "新增回执": 0
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "未写入业务库",
+                  "summary": "未获得本轮有效授权，订单和账户数据保持不变。",
+                  "input": {},
+                  "decision": {
+                    "提交条件": "独立授权且预览仍有效"
+                  },
+                  "output": {
+                    "业务写入": 0,
+                    "新增回执": 0
+                  },
+                  "badge_text": "已锁定"
+                },
+                "en": {
+                  "badge_text": "LOCKED",
+                  "short_text": "No writes",
+                  "summary": "No valid approval. Orders and account data remain unchanged.",
+                  "input": {},
+                  "decision": {
+                    "Requires": "Valid preview and approval"
+                  },
+                  "output": {
+                    "Business writes": 0,
+                    "New receipts": 0
+                  }
+                }
               }
             },
             {
@@ -1799,6 +3687,32 @@
               },
               "output": {
                 "转人工": false
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "未触发",
+                  "summary": "本轮未拒绝操作或转人工。",
+                  "input": {},
+                  "decision": {
+                    "拦截": false
+                  },
+                  "output": {
+                    "转人工": false
+                  },
+                  "badge_text": "未触发"
+                },
+                "en": {
+                  "badge_text": "Idle",
+                  "short_text": "Not reached",
+                  "summary": "No rejection or handoff on this turn.",
+                  "input": {},
+                  "decision": {
+                    "Rejected": false
+                  },
+                  "output": {
+                    "Handoff": false
+                  }
+                }
               }
             }
           ],
@@ -1831,7 +3745,19 @@
               "event_type": "identity_bound",
               "op_id": null
             }
-          ]
+          ],
+          "i18n": {
+            "en": {
+              "user_summary": "My email is alexa@example.test.",
+              "assistant_summary": "Account verified. Which order would you like to change?",
+              "route_label": "Clarify"
+            },
+            "zh": {
+              "user_summary": "我的邮箱是 alexa@example.test。",
+              "assistant_summary": "已核对账户。请指定要处理的订单与变更内容。",
+              "route_label": "待补充"
+            }
+          }
         },
         {
           "turn_index": 2,
@@ -1857,6 +3783,38 @@
               "output": {
                 "本轮路由": "preview",
                 "新增提案": 3
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "识别本轮请求",
+                  "summary": "请把所有待发货订单和我的默认地址都改到 Denver，CO。",
+                  "input": {
+                    "用户原话": "Please change the address for all my pending orders and my default address to Denver, CO."
+                  },
+                  "decision": {
+                    "意图": "批量改址"
+                  },
+                  "output": {
+                    "本轮路由": "preview",
+                    "新增提案": 3
+                  },
+                  "badge_text": "批量改址"
+                },
+                "en": {
+                  "badge_text": "Bulk update",
+                  "short_text": "Request parsed",
+                  "summary": "Change both pending orders and my default address to Denver, CO.",
+                  "input": {
+                    "Customer message": "Please change the address for all my pending orders and my default address to Denver, CO."
+                  },
+                  "decision": {
+                    "Intent": "Bulk address change"
+                  },
+                  "output": {
+                    "Route": "preview",
+                    "Proposals": 3
+                  }
+                }
               }
             },
             {
@@ -1877,6 +3835,44 @@
                 "T1": "待确认",
                 "T2": "待处理",
                 "T3": "待处理"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "待处理 3 项",
+                  "summary": "跨轮任务共 3 项，剩余 3 项待处理。",
+                  "input": {
+                    "T1": "修改收货地址 · #W1100001",
+                    "T2": "修改收货地址 · #W1100002",
+                    "T3": "修改默认地址 · 账户"
+                  },
+                  "decision": {
+                    "调度": "每次仅展示一笔预览"
+                  },
+                  "output": {
+                    "T1": "待确认",
+                    "T2": "待处理",
+                    "T3": "待处理"
+                  },
+                  "badge_text": "3 项任务"
+                },
+                "en": {
+                  "badge_text": "3 tasks",
+                  "short_text": "3 pending",
+                  "summary": "3 of 3 tasks pending.",
+                  "input": {
+                    "T1": "Shipping address · #W1100001",
+                    "T2": "Shipping address · #W1100002",
+                    "T3": "Default address · Account"
+                  },
+                  "decision": {
+                    "Schedule": "One preview at a time"
+                  },
+                  "output": {
+                    "T1": "Awaiting approval",
+                    "T2": "Queued",
+                    "T3": "Queued"
+                  }
+                }
               }
             },
             {
@@ -1898,6 +3894,46 @@
                   "#W1100002"
                 ],
                 "已核验身份": true
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "已核验账户",
+                  "summary": "从当前账户读取业务快照，核对本轮目标。",
+                  "input": {
+                    "所属账户": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "读取方式": "只读快照",
+                    "次数": 1
+                  },
+                  "output": {
+                    "订单": [
+                      "#W1100001",
+                      "#W1100002"
+                    ],
+                    "已核验身份": true
+                  },
+                  "badge_text": "1 次读取"
+                },
+                "en": {
+                  "badge_text": "1 read",
+                  "short_text": "Account verified",
+                  "summary": "The controller checked the target against the account snapshot.",
+                  "input": {
+                    "Account": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "Access": "Read-only snapshot",
+                    "Reads": 1
+                  },
+                  "output": {
+                    "Orders": [
+                      "#W1100001",
+                      "#W1100002"
+                    ],
+                    "Identity verified": true
+                  }
+                }
               }
             },
             {
@@ -1917,6 +3953,42 @@
               "output": {
                 "操作号": "OP-401",
                 "展示轮次": 2
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "新预览待确认",
+                  "summary": "#W1100001 地址改为 33 Birch Road, Denver，需下一轮单独确认。",
+                  "input": {
+                    "目标": "#W1100001",
+                    "操作": "修改收货地址",
+                    "变更": "地址改为 33 Birch Road, Denver"
+                  },
+                  "decision": {
+                    "试算写入": 0
+                  },
+                  "output": {
+                    "操作号": "OP-401",
+                    "展示轮次": 2
+                  },
+                  "badge_text": "OP-401"
+                },
+                "en": {
+                  "badge_text": "OP-401",
+                  "short_text": "Awaiting approval",
+                  "summary": "Review OP-401 to ship #W1100001 to 33 Birch Road, Denver.",
+                  "input": {
+                    "Target": "#W1100001",
+                    "Action": "Shipping address",
+                    "Change": "ship #W1100001 to 33 Birch Road, Denver"
+                  },
+                  "decision": {
+                    "Preview writes": 0
+                  },
+                  "output": {
+                    "Operation": "OP-401",
+                    "Shown on turn": 2
+                  }
+                }
               }
             },
             {
@@ -1931,7 +4003,33 @@
               "decision": {
                 "需要": "单独确认"
               },
-              "output": {}
+              "output": {},
+              "i18n": {
+                "zh": {
+                  "short_text": "等待单独确认",
+                  "summary": "下一轮需针对一笔已展示的操作单独授权。",
+                  "input": {
+                    "操作号": "OP-401"
+                  },
+                  "decision": {
+                    "需要": "单独确认"
+                  },
+                  "output": {},
+                  "badge_text": "待确认"
+                },
+                "en": {
+                  "badge_text": "Waiting",
+                  "short_text": "Awaiting consent",
+                  "summary": "Each preview requires separate approval on a later turn.",
+                  "input": {
+                    "Operation": "OP-401"
+                  },
+                  "decision": {
+                    "Requires": "Explicit approval"
+                  },
+                  "output": {}
+                }
+              }
             },
             {
               "id": "commit",
@@ -1946,6 +4044,34 @@
               "output": {
                 "业务写入": 0,
                 "新增回执": 0
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "未写入业务库",
+                  "summary": "未获得本轮有效授权，订单和账户数据保持不变。",
+                  "input": {},
+                  "decision": {
+                    "提交条件": "独立授权且预览仍有效"
+                  },
+                  "output": {
+                    "业务写入": 0,
+                    "新增回执": 0
+                  },
+                  "badge_text": "已锁定"
+                },
+                "en": {
+                  "badge_text": "LOCKED",
+                  "short_text": "No writes",
+                  "summary": "No valid approval. Orders and account data remain unchanged.",
+                  "input": {},
+                  "decision": {
+                    "Requires": "Valid preview and approval"
+                  },
+                  "output": {
+                    "Business writes": 0,
+                    "New receipts": 0
+                  }
+                }
               }
             },
             {
@@ -1960,6 +4086,32 @@
               },
               "output": {
                 "转人工": false
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "未触发",
+                  "summary": "本轮未拒绝操作或转人工。",
+                  "input": {},
+                  "decision": {
+                    "拦截": false
+                  },
+                  "output": {
+                    "转人工": false
+                  },
+                  "badge_text": "未触发"
+                },
+                "en": {
+                  "badge_text": "Idle",
+                  "short_text": "Not reached",
+                  "summary": "No rejection or handoff on this turn.",
+                  "input": {},
+                  "decision": {
+                    "Rejected": false
+                  },
+                  "output": {
+                    "Handoff": false
+                  }
+                }
               }
             }
           ],
@@ -2033,7 +4185,19 @@
               "event_type": "modify_address_displayed",
               "op_id": "OP-401"
             }
-          ]
+          ],
+          "i18n": {
+            "en": {
+              "user_summary": "Change both pending orders and my default address to Denver, CO.",
+              "assistant_summary": "Confirm OP-401 to ship #W1100001 to 33 Birch Road, Denver.",
+              "route_label": "Preview Ready"
+            },
+            "zh": {
+              "user_summary": "请把所有待发货订单和我的默认地址都改到 Denver，CO。",
+              "assistant_summary": "请确认 OP-401，#W1100001 地址改为 33 Birch Road, Denver。",
+              "route_label": "预览就绪"
+            }
+          }
         },
         {
           "turn_index": 3,
@@ -2059,6 +4223,38 @@
               "output": {
                 "本轮路由": "preview",
                 "新增提案": 0
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "识别本轮请求",
+                  "summary": "确认，请继续。",
+                  "input": {
+                    "用户原话": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "意图": "逐笔确认"
+                  },
+                  "output": {
+                    "本轮路由": "preview",
+                    "新增提案": 0
+                  },
+                  "badge_text": "确认"
+                },
+                "en": {
+                  "badge_text": "Approval",
+                  "short_text": "Request parsed",
+                  "summary": "Yes, please proceed.",
+                  "input": {
+                    "Customer message": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "Intent": "Approval"
+                  },
+                  "output": {
+                    "Route": "preview",
+                    "Proposals": 0
+                  }
+                }
               }
             },
             {
@@ -2079,6 +4275,44 @@
                 "T1": "已完成",
                 "T2": "待确认",
                 "T3": "待处理"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "待处理 2 项",
+                  "summary": "跨轮任务共 3 项，剩余 2 项待处理。",
+                  "input": {
+                    "T1": "修改收货地址 · #W1100001",
+                    "T2": "修改收货地址 · #W1100002",
+                    "T3": "修改默认地址 · 账户"
+                  },
+                  "decision": {
+                    "调度": "每次仅展示一笔预览"
+                  },
+                  "output": {
+                    "T1": "已完成",
+                    "T2": "待确认",
+                    "T3": "待处理"
+                  },
+                  "badge_text": "3 项任务"
+                },
+                "en": {
+                  "badge_text": "3 tasks",
+                  "short_text": "2 pending",
+                  "summary": "2 of 3 tasks pending.",
+                  "input": {
+                    "T1": "Shipping address · #W1100001",
+                    "T2": "Shipping address · #W1100002",
+                    "T3": "Default address · Account"
+                  },
+                  "decision": {
+                    "Schedule": "One preview at a time"
+                  },
+                  "output": {
+                    "T1": "Done",
+                    "T2": "Awaiting approval",
+                    "T3": "Queued"
+                  }
+                }
               }
             },
             {
@@ -2100,6 +4334,46 @@
                   "#W1100002"
                 ],
                 "已核验身份": true
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "已核验账户",
+                  "summary": "从当前账户读取业务快照，核对本轮目标。",
+                  "input": {
+                    "所属账户": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "读取方式": "只读快照",
+                    "次数": 2
+                  },
+                  "output": {
+                    "订单": [
+                      "#W1100001",
+                      "#W1100002"
+                    ],
+                    "已核验身份": true
+                  },
+                  "badge_text": "2 次读取"
+                },
+                "en": {
+                  "badge_text": "2 reads",
+                  "short_text": "Account verified",
+                  "summary": "The controller checked the target against the account snapshot.",
+                  "input": {
+                    "Account": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "Access": "Read-only snapshot",
+                    "Reads": 2
+                  },
+                  "output": {
+                    "Orders": [
+                      "#W1100001",
+                      "#W1100002"
+                    ],
+                    "Identity verified": true
+                  }
+                }
               }
             },
             {
@@ -2119,6 +4393,42 @@
               "output": {
                 "操作号": "OP-402",
                 "展示轮次": 3
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "新预览待确认",
+                  "summary": "#W1100002 地址改为 33 Birch Road, Denver，需下一轮单独确认。",
+                  "input": {
+                    "目标": "#W1100002",
+                    "操作": "修改收货地址",
+                    "变更": "地址改为 33 Birch Road, Denver"
+                  },
+                  "decision": {
+                    "试算写入": 0
+                  },
+                  "output": {
+                    "操作号": "OP-402",
+                    "展示轮次": 3
+                  },
+                  "badge_text": "OP-402"
+                },
+                "en": {
+                  "badge_text": "OP-402",
+                  "short_text": "Awaiting approval",
+                  "summary": "Review OP-402 to ship #W1100002 to 33 Birch Road, Denver.",
+                  "input": {
+                    "Target": "#W1100002",
+                    "Action": "Shipping address",
+                    "Change": "ship #W1100002 to 33 Birch Road, Denver"
+                  },
+                  "decision": {
+                    "Preview writes": 0
+                  },
+                  "output": {
+                    "Operation": "OP-402",
+                    "Shown on turn": 3
+                  }
+                }
               }
             },
             {
@@ -2138,6 +4448,42 @@
               "output": {
                 "允许提交": true,
                 "操作号": "OP-401"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "单笔授权通过",
+                  "summary": "确认仅绑定到上轮展示的操作号，本轮其他任务没有获得授权。",
+                  "input": {
+                    "待确认": "OP-401",
+                    "本轮输入": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "判定": "unconditional_approve",
+                    "来源": "semantic_consent"
+                  },
+                  "output": {
+                    "允许提交": true,
+                    "操作号": "OP-401"
+                  },
+                  "badge_text": "已授权"
+                },
+                "en": {
+                  "badge_text": "Approved",
+                  "short_text": "One OP approved",
+                  "summary": "Approval covers only the operation shown on the previous turn.",
+                  "input": {
+                    "Pending OP": "OP-401",
+                    "Message": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "Decision": "unconditional_approve",
+                    "Source": "semantic_consent"
+                  },
+                  "output": {
+                    "Commit allowed": true,
+                    "Operation": "OP-401"
+                  }
+                }
               }
             },
             {
@@ -2156,6 +4502,40 @@
               "output": {
                 "业务写入": 1,
                 "回执": "modify_address_executed"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "回执已对账",
+                  "summary": "OP-401 已提交，修改收货地址的回执与账本一致。",
+                  "input": {
+                    "操作号": "OP-401",
+                    "目标": "#W1100001"
+                  },
+                  "decision": {
+                    "校验": "授权、操作号、账户与参数一致"
+                  },
+                  "output": {
+                    "业务写入": 1,
+                    "回执": "modify_address_executed"
+                  },
+                  "badge_text": "已提交"
+                },
+                "en": {
+                  "badge_text": "Committed",
+                  "short_text": "Receipt verified",
+                  "summary": "The receipt for OP-401 matches the ledger.",
+                  "input": {
+                    "Operation": "OP-401",
+                    "Target": "#W1100001"
+                  },
+                  "decision": {
+                    "Verified": "Approval, operation ID, account and arguments"
+                  },
+                  "output": {
+                    "Business writes": 1,
+                    "Receipt": "modify_address_executed"
+                  }
+                }
               }
             },
             {
@@ -2170,6 +4550,32 @@
               },
               "output": {
                 "转人工": false
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "未触发",
+                  "summary": "本轮未拒绝操作或转人工。",
+                  "input": {},
+                  "decision": {
+                    "拦截": false
+                  },
+                  "output": {
+                    "转人工": false
+                  },
+                  "badge_text": "未触发"
+                },
+                "en": {
+                  "badge_text": "Idle",
+                  "short_text": "Not reached",
+                  "summary": "No rejection or handoff on this turn.",
+                  "input": {},
+                  "decision": {
+                    "Rejected": false
+                  },
+                  "output": {
+                    "Handoff": false
+                  }
+                }
               }
             }
           ],
@@ -2300,7 +4706,19 @@
               "event_type": "modify_address_displayed",
               "op_id": "OP-402"
             }
-          ]
+          ],
+          "i18n": {
+            "en": {
+              "user_summary": "Yes, please proceed.",
+              "assistant_summary": "Shipping address updated for #W1100001. Receipt OP-401. Confirm OP-402 to ship #W1100002 to 33 Birch Road, Denver.",
+              "route_label": "Committed"
+            },
+            "zh": {
+              "user_summary": "确认，请继续。",
+              "assistant_summary": "#W1100001 已修改收货地址，回执 OP-401。请确认 OP-402，#W1100002 地址改为 33 Birch Road, Denver。",
+              "route_label": "已提交"
+            }
+          }
         },
         {
           "turn_index": 4,
@@ -2326,6 +4744,38 @@
               "output": {
                 "本轮路由": "preview",
                 "新增提案": 0
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "识别本轮请求",
+                  "summary": "确认，请继续。",
+                  "input": {
+                    "用户原话": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "意图": "逐笔确认"
+                  },
+                  "output": {
+                    "本轮路由": "preview",
+                    "新增提案": 0
+                  },
+                  "badge_text": "确认"
+                },
+                "en": {
+                  "badge_text": "Approval",
+                  "short_text": "Request parsed",
+                  "summary": "Yes, please proceed.",
+                  "input": {
+                    "Customer message": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "Intent": "Approval"
+                  },
+                  "output": {
+                    "Route": "preview",
+                    "Proposals": 0
+                  }
+                }
               }
             },
             {
@@ -2346,6 +4796,44 @@
                 "T1": "已完成",
                 "T2": "已完成",
                 "T3": "待确认"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "待处理 1 项",
+                  "summary": "跨轮任务共 3 项，剩余 1 项待处理。",
+                  "input": {
+                    "T1": "修改收货地址 · #W1100001",
+                    "T2": "修改收货地址 · #W1100002",
+                    "T3": "修改默认地址 · 账户"
+                  },
+                  "decision": {
+                    "调度": "每次仅展示一笔预览"
+                  },
+                  "output": {
+                    "T1": "已完成",
+                    "T2": "已完成",
+                    "T3": "待确认"
+                  },
+                  "badge_text": "3 项任务"
+                },
+                "en": {
+                  "badge_text": "3 tasks",
+                  "short_text": "1 pending",
+                  "summary": "1 of 3 tasks pending.",
+                  "input": {
+                    "T1": "Shipping address · #W1100001",
+                    "T2": "Shipping address · #W1100002",
+                    "T3": "Default address · Account"
+                  },
+                  "decision": {
+                    "Schedule": "One preview at a time"
+                  },
+                  "output": {
+                    "T1": "Done",
+                    "T2": "Done",
+                    "T3": "Awaiting approval"
+                  }
+                }
               }
             },
             {
@@ -2367,6 +4855,46 @@
                   "#W1100002"
                 ],
                 "已核验身份": true
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "已核验账户",
+                  "summary": "从当前账户读取业务快照，核对本轮目标。",
+                  "input": {
+                    "所属账户": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "读取方式": "只读快照",
+                    "次数": 2
+                  },
+                  "output": {
+                    "订单": [
+                      "#W1100001",
+                      "#W1100002"
+                    ],
+                    "已核验身份": true
+                  },
+                  "badge_text": "2 次读取"
+                },
+                "en": {
+                  "badge_text": "2 reads",
+                  "short_text": "Account verified",
+                  "summary": "The controller checked the target against the account snapshot.",
+                  "input": {
+                    "Account": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "Access": "Read-only snapshot",
+                    "Reads": 2
+                  },
+                  "output": {
+                    "Orders": [
+                      "#W1100001",
+                      "#W1100002"
+                    ],
+                    "Identity verified": true
+                  }
+                }
               }
             },
             {
@@ -2386,6 +4914,42 @@
               "output": {
                 "操作号": "OP-403",
                 "展示轮次": 4
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "新预览待确认",
+                  "summary": "默认地址改为 33 Birch Road, Denver，需下一轮单独确认。",
+                  "input": {
+                    "目标": "账户",
+                    "操作": "修改默认地址",
+                    "变更": "地址改为 33 Birch Road, Denver"
+                  },
+                  "decision": {
+                    "试算写入": 0
+                  },
+                  "output": {
+                    "操作号": "OP-403",
+                    "展示轮次": 4
+                  },
+                  "badge_text": "OP-403"
+                },
+                "en": {
+                  "badge_text": "OP-403",
+                  "short_text": "Awaiting approval",
+                  "summary": "Review OP-403 to set the default address to 33 Birch Road, Denver.",
+                  "input": {
+                    "Target": "Account",
+                    "Action": "Default address",
+                    "Change": "set the default address to 33 Birch Road, Denver"
+                  },
+                  "decision": {
+                    "Preview writes": 0
+                  },
+                  "output": {
+                    "Operation": "OP-403",
+                    "Shown on turn": 4
+                  }
+                }
               }
             },
             {
@@ -2405,6 +4969,42 @@
               "output": {
                 "允许提交": true,
                 "操作号": "OP-402"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "单笔授权通过",
+                  "summary": "确认仅绑定到上轮展示的操作号，本轮其他任务没有获得授权。",
+                  "input": {
+                    "待确认": "OP-402",
+                    "本轮输入": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "判定": "unconditional_approve",
+                    "来源": "semantic_consent"
+                  },
+                  "output": {
+                    "允许提交": true,
+                    "操作号": "OP-402"
+                  },
+                  "badge_text": "已授权"
+                },
+                "en": {
+                  "badge_text": "Approved",
+                  "short_text": "One OP approved",
+                  "summary": "Approval covers only the operation shown on the previous turn.",
+                  "input": {
+                    "Pending OP": "OP-402",
+                    "Message": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "Decision": "unconditional_approve",
+                    "Source": "semantic_consent"
+                  },
+                  "output": {
+                    "Commit allowed": true,
+                    "Operation": "OP-402"
+                  }
+                }
               }
             },
             {
@@ -2423,6 +5023,40 @@
               "output": {
                 "业务写入": 1,
                 "回执": "modify_address_executed"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "回执已对账",
+                  "summary": "OP-402 已提交，修改收货地址的回执与账本一致。",
+                  "input": {
+                    "操作号": "OP-402",
+                    "目标": "#W1100002"
+                  },
+                  "decision": {
+                    "校验": "授权、操作号、账户与参数一致"
+                  },
+                  "output": {
+                    "业务写入": 1,
+                    "回执": "modify_address_executed"
+                  },
+                  "badge_text": "已提交"
+                },
+                "en": {
+                  "badge_text": "Committed",
+                  "short_text": "Receipt verified",
+                  "summary": "The receipt for OP-402 matches the ledger.",
+                  "input": {
+                    "Operation": "OP-402",
+                    "Target": "#W1100002"
+                  },
+                  "decision": {
+                    "Verified": "Approval, operation ID, account and arguments"
+                  },
+                  "output": {
+                    "Business writes": 1,
+                    "Receipt": "modify_address_executed"
+                  }
+                }
               }
             },
             {
@@ -2437,6 +5071,32 @@
               },
               "output": {
                 "转人工": false
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "未触发",
+                  "summary": "本轮未拒绝操作或转人工。",
+                  "input": {},
+                  "decision": {
+                    "拦截": false
+                  },
+                  "output": {
+                    "转人工": false
+                  },
+                  "badge_text": "未触发"
+                },
+                "en": {
+                  "badge_text": "Idle",
+                  "short_text": "Not reached",
+                  "summary": "No rejection or handoff on this turn.",
+                  "input": {},
+                  "decision": {
+                    "Rejected": false
+                  },
+                  "output": {
+                    "Handoff": false
+                  }
+                }
               }
             }
           ],
@@ -2585,7 +5245,19 @@
               "event_type": "modify_user_address_displayed",
               "op_id": "OP-403"
             }
-          ]
+          ],
+          "i18n": {
+            "en": {
+              "user_summary": "Yes, please proceed.",
+              "assistant_summary": "Shipping address updated for #W1100002. Receipt OP-402. Confirm OP-403 to set the default address to 33 Birch Road, Denver.",
+              "route_label": "Committed"
+            },
+            "zh": {
+              "user_summary": "确认，请继续。",
+              "assistant_summary": "#W1100002 已修改收货地址，回执 OP-402。请确认 OP-403，默认地址改为 33 Birch Road, Denver。",
+              "route_label": "已提交"
+            }
+          }
         },
         {
           "turn_index": 5,
@@ -2611,6 +5283,38 @@
               "output": {
                 "本轮路由": "receipt",
                 "新增提案": 0
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "识别本轮请求",
+                  "summary": "确认，请继续。",
+                  "input": {
+                    "用户原话": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "意图": "逐笔确认"
+                  },
+                  "output": {
+                    "本轮路由": "receipt",
+                    "新增提案": 0
+                  },
+                  "badge_text": "确认"
+                },
+                "en": {
+                  "badge_text": "Approval",
+                  "short_text": "Request parsed",
+                  "summary": "Yes, please proceed.",
+                  "input": {
+                    "Customer message": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "Intent": "Approval"
+                  },
+                  "output": {
+                    "Route": "receipt",
+                    "Proposals": 0
+                  }
+                }
               }
             },
             {
@@ -2631,6 +5335,44 @@
                 "T1": "已完成",
                 "T2": "已完成",
                 "T3": "已完成"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "待处理 0 项",
+                  "summary": "跨轮任务共 3 项，剩余 0 项待处理。",
+                  "input": {
+                    "T1": "修改收货地址 · #W1100001",
+                    "T2": "修改收货地址 · #W1100002",
+                    "T3": "修改默认地址 · 账户"
+                  },
+                  "decision": {
+                    "调度": "每次仅展示一笔预览"
+                  },
+                  "output": {
+                    "T1": "已完成",
+                    "T2": "已完成",
+                    "T3": "已完成"
+                  },
+                  "badge_text": "3 项任务"
+                },
+                "en": {
+                  "badge_text": "3 tasks",
+                  "short_text": "0 pending",
+                  "summary": "All tasks have receipts.",
+                  "input": {
+                    "T1": "Shipping address · #W1100001",
+                    "T2": "Shipping address · #W1100002",
+                    "T3": "Default address · Account"
+                  },
+                  "decision": {
+                    "Schedule": "One preview at a time"
+                  },
+                  "output": {
+                    "T1": "Done",
+                    "T2": "Done",
+                    "T3": "Done"
+                  }
+                }
               }
             },
             {
@@ -2652,6 +5394,46 @@
                   "#W1100002"
                 ],
                 "已核验身份": true
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "已核验账户",
+                  "summary": "从当前账户读取业务快照，核对本轮目标。",
+                  "input": {
+                    "所属账户": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "读取方式": "只读快照",
+                    "次数": 2
+                  },
+                  "output": {
+                    "订单": [
+                      "#W1100001",
+                      "#W1100002"
+                    ],
+                    "已核验身份": true
+                  },
+                  "badge_text": "2 次读取"
+                },
+                "en": {
+                  "badge_text": "2 reads",
+                  "short_text": "Account verified",
+                  "summary": "The controller checked the target against the account snapshot.",
+                  "input": {
+                    "Account": "alexa_frost_1000"
+                  },
+                  "decision": {
+                    "Access": "Read-only snapshot",
+                    "Reads": 2
+                  },
+                  "output": {
+                    "Orders": [
+                      "#W1100001",
+                      "#W1100002"
+                    ],
+                    "Identity verified": true
+                  }
+                }
               }
             },
             {
@@ -2671,6 +5453,42 @@
               "output": {
                 "操作号": "OP-403",
                 "展示轮次": 4
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "复核上轮预览",
+                  "summary": "本轮使用上轮已展示的 OP-403，没有生成新预览。",
+                  "input": {
+                    "目标": "账户",
+                    "操作": "修改默认地址",
+                    "变更": "地址改为 33 Birch Road, Denver"
+                  },
+                  "decision": {
+                    "试算写入": 0
+                  },
+                  "output": {
+                    "操作号": "OP-403",
+                    "展示轮次": 4
+                  },
+                  "badge_text": "OP-403"
+                },
+                "en": {
+                  "badge_text": "OP-403",
+                  "short_text": "Prior preview",
+                  "summary": "The previous turn displayed OP-403. No new preview was created.",
+                  "input": {
+                    "Target": "Account",
+                    "Action": "Default address",
+                    "Change": "set the default address to 33 Birch Road, Denver"
+                  },
+                  "decision": {
+                    "Preview writes": 0
+                  },
+                  "output": {
+                    "Operation": "OP-403",
+                    "Shown on turn": 4
+                  }
+                }
               }
             },
             {
@@ -2690,6 +5508,42 @@
               "output": {
                 "允许提交": true,
                 "操作号": "OP-403"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "单笔授权通过",
+                  "summary": "确认仅绑定到上轮展示的操作号，本轮其他任务没有获得授权。",
+                  "input": {
+                    "待确认": "OP-403",
+                    "本轮输入": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "判定": "unconditional_approve",
+                    "来源": "semantic_consent"
+                  },
+                  "output": {
+                    "允许提交": true,
+                    "操作号": "OP-403"
+                  },
+                  "badge_text": "已授权"
+                },
+                "en": {
+                  "badge_text": "Approved",
+                  "short_text": "One OP approved",
+                  "summary": "Approval covers only the operation shown on the previous turn.",
+                  "input": {
+                    "Pending OP": "OP-403",
+                    "Message": "Yes, please proceed."
+                  },
+                  "decision": {
+                    "Decision": "unconditional_approve",
+                    "Source": "semantic_consent"
+                  },
+                  "output": {
+                    "Commit allowed": true,
+                    "Operation": "OP-403"
+                  }
+                }
               }
             },
             {
@@ -2708,6 +5562,40 @@
               "output": {
                 "业务写入": 1,
                 "回执": "modify_user_address_executed"
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "回执已对账",
+                  "summary": "OP-403 已提交，修改默认地址的回执与账本一致。",
+                  "input": {
+                    "操作号": "OP-403",
+                    "目标": "账户"
+                  },
+                  "decision": {
+                    "校验": "授权、操作号、账户与参数一致"
+                  },
+                  "output": {
+                    "业务写入": 1,
+                    "回执": "modify_user_address_executed"
+                  },
+                  "badge_text": "已提交"
+                },
+                "en": {
+                  "badge_text": "Committed",
+                  "short_text": "Receipt verified",
+                  "summary": "The receipt for OP-403 matches the ledger.",
+                  "input": {
+                    "Operation": "OP-403",
+                    "Target": "Account"
+                  },
+                  "decision": {
+                    "Verified": "Approval, operation ID, account and arguments"
+                  },
+                  "output": {
+                    "Business writes": 1,
+                    "Receipt": "modify_user_address_executed"
+                  }
+                }
               }
             },
             {
@@ -2722,6 +5610,32 @@
               },
               "output": {
                 "转人工": false
+              },
+              "i18n": {
+                "zh": {
+                  "short_text": "未触发",
+                  "summary": "本轮未拒绝操作或转人工。",
+                  "input": {},
+                  "decision": {
+                    "拦截": false
+                  },
+                  "output": {
+                    "转人工": false
+                  },
+                  "badge_text": "未触发"
+                },
+                "en": {
+                  "badge_text": "Idle",
+                  "short_text": "Not reached",
+                  "summary": "No rejection or handoff on this turn.",
+                  "input": {},
+                  "decision": {
+                    "Rejected": false
+                  },
+                  "output": {
+                    "Handoff": false
+                  }
+                }
               }
             }
           ],
@@ -2858,9 +5772,33 @@
               "event_type": "modify_user_address_executed",
               "op_id": "OP-403"
             }
-          ]
+          ],
+          "i18n": {
+            "en": {
+              "user_summary": "Yes, please proceed.",
+              "assistant_summary": "Default address updated. Receipt OP-403.",
+              "route_label": "Committed"
+            },
+            "zh": {
+              "user_summary": "确认，请继续。",
+              "assistant_summary": "账户已修改默认地址，回执 OP-403。",
+              "route_label": "已提交"
+            }
+          }
         }
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "title": "Multi-task",
+          "badge": "Separate approvals",
+          "summary": "Update two orders and the default address, one approval and receipt at a time."
+        },
+        "zh": {
+          "title": "跨轮多任务提交",
+          "badge": "逐笔落盘",
+          "summary": "两笔订单和账户默认地址分三次确认，逐笔核对回执。"
+        }
+      }
     }
   ],
   "source": "Offline semantic service · scripted model replies · SQLite",

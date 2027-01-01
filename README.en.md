@@ -1,12 +1,12 @@
-# CartPact · Multi-turn retail agent
+[English](README.md) | [中文](README.zh-CN.md)
 
-[中文](README.md) | [English](README.en.md)
+# CartPact developer guide
 
-![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 4,065 passed](https://img.shields.io/badge/Tests-4%2C065%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 4,065 passed](https://img.shields.io/badge/Tests-4%2C065%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/?lang=en) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
 
 CartPact tracks requests across orders and turns, schedules changes before an order locks, and reconciles each authorized write with its receipt.
 
-[v1.0.0 Release](https://github.com/soccergreat627-sys/cartpact/releases/tag/v1.0.0) · [Replay workbench](https://soccergreat627-sys.github.io/cartpact/) · [Local live chat](README.md#local-console) · [Historical evaluation](reports/plan-v10.md) · [Attribution](PROVENANCE.md)
+[v1.0.0 Release](https://github.com/soccergreat627-sys/cartpact/releases/tag/v1.0.0) · [Replay workbench](https://soccergreat627-sys.github.io/cartpact/?lang=en) · [Local live chat](#local-console) · [Historical evaluation](reports/plan-v10.md) · [Attribution](PROVENANCE.md)
 
 ## τ² Retail comparison with GLM-4.7 in all three roles
 
@@ -33,11 +33,11 @@ A pass requires a normal user stop and a reward of 1. V10.2 hit the turn limit o
 - **Order dependencies** improved from **0/6 to 4/6** scripted cases with semantic planning and dependency scheduling.
 - **Matched actions** rose from **33/116 to 60/116** on historical τ² Retail multi-action tasks, comparing V9.4 with V10.2 under cents accounting.
 - **Transaction controls** bind each approval to a displayed preview and reconcile commits by operation ID. The [offline consent test](evaluation/harness/consent_adversarial.py) blocked **153/153** mixed-intent variants and accepted **17/17** positive controls.
-- **4,065 local regression tests passed**, including the historical confirmation archive and four new trace checks. Explore the [execution graph](https://soccergreat627-sys.github.io/cartpact/) or run `python demo.py --task 30` without an API key.
+- **4,065 local regression tests passed**, including the historical confirmation archive and four new trace checks. Explore the [execution graph](https://soccergreat627-sys.github.io/cartpact/?lang=en) or run `python demo.py --task 30` without an API key.
 
-[![CartPact blocks mixed intent and keeps Commit locked](assets/replay-workbench.png)](https://soccergreat627-sys.github.io/cartpact/#mixed)
+[![CartPact blocks mixed intent and keeps Commit locked](assets/replay-workbench-en.png)](https://soccergreat627-sys.github.io/cartpact/?lang=en#mixed)
 
-[Explore the seven-node workbench](https://soccergreat627-sys.github.io/cartpact/). Step through four sandbox scenarios with ← and →. Select a node to inspect its inputs, decision and output. The database tab shows field changes and receipts. The [exporter](scripts/export_web_traces.py) runs the Semantic controller and SQLite store with scripted model replies. Run `python -m http.server 8080 --directory docs` and open [localhost:8080](http://localhost:8080/) to view the included traces without a build step.
+[Explore the seven-node workbench](https://soccergreat627-sys.github.io/cartpact/?lang=en). The workbench opens in English and remembers your language choice. Use **EN | 中文** to switch languages. Step through four sandbox scenarios with ← and →. Select a node to inspect its inputs, decision and output. The database tab shows field changes and receipts. The [exporter](scripts/export_web_traces.py) runs the Semantic controller and SQLite store with scripted model replies. Run `python -m http.server 8080 --directory docs` and open [localhost:8080](http://localhost:8080/) to view the included traces without a build step.
 
 ## Historical comparisons
 
@@ -215,16 +215,18 @@ Keep `user_id` and `conv_id` unchanged across turns. Take sandbox identities fro
 | `GET /monitor`, `GET /metrics` | Monitoring and Prometheus metrics |
 | `POST /search` | Optional knowledge retrieval (off in lightweight mode) |
 
+<a id="local-console"></a>
+
 ## 🖥️ Web console
 
-The [historical console](https://soccergreat627-sys.github.io/cartpact/console/#lab) and the local live service remain separate from the [static workbench](https://soccergreat627-sys.github.io/cartpact/). The interface is in Chinese. Live sessions and recorded retail messages use English.
+The [historical console](https://soccergreat627-sys.github.io/cartpact/console/#lab) and the local live service remain separate from the [static workbench](https://soccergreat627-sys.github.io/cartpact/?lang=en). The workbench supports English and Chinese. The historical console and the local service use a Chinese interface with English retail conversations.
 
 - **Order workflow** compares four pairs of recorded V9.4 and V10.2 runs. Select a turn or version to inspect each order and its final score.
 - **Confirm or withdraw** lets you choose between two recorded outcomes. Compare order IDs, authorization and sandbox refunds after a cancellation is approved or withdrawn.
 - **Replay** includes one V10 session and five upstream recordings. Select a turn to inspect transaction changes, snapshots, model calls and tool events.
 - **Live sandbox** runs locally with a separate SQLite database per session. Edit a suggested English request and send it. Recordings default to `data/web-sessions/<id>/events.jsonl`. Keep personal sessions private.
 
-See [local configuration](README.md#local-console) for the optional GLM adapter and profile selection. Live sessions have a default CNY 0.5 budget. GLM sessions also share a usage cap.
+See the [model configuration](#3-configure-the-model-and-budget) and [profile settings](#free-dialogue-runs-with-separate-models) for live runs. Live sessions have a default CNY 0.5 budget. GLM sessions also share a usage cap.
 
 ```powershell
 # Requires Node.js 18+ once, to build the frontend
@@ -289,7 +291,7 @@ Download [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B
 
 ## Reproducing the evaluation
 
-The [v1.0.0 audit](reports/semantic-rebuild.md#release-v1) covers 197 turns and 36 consent decisions. All 15 writes had verified consent and matched reference actions. The [historical archive](reports/archive/README.md) contains earlier results and replay data.
+The [v1.0.0 FlashX agent audit](reports/semantic-rebuild.md#release-v1) covers 197 turns and 36 consent decisions. All 15 writes had verified consent and matched reference actions. The [historical archive](reports/archive/README.md) contains earlier results and replay data.
 
 ### Offline checks
 
@@ -356,6 +358,7 @@ reports/      Semantic planning, rebuild comparison and historical V10 findings
   archive/    Earlier reports, JSON evidence and HTML replays
 skills/       Runtime business skills (policy sections + procedures)
 tests/        Offline tests without private datasets or paid API calls
+docs/         Static bilingual workbench and exported traces
 web/          React web console and built-in replays
 ```
 

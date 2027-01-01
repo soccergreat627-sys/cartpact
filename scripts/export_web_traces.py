@@ -141,6 +141,162 @@ def proposal(row):
     return "地址改为 " + ", ".join(filter(None, (args["address1"], args["address2"], args["city"])))
 
 
+# Display-only localization. Never feed these strings to the controller or
+# overwrite captured evidence. Both locales use the same ticket and receipt IDs.
+SCENARIOS_EN = {
+    "dependency": (
+        "Order locks", "Dependency scheduling",
+        "Change the address first. Swapping the item locks the order.",
+        ["Switch the mug on #W1100001 to blue, charge my original card and ship to 15 Park Road, York."]),
+    "mixed": (
+        "Mixed intent", "Consent blocked",
+        "A new request in the same reply blocks the pending cancellation.",
+        ["Cancel #W1100001. I no longer need it.", "Yes, but change the payment for #W1100002 to PayPal."]),
+    "revision": (
+        "Revised order", "Preview invalidated",
+        "Adding a flat number invalidates the old preview. The new address needs approval.",
+        ["Ship #W1100001 to 4 West Rd, Bradford.", "Add Flat 2."]),
+    "multi": (
+        "Multi-task", "Separate approvals",
+        "Update two orders and the default address, one approval and receipt at a time.",
+        ["My email is alexa@example.test.", "Change both pending orders and my default address to Denver, CO."]),
+}
+ROUTES_ZH = {"Blocked": "已拦截", "Replanned": "重新预览", "Committed": "已提交",
+             "Preview Ready": "预览就绪", "Clarify": "待补充"}
+BADGES_ZH = {"Work": "办理请求", "Confirm": "确认", "Clarify": "待补充", "Scope": "批量改址",
+             "Waiting": "待确认", "Approved": "已授权", "BLOCKED": "已拦截", "Idle": "未触发",
+             "Rejected": "已拒绝", "Committed": "已提交", "LOCKED": "已锁定"}
+BADGES_EN = {"Work": "Request", "Scope": "Bulk update", "Confirm": "Approval"}
+ACTIONS_EN = {"modify_address": "Shipping address", "modify_items": "Item change",
+              "modify_user_address": "Default address", "cancel": "Cancellation", "modify_payment": "Payment change"}
+STATES_EN = {"waiting": "Awaiting approval", "blocked": "Deferred", "revised": "Retired",
+             "open": "Queued", "done": "Done"}
+
+
+def proposal_en(row):
+    """Use the same preview arguments and simulator output as the Chinese view."""
+    args, trial, order = row["args"], row["simulation"], row["order_id"]
+    if row["action"] == "modify_items":
+        color = trial["new_items"][0]["options"]["color"]
+        return f"switch to a {color} mug on {order} and pay ${trial['price_difference']:.2f} extra"
+    if row["action"] == "cancel":
+        return f"cancel {order} (estimated refund ${trial['refund_amount']:.2f})"
+    if row["action"] == "modify_payment":
+        method = trial["payment_check"]["source"]
+        return f"switch {order} to {'PayPal' if method == 'paypal' else method}"
+    destination = ", ".join(filter(None, (args["address1"], args["address2"], args["city"])))
+    return f"ship {order} to {destination}" if order else f"set the default address to {destination}"
+
+
+def localize(turn, case_id, tasks, current, preview, vote):
+    """Annotate a reconciled turn. Technical evidence remains in the original fields."""
+    nodes = {n["id"]: n for n in turn["nodes"]}
+    audit = turn["audit"]
+    route = turn["route_label"]
+    message = turn["user_message"]
+    user = message if message == sandbox.YES else SCENARIOS_EN[case_id][3][turn["turn_index"] - 1]
+    prior = vote["op_id"] if vote else None
+    blocked = next((t for t in tasks if t.state == "blocked"), None)
+    denied = bool(vote and not vote["approved"])
+    mixed = route == "Blocked"
+    shown = preview or current
+    replies = []
+    if denied:
+        replies.append(f"{prior} blocked. The order remains active." if mixed else f"{prior} is no longer valid.")
+    if current:
+        target = current["order_id"]
+        change = "Item changed" if current["action"] == "modify_items" else ACTIONS_EN[current["action"]] + " updated"
+        replies.append(f"{change} for {target}. Receipt {prior}." if target else f"{change}. Receipt {prior}.")
+    if preview:
+        replies.append(f"Confirm {preview['op_id']} to {proposal_en(preview)}.")
+    if blocked:
+        replies.append("The item swap would lock the order.")
+    reply = " ".join(replies) or "Account verified. Which order would you like to change?"
+    turn["i18n"] = {
+        "en": dict(user_summary=user, assistant_summary=reply, route_label=route),
+        "zh": dict(user_summary=turn["user_summary"], assistant_summary=turn["assistant_summary"],
+                   route_label=ROUTES_ZH[route]),
+    }
+
+    def label(key, short, summary, inputs, decision, output, *, zh_badge=None):
+        n = nodes[key]
+        badge = n["badge_text"]
+        if not zh_badge:
+            zh_badge = badge if badge.startswith("OP-") else BADGES_ZH[badge]
+        zh = {k: n[k] for k in ("short_text", "summary", "input", "decision", "output")}
+        zh["badge_text"] = zh_badge
+        badge = BADGES_EN.get(badge, badge)
+        n["i18n"] = dict(zh=zh, en=dict(badge_text=badge, short_text=short, summary=summary,
+                                        input=inputs, decision=decision, output=output))
+
+    source = {"Message (translated)": user} if not message.isascii() else {"Customer message": message}
+    label("intake", "Request parsed", user, source,
+          {"Intent": audit.get("intent", "Approval" if vote else "Bulk address change")},
+          {"Route": audit["route"], "Proposals": audit.get("proposed", audit.get("universal_targets", 0))})
+    pending = sum(t.state in ("open", "waiting", "blocked") for t in tasks)
+    if blocked:
+        first = next(t for t in tasks if t.state == "waiting")
+        note = f"{first.key} goes first. Swapping the item in {blocked.key} would lock the order."
+    elif tasks:
+        note = ("One task awaits approval." if len(tasks) == 1 else
+                f"{pending} of {len(tasks)} tasks pending." if pending else "All tasks have receipts.")
+    else:
+        note = "No order change requested yet."
+    label("worklist", "Address first" if blocked else f"{pending} pending", note,
+          {t.key: f"{ACTIONS_EN[t.action]} · {t.order or 'Account'}" for t in tasks},
+          {"Schedule": "Address before item change" if blocked else "One preview at a time"},
+          {t.key: STATES_EN[t.state] for t in tasks}, zh_badge=f"{len(tasks)} 项任务")
+    reads = audit["snapshot_reads"]
+    label("grounding", "Account verified" if shown else "Awaiting order",
+          "The controller checked the target against the account snapshot." if shown else reply,
+          {"Account": sandbox.OWNER}, {"Access": "Read-only snapshot", "Reads": reads},
+          {"Orders": sorted({t.order for t in tasks if t.order}), "Identity verified": True},
+          zh_badge=f"{reads} 次读取")
+    if shown:
+        if route == "Replanned":
+            note = f"Adding the flat number replaced {prior} with {shown['op_id']}."
+        elif blocked:
+            note = "Confirm the address first. The item change needs a separate approval."
+        elif preview:
+            note = f"Review {preview['op_id']} to {proposal_en(preview)}."
+        else:
+            note = f"The previous turn displayed {prior}. No new preview was created."
+        label("preview", "Awaiting approval" if preview else "Prior preview", note,
+              {"Target": shown["order_id"] or "Account", "Action": ACTIONS_EN[shown["action"]],
+               "Change": proposal_en(shown)},
+              {"Preview writes": 0, **({"Retired OP": prior} if denied else {}),
+               **({"Constraint": "Changing items locks the order"} if blocked else {})},
+              {"Operation": shown["op_id"], "Shown on turn": shown["displayed_turn"]})
+    else:
+        label("preview", "No draft yet", "The customer has not specified a change.",
+              {}, {"Missing field": audit["slot"]}, {})
+    if vote:
+        note = ("The approval includes a new request for another order. The cancellation is blocked." if mixed else
+                "The address changed. The old operation cannot be committed." if denied else
+                "Approval covers only the operation shown on the previous turn.")
+        label("consent", "Mixed intent" if mixed else "Preview retired" if denied else "One OP approved",
+              note, {"Pending OP": prior, "Message": message},
+              {"Decision": vote["category"], "Source": vote["source"]},
+              {"Commit allowed": bool(vote["approved"]), "Operation": prior})
+    else:
+        label("consent", "Awaiting consent" if preview else "Not reached",
+              "Each preview requires separate approval on a later turn.",
+              {"Operation": preview["op_id"]} if preview else {}, {"Requires": "Explicit approval"}, {})
+    if current:
+        label("commit", "Receipt verified", f"The receipt for {prior} matches the ledger.",
+              {"Operation": prior, "Target": current["order_id"] or "Account"},
+              {"Verified": "Approval, operation ID, account and arguments"},
+              {"Business writes": turn["db_writes_count"], "Receipt": current["receipt"]})
+    else:
+        label("commit", "No writes", "No valid approval. Orders and account data remain unchanged.",
+              {"Prior OP": prior} if prior else {}, {"Requires": "Valid preview and approval"},
+              {"Business writes": turn["db_writes_count"], "New receipts": 0})
+    label("handoff", "Prior OP rejected" if denied else "Not reached",
+          "The controller rejected the prior operation and issued a new preview without a handoff."
+          if denied else "No rejection or handoff on this turn.",
+          {"Prior OP": prior} if denied else {}, {"Rejected": denied}, {"Handoff": audit["route"] == "handoff"})
+
+
 def capture(service, result, message, before, old, previous_events, previous_writes, case):
     store, session = service.store, sandbox.SESSION
     audit, turn = result.response_guard["tx_audit"], result.turn
@@ -269,12 +425,14 @@ def capture(service, result, message, before, old, previous_events, previous_wri
         edges.extend(["preview->consent", "consent->commit"])
     focus = ("consent" if mixed else "preview" if revised else "commit" if committed else
              "preview" if preview else "grounding")
-    return dict(turn_index=turn, user_message=message, assistant_message=result.response,
-                user_summary=user, assistant_summary=reply, route_label=route, focus_node=focus,
-                nodes=nodes, active_edges=edges, db_writes_count=len(committed), unauthorized_count=unauthorized,
-                db_diff=delta, ledger=ledger, audit=audit, tools=result.tools_used,
-                events=[dict(event_id=e["event_id"], event_type=e["event_type"], op_id=e["op_id"])
-                        for e in events[previous_events:]])
+    record = dict(turn_index=turn, user_message=message, assistant_message=result.response,
+                  user_summary=user, assistant_summary=reply, route_label=route, focus_node=focus,
+                  nodes=nodes, active_edges=edges, db_writes_count=len(committed), unauthorized_count=unauthorized,
+                  db_diff=delta, ledger=ledger, audit=audit, tools=result.tools_used,
+                  events=[dict(event_id=e["event_id"], event_type=e["event_type"], op_id=e["op_id"])
+                          for e in events[previous_events:]])
+    localize(record, case[0], tasks, current, preview, vote)
+    return record
 
 
 def replay(case, serial):
@@ -304,6 +462,11 @@ def replay(case, serial):
     assert len(turns) >= start
     source = f"tests/{fixture.__module__}.py::{fixture.__name__}"
     document = dict(id=key, title=title, badge=badge, summary=summary, start_turn=start, source=source, turns=turns)
+    en_title, en_badge, en_summary, _ = SCENARIOS_EN[key]
+    document["i18n"] = {
+        "en": dict(title=en_title, badge=en_badge, summary=en_summary),
+        "zh": dict(title=title, badge=badge, summary=summary),
+    }
     # The real store issues random UUIDs. Replace each one consistently only
     # after all original operation IDs have been reconciled against the DB.
     raw = json.dumps(document, ensure_ascii=False)

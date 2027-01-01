@@ -53,16 +53,15 @@ function labeled(button, glyph, text) {
   return button;
 }
 
-const nodes = {
-  intake: ['Intake','Intake & Planner','intake',24,30],
-  worklist: ['Worklist','Worklist Scheduler','worklist',232,30],
-  grounding: ['Grounding','Grounding Read-Only','grounding',440,30],
-  preview: ['Preview','Preview Simulator','preview',440,210],
-  consent: ['Consent','Consent Gate','secure',232,210],
-  commit: ['Commit','Commit & Ledger','database',24,210],
-  handoff: ['Handoff','Reject / Handoff','handoff',232,374]
+const layout = {
+  intake: ['intake',24,30],
+  worklist: ['worklist',232,30],
+  grounding: ['grounding',440,30],
+  preview: ['preview',440,210],
+  consent: ['secure',232,210],
+  commit: ['database',24,210],
+  handoff: ['handoff',232,374]
 };
-const stateName = {passed:'已通过',active:'激活',blocked:'已拦截',locked:'已锁定',idle:'未触发',waiting:'等确认'};
 const links = {
   'intake->worklist': 'M200 92 H228',
   'worklist->grounding': 'M408 92 H436',
@@ -77,9 +76,72 @@ const links = {
 const statusIcons = {passed:'check',blocked:'reject',locked:'lock',waiting:'clock'};
 const scenarios = [];
 let scene, turn, selected, timer, zoom=1, offset={x:0,y:0};
-const visibleState = n => n.status==='idle' && n.badge_text==='Waiting' ? 'waiting' : n.status;
+const visibleState = n => n.id==='consent' && n.status==='idle' && n.input && Object.keys(n.input).length
+  ? 'waiting' : n.status;
 const currentNode = id => turn.nodes.find(n=>n.id===id);
 const isMobile = () => matchMedia('(max-width:990px),(max-height:659px)').matches;
+
+// Deep links override the saved preference for this visit. Only a button click persists it.
+const LANGUAGE_KEY = 'cartpact.lang';
+const validLanguage = value => value==='en' || value==='zh';
+function initialLanguage() {
+  const query=new URLSearchParams(location.search).get('lang');
+  if(validLanguage(query)) return query;
+  try {
+    const saved=localStorage.getItem(LANGUAGE_KEY);
+    if(validLanguage(saved)) return saved;
+  } catch { /* Storage may be disabled in a private or embedded browser. */ }
+  return 'en';
+}
+let language=initialLanguage();
+let ui=MESSAGES[language];
+let loadFailed=false;
+const copy = record => record.i18n[language];
+
+function translatePage() {
+  document.documentElement.lang=language==='zh'?'zh-CN':'en';
+  document.title=ui.title;
+  $('meta[name="description"]').content=ui.description;
+  $('#notice').textContent=loadFailed?ui.loadError:ui.loading;
+  for (const item of document.querySelectorAll('[data-text]')) item.textContent=ui[item.dataset.text];
+  for (const item of document.querySelectorAll('[data-label]')) item.setAttribute('aria-label',ui[item.dataset.label]);
+  for (const item of document.querySelectorAll('[data-title]')) item.setAttribute('title',ui[item.dataset.title]);
+  for (const item of document.querySelectorAll('[data-state]')) item.textContent=ui.states[item.dataset.state];
+  for (const button of document.querySelectorAll('[data-lang]')) {
+    button.setAttribute('aria-pressed',String(button.dataset.lang===language));
+  }
+  for (const [index,button] of Array.from($('#scenarios').children).entries()) {
+    const s=scenarios[index], text=copy(s);
+    labeled(button,s.id==='mixed'?'secure':s.id,text.title);
+    button.title=text.badge+' · '+text.summary;
+  }
+  playbackLabel();
+}
+
+function setLanguage(value) {
+  if (!validLanguage(value)) return;
+  try { localStorage.setItem(LANGUAGE_KEY,value); } catch { /* The URL still tracks the choice. */ }
+  const url=new URL(location.href);
+  url.searchParams.set('lang',value);
+  history.replaceState(null,'',url);
+  language=value;
+  ui=MESSAGES[value];
+  translatePage();
+  if(!turn) return;
+  // Refresh the current view in place, preserving the cursor, selected node, zoom and autoplay.
+  const panels=['#inspect','#store'].map(selector=>{
+    const panel=$(selector);
+    return {panel, scroll:panel.scrollTop, expanded:panel.querySelector('details')?.open};
+  });
+  sceneHeading();
+  makeTranscript();
+  render(turn.turn_index,selected);
+  for (const {panel,scroll,expanded} of panels) {
+    const details=panel.querySelector('details');
+    if(details) details.open=expanded;
+    panel.scrollTop=scroll;
+  }
+}
 
 function drawGraph() {
   const root = $('#topology');
@@ -97,17 +159,18 @@ function drawGraph() {
     root.append(svg('path',{d,class:cls,'data-edge':id,'marker-end':'url(#'+(flowing?'path':'normal')+')'}));
   }
   for (const n of turn.nodes) {
-    const [title,full,glyph,x,y]=nodes[n.id], state=visibleState(n);
+    const [title,full]=ui.nodes[n.id], [glyph,x,y]=layout[n.id];
+    const state=visibleState(n), text=copy(n);
     const h=n.id==='handoff'?99:124;
     const group=svg('g',{class:'node '+state,transform:'translate('+x+' '+y+')','data-node':n.id,'data-status':n.status,
-      role:'button',tabindex:0,'aria-label':full+' · '+stateName[state]+' · '+n.short_text});
-    group.append(svg('title',{},full+' · '+n.summary),
+      role:'button',tabindex:0,'aria-label':full+' · '+ui.states[state]+' · '+text.short_text});
+    group.append(svg('title',{},full+' · '+text.summary),
       svg('rect',{x:-4,y:-4,width:184,height:h+8,rx:17,class:'halo'}),
       svg('rect',{width:176,height:h,rx:13,class:'card'}));
     const symbol=icon(glyph);
     const top=h===99?23:29;
     for (const [k,v] of Object.entries({x:13,y:top-11,width:22,height:22,class:'icon glyph'})) symbol.setAttribute(k,v);
-    const label=n.id==='handoff' && n.status==='blocked' ? 'Reject' : title;
+    const label=n.id==='handoff' && n.status==='blocked' ? ui.reject : title;
     group.append(symbol,svg('text',{x:41,y:top+6,class:'name'},label));
     if (statusIcons[state]) {
       const sign=icon(statusIcons[state]);
@@ -116,19 +179,40 @@ function drawGraph() {
     } else if (state==='active') {
       group.append(svg('circle',{cx:156,cy:top,r:8,fill:'#d3e4ff'}),svg('circle',{cx:156,cy:top,r:4.5,fill:'#2563eb'}));
     }
-    const len=Math.min(148, n.badge_text.length*9.4+19);
-    group.append(svg('text',{x:14,y:h===99?53:65,class:'caption'},n.short_text),
-      svg('rect',{x:13,y:h-36,width:len,height:24,rx:6,class:'tag-back'}),
-      svg('text',{x:22,y:h-19,class:'tag'},n.badge_text));
+    group.append(svg('text',{x:14,y:h===99?53:65,class:'caption'},text.short_text),
+      svg('rect',{x:13,y:h-36,width:0,height:24,rx:6,class:'tag-back'}),
+      svg('text',{x:22,y:h-19,class:'tag'},text.badge_text));
     if (n.id==='preview'||n.id==='commit') {
       group.append(svg('text',{x:162,y:h-19,'text-anchor':'end',class:'phase'},
-        n.id==='preview'?'阶段 1':'阶段 2'));
+        ui.phase(n.id==='preview'?1:2)));
     }
     group.onclick=()=>{stop(); selectNode(n.id);};
     group.onkeydown=e=>{ if (e.key==='Enter'||e.key===' ') {e.preventDefault(); group.onclick();} };
     root.append(group);
   }
+  sizeLabels();
   applyZoom();
+}
+
+// Measure the actual glyphs in SVG units, including CJK fallback fonts on mobile.
+function sizeLabels() {
+  for(const group of document.querySelectorAll('#topology .node')) {
+    const fit=(selector,limit)=>{
+      const label=group.querySelector(selector);
+      label.removeAttribute('textLength');
+      if(label.getComputedTextLength()>limit) {
+        label.setAttribute('lengthAdjust','spacingAndGlyphs');
+        label.setAttribute('textLength',limit);
+      }
+      return Math.min(limit,label.getComputedTextLength());
+    };
+    fit('.name',100);
+    fit('.caption',148);
+    const phase=group.querySelector('.phase');
+    const maxWidth=phase?122-phase.getComputedTextLength():130;
+    const width=fit('.tag',maxWidth);
+    group.querySelector('.tag-back').setAttribute('width',Math.ceil(width)+18);
+  }
 }
 
 function applyZoom() {
@@ -184,33 +268,33 @@ function showSource() {
   source.title=test;
   const data=el('a','','traces.json');
   data.href='traces.json'; data.target='_blank'; data.rel='noopener';
-  showDialog('轨迹来源 · '+scene.title,
-    el('h3','','离线回归用例'),source,
-    el('h3','','回放口径'),el('p','','使用固定的模型回复运行 Semantic 服务和隔离的 SQLite 商店。对话气泡为中文摘要，可逐轮打开原文。七个节点归纳交易阶段，连接线表示本轮的业务路径。'),
-    el('h3','','如何核对写入'),el('p','','DB Writes 只统计本轮提交的业务操作。预览也会记录待确认状态，但不会改写订单。操作号按剧本映射为稳定别名，同一操作在预览和回执中使用同一别名。'),
-    el('h3','','静态数据'),data);
+  showDialog(ui.source+' · '+copy(scene).title,
+    el('h3','',ui.sourceCase),source,
+    el('h3','',ui.sourceMethod),el('p','',ui.sourceText),
+    el('h3','',ui.sourceAudit),el('p','',ui.sourceAuditText),
+    el('h3','',ui.data),data);
 }
 function makeTranscript() {
   const strip=$('#turns'), progress=$('#progress');
   strip.replaceChildren(); progress.replaceChildren();
   for (const t of scene.turns) {
-    const number=t.turn_index;
+    const number=t.turn_index, text=copy(t);
     const step=el('button');
-    step.setAttribute('aria-label','第 '+number+' 轮');
+    step.setAttribute('aria-label',ui.turn(number));
     step.onclick=()=>jump(number);
     progress.append(step);
     const box=el('article','turn'), card=el('button','turn-main');
     const row=el('span','turn-head');
     const style=t.route_label==='Clarify'?'waiting':visibleState(t.nodes.find(n=>n.id===t.focus_node));
-    row.append(el('span','turn-number','第 '+number+' 轮'),el('span','label '+style,t.route_label));
-    const user=el('span','bubble customer',t.user_summary);
-    const agent=el('span','bubble assistant',t.assistant_summary);
-    user.prepend(el('span','sr-only','用户 '));
+    row.append(el('span','turn-number',ui.turn(number)),el('span','label '+style,text.route_label));
+    const user=el('span','bubble customer',text.user_summary);
+    const agent=el('span','bubble assistant',text.assistant_summary);
+    user.prepend(el('span','sr-only',ui.customer+' '));
     agent.prepend(el('span','sr-only','CartPact '));
     card.append(row,user,agent);
     card.onclick=()=>jump(number);
-    const original=labeled(el('button','original'),'code','对话原文');
-    original.onclick=()=>showDialog('第 '+number+' 轮 · 对话原文',el('h3','','用户'),el('p','',t.user_message),
+    const original=labeled(el('button','original'),'code',ui.original);
+    original.onclick=()=>showDialog(ui.turn(number)+' · '+ui.transcript,el('h3','',ui.customer),el('p','',t.user_message),
       el('h3','','CartPact'),el('p','',t.assistant_message));
     box.append(card,original);
     strip.append(box);
@@ -229,9 +313,9 @@ function trackTurn() {
 
 const readable = value => {
   if (value===null || value==='') return '—';
-  if (typeof value==='boolean') return value?'是':'否';
-  if (Array.isArray(value)) return value.map(readable).join('、') || '—';
-  if (typeof value==='object') return Object.entries(value).map(([k,v])=>k+' · '+readable(v)).join('，');
+  if (typeof value==='boolean') return value?ui.yes:ui.no;
+  if (Array.isArray(value)) return value.map(readable).join(ui.separator) || '—';
+  if (typeof value==='object') return Object.entries(value).map(([k,v])=>k+' · '+readable(v)).join(ui.separator);
   return String(value);
 };
 function rawData(title,obj) {
@@ -239,10 +323,9 @@ function rawData(title,obj) {
   details.append(el('summary','',title),el('pre','',JSON.stringify(obj,null,2)));
   return details;
 }
-function section(title,cn,glyph,obj) {
+function section(title,glyph,obj) {
   const card=el('section','group'+(glyph==='secure'?' decision':''));
   const h=labeled(el('h3'),glyph,title);
-  h.append(el('small','',cn));
   card.append(h);
   const list=el('dl');
   for (const [key,value] of Object.entries(obj)) {
@@ -251,7 +334,7 @@ function section(title,cn,glyph,obj) {
     pair.append(el('dt','',key),el('dd',plain?'mono':'',text));
     list.append(pair);
   }
-  card.append(list.childElementCount ? list : el('p','empty','本轮无记录'));
+  card.append(list.childElementCount ? list : el('p','empty',ui.noRecords));
   return card;
 }
 function changeTab(db) {
@@ -264,7 +347,8 @@ function changeTab(db) {
 }
 function selectNode(id,open=true) {
   selected=id;
-  const n=currentNode(id), [,title,glyph]=nodes[id], state=visibleState(n);
+  const n=currentNode(id), [,title]=ui.nodes[id], [glyph]=layout[id], state=visibleState(n);
+  const text=copy(n);
   for (const node of document.querySelectorAll('.node')) {
     const match=node.dataset.node===selected;
     node.classList.toggle('selected',match);
@@ -273,45 +357,44 @@ function selectNode(id,open=true) {
   const intro=el('div','node-heading '+state);
   const symbol=el('span','node-symbol');
   symbol.append(icon(glyph));
-  intro.append(symbol,el('h3','',title),el('span','label',stateName[state]));
+  intro.append(symbol,el('h3','',title),el('span','label',ui.states[state]));
   const inspect=$('#inspect');
-  inspect.replaceChildren(intro,el('p','conclusion',n.summary),
-    section('Input','输入','input',n.input),
-    section('Decision / Guardrail','决策与校验','secure',n.decision),
-    section('Output','输出','output',n.output),rawData('查看节点 JSON',n));
+  inspect.replaceChildren(intro,el('p','conclusion',text.summary),
+    section(ui.input,'input',text.input),
+    section(ui.decision,'secure',text.decision),
+    section(ui.output,'output',text.output),
+    rawData(ui.nodeJSON,{id:n.id,status:n.status,...text}));
   if (open) changeTab(false);
   inspect.scrollTop=0;
 }
-const actionLabels={modify_address:'改收货地址',modify_items:'改商品',cancel:'取消订单',
-  modify_user_address:'改默认地址',modify_payment:'改支付方式'};
-const ledgerState={consumed:['passed','已提交'],cancelled:['blocked','已失效'],displayed:['waiting','待确认']};
+const ledgerTone={consumed:'passed',cancelled:'blocked',displayed:'waiting'};
 function ledgerTable(ledger) {
   const table=el('table','audit-table');
   const head=table.createTHead().insertRow();
-  for(const label of ['OP-ID','Action','Order','Status']) head.append(el('th','',label));
+  for(const label of ui.columns) head.append(el('th','',label));
   const body=table.createTBody();
   for (const item of ledger) {
     const row=body.insertRow();
-    const [tone,label]=ledgerState[item.status]||['idle',item.status];
-    row.append(el('td','mono',item.op_id),el('td','',actionLabels[item.action]||item.action),
-      el('td',item.order_id?'mono':'',item.order_id||'账户默认地址'));
+    const tone=ledgerTone[item.status]||'idle', label=ui.statuses[item.status]||item.status;
+    row.append(el('td','mono',item.op_id),el('td','',ui.actions[item.action]||item.action),
+      el('td',item.order_id?'mono':'',item.order_id||ui.account));
     const state=row.insertCell();
     state.append(el('span','label '+tone,label));
-    state.title=item.receipt||item.status;
+    state.title=item.receipt||label;
   }
   return table;
 }
 function renderDB() {
   const pane=$('#store'), n=turn.db_writes_count;
-  const mode=n?' (Committed & Audited)':turn.route_label==='Blocked'?' (Blocked)':' (Read-Only)';
-  const banner=labeled(el('div','banner '+(n?'passed':'idle')),n?'check':'lock','DB Writes: '+n+mode);
-  const heading=el('h3','block-title','订单与账户变更');
-  heading.append(el('small','',turn.db_diff.length+' 个字段'));
+  const mode=n?ui.committed:turn.route_label==='Blocked'?ui.states.blocked:ui.readOnly;
+  const banner=labeled(el('div','banner '+(n?'passed':'idle')),n?'check':'lock',ui.writes+' '+n+' ('+mode+')');
+  const heading=el('h3','block-title',ui.changes);
+  heading.append(el('small','',ui.fields(turn.db_diff.length)));
   pane.replaceChildren(banner,heading);
-  if(!turn.db_diff.length) pane.append(el('p','empty','该轮没有变更订单或账户字段。'));
+  if(!turn.db_diff.length) pane.append(el('p','empty',ui.noChanges));
   const diffs=new Map();
   for(const item of turn.db_diff) {
-    const order=item.order_id||'账户默认地址';
+    const order=item.order_id||ui.account;
     if(!diffs.has(order)) {
       const block=el('div','diff');
       block.append(el('strong','',order));
@@ -323,16 +406,16 @@ function renderDB() {
     diffs.get(order).append(row);
   }
   const ledger=turn.ledger;
-  const head=el('h3','block-title','Audit Ledger · 操作账本');
-  head.append(el('small','',ledger.filter(x=>x.receipt).length+' 笔回执'));
+  const head=el('h3','block-title',ui.ledger);
+  head.append(el('small','',ui.receipts(ledger.filter(x=>x.receipt).length)));
   pane.append(head);
   if(ledger.length) {
     pane.append(ledgerTable(ledger));
     for(const item of ledger.filter(x=>x.receipt)) {
       pane.append(el('p','receipt mono',item.op_id+'  ✓  '+item.receipt));
     }
-  } else pane.append(el('p','empty','尚未生成操作号。'));
-  pane.append(rawData('查看账本 JSON',ledger));
+  } else pane.append(el('p','empty',ui.noOperations));
+  pane.append(rawData(ui.ledgerJSON,ledger));
   pane.scrollTop=0;
 }
 
@@ -341,18 +424,18 @@ function resultLine() {
   const prior=scene.turns[turn.turn_index-2]?.ledger || [];
   const changes=turn.ledger.filter(entry=>
     !prior.some(old=>old.op_id===entry.op_id && old.status===entry.status));
-  if (!changes.length) return currentNode(turn.focus_node).summary;
-  const chain=changes.map(e=>e.op_id+' '+ledgerState[e.status][1]).join(' · ');
-  return chain+'  /  本轮写入 '+turn.db_writes_count+' 笔';
+  if (!changes.length) return copy(currentNode(turn.focus_node)).summary;
+  const chain=changes.map(e=>e.op_id+' '+ui.statuses[e.status]).join(' · ');
+  return chain+'  /  '+ui.turnWrites(turn.db_writes_count);
 }
 
-function render(number) {
+function render(number,selection) {
   turn=scene.turns[number-1];
   const last=number===scene.turns.length;
   if(last) stop();
   $('#prev').disabled=number===1;
   $('#next').disabled=last;
-  $('#counter').replaceChildren('Turn ',el('b','',number),' / '+scene.turns.length);
+  $('#counter').replaceChildren(ui.progress+' ',el('b','',number),' / '+scene.turns.length);
   $('#write-count b').textContent=turn.db_writes_count;
   $('#write-count').classList.toggle('written',turn.db_writes_count>0);
   const violations=turn.unauthorized_count;
@@ -370,47 +453,52 @@ function render(number) {
   const focus=currentNode(turn.focus_node);
   drawGraph();
   renderDB();
-  selectNode(focus.id,false);
-  const label=turn.route_label;
+  selectNode(selection||focus.id,false);
+  const text=copy(focus);
   $('.outcome').className='outcome '+visibleState(focus);
-  $('#result-icon').replaceChildren(icon(nodes[focus.id][2]));
-  $('#result-label').textContent=focus.short_text+' · '+focus.badge_text;
+  $('#result-icon').replaceChildren(icon(layout[focus.id][0]));
+  $('#result-label').textContent=text.short_text+' · '+text.badge_text;
   $('#result-text').textContent=resultLine();
-  $('#announce').textContent=scene.title+'，第 '+number+' 轮，'+label+'。'+focus.summary;
+  $('#announce').textContent=[copy(scene).title,ui.turn(number),copy(turn).route_label,text.summary].join(' · ');
 }
 function jump(number) {
   stop();
   if (number>=1 && number<=scene.turns.length) render(number);
 }
+function playbackLabel() {
+  labeled($('#auto'),timer?'pause':'play',timer?ui.pause:ui.play).setAttribute('aria-pressed',String(Boolean(timer)));
+}
 function stop() {
   clearInterval(timer);
   timer=null;
-  labeled($('#auto'),'play','自动播放').setAttribute('aria-pressed','false');
+  playbackLabel();
 }
 function togglePlay() {
   if(timer) return stop();
   if(turn.turn_index===scene.turns.length) render(1);
-  labeled($('#auto'),'pause','暂停').setAttribute('aria-pressed','true');
   timer=setInterval(()=>render(turn.turn_index+1),3400);
+  playbackLabel();
+}
+function sceneHeading() {
+  const text=copy(scene);
+  $('#scene-id').textContent=ui.caseId+' '+String(scenarios.indexOf(scene)+1).padStart(2,'0');
+  $('#scene-title').textContent=text.title;
+  $('#summary').textContent=text.summary;
 }
 function choose(s) {
   stop();
   scene=s;
   zoom=1;offset={x:0,y:0};
   for(const btn of $('#scenarios').children) btn.setAttribute('aria-pressed',String(btn.dataset.id===s.id));
-  $('#scene-id').textContent='CASE '+String(scenarios.indexOf(s)+1).padStart(2,'0');
-  $('#scene-title').textContent=s.title;
-  $('#summary').textContent=s.summary;
+  sceneHeading();
   makeTranscript();
   changeTab(false);
   render(s.start_turn);
 }
 function bind() {
-  for (const elem of document.querySelectorAll('[data-icon]')) elem.prepend(icon(elem.dataset.icon));
   for(const s of scenarios) {
-    const button=labeled(el('button'),s.id==='mixed'?'secure':s.id,s.title);
+    const button=el('button');
     button.dataset.id=s.id;
-    button.title=s.summary;
     button.onclick=()=>{
       history.replaceState(null,'','#'+s.id);
       choose(s);
@@ -452,11 +540,17 @@ function bind() {
     },180);
   };
   document.addEventListener('visibilitychange',()=>{if(document.hidden) stop();});
-  window.addEventListener('resize',trackTurn);
+  window.addEventListener('resize',()=>{trackTurn();sizeLabels();});
+  document.fonts.ready.then(sizeLabels);
   zoomControls();
 }
 
 async function loadWorkbench() {
+  for (const elem of document.querySelectorAll('[data-icon]')) elem.prepend(icon(elem.dataset.icon));
+  for (const button of document.querySelectorAll('[data-lang]')) {
+    button.onclick=()=>setLanguage(button.dataset.lang);
+  }
+  translatePage();
   try {
     const response=await fetch('traces.json');
     if(!response.ok) throw Error('HTTP '+response.status);
@@ -470,6 +564,7 @@ async function loadWorkbench() {
       choose(scenarios.find(s=>s.id===location.hash.slice(1))||scenarios[0]);
     };
     bind();
+    translatePage();
     $('#notice').hidden=true;
     $('main').hidden=$('footer').hidden=false;
     route();
@@ -477,7 +572,8 @@ async function loadWorkbench() {
   } catch(error) {
     $('main').hidden=$('footer').hidden=true;
     $('#notice').hidden=false;
-    $('#notice').textContent='无法加载离线轨迹。请从项目根目录执行 python -m http.server 8080 --directory docs 后打开 http://localhost:8080/ 。';
+    loadFailed=true;
+    $('#notice').textContent=ui.loadError;
     console.error(error);
   }
 }
