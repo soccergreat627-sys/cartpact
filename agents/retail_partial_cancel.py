@@ -25,8 +25,9 @@ _NEGATIVE = re.compile(
     r"rather than|instead of|without)\s+(?:(?:want|wish|like|need|intend|mean|agree|plan|decide|"
     r"to|go ahead|proceed|with|the|my|this|that|actually|really|please|ever) ){0,6}"
     r"(?:cancel\w*|(?:entire|whole|full) order)\b")
+_CONDITION = re.compile(r"\b(?:if|unless|only when|provided that|as long as)\b")
 _UNCERTAIN = re.compile(
-    r"\b(?:if|unless|only when|before|after|perhaps|maybe|possibly|might|could i|can i|"
+    r"\b(?:if|unless|only when|before(?! it ships\b)|after(?! all$)|perhaps|maybe|possibly|might|could i|can i|"
     r"should i|what happens|how (?:do|would|can)|hold off|wait|thinking|considering)\b")
 _BOUNDARY = re.compile(
     r"[.!?;\n]+|(?:,|\b(?:and|but|also|then)\b)\s*(?=(?:please |also |instead |i want to |"
@@ -34,7 +35,7 @@ _BOUNDARY = re.compile(
 
 
 _WHOLE_REQUEST = re.compile(
-    r"(?:(?:i (?:would like|want|need|have decided) to|i'd like to|please|go ahead and) )?"
+    r"(?:(?:i (?:would like|(?:do )?want|need|have decided) to|i'd like to|please|go ahead and) )?"
     r"cancel (?:the|my|this) (?:whole|entire|full) (?:pending )?order(?: please)?"
 )
 _ITEM_LIST = re.compile(
@@ -87,6 +88,27 @@ def _listed_scope(pending, clause, following, text):
     return complete if len(complete) == 1 else set()
 
 
+def scope_question(oid):
+    return (f"I can't cancel individual items on {oid}. If you want to cancel every item, "
+            f"please say 'Cancel {oid} in full'. Otherwise say 'Keep this order'. "
+            "Nothing has been submitted for this order.")
+
+
+def _scope_notice(oid):
+    return (f"I can't remove individual items from order {oid}. Would you like to keep this order "
+            "or cancel the entire order, including every item?")
+
+
+def _qualifies(sentence, oid):
+    """Only isolate a neighbouring 'if' on a clearly separate order request."""
+    match = _CONDITION.search(sentence)
+    if not match:
+        return False
+    targets = references(sentence)
+    return (match[0] != "if" or sentence.startswith("only if") or len(targets) != 1
+            or oid in targets or not re.search(r"\b(?:check|change|modify|update|return|exchange)\b", sentence))
+
+
 def partial_cancel(board, oid, utterances) -> str | None:
     """Veto a whole-order proposal until the customer resolves an item-only scope.
 
@@ -105,14 +127,18 @@ def partial_cancel(board, oid, utterances) -> str | None:
     items = pending[oid]["items"]
     focus = set()
     restricted = whole = False
-    for _, raw in sorted(utterances.items()):
+    for turn, raw in sorted(utterances.items()):
         if not isinstance(raw, str):
             continue
         text = " ".join(raw.casefold().replace("’", "'").split())
-        # A comma after an "if" clause must not turn its consequent into a
-        # standalone reversal of an earlier restriction.
-        conditional = bool(re.search(r"\b(?:if|unless|only when|provided that|as long as)\b", text))
         turn_refs = references(text)
+        # A scope question can bind the referent of a complete, unqualified
+        # customer request. Never treat a prompt or a bare yes as a reversal.
+        prompt = getattr(utterances, "questions", {}).get(turn)
+        if prompt and _WHOLE_REQUEST.fullmatch(re.sub(r"^yes[, ]+", "", text.rstrip(".!"))):
+            asked = {k for k in pending if prompt in (scope_question(k), _scope_notice(k))}
+            if len(asked) == 1:
+                focus = asked
         if _REPLACE_PARTIAL.fullmatch(text):
             # A bare number that did not parse as an order is never a pronoun.
             # An explicit "this order" needs one prior customer-established focus.
@@ -123,8 +149,17 @@ def partial_cancel(board, oid, utterances) -> str | None:
                     restricted, whole = False, True
             # Do not let an unresolved number fall through to the last focus.
             continue
-        clauses = _BOUNDARY.split(text)
-        for index, clause in enumerate(clauses):
+        # Keep an if-clause attached across a comma, but not across an
+        # independent request. A trailing "Only if ..." still qualifies it.
+        sentences = re.split(r"(?<=[.!?])\s+", text)
+        clauses = []
+        for i, sentence in enumerate(sentences):
+            previous = sentences[i - 1] if i else ""
+            following = sentences[i + 1] if i + 1 < len(sentences) else ""
+            conditional = (_CONDITION.search(sentence) or sentence.endswith("?")
+                           or _qualifies(previous, oid) or _qualifies(following, oid))
+            clauses.extend((part, conditional) for part in _BOUNDARY.split(sentence) if part.strip())
+        for index, (clause, conditional) in enumerate(clauses):
             clause = clause.strip(" ,")
             if not clause:
                 continue
@@ -148,7 +183,7 @@ def partial_cancel(board, oid, utterances) -> str | None:
                 scope = focus or set(pending)
             if (act and _FULL.search(clause) and not (batch or turn_refs or by_product or conditional)
                     and index + 1 < len(clauses)):
-                listed = _listed_scope(pending, clause, clauses[index + 1], text)
+                listed = _listed_scope(pending, clause, clauses[index + 1][0], text)
                 if listed is not None:
                     # A list can only narrow an existing focus, never retarget it.
                     scope = scope & listed
@@ -161,7 +196,7 @@ def partial_cancel(board, oid, utterances) -> str | None:
             keep = re.search(r"\b(?:keep|retain|leave)\b", clause)
             if not act:
                 if ((whole or restricted) and
-                        ((product and (limited or keep)) or _NEGATIVE.search(clause)
+                        ((product and (limited or keep or _PART.search(clause))) or _NEGATIVE.search(clause)
                          or re.search(r"\b(?:keep the rest|just one item|only that item)\b", clause))):
                     restricted, whole = True, False
                 continue
@@ -193,6 +228,5 @@ def partial_cancel(board, oid, utterances) -> str | None:
             if (product and not whole) or re.search(r"\b(?:item|product|unit)\b", tail):
                 restricted, whole = True, False
     if restricted:
-        return (f"I can't remove individual items from order {oid}. Would you like to keep this order "
-                "or cancel the entire order, including every item?")
+        return _scope_notice(oid)
     return None

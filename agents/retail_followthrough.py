@@ -42,13 +42,24 @@ def split_hint(board, message):
             + "\nWhich items should I check on each order? Please specify a refund method for each.")
 
 
+class _CancellationHistory(dict):
+    def __init__(self):
+        super().__init__()
+        self.questions = {}
+
+
 def cancellation_history(board, turn, message):
     # Ordinary planning is bounded to recent turns. An earlier scope restriction
     # must survive that window until the customer explicitly changes scope.
-    result = {}
+    result = _CancellationHistory()
     for row in board.store.conversation_log(*board.session):
         if row["kind"] == "user" and row["turn"] < turn and len(row.get("content") or []) >= 2:
             result[row["turn"]] = row["content"][1].get("text", "")
+        elif (row["kind"] == row.get("role") == "assistant" and row["turn"] < turn
+              and len(row.get("content") or []) == 1):
+            # Separate metadata, never fed to the customer intent parser.
+            prompt = row["content"][0].get("text") or ""
+            result.questions[row["turn"] + 1] = prompt.removesuffix(" You can also ask for a human.")
     result[turn] = message
     return result
 

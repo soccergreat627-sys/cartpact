@@ -167,6 +167,10 @@ def supports(kind, s):
             or re.search(r"\b(?:instead of|changed my mind|change of plans)\b", s, re.I)
         ):
             return False
+        # A cancellation reason can describe changes without requesting an
+        # item edit. Keep actual change verbs and variant evidence above.
+        if cancellation_reason(s):
+            s = re.sub(r"\bchanges\b", "", s, flags=re.I)
         return bool(re.search(r"\b(?:chang\w*|modif\w*|replac\w*|switch\w*|different)\b", s, re.I))
     return keyword(kind, s) and not re.search(
         r"\b(?:cancel(?:lation)? (?:policy|fee|status)|can(?:not|'t) cancel|if I cancel|(?:if|unless|otherwise)\b[^.!?]{0,100}\bcancel|(?:thanks|thank you|confirming|confirmation)\b.{0,40}\bcancellation|(?:was|already|the) cancell?ed)\b",
@@ -198,34 +202,46 @@ def scoped_frames(w, line):
         (not refs and not COPY_FROM.search(line))
         or refs - w.orders.keys()
         or DECLINE.search(line)
-        or re.search(
-            r"\b(?:unless|if|except|other than|instead of|hypothetical|as long as|rather than|maybe|either|myself)\b",
-            line,
-            re.I,
-        )
     ):
         return []
+    if re.search(
+        r"\b(?:unless|if|except|other than|instead of|hypothetical|as long as|rather than|maybe|either|myself)\b",
+        line,
+        re.I,
+    ):
+        # A conditional fallback for a different order must not swallow a
+        # self-contained whole-order request. Never infer a target across blocks.
+        blocks = re.split(r"\n\s*\n", line)
+        if len(blocks) < 2 or len(refs) < 2:
+            return []
+        return [
+            (row, part)
+            for block in blocks
+            if len(set(ids(block))) == 1
+            for row, part in scoped_frames(w, block)
+            if row["action"] == "cancel" and re.search(r"\b(?:whole|entire|full) order\b", part, re.I)
+        ]
     parts = SPLIT.split(line)
+    separators = ["", *(m.group() for m in SPLIT.finditer(line))]
     groups = []
-    for s in parts:
+    for sep, s in zip(separators, parts):
         if not s.strip():
             continue
         keys = set(ids(s))
         pronoun = re.search(
-            r"\b(?:cancel|change|modify|return|exchange|replace) (?:it|that|this|that order|the order)\b",
+            r"\b(?:(?:cancel|change|modify|return|exchange|replace) (?:it|that|this|that order|the order)"
+            r"|cancel the (?:whole|entire|full) order)\b",
             s,
             re.I,
         )
-        if (
-            not keys
-            and groups
-            and pronoun
-            and len(set(ids(groups[-1]))) == 1
-            and not any(supports(k, groups[-1]) for k in TERMS)
+        if not keys and groups and (
+            (pronoun and len(set(ids(groups[-1]))) == 1 and not any(supports(k, groups[-1]) for k in TERMS))
+            or not any(supports(k, s) for k in TERMS)
         ):
-            groups[-1] += " " + s
-        elif not keys and groups and not any(supports(k, s) for k in TERMS):
-            groups[-1] += " " + s
+            # The compiler rechecks scope on these facts. Merging sentences
+            # can turn an item description into the object of "cancel".
+            join = sep if keyword("cancel", s) or keyword("cancel", groups[-1]) else " "
+            groups[-1] += join + s
         else:
             groups.append(s)
     rows = []

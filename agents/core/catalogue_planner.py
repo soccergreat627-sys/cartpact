@@ -462,14 +462,11 @@ class CataloguePlanner(OrderPlanner):
             and self.world.orders[t.order]["status"] == "pending"
         ):
             from agents.retail_followthrough import cancellation_history
-            from agents.retail_partial_cancel import partial_cancel
+            from agents.retail_partial_cancel import partial_cancel, scope_question
 
             history = cancellation_history(self.board, self.req.turn, self.req.message)
             if partial_cancel(self.board, t.order, history):
-                return Need(
-                    "scope",
-                    f"I can't cancel individual items on {t.order}. If you want to cancel every item, please say 'Cancel {t.order} in full'. Otherwise say 'Keep this order'. Nothing has been submitted for this order.",
-                )
+                return Need("scope", scope_question(t.order))
         result = await super().prepare(t, user)
         if not isinstance(result, Need):
             return result

@@ -85,6 +85,38 @@ def test_scopes_survive_switches_and_unqualified_answers(board):
     assert notice(board, messages, B)
 
 
+@pytest.mark.parametrize("answer", [
+    f"Cancel the entire order {A} before it ships.",
+    f"Please cancel the whole order {A} after all.",
+    f"Cancel the entire order {A}. If possible, change the delivery address on {B}.",
+    f"If possible, change the address on {B}. Cancel the whole order {A}.",
+])
+def test_whole_reversal_is_local_to_the_named_order(board, answer):
+    history = [f"Remove the camera from {A}. Remove the tablet from {B}.", answer]
+    assert not notice(board, history, A)
+    assert notice(board, history, B)
+
+
+@pytest.mark.parametrize("answer", [
+    f"If there is no charge, cancel the entire order {A} before it ships.",
+    f"Cancel the whole order {A} after you check the fee.",
+    f"Cancel the whole order {A} before I decide whether to keep it.",
+    f"Cancel the entire order {A} only if it hasn't shipped.",
+    f"Cancel the entire order {A}. Only if there is no fee.",
+    f"Only if there is no fee. Cancel the entire order {A}.",
+    f"If possible; cancel the entire order {A}.",
+    f"Cancel the whole order {A}. Provided that order {B} still ships.",
+    f"Cancel the entire order {A} before it ships. Except the camera.",
+    f"Cancel the whole order {A} before it ships, but keep the boots.",
+    f"Can I cancel the entire order {A} before it ships?",
+    f"Please cancel just the camera from {A} before it ships.",
+    f"Cancel the entire order {B} before it ships.",
+    f"Compare {A} and {B}. Cancel the entire order.",
+])
+def test_no_scope_release_for_qualified_or_unbound_reversals(board, answer):
+    assert notice(board, [f"Remove only the camera from order {A}.", answer, "Yes."])
+
+
 def test_ambiguous_shared_product_never_clears_an_existing_veto(board):
     board.orders[B]["items"][0]["name"] = "Digital Camera"
     messages = ["Cancel just the camera.", "Yes, please proceed."]

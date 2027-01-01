@@ -151,7 +151,8 @@ def test_quantity_needs_both_owned_orders_and_drafts():
     assert scoped_quantities(p, first, orders, lines) == lines
 
 
-def test_semantic_profile_holds_partial_cancel_across_restart(tmp_path, monkeypatch):
+@pytest.fixture
+def basket(tmp_path, monkeypatch):
     import json
     from hashlib import sha256
     from mcp_tools import retail_store
@@ -167,6 +168,11 @@ def test_semantic_profile_holds_partial_cancel_across_restart(tmp_path, monkeypa
     client = Discovery(db)
     client.say("I have a couple of requests about my orders.")
     client.say(EMAIL)
+    return client
+
+
+def test_semantic_profile_holds_partial_cancel_across_restart(basket):
+    client, db = basket, basket.store
     text = f"Cancel the Travel Mug from the pending order {A}. It is no longer needed."
     out = client.say(text)
     assert not db.active_pending(*SESSION) and not client.receipts()
@@ -176,3 +182,100 @@ def test_semantic_profile_holds_partial_cancel_across_restart(tmp_path, monkeypa
     assert not db.active_pending(*SESSION) and not other.receipts()
     out = other.say(f"Cancel {A} in full.")
     assert other.preview(out)["kind"] == "cancel" and not other.receipts()
+
+
+@pytest.mark.parametrize("answer", [
+    f"Yes, cancel the entire order {A}. I won't need the Travel Mug or Beach Towel after all.",
+    f"Cancel the whole order {A} before it ships.",
+    f"Cancel the entire order {A}. Can you check if order {B} has shipped?",
+])
+def test_scope_reversal_previews_only_the_resolved_order(basket, answer):
+    first = basket.say(f"Cancel the Travel Mug from order {A}. I ordered it by mistake.")
+    assert first.response_guard["tx_audit"]["partial_cancel"]
+    assert not basket.store.active_pending(*SESSION)
+    client = Discovery(basket.store)
+    shown = client.say(answer)
+    op = client.preview(shown)
+    assert op["order_id"] == A and op["kind"] == "cancel"
+    assert not client.receipts()
+    client.say(YES)
+    assert client.receipts() == [op["op_id"]]
+    assert client.store.business_snapshot()["orders"][B]["status"] == "pending"
+
+
+def test_conditional_fallback_on_another_order_does_not_suppress_whole_request(basket):
+    basket.say(f"Can I remove just the Beach Towel from order {A}? If not, I'd cancel the entire order.")
+    assert not basket.store.active_pending(*SESSION)
+    reply = (f"I understand I can't remove the towel from order {A}. "
+             "Since I ordered it by mistake, please cancel the whole order.\n\n"
+             f"Can I change the Travel Mug on order {B}? If not, cancel that order too.")
+    shown = basket.say(reply)
+    assert basket.preview(shown)["order_id"] == A
+    assert not basket.receipts()
+    assert not any(t.action == "cancel" and t.order == B for t in basket.plan().active())
+
+
+def test_cancellation_reason_is_not_an_item_change(basket):
+    basket.say(f"Please cancel order {A}.")
+    explanation = (f"For order {A} with the Travel Mug and Beach Towel, it is no longer needed "
+                   "due to changes in my circumstances. Please cancel it.")
+    out = basket.say(explanation, {"goals": [{"action": "modify_items", "order": A}]})
+    assert basket.preview(out)["kind"] == "cancel"
+    assert [(t.action, t.order) for t in basket.plan().active()] == [("cancel", A)]
+    assert not basket.receipts()
+
+
+def test_joined_item_names_do_not_turn_a_whole_order_into_a_partial_request(basket):
+    request = (f"Regarding order {A}, I need to cancel this one. "
+               "I ordered the Travel Mug and Beach Towel by mistake, and I won't need them.")
+    out = basket.say(request)
+    assert not basket.store.active_pending(*SESSION)
+    assert out.response_guard["tx_audit"]["question"] in {"reason", "scope"}
+    reply = f"Yes, I want to cancel the entire order {A}. I won't need the Travel Mug or Beach Towel after all."
+    out = basket.say(reply)
+    assert out.response_guard["tx_audit"]["question"] == "reason"
+    shown = basket.say("I ordered it by mistake.")
+    assert basket.preview(shown)["order_id"] == A and not basket.receipts()
+
+
+def test_reply_to_scope_question_outweighs_an_unrelated_order_lookup(basket):
+    def record(client, message):
+        out = client.say(message)
+        turn = out.response_guard["tx_audit"]["turn"]
+        client.store.save_turn_messages(*SESSION, turn, [
+            dict(kind="user", role="user", content=[{}, {"text": message}]),
+            dict(kind="assistant", role="assistant", content=[{"text": out.response}]),
+        ])
+        return out
+
+    out = record(basket, f"Cancel just the Travel Mug from order {A}. I ordered it by mistake. "
+                         f"Please check the status of order {B}.")
+    assert out.response_guard["tx_audit"]["partial_cancel"]
+    assert not basket.store.active_pending(*SESSION)
+    client = Discovery(basket.store)
+    op = client.preview(record(client, "Yes, please cancel the entire order."))
+    assert op["order_id"] == A and not client.receipts()
+    restarted = Discovery(client.store)
+    restarted.say(YES)
+    assert restarted.receipts() == [op["op_id"]]
+    assert restarted.store.business_snapshot()["orders"][B]["status"] == "pending"
+
+
+def test_full_cancel_recap_retains_the_same_preview_without_authorizing_it(basket):
+    from agents.semantic_review import retains_preview
+
+    op = basket.preview(basket.say(f"Please cancel order {A}. It is no longer needed."))
+    recap = (f"I confirm the cancellation of order {A} for the items: Travel Mug and Beach Towel, "
+             "as they are no longer needed. Please proceed with the refund of $40.00 "
+             "to the original payment methods.")
+    assert retains_preview(recap, op)
+    for changed in (recap.replace(A, B), recap.replace("$40.00", "$41.00"),
+                    recap.replace("Travel Mug and ", ""), recap.replace("no longer needed", "a mistake"),
+                    recap.replace("original payment methods", "credit card"),
+                    recap + " Only if it is free.", recap + f" Also cancel order {B}."):
+        assert not retains_preview(changed, op)
+    basket.say(recap, dict(intent="approve", quote=recap, order_id=A, address={}))
+    assert not basket.receipts()
+    assert [r["op_id"] for r in basket.store.active_pending(*SESSION)] == [op["op_id"]]
+    basket.say(YES)
+    assert basket.receipts() == [op["op_id"]]

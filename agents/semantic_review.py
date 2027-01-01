@@ -111,6 +111,25 @@ def _items(text, row):
     return _neutral(before) and _attributes(after, item["options"], target)
 
 
+def _cancel(text, row):
+    """A complete read-back may keep the preview open, never authorize it."""
+    args, display = row["args"], row["display_text"]
+    names = json.loads(row["preview_json"], object_pairs_hook=unique_fields)["product_names"]
+    cents = row["amount_cents"]
+    if (args["order_id"] != row["order_id"] or type(cents) is not int or cents < 0
+            or not isinstance(names, list) or not names
+            or _field(display, "Items in this entire order") != ", ".join(names)
+            or _field(display, "Reason") != args["reason"]):
+        return False
+    amount = "$" + f"{cents // 100:,}.{cents % 100:02d}"
+    method = "original payment methods"
+    if _field(display, "Refund amount") != f"{amount} to the {method}":
+        return False
+    for value in (args["order_id"], args["reason"], amount, method, "refund", "cancellation", *names):
+        text = _take(text, value)
+    return _neutral(text, {"order", "items", "as", "they", "cancellation"})
+
+
 def retains_preview(text, row):
     """True only requests fresh, separate confirmation of the displayed action."""
     if not isinstance(text, str) or len(text) > 1000 or not text.isprintable():
@@ -119,6 +138,8 @@ def retains_preview(text, row):
     if not {"proceed", "confirm"}.intersection(re.findall(r"\w+", text)):
         return False
     try:
+        if row["kind"] == "cancel":
+            return _cancel(text, row)
         if row["kind"] == "modify_address":
             return _shipping(text, row)
         if row["kind"] in {"exchange", "modify_items"}:
