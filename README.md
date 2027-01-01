@@ -2,18 +2,18 @@
 
 [中文](README.md) | [English](README.en.md)
 
-![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 4,034 passed](https://img.shields.io/badge/Tests-4%2C034%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/console/) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 4,060 passed](https://img.shields.io/badge/Tests-4%2C060%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/console/) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
 
 CartPact 把多轮对话中的订单请求拆成独立任务，处理改口、锁单冲突和逐笔确认。每次提交都可追溯到用户授权和数据库回执。
 
-[在线查看订单流程](https://soccergreat627-sys.github.io/cartpact/console/) · [确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent) · [本地实时沙箱](#local-console) · [封版在线复测](reports/semantic-rebuild.md#flashx-release) · [GLM-4.7 实验](reports/semantic-rebuild.md) · [历史评测](https://soccergreat627-sys.github.io/cartpact/)
+[在线查看订单流程](https://soccergreat627-sys.github.io/cartpact/console/) · [确认与撤回](https://soccergreat627-sys.github.io/cartpact/console/#consent) · [本地实时沙箱](#local-console) · [v1.0.0 复测](reports/semantic-rebuild.md#release-v1) · [GLM-4.7 实验](reports/semantic-rebuild.md) · [历史评测](https://soccergreat627-sys.github.io/cartpact/)
 
 ## 核心工程亮点（Key Highlights）
 
 - **锁单依赖**　第四轮固定脚本中，语义规划配合依赖调度，复杂依赖场景通过数从 **0/6 → 4/6**。
 - **多任务执行**　τ² Retail 历史评测中，V9.4 → V10.2 按分记账，目标操作匹配数 **33/116 → 60/116**。
-- **交易安全**　预览与提交隔离，逐笔授权并按操作号对账，转人工状态跨重启保留。[封版复测](reports/semantic-rebuild.md#flashx-release)核验了全部 23 笔写入的授权。
-- **工程验证**　本地回归测试通过 **4,034** 项，因缺少历史确认档案跳过 1 项。无需 API Key 即可一键离线回放或体验[静态交互沙箱](https://soccergreat627-sys.github.io/cartpact/console/)。
+- **交易安全**　预览与提交隔离，逐笔授权并按操作号对账，转人工状态跨重启保留。[v1.0.0 复测](reports/semantic-rebuild.md#release-v1)核验了全部 15 笔写入的授权。
+- **工程验证**　本地回归测试通过 **4,060** 项，因缺少历史确认档案跳过 1 项。无需 API Key 即可一键离线回放或体验[静态交互沙箱](https://soccergreat627-sys.github.io/cartpact/console/)。
 
 [![三笔订单的处理步骤与第 6 轮状态](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
 
@@ -97,21 +97,23 @@ flowchart TD
 
 ### τ² Retail · 20 题自由对话
 
-**封版复测通过 2/20 题，匹配 20/51 笔目标操作。** 三个版本的整题通过数相同，V10.2 匹配的目标操作最多，因此 FlashX 实时沙箱仍默认使用 V10。
+**v1.0.0 通过 3/20 题（15%），匹配 3/8 笔目标取消（37.5%）。** 15 笔实际提交都符合参考操作，仍有 36 笔目标操作未完成。FlashX 实时沙箱继续默认使用 V10。
 
-| 指标 | V10.2 | 旧 Semantic | 封版 Semantic |
-| --- | ---: | ---: | ---: |
-| 整题通过 | 2/20 | 2/20 | **2/20** |
-| 匹配目标操作 | 34/51 | 26/51 | **20/51** |
-| 数据库终态一致 | 6/20 | 3/20 | 4/20 |
-| 生成过预览 | 18/20 | 17/20 | 15/20 |
-| 发生转人工 | 5/20 | 7/20 | 13/20 |
-| 同参数重复预览次数 | 0 | 22 | 4 |
-| 客服模型调用次数 | 134 | 197 | 119 |
+| 指标 | V10.2 | cpsem8 | cpsem12 | v1.0.0 |
+| --- | ---: | ---: | ---: | ---: |
+| 整题通过 | 2/20 | 2/20 | 2/20 | **3/20** |
+| 匹配目标取消 | 6/8 | 7/8 | 1/8 | **3/8** |
+| 匹配目标操作（含取消） | 34/51 | 26/51 | 20/51 | **15/51** |
+| 额外或错参提交 | 3 | 4 | 3 | 0 |
+| 数据库终态一致 | 6/20 | 3/20 | 4/20 | 3/20 |
+| 生成过预览 | 18/20 | 17/20 | 15/20 | 14/20 |
+| 发生转人工 | 5/20 | 7/20 | 13/20 | 14/20 |
+| 同参数重复预览次数 | 0 | 22 | 4 | 8 |
+| 客服模型调用次数 | 134 | 197 | 119 | 143 |
 
-[封版在线复测与逐笔核查](reports/semantic-rebuild.md#flashx-release)使用 `glm-4-flashx-250414` 担任客服、模拟用户和语言裁判。前两列来自相同题号的历史记录，每题每版各跑一次，按美分记账，最多 24 轮。样本包含开发时看过的题。
+四列使用同一组 20 道开发期多任务题，每题一次，最多 24 轮，按美分记账。客服均为 `glm-4-flashx-250414`。前三列的模拟用户和语言裁判也用 FlashX，**v1.0.0 将这两个角色换成了 GLM-4.7**。后面三列均使用 Semantic 控制器。
 
-**主要退步在取消订单。** 与旧 Semantic 相比，取消操作匹配从 7/8 降至 1/8。第 78 题里，顾客已明确要取消整单，系统仍反复追问。更多会话以转人工结束，不能把调用量下降全部算作效率提升。
+**取消匹配增加，整体任务覆盖下降。** 与 cpsem12 相比，取消匹配从 1 笔增至 3 笔，其他操作匹配从 19 笔降至 12 笔。代码和对话环境同时变化，无法单独估计修复的效果。[逐题结果与授权审计](reports/semantic-rebuild.md#release-v1) · [三角色 FlashX 历史对照](reports/semantic-rebuild.md#flashx-release)
 
 ### 其他实验
 

@@ -2,38 +2,40 @@
 
 [中文](README.md) | [English](README.en.md)
 
-![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 4,034 passed](https://img.shields.io/badge/Tests-4%2C034%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/console/) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests: 4,060 passed](https://img.shields.io/badge/Tests-4%2C060%20passed-238636) [![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/soccergreat627-sys/cartpact/replay.yml?branch=main&label=CI&logo=githubactions)](https://github.com/soccergreat627-sys/cartpact/actions/workflows/replay.yml) [![Live Demo](https://img.shields.io/badge/Live-Demo-0969DA)](https://soccergreat627-sys.github.io/cartpact/console/) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
 
 CartPact tracks requests across orders and turns, schedules changes before an order locks, and reconciles each authorized write with its receipt.
 
-[Local live chat](README.md#local-console) · [Release evaluation](reports/semantic-rebuild.md#flashx-release) · [GLM-4.7 comparison](reports/semantic-rebuild.md) · [Historical evaluation](reports/plan-v10.md) · [Attribution](PROVENANCE.md)
+[Local live chat](README.md#local-console) · [v1.0.0 evaluation](reports/semantic-rebuild.md#release-v1) · [GLM-4.7 comparison](reports/semantic-rebuild.md) · [Historical evaluation](reports/plan-v10.md) · [Attribution](PROVENANCE.md)
 
 ## Key Highlights
 
 - **Order dependencies** improved from **0/6 to 4/6** scripted cases with semantic planning and dependency scheduling.
 - **Matched actions** rose from **33/116 to 60/116** on historical τ² Retail multi-action tasks, comparing V9.4 with V10.2 under cents accounting.
-- **Transaction controls** separate preview from commit, reconcile receipts and persist handoffs. The [release audit](reports/semantic-rebuild.md#flashx-release) verified consent for all 23 writes.
-- **4,034 local regression tests passed.** One test was skipped because the legacy confirmation archive was unavailable. Run `python demo.py --task 30` offline or explore the [interactive replay](https://soccergreat627-sys.github.io/cartpact/console/) without an API key.
+- **Transaction controls** separate preview from commit, reconcile receipts and persist handoffs. The [release audit](reports/semantic-rebuild.md#release-v1) verified consent for all 15 writes.
+- **4,060 local regression tests passed.** One test was skipped because the legacy confirmation archive was unavailable. Run `python demo.py --task 30` offline or explore the [interactive replay](https://soccergreat627-sys.github.io/cartpact/console/) without an API key.
 
 [![CartPact multi-order case comparison](assets/task-lab.png)](https://soccergreat627-sys.github.io/cartpact/console/)
 
 ## Evaluation on 20 multi-action τ² Retail tasks
 
-**The release passed 2 of 20 tasks and matched 20 of 51 reference actions.** The three runs tied on task passes. V10.2 matched the most reference actions, so the FlashX sandbox still defaults to V10.
+**v1.0.0 passed 3/20 tasks (15%) and matched 3/8 target cancellations (37.5%).** All 15 commits matched reference actions. The agent left 36 reference actions incomplete. The FlashX sandbox still defaults to V10.
 
-| Metric | V10.2 | Earlier Semantic | Semantic release |
-| --- | ---: | ---: | ---: |
-| Tasks passed | 2/20 | 2/20 | **2/20** |
-| Reference actions matched | 34/51 | 26/51 | **20/51** |
-| Final database matches | 6/20 | 3/20 | 4/20 |
-| Tasks with a preview | 18/20 | 17/20 | 15/20 |
-| Tasks with a handoff | 5/20 | 7/20 | 13/20 |
-| Repeated previews with identical arguments | 0 | 22 | 4 |
-| Agent model calls | 134 | 197 | 119 |
+| Metric | V10.2 | cpsem8 | cpsem12 | v1.0.0 |
+| --- | ---: | ---: | ---: | ---: |
+| Tasks passed | 2/20 | 2/20 | 2/20 | **3/20** |
+| Target cancellations matched | 6/8 | 7/8 | 1/8 | **3/8** |
+| Reference actions matched | 34/51 | 26/51 | 20/51 | **15/51** |
+| Extra or mismatched commits | 3 | 4 | 3 | 0 |
+| Final database matches | 6/20 | 3/20 | 4/20 | 3/20 |
+| Tasks with a preview | 18/20 | 17/20 | 15/20 | 14/20 |
+| Tasks with a handoff | 5/20 | 7/20 | 13/20 | 14/20 |
+| Repeated previews with identical arguments | 0 | 22 | 4 | 8 |
+| Agent model calls | 134 | 197 | 119 | 143 |
 
-The [online release run and audit](reports/semantic-rebuild.md#flashx-release) used `glm-4-flashx-250414` for the agent, customer simulator and language judge. The first two columns use historical runs on the same task IDs. Each version ran each task once, with cents accounting and a 24-turn limit. These tasks were used during development.
+Each column covers the same 20 multi-action development tasks, one dialogue per task, with a 24-turn cap and cents accounting. All runs used `glm-4-flashx-250414` as the agent. The first three used FlashX for all roles. **v1.0.0 used GLM-4.7 for both the customer simulator and the language judge.** The last three columns use the Semantic controller.
 
-**Cancellations accounted for the largest drop.** Matches fell from 7/8 to 1/8 compared with the earlier Semantic run. On task 78 the agent kept asking whether to cancel the entire order after the customer had already specified that scope. More conversations ended in handoffs, so fewer calls alone do not establish an efficiency gain.
+**Cancellation matches increased while overall coverage fell.** Compared with cpsem12, cancellation matches rose from 1 to 3 and matches on other actions fell from 19 to 12. The code and dialogue environment changed together, so this comparison cannot isolate the fix. [Per-task results and consent audit](reports/semantic-rebuild.md#release-v1) · [All-FlashX comparison](reports/semantic-rebuild.md#flashx-release)
 
 ### Other experiments
 
@@ -260,7 +262,7 @@ Download [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B
 
 ## Reproducing the evaluation
 
-The [release audit](reports/semantic-rebuild.md#flashx-release) covers 194 turns and 39 consent decisions. All 23 writes had verified consent, and 20 matched reference actions. See the [historical archive](reports/archive/README.md) for earlier results and replay data.
+The [v1.0.0 audit](reports/semantic-rebuild.md#release-v1) covers 197 turns and 36 consent decisions. All 15 writes had verified consent and matched reference actions. The [historical archive](reports/archive/README.md) contains earlier results and replay data.
 
 ### Offline checks
 
